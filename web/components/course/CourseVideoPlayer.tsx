@@ -11,44 +11,47 @@ import { assetUrl, type Course } from "@/lib/course-manifest";
  *
  * 播放同步自桌面的**真实课程视频**，并自动挂载英文字幕轨道。
  *
+ * 零黑边
+ * ------
+ *
+ * ⛔ **画幅之外没有任何底色**。播放卡片就是视频本身 —— 视频的左右
+ * 边缘**就是**卡片的左右边缘。原先那层占满整栏宽度的黑色外框
+ * （``bg-black`` / ``bg-[#090C12]`` / ``w-full``）已彻底删除，
+ * 卡片直接承托在干净的浅色页面背景上，配细腻阴影与圆角。
+ *
  * 三段垂直结构（彼此零重叠）
  * --------------------------
  *
  * .. code-block:: text
  *
- *     ┌────────────────────────────────────────┐
- *     │ ① 纯净视频画面                          │  严格贴合源片宽高比
- *     │    · 单一实心底，无封面图、无双层黑框   │  · 单层画框
- *     │    · 画面完整，绝不裁切                │
- *     ├────────────────────────────────────────┤
- *     │ ② 英文字幕专属带                        │  独立深色底 · 2 行
- *     │    · 紧贴画面正下方                    │  · 绝不压画面
- *     │    · 固定高度，开关不引起跳动           │
- *     ├────────────────────────────────────────┤
- *     │ ③ 极简播放控制栏                        │  · 绝不撞字幕
- *     │    · 播放 / 重播 / 进度 / 时长 / 字幕开关 │
- *     └────────────────────────────────────────┘
+ *     ┌────────────────────────┐
+ *     │ ① 纯净视频画面          │  严格贴合源片宽高比 · 单层
+ *     ├────────────────────────┤
+ *     │ ② 英文字幕专属带        │  独立深色底 · 最多 2 行
+ *     ├────────────────────────┤
+ *     │ ③ 极简播放控制栏        │  播放 / 重播 / 进度 / 字幕开关
+ *     └────────────────────────┘
  *
- * 画幅
- * ----
+ * 竖屏 / 横屏自适应
+ * -----------------
  *
- * 源片是 **720×1280（9:16 竖屏）**。播放器在 ``onLoadedMetadata`` 里
- * 读出 ``videoWidth / videoHeight`` 得到源片真实宽高比，再用
- * ``ResizeObserver`` 量出舞台可用高度与宽度，算出**唯一**的成片像素
- * 尺寸并直接写进 ``style``。结果是：
+ * ``onLoadedMetadata`` 读出 ``videoWidth / videoHeight``，据此判断
+ * 方向（``isPortrait = videoHeight > videoWidth``）：
  *
- * - **不撑宽外框**——成片宽度由高度与源片宽高比决定；
- * - **不左右透出底图**——垫在 ``<video>`` 后面的封面图已删除，只剩
- *   一层干净的深色底衬；
- * - **不裁切画面**——成片宽高比与源片完全一致，画面一像素不少。
+ * - **竖屏** —— 卡片宽度锁在 ``PORTRAIT_MAX_WIDTH`` 以内，高度按
+ *   源片比例反推；外层容器 ``w-fit`` 收缩包裹，**不占满整栏**；
+ * - **横屏** —— 卡片宽度取满可用宽度，高度按 16:9 反推。
+ *
+ * 两种方向下，成片尺寸都由同一套算法算出并写进 ``style``（像素级），
+ * 所以**永远零黑边、永远不裁切画面**。
  *
  * 字幕
  * ----
  *
  * 原生 ``<track>`` 的显示模式被设为 ``hidden``——浏览器**不渲染**它，
  * 只把逐句时间戳喂给前端：监听 ``TextTrack`` 的 ``cuechange`` 事件取
- * 当前英文台词，在**独立字幕区**里精准排版（最多 2 行）。这样字幕
- * 永远不会压住画面，也不会撞到控制条。
+ * 当前英文台词，在**独立字幕区**里精准排版（最多 2 行）。字幕永远不会
+ * 压住画面，也不会撞到控制条。
  *
  * 完播判定
  * --------
@@ -68,6 +71,10 @@ export interface CourseVideoPlayerProps {
   course: Course;
   /** 完播回调。 */
   onComplete: () => void;
+  /** 方向回调——课程页据此切换左右栏比例。 */
+  onOrientationChange?: (isPortrait: boolean) => void;
+  /** 卡片宽度回调——课程页据此让下方按钮与播放器同宽。 */
+  onFrameSizeChange?: (size: { width: number; height: number } | null) => void;
   /** 语言上下文（用于按钮文案）。 */
   isEn: boolean;
   locale: string;
@@ -81,17 +88,19 @@ const SUBTITLE_DOCK_PADDING = 10;
 const CONTROL_BAR_HEIGHT = 52;
 /** 画框边框宽度（px）——成片尺寸要把它算进去，否则画面被切掉 2px。 */
 const FRAME_BORDER = 1;
+/** 竖屏视频的卡片最大宽度（px）——竖片就该是一根清爽的窄列。 */
+const PORTRAIT_MAX_WIDTH = 420;
 
 export default function CourseVideoPlayer({
   course,
   onComplete,
+  onOrientationChange,
+  onFrameSizeChange,
   isEn,
   locale,
 }: CourseVideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  /** 舞台——量可用高度（高度与宽度无关，没有布局死循环）。 */
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  /** 外壳——量可用宽度。 */
+  /** 外壳——量可用宽高。 */
   const shellRef = useRef<HTMLDivElement | null>(null);
 
   const [subtitlesOn, setSubtitlesOn] = useState(true);
@@ -102,7 +111,9 @@ export default function CourseVideoPlayer({
   const [failed, setFailed] = useState(false);
   /** 源片的真实宽高比——由 ``onLoadedMetadata`` 读出。 */
   const [ratio, setRatio] = useState(9 / 16);
-  /** 成片尺寸——由可用高度与源片宽高比算出。 */
+  /** 是否竖屏。 */
+  const [isPortrait, setIsPortrait] = useState(true);
+  /** 成片尺寸——由可用空间与源片宽高比算出。 */
   const [frame, setFrame] = useState<{ width: number; height: number } | null>(
     null,
   );
@@ -180,18 +191,25 @@ export default function CourseVideoPlayer({
     };
   }, [course.id, subtitleSrc]);
 
-  /* ── 画幅：按可用高度与源片宽高比算出唯一成片尺寸 ─────────── */
+  /* ── 画幅：按可用空间与源片宽高比算出唯一成片尺寸 ─────────── */
 
   useEffect(() => {
     const shell = shellRef.current;
-    const stage = stageRef.current;
-    if (!shell || !stage) return;
+    if (!shell) return;
 
     const measure = () => {
-      // 外壳可用宽高——画框不占满外壳，所以留出内边距。
-      const availWidth = shell.clientWidth - 2;
-      const availHeight = shell.clientHeight - 2;
-      if (availHeight <= 0 || availWidth <= 0) return;
+      const parent = shell.parentElement;
+      const parentWidth = parent?.clientWidth ?? 0;
+      const parentHeight = parent?.clientHeight ?? 0;
+      if (parentWidth <= 0 || parentHeight <= 0) return;
+
+      // 竖屏时外壳收缩包裹自己，所以宽度上限是常量；
+      // 横屏时外壳撑满父容器，宽度就是父容器宽度。
+      const availWidth = isPortrait
+        ? Math.min(PORTRAIT_MAX_WIDTH, parentWidth)
+        : parentWidth;
+      const availHeight = parentHeight;
+      if (availWidth <= 0 || availHeight <= 0) return;
 
       // 字幕带与控制栏是**固定高度**，画面区拿剩下的。
       const chrome =
@@ -218,9 +236,14 @@ export default function CourseVideoPlayer({
 
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(shell);
+    if (shell.parentElement) observer.observe(shell.parentElement);
     return () => observer.disconnect();
-  }, [ratio]);
+  }, [ratio, isPortrait]);
+
+  /* 把成片尺寸报给课程页——下方按钮要与播放器同宽。 */
+  useEffect(() => {
+    onFrameSizeChange?.(frame);
+  }, [frame, onFrameSizeChange]);
 
   /* 切换课程时重置。 */
   useEffect(() => {
@@ -314,7 +337,13 @@ export default function CourseVideoPlayer({
     <div
       ref={shellRef}
       data-oe-video-player
-      className="flex h-full min-h-0 w-full items-center justify-center bg-[#090C12]"
+      data-oe-video-orientation={isPortrait ? "portrait" : "landscape"}
+      className={cn(
+        "flex min-h-0 items-center justify-center",
+        // 竖屏：收缩包裹，绝不占满整栏——所以左右不会露黑。
+        isPortrait ? "w-fit" : "w-full",
+      )}
+      style={isPortrait ? { maxWidth: `${PORTRAIT_MAX_WIDTH}px` } : undefined}
     >
       {/* 唯一的画框——宽高都由成片尺寸决定，三段垂直排列。 */}
       <div
@@ -325,162 +354,166 @@ export default function CourseVideoPlayer({
                 width: `${frame.width + FRAME_BORDER * 2}px`,
                 height: `${frame.height + SUBTITLE_DOCK_HEIGHT + CONTROL_BAR_HEIGHT + FRAME_BORDER * 2}px`,
               }
-            : { width: "100%", maxWidth: "340px" }
+            : { width: "100%" }
         }
-        className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#0B162C] bg-[#090C12]"
+        className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#0B162C] bg-[#0B162C] shadow-[0_18px_44px_-16px_rgba(11,22,44,0.45)]"
       >
         {/* ══ ① 纯净视频画面 ══ */}
         <div
-          ref={stageRef}
           data-oe-video-stage
-          className="relative flex min-h-0 items-center justify-center bg-black"
+          className="relative flex min-h-0 items-center justify-center"
           style={{ height: `${frame ? frame.height : "auto"}px` }}
         >
-        <video
-          ref={videoRef}
-          src={videoSrc}
-          poster={assetUrl(course.posterPath)}
-          preload="metadata"
-          playsInline
-          style={
-            frame
-              ? { width: `${frame.width}px`, height: `${frame.height}px` }
-              : { maxWidth: "100%", maxHeight: "100%" }
-          }
-          className="bg-black object-contain"
-          onTimeUpdate={handleTimeUpdate}
-          onEnded={handleEnded}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onLoadedMetadata={(event) => {
-            const el = event.currentTarget;
-            const total = el.duration;
-            if (Number.isFinite(total) && total > 0) setDuration(total);
-            // 读取真实画幅——成片据此贴合，不撑宽、不裁切。
-            if (el.videoWidth > 0 && el.videoHeight > 0) {
-              setRatio(el.videoWidth / el.videoHeight);
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            poster={assetUrl(course.posterPath)}
+            preload="metadata"
+            playsInline
+            style={
+              frame
+                ? { width: `${frame.width}px`, height: `${frame.height}px` }
+                : { maxWidth: "100%", maxHeight: "100%" }
             }
-          }}
-          onError={() => setFailed(true)}
-        >
-          {course.hasEnglishSubtitle ? (
-            <track
-              kind="subtitles"
-              src={subtitleSrc}
-              srcLang="en"
-              label="English"
-              onLoad={() => readCueRef.current()}
-            />
-          ) : null}
-        </video>
-
-        {/* 载入失败提示 */}
-        {failed ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[#090C12] px-6 text-center">
-            <p className="text-[13px] font-medium text-white/90">
-              {labels.failed}
-            </p>
-            <p className="text-[11.5px] text-white/55">{labels.failedHint}</p>
-          </div>
-        ) : null}
-      </div>
-
-      {/* ══ ② 英文字幕专属带 ══ */}
-      <div
-        data-oe-subtitle-dock
-        style={{
-          height: `${SUBTITLE_DOCK_HEIGHT}px`,
-          paddingTop: `${SUBTITLE_DOCK_PADDING}px`,
-          paddingBottom: `${SUBTITLE_DOCK_PADDING}px`,
-        }}
-        className="flex shrink-0 items-center justify-center overflow-hidden border-t border-white/10 bg-[#0B162C] px-6"
-      >
-        {subtitlesOn ? (
-          <p
-            data-oe-subtitle-text
-            className="line-clamp-2 text-center text-[15.5px] leading-[1.35] font-medium text-white"
-            aria-live="polite"
+            className="block bg-[#0B162C] object-contain"
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={handleEnded}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onLoadedMetadata={(event) => {
+              const el = event.currentTarget;
+              const total = el.duration;
+              if (Number.isFinite(total) && total > 0) setDuration(total);
+              // 读取真实画幅与方向——成片据此贴合，不撑宽、不裁切。
+              if (el.videoWidth > 0 && el.videoHeight > 0) {
+                setRatio(el.videoWidth / el.videoHeight);
+                const portrait = el.videoHeight > el.videoWidth;
+                setIsPortrait(portrait);
+                onOrientationChange?.(portrait);
+              }
+            }}
+            onError={() => setFailed(true)}
           >
-            {cueText || (
-              <span className="text-white/40">{labels.subtitleWait}</span>
-            )}
-          </p>
-        ) : (
-          <p className="text-center text-[13px] text-white/30">
-            {labels.subtitleIdle}
-          </p>
-        )}
-      </div>
+            {course.hasEnglishSubtitle ? (
+              <track
+                kind="subtitles"
+                src={subtitleSrc}
+                srcLang="en"
+                label="English"
+                onLoad={() => readCueRef.current()}
+              />
+            ) : null}
+          </video>
 
-      {/* ══ ③ 极简播放控制栏 ══ */}
-      <div
-        data-oe-video-controls
-        className="flex shrink-0 items-center gap-3 border-t border-white/10 bg-[#0B162C] px-4"
-        style={{ height: `${CONTROL_BAR_HEIGHT}px` }}
-      >
-        {/* 播放 / 暂停 */}
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={playing ? "pause" : "play"}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#090C12] text-white transition-colors hover:bg-[#152a4d]"
+          {/* 载入失败提示 */}
+          {failed ? (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[#0B162C] px-6 text-center">
+              <p className="text-[13px] font-medium text-white/90">
+                {labels.failed}
+              </p>
+              <p className="text-[11.5px] text-white/55">{labels.failedHint}</p>
+            </div>
+          ) : null}
+        </div>
+
+        {/* ══ ② 英文字幕专属带 ══ */}
+        <div
+          data-oe-subtitle-dock
+          style={{
+            height: `${SUBTITLE_DOCK_HEIGHT}px`,
+            paddingTop: `${SUBTITLE_DOCK_PADDING}px`,
+            paddingBottom: `${SUBTITLE_DOCK_PADDING}px`,
+          }}
+          className="flex shrink-0 items-center justify-center overflow-hidden border-t border-white/10 bg-[#0B162C] px-4"
         >
-          {playing ? (
-            <span className="flex gap-[3px]">
-              <span className="h-3 w-[3px] rounded-sm bg-white" />
-              <span className="h-3 w-[3px] rounded-sm bg-white" />
-            </span>
+          {subtitlesOn ? (
+            <p
+              data-oe-subtitle-text
+              className="line-clamp-2 text-center text-[15px] leading-[1.35] font-medium text-white"
+              aria-live="polite"
+            >
+              {cueText || (
+                <span className="text-white/40">{labels.subtitleWait}</span>
+              )}
+            </p>
           ) : (
-            <span className="ml-0.5 block h-0 w-0 border-y-[6px] border-l-[10px] border-y-transparent border-l-white" />
+            <p className="text-center text-[13px] text-white/30">
+              {labels.subtitleIdle}
+            </p>
           )}
-        </button>
+        </div>
 
-        {/* 重播 */}
-        <button
-          type="button"
-          onClick={replay}
-          aria-label={labels.replay}
-          title={labels.replay}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#090C12] text-white transition-colors hover:bg-[#152a4d]"
+        {/* ══ ③ 极简播放控制栏 ══ */}
+        <div
+          data-oe-video-controls
+          className="flex shrink-0 items-center gap-2.5 border-t border-white/10 bg-[#0B162C] px-3"
+          style={{ height: `${CONTROL_BAR_HEIGHT}px` }}
         >
-          <RotateCcw size={13} strokeWidth={2.3} />
-        </button>
+          {/* 播放 / 暂停 */}
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={playing ? "pause" : "play"}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#0B162C] text-white transition-colors hover:bg-[#152a4d]"
+          >
+            {playing ? (
+              <span className="flex gap-[3px]">
+                <span className="h-3 w-[3px] rounded-sm bg-white" />
+                <span className="h-3 w-[3px] rounded-sm bg-white" />
+              </span>
+            ) : (
+              <span className="ml-0.5 block h-0 w-0 border-y-[6px] border-l-[10px] border-y-transparent border-l-white" />
+            )}
+          </button>
 
-        {/* 时长 */}
-        <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-white/75">
-          {formatTime(progress * duration)} / {formatTime(duration)}
-        </span>
+          {/* 重播 */}
+          <button
+            type="button"
+            onClick={replay}
+            aria-label={labels.replay}
+            title={labels.replay}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#0B162C] text-white transition-colors hover:bg-[#152a4d]"
+          >
+            <RotateCcw size={13} strokeWidth={2.3} />
+          </button>
 
-        {/* 进度条 */}
-        <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.001}
-          value={progress}
-          onChange={seek}
-          aria-label="progress"
-          className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-white/25 accent-[#1D4ED8] outline-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
-        />
+          {/* 时长 */}
+          <span className="shrink-0 font-mono text-[10px] tabular-nums text-white/70">
+            {formatTime(progress * duration)} / {formatTime(duration)}
+          </span>
 
-        {/* 英文字幕开关 */}
-        <button
-          type="button"
-          onClick={() => setSubtitlesOn((v) => !v)}
-          aria-pressed={subtitlesOn}
-          data-oe-subtitle-toggle
-          className={cn(
-            "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium transition-colors",
-            subtitlesOn
-              ? "bg-[#1D4ED8] text-white"
-              : "border border-white/25 bg-[#090C12] text-white/70 hover:bg-[#152a4d]",
-          )}
-        >
-          <Captions size={13} strokeWidth={2.3} />
-          {labels.subtitle}
-          <span className="font-mono">· {subtitlesOn ? labels.on : labels.off}</span>
-        </button>
-      </div>
+          {/* 进度条 */}
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.001}
+            value={progress}
+            onChange={seek}
+            aria-label="progress"
+            className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-white/25 accent-[#1D4ED8] outline-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
+          />
+
+          {/* 英文字幕开关 */}
+          <button
+            type="button"
+            onClick={() => setSubtitlesOn((v) => !v)}
+            aria-pressed={subtitlesOn}
+            data-oe-subtitle-toggle
+            className={cn(
+              "inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[10.5px] font-medium transition-colors",
+              subtitlesOn
+                ? "bg-[#1D4ED8] text-white"
+                : "border border-white/25 bg-[#0B162C] text-white/70 hover:bg-[#152a4d]",
+            )}
+          >
+            <Captions size={12} strokeWidth={2.3} />
+            {labels.subtitle}
+            <span className="font-mono">
+              · {subtitlesOn ? labels.on : labels.off}
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

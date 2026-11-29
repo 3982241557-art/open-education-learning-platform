@@ -71,6 +71,13 @@ function LabStage() {
   const [loaded, setLoaded] = useState(false);
   const [overlay, setOverlay] = useState<"quiz" | "blueprint" | null>(null);
   const [tick, setTick] = useState(0);
+  /** 视频方向——竖屏时左栏收紧、右栏扩展。 */
+  const [isPortrait, setIsPortrait] = useState(true);
+  /** 播放器卡片尺寸——下方按钮要与播放器同宽。 */
+  const [frameSize, setFrameSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -114,6 +121,17 @@ function LabStage() {
   const onComplete = useCallback(() => {
     if (course) markVideoCompleted(course.id);
   }, [course]);
+
+  const handleOrientation = useCallback((portrait: boolean) => {
+    setIsPortrait(portrait);
+  }, []);
+
+  const handleFrameSize = useCallback(
+    (size: { width: number; height: number } | null) => {
+      setFrameSize(size);
+    },
+    [],
+  );
 
   const labels = useMemo(() => {
     const tw = locale === "zh-TW";
@@ -212,83 +230,60 @@ function LabStage() {
   if (!course) return <LabSkeleton />;
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#F8FAFC]">
-      {/* ══ 主体：58 / 42 ══ */}
+    <div className="relative flex h-full min-h-0 flex-col bg-[#F8FAFC]">
+      {/* ══ 主体：竖屏时左栏收紧、右栏扩展；横屏时左宽右窄 ══ */}
       <div
         data-oe-lab-grid
-        className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]"
+        data-oe-lab-orientation={isPortrait ? "portrait" : "landscape"}
+        className={cn(
+          "grid min-h-0 flex-1 gap-4 p-4",
+          isPortrait
+            ? // 竖屏：左栏 = 播放器实际宽度（紧凑），右栏吃掉剩余空间。
+              "grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)]"
+            : // 横屏：标准宽屏比例，左宽右窄。
+              "grid-cols-1 lg:grid-cols-[minmax(0,62fr)_minmax(0,38fr)]",
+        )}
       >
-        {/* ── 左 58% · 影院舞台 + 行动条 ── */}
-        <section data-oe-lab-stage className="flex min-h-0 flex-col gap-3">
+        {/* ── 左栏 · 影院舞台 + 行动条 ── */}
+        <section
+          data-oe-lab-stage
+          className="flex min-h-0 flex-col gap-3"
+          style={
+            isPortrait && frameSize
+              ? { width: `${frameSize.width + 2}px` }
+              : undefined
+          }
+        >
           <div
             data-oe-lab-player
-            className="relative min-h-0 flex-[5.6] overflow-hidden rounded-2xl border border-[#0B162C] bg-[#090C12]"
+            className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden"
           >
-            {/* 影院底衬——纯深色实心，无封面图，绝不透出背景 */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[#090C12]"
-            />
-
             {/* 播放器 */}
             <div
               className={cn(
-                "absolute inset-0 transition-opacity duration-300",
+                "absolute inset-0 flex items-center justify-center transition-opacity duration-300",
                 overlay ? "pointer-events-none opacity-0" : "opacity-100",
               )}
             >
               <CourseVideoPlayer
                 course={course}
                 onComplete={onComplete}
+                onOrientationChange={handleOrientation}
+                onFrameSizeChange={handleFrameSize}
                 isEn={isEn}
                 locale={locale}
               />
             </div>
-
-            {/* 蓝图层 */}
-            {overlay === "blueprint" ? (
-              <div className="absolute inset-0 z-20 flex flex-col overflow-hidden rounded-2xl border border-[#0B162C] bg-white">
-                <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-3">
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-                      {labels.blueprintTitle}
-                    </p>
-                    <h2 className="mt-0.5 truncate text-[15px] font-semibold text-[#0F172A]">
-                      {pick(course.title)}
-                    </h2>
-                  </div>
-                  <CloseButton onClick={() => setOverlay(null)} />
-                </header>
-                <CourseBlueprintPanel course={course} />
-              </div>
-            ) : null}
-
-            {/* 测验层 */}
-            {overlay === "quiz" ? (
-              <div className="absolute inset-0 z-20 flex flex-col overflow-hidden rounded-2xl border border-[#0B162C] bg-white">
-                <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-3">
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-                      {labels.quizTitle}
-                    </p>
-                    <h2 className="mt-0.5 truncate text-[15px] font-semibold text-[#0F172A]">
-                      {labels.quizSubtitle}
-                    </h2>
-                  </div>
-                  <CloseButton onClick={() => setOverlay(null)} />
-                </header>
-                <CourseQuizPanel
-                  course={course}
-                  onPassed={() => setTick((t) => t + 1)}
-                />
-              </div>
-            ) : null}
           </div>
 
           {/* 行动条 */}
           <div
             data-oe-lab-actions
-            className="flex min-h-0 flex-[1] items-center justify-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3"
+            className={cn(
+              "flex min-h-0 flex-[1] items-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-3",
+              // 竖屏窄列：两个按钮上下排；横屏宽栏：左右并排。
+              isPortrait ? "flex-col gap-2" : "justify-center gap-3",
+            )}
           >
             <button
               type="button"
@@ -296,7 +291,8 @@ function LabStage() {
                 setOverlay((v) => (v === "blueprint" ? null : "blueprint"))
               }
               className={cn(
-                "inline-flex h-11 items-center gap-2 rounded-lg px-6 text-[13px] font-medium transition-colors",
+                "inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-[13px] font-medium transition-colors",
+                isPortrait ? "w-full" : "",
                 overlay === "blueprint"
                   ? "bg-white text-[#0B162C] ring-1 ring-[#0B162C]"
                   : "bg-[#0B162C] text-white hover:bg-[#152a4d]",
@@ -309,7 +305,8 @@ function LabStage() {
               type="button"
               onClick={() => setOverlay((v) => (v === "quiz" ? null : "quiz"))}
               className={cn(
-                "inline-flex h-11 items-center gap-2 rounded-lg border px-6 text-[13px] font-medium transition-colors",
+                "inline-flex h-11 items-center justify-center gap-2 rounded-lg border px-6 text-[13px] font-medium transition-colors",
+                isPortrait ? "w-full" : "",
                 overlay === "quiz"
                   ? "border-[#0B162C] bg-[#0B162C] text-white"
                   : "border-[#0B162C] text-[#0B162C] hover:bg-[#F8FAFC]",
@@ -319,7 +316,12 @@ function LabStage() {
               {labels.quiz}
             </button>
             {passed ? (
-              <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C59B38] bg-[#FDF8EC] px-3 text-[11px] font-medium text-[#8A6A20]">
+              <span
+                className={cn(
+                  "inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#C59B38] bg-[#FDF8EC] px-3 text-[11px] font-medium text-[#8A6A20]",
+                  isPortrait ? "w-full" : "",
+                )}
+              >
                 <Award size={12} strokeWidth={2.6} />
                 {labels.unlocked}
               </span>
@@ -351,8 +353,13 @@ function LabStage() {
               {pick(course.summary)}
             </p>
 
-            {/* 封面 */}
-            <div className="mt-3 aspect-video overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#0B162C]">
+            {/* 封面 —— 竖屏片给窄幅，横屏片给宽幅 */}
+            <div
+              className={cn(
+                "mt-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#0B162C]",
+                isPortrait ? "aspect-[4/3]" : "aspect-video",
+              )}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={assetUrl(course.posterPath)}
@@ -440,6 +447,38 @@ function LabStage() {
           </div>
         </aside>
       </div>
+
+      {/* ══ 覆盖层：蓝图 / 测验（跨全宽，不被窄列困住） ══ */}
+      {overlay ? (
+        <div
+          data-oe-lab-overlay
+          className="absolute inset-0 z-30 flex flex-col overflow-hidden bg-white"
+        >
+          <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] px-6 py-3.5">
+            <div className="min-w-0">
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+                {overlay === "blueprint"
+                  ? labels.blueprintTitle
+                  : labels.quizTitle}
+              </p>
+              <h2 className="mt-0.5 truncate text-[16px] font-semibold text-[#0F172A]">
+                {overlay === "blueprint"
+                  ? pick(course.title)
+                  : labels.quizSubtitle}
+              </h2>
+            </div>
+            <CloseButton onClick={() => setOverlay(null)} />
+          </header>
+          {overlay === "blueprint" ? (
+            <CourseBlueprintPanel course={course} />
+          ) : (
+            <CourseQuizPanel
+              course={course}
+              onPassed={() => setTick((t) => t + 1)}
+            />
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }

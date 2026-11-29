@@ -251,7 +251,19 @@ if (hasNestedBackdrop) {
 if (!playerSource.includes("videoWidth") || !playerSource.includes("videoHeight")) {
   fail("播放器没有读取 videoWidth / videoHeight——画幅无法贴合源片");
 }
+// ⛔ 零黑边：外层容器不得再是占满整栏的黑色底框。
+if (/data-oe-video-player[\s\S]{0,400}?bg-black/.test(playerSource)) {
+  fail("播放器外层又套回了 bg-black 大黑框——视频两侧会露黑边");
+}
+if (/data-oe-video-player[\s\S]{0,400}?w-full[\s\S]{0,200}?bg-\[#0/.test(playerSource)) {
+  fail("播放器外层是 w-full 的深色大底框——视频两侧会露黑边");
+}
+// 方向自适应：必须按 videoHeight > videoWidth 判断竖屏。
+if (!playerSource.includes("videoHeight > videoWidth")) {
+  fail("播放器没有判断视频方向——竖屏无法收紧布局");
+}
 ok("播放器三段分区齐备 · 原生字幕 hidden 化 · 画幅读源片真实宽高比");
+ok("外层零黑边 · 竖屏/横屏方向自适应已启用");
 
 /* ── 报告 ───────────────────────────────────────────────────── */
 
