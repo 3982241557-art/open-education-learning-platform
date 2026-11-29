@@ -265,7 +265,7 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                       src={assetUrl(course.posterPath)}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                     />
                     {/* 编号徽章 */}
                     <span className="absolute top-2.5 left-2.5 flex h-6 w-9 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">

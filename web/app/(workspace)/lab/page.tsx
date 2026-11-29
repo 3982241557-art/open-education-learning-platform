@@ -213,17 +213,23 @@ function LabStage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#F8FAFC]">
-      {/* ══ 主体：68 / 32 ══ */}
+      {/* ══ 主体：58 / 42 ══ */}
       <div
         data-oe-lab-grid
-        className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,68fr)_minmax(0,32fr)]"
+        className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]"
       >
-        {/* ── 左 68% · 播放器 + 行动条 ── */}
+        {/* ── 左 58% · 影院舞台 + 行动条 ── */}
         <section data-oe-lab-stage className="flex min-h-0 flex-col gap-3">
           <div
             data-oe-lab-player
-            className="relative min-h-0 flex-[5.4] overflow-hidden rounded-2xl border border-[#0B162C]"
+            className="relative min-h-0 flex-[5.6] overflow-hidden rounded-2xl border border-[#0B162C] bg-[#090C12]"
           >
+            {/* 影院底衬——纯深色实心，无封面图，绝不透出背景 */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[#090C12]"
+            />
+
             {/* 播放器 */}
             <div
               className={cn(
@@ -351,7 +357,7 @@ function LabStage() {
               <img
                 src={assetUrl(course.posterPath)}
                 alt=""
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
 

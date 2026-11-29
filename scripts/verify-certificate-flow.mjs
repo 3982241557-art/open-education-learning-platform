@@ -219,6 +219,40 @@ for (const [name, source] of [
 }
 ok("画廊 / 课程页 / 证书页三处订阅同一进度事件");
 
+/* ⑨ 播放器结构：三段垂直分区，字幕不压画面、不撞控制栏。 */
+const playerSource = fs.readFileSync(
+  path.join(REPO, "web", "components", "course", "CourseVideoPlayer.tsx"),
+  "utf8",
+);
+for (const marker of [
+  "data-oe-video-stage",
+  "data-oe-subtitle-dock",
+  "data-oe-video-controls",
+]) {
+  if (!playerSource.includes(marker)) {
+    fail(`播放器缺少结构分区标记 ${marker}`);
+  }
+}
+// 原生 <track> 必须设为 hidden——字幕由前端独立区域渲染，不压画面。
+if (!playerSource.includes('textTrack.mode = "hidden"')) {
+  fail("原生字幕轨没有设为 hidden——字幕会压在画面上");
+}
+if (!playerSource.includes('addEventListener("cuechange"')) {
+  fail("播放器没有监听 cuechange——独立字幕区拿不到当前台词");
+}
+// 垫在 <video> 前后面的封面底图必须删除，否则又变成「长方形套一层」。
+const hasNestedBackdrop =
+  /<video[\s\S]{0,900}?<\/video>[\s\S]{0,500}?<img/.test(playerSource) ||
+  /<img[\s\S]{0,500}?<video/.test(playerSource);
+if (hasNestedBackdrop) {
+  fail("播放器在 <video> 前后垫了封面底图——画幅变成嵌套两层");
+}
+// 画幅必须由源片真实宽高比决定。
+if (!playerSource.includes("videoWidth") || !playerSource.includes("videoHeight")) {
+  fail("播放器没有读取 videoWidth / videoHeight——画幅无法贴合源片");
+}
+ok("播放器三段分区齐备 · 原生字幕 hidden 化 · 画幅读源片真实宽高比");
+
 /* ── 报告 ───────────────────────────────────────────────────── */
 
 console.log("\n══ 视频 → 测验 → 证书 闭环自检 ══\n");
