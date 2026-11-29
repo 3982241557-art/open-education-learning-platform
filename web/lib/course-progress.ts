@@ -1,8 +1,8 @@
 /**
- * 短片学习进度与证书账本
+ * 课程学习进度与证书账本
  * ========================
  *
- * 「观影 → 测验 → 证书」全链路的**唯一真相源**。
+ * 「视频 → 测验 → 证书」全链路的**唯一真相源**。
  *
  * 持久化
  * ------
@@ -10,7 +10,8 @@
  * 纯静态导出没有服务端，所以一切都落在 ``localStorage``。按课程
  * ``id`` 分条记录：
  *
- * - ``videoCompleted`` —— 30 秒短片是否**完播**（播放进度 ≥ 85%）；
+ * - ``videoCompleted`` —— 视频是否**完播**（播放进度 ≥ 85% 或触发
+ *   ``ended``）；
  * - ``quizPassed``     —— 三道随堂题是否**答对 ≥ 2**；
  * - ``quizScore``      —— 答对了几道（0–3）；
  * - ``completedAt``    —— 通关时间戳（毫秒）；
@@ -26,8 +27,8 @@
  */
 
 /** 一课的学习记录。 */
-export interface VizCourseRecord {
-  /** 短片已完播。 */
+export interface CourseRecord {
+  /** 视频已完播。 */
   videoCompleted: boolean;
   /** 测验已通过。 */
   quizPassed: boolean;
@@ -38,18 +39,18 @@ export interface VizCourseRecord {
 }
 
 /** 整个账本。 */
-export interface VizLedger {
-  courses: Record<string, VizCourseRecord>;
+export interface CourseLedger {
+  courses: Record<string, CourseRecord>;
   /** 证书上的学习者姓名。 */
   learnerName: string;
   updated_at: number;
 }
 
-const STORAGE_KEY = "oe:viz-progress";
-const UPDATED_EVENT = "oe:viz-progress-updated";
+const STORAGE_KEY = "oe:course-progress";
+const UPDATED_EVENT = "oe:course-progress-updated";
 
 /** 空记录。 */
-function emptyRecord(): VizCourseRecord {
+function emptyRecord(): CourseRecord {
   return {
     videoCompleted: false,
     quizPassed: false,
@@ -62,7 +63,7 @@ function emptyRecord(): VizCourseRecord {
 function store(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    const probe = "__oe_viz_probe__";
+    const probe = "__oe_course_probe__";
     window.localStorage.setItem(probe, "1");
     window.localStorage.removeItem(probe);
     return window.localStorage;
@@ -72,7 +73,7 @@ function store(): Storage | null {
 }
 
 /** 读账本。 */
-export function readVizLedger(): VizLedger {
+export function readLedger(): CourseLedger {
   const s = store();
   if (!s) {
     return { courses: {}, learnerName: "", updated_at: 0 };
@@ -80,7 +81,7 @@ export function readVizLedger(): VizLedger {
   try {
     const raw = s.getItem(STORAGE_KEY);
     if (!raw) return { courses: {}, learnerName: "", updated_at: 0 };
-    const parsed = JSON.parse(raw) as VizLedger;
+    const parsed = JSON.parse(raw) as CourseLedger;
     if (!parsed || typeof parsed !== "object") {
       return { courses: {}, learnerName: "", updated_at: 0 };
     }
@@ -89,7 +90,8 @@ export function readVizLedger(): VizLedger {
         parsed.courses && typeof parsed.courses === "object"
           ? parsed.courses
           : {},
-      learnerName: typeof parsed.learnerName === "string" ? parsed.learnerName : "",
+      learnerName:
+        typeof parsed.learnerName === "string" ? parsed.learnerName : "",
       updated_at: parsed.updated_at ?? 0,
     };
   } catch {
@@ -98,7 +100,7 @@ export function readVizLedger(): VizLedger {
 }
 
 /** 写账本 + 广播。 */
-function write(ledger: VizLedger): void {
+function write(ledger: CourseLedger): void {
   ledger.updated_at = Date.now();
   const s = store();
   if (s) {
@@ -114,18 +116,18 @@ function write(ledger: VizLedger): void {
 }
 
 /** 读某一条记录。 */
-export function readVizRecord(courseId: string): VizCourseRecord {
-  return readVizLedger().courses[courseId] ?? emptyRecord();
+export function readCourseRecord(courseId: string): CourseRecord {
+  return readLedger().courses[courseId] ?? emptyRecord();
 }
 
 /**
- * 标记「短片已完播」。
+ * 标记「视频已完播」。
  *
  * ⛔ 单调——已完播不会被熄灭。
  */
 export function markVideoCompleted(courseId: string): void {
-  const ledger = readVizLedger();
-  const prev = readVizRecord(courseId);
+  const ledger = readLedger();
+  const prev = readCourseRecord(courseId);
   ledger.courses[courseId] = {
     ...prev,
     videoCompleted: true,
@@ -139,13 +141,13 @@ export function markVideoCompleted(courseId: string): void {
  *
  * @param passed 是否达到通过线（答对 ≥ 2 题）
  */
-export function recordVizQuiz(
+export function recordQuiz(
   courseId: string,
   correct: number,
   passed: boolean,
 ): void {
-  const ledger = readVizLedger();
-  const prev = readVizRecord(courseId);
+  const ledger = readLedger();
+  const prev = readCourseRecord(courseId);
   const now = Date.now();
   const videoCompleted = prev.videoCompleted;
   const quizPassed = prev.quizPassed || passed;
@@ -163,14 +165,14 @@ export function recordVizQuiz(
 
 /** 设置证书上的学习者姓名。 */
 export function setLearnerName(name: string): void {
-  const ledger = readVizLedger();
+  const ledger = readLedger();
   ledger.learnerName = name;
   write(ledger);
 }
 
 /** 读学习者姓名。 */
 export function readLearnerName(): string {
-  return readVizLedger().learnerName;
+  return readLedger().learnerName;
 }
 
 /**
@@ -178,8 +180,8 @@ export function readLearnerName(): string {
  *
  * 这是**单课通关凭证**的解锁条件。
  */
-export function isVizCoursePassed(courseId: string): boolean {
-  const record = readVizRecord(courseId);
+export function isCoursePassed(courseId: string): boolean {
+  const record = readCourseRecord(courseId);
   return record.videoCompleted && record.quizPassed;
 }
 
@@ -190,12 +192,12 @@ export function isVizCoursePassed(courseId: string): boolean {
  */
 export function isFinalCertificateUnlocked(publishedIds: string[]): boolean {
   if (publishedIds.length === 0) return false;
-  return publishedIds.every((id) => isVizCoursePassed(id));
+  return publishedIds.every((id) => isCoursePassed(id));
 }
 
 /** 已通关的课程数量。 */
-export function countVizPassed(publishedIds: string[]): number {
-  return publishedIds.filter((id) => isVizCoursePassed(id)).length;
+export function countPassed(publishedIds: string[]): number {
+  return publishedIds.filter((id) => isCoursePassed(id)).length;
 }
 
 /**
@@ -204,7 +206,7 @@ export function countVizPassed(publishedIds: string[]): number {
  * 由学习者姓名 + 课程 id 列表 + 完成时间派生——同一份数据永远得到
  * 同一个编号，不同的人得到不同的编号。
  */
-export function vizCertificateNumber(
+export function certificateNumber(
   learnerName: string,
   publishedIds: string[],
   completedAt: number,
@@ -215,7 +217,7 @@ export function vizCertificateNumber(
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
   const stamp = Math.floor(completedAt / 1000) % 100000;
-  return `OE-VIZ-${stamp.toString().padStart(5, "0")}-${hash
+  return `OE-${stamp.toString().padStart(5, "0")}-${hash
     .toString(16)
     .toUpperCase()
     .padStart(8, "0")
@@ -223,16 +225,19 @@ export function vizCertificateNumber(
 }
 
 /** 单课凭证编号。 */
-export function vizCourseSerial(courseId: string, completedAt: number): string {
+export function courseSerial(courseId: string, completedAt: number): string {
   let hash = 0;
   const seed = `${courseId}|${completedAt}`;
   for (let i = 0; i < seed.length; i += 1) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
   const stamp = Math.floor(completedAt / 1000) % 100000;
-  return `OE-V${stamp.toString().padStart(5, "0")}-${hash
+  return `OE-${stamp.toString().padStart(5, "0")}-${hash
     .toString(16)
     .toUpperCase()
     .padStart(6, "0")
     .slice(0, 6)}`;
 }
+
+/** 进度更新事件名——供页面订阅。 */
+export const PROGRESS_EVENT = UPDATED_EVENT;

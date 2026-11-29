@@ -3,39 +3,37 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Award, Lightbulb, Sparkles } from "lucide-react";
-import MathVizPlayer from "@/components/viz/MathVizPlayer";
-import VizThumbnail from "@/components/viz/VizThumbnail";
-import VizQuizPanel, {
-  VizBlueprintPanel,
-  VizCloseButton,
-} from "@/components/viz/VizQuizPanel";
+import { ArrowLeft, Award, Lightbulb, Sparkles, X } from "lucide-react";
+import CourseBlueprintPanel from "@/components/course/CourseBlueprintPanel";
+import CourseQuizPanel from "@/components/course/CourseQuizPanel";
+import CourseVideoPlayer from "@/components/course/CourseVideoPlayer";
 import { cn } from "@/lib/cn";
-import { useVizLanguage } from "@/lib/viz-i18n";
+import { useCourseLanguage } from "@/lib/course-i18n";
 import {
-  findVizCourse,
-  loadVizCourses,
-  type VizCourse,
-} from "@/lib/viz-courses";
+  assetUrl,
+  findCourse,
+  loadCourses,
+  type Course,
+} from "@/lib/course-manifest";
 import {
-  isVizCoursePassed,
+  isCoursePassed,
   markVideoCompleted,
-  readVizRecord,
-} from "@/lib/viz-progress";
+  readCourseRecord,
+} from "@/lib/course-progress";
 
 /**
- * 30 秒数学可视化 · 课程学习页（/lab?course=<id>）
- * =================================================
+ * 课程学习页（/lab?course=<id>）
+ * =============================
  *
  * .. code-block:: text
  *
  *     ┌──────────────────────────────────────────┬───────────────────┐
  *     │  左 68%                                  │  右 32%           │
  *     │  ┌────────────────────────────────────┐  │  关键概念卡        │
- *     │  │ 30 秒数学可视化播放器（16:9）      │  │  · 大纲锚点        │
- *     │  │ #0B101A · 导出视频 · 拖拽进度     │  │  · 核心公式        │
- *     │  └────────────────────────────────────┘  │  · 数学本质        │
- *     │  [ ✦ 交互设计构思 ]  [ ✦ 随堂能力测验 ] │  · 心理学释义      │
+ *     │  │ 影院级视频播放器（16:9）           │  │  · 数学主题        │
+ *     │  │ 真实录屏 · EN 字幕开关             │  │  · 核心规律        │
+ *     │  └────────────────────────────────────┘  │  · 跨学科洞察      │
+ *     │  [ ✦ 交互设计构思 ]  [ ✦ 随堂能力测验 ] │  · 学习进度        │
  *     └──────────────────────────────────────────┴───────────────────┘
  *
  * 零滚动契约
@@ -67,16 +65,16 @@ export default function LabPage() {
 function LabStage() {
   const searchParams = useSearchParams();
   const courseParam = searchParams.get("course") ?? "";
-  const { isEn, pick, tw } = useVizLanguage();
+  const { isEn, locale, pick, pickConcept } = useCourseLanguage();
 
-  const [courses, setCourses] = useState<VizCourse[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [overlay, setOverlay] = useState<"quiz" | "blueprint" | null>(null);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
     let alive = true;
-    loadVizCourses().then((list) => {
+    loadCourses().then((list) => {
       if (!alive) return;
       setCourses(list);
       setLoaded(true);
@@ -86,19 +84,18 @@ function LabStage() {
     };
   }, []);
 
-  // 账本变化时刷新。
   useEffect(() => {
     const onUpdate = () => setTick((t) => t + 1);
-    window.addEventListener("oe:viz-progress-updated", onUpdate);
+    window.addEventListener("oe:course-progress-updated", onUpdate);
     window.addEventListener("storage", onUpdate);
     return () => {
-      window.removeEventListener("oe:viz-progress-updated", onUpdate);
+      window.removeEventListener("oe:course-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
   }, []);
 
   const course = useMemo(
-    () => findVizCourse(courses, courseParam),
+    () => findCourse(courses, courseParam),
     [courses, courseParam],
   );
 
@@ -107,18 +104,76 @@ function LabStage() {
   }, [courseParam]);
 
   const record = useMemo(
-    () => (course ? readVizRecord(course.id) : null),
+    () => (course ? readCourseRecord(course.id) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [course, tick],
   );
 
-  const passed = course ? isVizCoursePassed(course.id) : false;
+  const passed = course ? isCoursePassed(course.id) : false;
 
   const onComplete = useCallback(() => {
     if (course) markVideoCompleted(course.id);
   }, [course]);
 
-  const canvasText = useVizLanguage().canvasText;
+  const labels = useMemo(() => {
+    const tw = locale === "zh-TW";
+    return {
+      pick: isEn
+        ? "Pick a course"
+        : tw
+          ? "先從畫廊裡選一課"
+          : "先从画廊里选一课",
+      pickHint: isEn
+        ? "Every course is a real recorded lecture with an English subtitle track and three in-class questions."
+        : tw
+          ? "每一課都是真實錄製的講解影片，附英文字幕與三道隨堂測驗題。"
+          : "每一课都是真实录制的讲解视频，附英文字幕与三道随堂测验题。",
+      back: isEn ? "Back to gallery" : tw ? "返回畫廊" : "返回画廊",
+      blueprint: isEn
+        ? "Interaction blueprint"
+        : tw
+          ? "互動設計構思"
+          : "交互设计构思",
+      quiz: isEn
+        ? "In-class assessment"
+        : tw
+          ? "隨堂能力測驗"
+          : "随堂能力测验",
+      unlocked: isEn
+        ? "Credential unlocked"
+        : tw
+          ? "本課憑證已解鎖"
+          : "本课凭证已解锁",
+      gallery: isEn ? "Gallery" : tw ? "畫廊" : "画廊",
+      credential: isEn ? "Credential" : tw ? "本課憑證" : "本课凭证",
+      topic: isEn ? "Math topic" : tw ? "數學主題" : "数学主题",
+      rule: isEn ? "Core rule" : tw ? "核心規律" : "核心规律",
+      insight: isEn
+        ? "Cross-disciplinary insight"
+        : tw
+          ? "跨學科洞察"
+          : "跨学科洞察",
+      progress: isEn ? "Progress" : tw ? "學習進度" : "学习进度",
+      filmDone: isEn ? "Video" : tw ? "影片" : "视频",
+      quizDone: isEn ? "Quiz" : tw ? "測驗" : "测验",
+      correct: isEn ? "correct" : tw ? "答對" : "答对",
+      blueprintTitle: isEn
+        ? "Interaction Blueprint"
+        : tw
+          ? "互動設計構思"
+          : "交互设计构思",
+      quizTitle: isEn
+        ? "In-class assessment"
+        : tw
+          ? "隨堂能力測驗"
+          : "随堂能力测验",
+      quizSubtitle: isEn
+        ? "Three questions from this lecture"
+        : tw
+          ? "三道緊扣本課講解的題目"
+          : "三道紧扣本课讲解的题目",
+    };
+  }, [isEn, locale]);
 
   /* ── 无课程 → 引导 ─────────────────────────────────────────── */
   if (loaded && !course) {
@@ -126,24 +181,20 @@ function LabStage() {
       <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#F8FAFC] p-8 text-center">
         <div>
           <p className="text-[15px] font-semibold text-[#0F172A]">
-            {isEn ? "Pick a course" : tw("先从画廊里选一集短片")}
+            {labels.pick}
           </p>
           <p className="mt-1.5 max-w-md text-[12px] leading-relaxed text-[#334155]">
-            {isEn
-              ? "Every course is a 30-second code-rendered mathematical visualisation with a live soundtrack and three situational questions."
-              : tw(
-                  "每一集都是一段 30 秒、由代码实时渲染的数学可视化短片，配实时合成的音乐与三道情境思考题。",
-                )}
+            {labels.pickHint}
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {courses.map((c) => (
+          {courses.map((item) => (
             <Link
-              key={c.id}
-              href={`/lab?course=${encodeURIComponent(c.id)}`}
+              key={item.id}
+              href={`/lab?course=${encodeURIComponent(item.id)}`}
               className="rounded-lg bg-[#0B162C] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#152a4d]"
             >
-              {c.no} · {pick(c.title)}
+              {item.no} · {pick(item.title)}
             </Link>
           ))}
           <Link
@@ -151,7 +202,7 @@ function LabStage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
           >
             <ArrowLeft size={14} strokeWidth={2.2} />
-            {isEn ? "Back to gallery" : tw("返回画廊")}
+            {labels.back}
           </Link>
         </div>
       </div>
@@ -159,8 +210,6 @@ function LabStage() {
   }
 
   if (!course) return <LabSkeleton />;
-
-  const resolveText = canvasText(course);
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#F8FAFC]">
@@ -170,25 +219,23 @@ function LabStage() {
         className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,68fr)_minmax(0,32fr)]"
       >
         {/* ── 左 68% · 播放器 + 行动条 ── */}
-        <section
-          data-oe-lab-stage
-          className="flex min-h-0 flex-col gap-3"
-        >
+        <section data-oe-lab-stage className="flex min-h-0 flex-col gap-3">
           <div
             data-oe-lab-player
-            className="relative min-h-0 flex-[5.4] overflow-hidden rounded-2xl"
+            className="relative min-h-0 flex-[5.4] overflow-hidden rounded-2xl border border-[#0B162C]"
           >
-            {/* 短片播放器 */}
+            {/* 播放器 */}
             <div
               className={cn(
                 "absolute inset-0 transition-opacity duration-300",
                 overlay ? "pointer-events-none opacity-0" : "opacity-100",
               )}
             >
-              <MathVizPlayer
+              <CourseVideoPlayer
                 course={course}
-                text={resolveText}
                 onComplete={onComplete}
+                isEn={isEn}
+                locale={locale}
               />
             </div>
 
@@ -196,17 +243,17 @@ function LabStage() {
             {overlay === "blueprint" ? (
               <div className="absolute inset-0 z-20 flex flex-col overflow-hidden rounded-2xl border border-[#0B162C] bg-white">
                 <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-3">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-                      {isEn ? "Interaction Blueprint" : tw("交互设计构思")}
+                      {labels.blueprintTitle}
                     </p>
-                    <h2 className="mt-0.5 text-[15px] font-semibold text-[#0F172A]">
+                    <h2 className="mt-0.5 truncate text-[15px] font-semibold text-[#0F172A]">
                       {pick(course.title)}
                     </h2>
                   </div>
-                  <VizCloseButton onClick={() => setOverlay(null)} />
+                  <CloseButton onClick={() => setOverlay(null)} />
                 </header>
-                <VizBlueprintPanel course={course} />
+                <CourseBlueprintPanel course={course} />
               </div>
             ) : null}
 
@@ -214,17 +261,17 @@ function LabStage() {
             {overlay === "quiz" ? (
               <div className="absolute inset-0 z-20 flex flex-col overflow-hidden rounded-2xl border border-[#0B162C] bg-white">
                 <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] px-5 py-3">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-                      {isEn ? "In-class assessment" : tw("随堂能力测验")}
+                      {labels.quizTitle}
                     </p>
-                    <h2 className="mt-0.5 text-[15px] font-semibold text-[#0F172A]">
-                      {isEn ? "Three situational questions" : tw("三道情境思考题")}
+                    <h2 className="mt-0.5 truncate text-[15px] font-semibold text-[#0F172A]">
+                      {labels.quizSubtitle}
                     </h2>
                   </div>
-                  <VizCloseButton onClick={() => setOverlay(null)} />
+                  <CloseButton onClick={() => setOverlay(null)} />
                 </header>
-                <VizQuizPanel
+                <CourseQuizPanel
                   course={course}
                   onPassed={() => setTick((t) => t + 1)}
                 />
@@ -250,7 +297,7 @@ function LabStage() {
               )}
             >
               <Lightbulb size={15} strokeWidth={2.2} />
-              {isEn ? "Interaction blueprint" : tw("交互设计构思")}
+              {labels.blueprint}
             </button>
             <button
               type="button"
@@ -263,12 +310,12 @@ function LabStage() {
               )}
             >
               <Sparkles size={15} strokeWidth={2.2} />
-              {isEn ? "In-class assessment" : tw("随堂能力测验")}
+              {labels.quiz}
             </button>
             {passed ? (
-              <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D9AA4C] bg-[#FDF8EC] px-3 text-[11px] font-medium text-[#8A6A20]">
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C59B38] bg-[#FDF8EC] px-3 text-[11px] font-medium text-[#8A6A20]">
                 <Award size={12} strokeWidth={2.6} />
-                {isEn ? "Credential unlocked" : tw("本课凭证已解锁")}
+                {labels.unlocked}
               </span>
             ) : null}
           </div>
@@ -280,13 +327,13 @@ function LabStage() {
           className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
         >
           <div className="min-h-0 flex-1 overflow-y-auto p-5">
-            {/* 课程编号 */}
+            {/* 编号 + 时长 */}
             <div className="flex items-center gap-2">
               <span className="flex h-6 w-8 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">
                 {course.no}
               </span>
               <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
-                30s
+                {formatDuration(course.duration)}
               </span>
             </div>
 
@@ -295,24 +342,21 @@ function LabStage() {
               {pick(course.title)}
             </h1>
             <p className="mt-1 text-[11.5px] leading-relaxed text-[#64748B]">
-              {pick(course.subtitle)}
+              {pick(course.summary)}
             </p>
 
-            {/* 缩略图 */}
-            <div className="mt-3 aspect-video overflow-hidden rounded-lg border border-[#0B101A]">
-              <VizThumbnail renderer={course.renderer} />
+            {/* 封面 */}
+            <div className="mt-3 aspect-video overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#0B162C]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={assetUrl(course.posterPath)}
+                alt=""
+                className="h-full w-full object-cover"
+              />
             </div>
 
-            {/* 大纲锚点 */}
-            <p className="mt-4 text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {isEn ? "Curriculum anchor" : tw("大纲知识点锚点")}
-            </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[#0F172A]">
-              {pick(course.concept.anchor)}
-            </p>
-
-            {/* 双标签 */}
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {/* 标签 */}
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {course.tags.map((tag) => (
                 <span
                   key={tag.en}
@@ -325,56 +369,42 @@ function LabStage() {
 
             <div className="my-4 h-px bg-[#E2E8F0]" />
 
-            {/* 核心公式 */}
+            {/* 数学主题 */}
             <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {isEn ? "Core formula" : tw("核心公式")}
+              {labels.topic}
             </p>
-            <div className="mt-2 overflow-x-auto rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 text-[#0F172A] [&_.katex]:text-[15px]">
-              <Formula latex={course.concept.formula} />
-            </div>
+            <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[#0F172A]">
+              {pickConcept(course.concept, "topic")}
+            </p>
 
             <div className="my-4 h-px bg-[#E2E8F0]" />
 
-            {/* 数学本质 */}
+            {/* 核心规律 */}
             <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {isEn ? "Mathematical essence" : tw("数学本质")}
+              {labels.rule}
             </p>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#334155]">
-              {pick(course.concept.essence)}
+              {pickConcept(course.concept, "rule")}
             </p>
 
             <div className="my-4 h-px bg-[#E2E8F0]" />
 
-            {/* 心理学释义 */}
+            {/* 跨学科洞察 */}
             <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {isEn ? "Psychological reading" : tw("小众心理学释义")}
-            </p>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#334155]">
-              {pick(course.concept.psychology)}
-            </p>
-
-            <div className="my-4 h-px bg-[#E2E8F0]" />
-
-            {/* 升华洞察 */}
-            <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {isEn ? "Insight" : tw("升华洞察")}
+              {labels.insight}
             </p>
             <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[#0F172A]">
-              {pick(course.concept.insight)}
+              {pickConcept(course.concept, "insight")}
             </p>
 
-            {/* 完播状态 */}
+            {/* 进度 */}
             <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] tracking-[0.12em] text-[#94A3B8] uppercase">
-                  {isEn ? "Progress" : tw("学习进度")}
+                  {labels.progress}
                 </p>
                 <p className="mt-0.5 text-[11.5px] text-[#334155]">
-                  {isEn
-                    ? `film ${record?.videoCompleted ? "✓" : "—"} · quiz ${record?.quizPassed ? "✓" : "—"} · ${record?.quizScore ?? 0}/3`
-                    : tw(
-                        `短片 ${record?.videoCompleted ? "✓" : "—"} · 测验 ${record?.quizPassed ? "✓" : "—"} · 答对 ${record?.quizScore ?? 0}/3`,
-                      )}
+                  {`${labels.filmDone} ${record?.videoCompleted ? "✓" : "—"} · ${labels.quizDone} ${record?.quizPassed ? "✓" : "—"} · ${labels.correct} ${record?.quizScore ?? 0}/3`}
                 </p>
               </div>
             </div>
@@ -387,7 +417,7 @@ function LabStage() {
               className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
             >
               <ArrowLeft size={14} strokeWidth={2.1} />
-              {isEn ? "Gallery" : tw("返回画廊")}
+              {labels.gallery}
             </Link>
             <Link
               href="/report"
@@ -399,7 +429,7 @@ function LabStage() {
               )}
             >
               <Award size={14} strokeWidth={2.1} />
-              {isEn ? "Credential" : tw("本课凭证")}
+              {labels.credential}
             </Link>
           </div>
         </aside>
@@ -408,30 +438,24 @@ function LabStage() {
   );
 }
 
-/* ── 公式渲染（KaTeX · 本地打包 · 零网络） ─────────────────────── */
-
-function Formula({ latex }: { latex: string }) {
-  const html = useMemo(() => {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const katex = require("katex");
-      return katex.renderToString(latex, {
-        throwOnError: false,
-        displayMode: true,
-        output: "html",
-      }) as string;
-    } catch {
-      return null;
-    }
-  }, [latex]);
-
-  if (!html) {
-    return <p className="font-mono text-[12.5px] text-[#0F172A]">{latex}</p>;
-  }
+/** 关闭按钮。 */
+function CloseButton({ onClick }: { onClick: () => void }) {
   return (
-    <div
-      className="overflow-x-auto text-[#0F172A] [&_.katex]:text-[15px]"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="close"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#64748B] transition-colors hover:bg-[#F1F5F9]"
+    >
+      <X size={14} strokeWidth={2.2} />
+    </button>
   );
+}
+
+/** 秒数 → ``M:SS``。 */
+function formatDuration(seconds: number): string {
+  const total = Math.max(0, Math.round(seconds));
+  const minutes = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${minutes}:${String(secs).padStart(2, "0")}`;
 }

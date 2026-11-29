@@ -25,8 +25,8 @@ import {
   hasWechat,
 } from "@/data/site-config";
 import { GLOBAL_VIEW, JOIN, PILLARS } from "@/data/home-editorial";
-import { loadVizCourses, type VizCourse } from "@/lib/viz-courses";
-import { useVizLanguage } from "@/lib/viz-i18n";
+import { loadCourses, type Course } from "@/lib/course-manifest";
+import { useCourseLanguage } from "@/lib/course-i18n";
 import { cn } from "@/lib/cn";
 import { useTraditional } from "@/lib/use-bilingual";
 
@@ -78,16 +78,16 @@ export default function EditorialHome() {
   const router = useRouter();
   const { locale } = useLocale();
   const [copied, setCopied] = useState(false);
-  const [vizCourses, setVizCourses] = useState<VizCourse[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
 
   const isEn = locale === "en";
   const tw = useTraditional();
-  const { pick } = useVizLanguage();
+  const { pick } = useCourseLanguage();
 
   useEffect(() => {
     let alive = true;
-    loadVizCourses().then((list) => {
-      if (alive) setVizCourses(list);
+    loadCourses().then((list) => {
+      if (alive) setCourses(list);
     });
     return () => {
       alive = false;
@@ -162,9 +162,9 @@ export default function EditorialHome() {
             <ArrowRight size={16} strokeWidth={2.2} />
           </button>
 
-          {/* 短片入口 */}
+          {/* 课程入口 */}
           <div className="mt-6 grid max-w-[30rem] grid-cols-1 gap-2 sm:grid-cols-3">
-            {vizCourses.map((course) => (
+            {courses.map((course) => (
               <Link
                 key={course.id}
                 href={`/lab?course=${encodeURIComponent(course.id)}`}
@@ -172,7 +172,7 @@ export default function EditorialHome() {
               >
                 <span className="flex items-center gap-1.5 text-[9.5px] font-medium tracking-[0.1em] text-[#C59B38] uppercase">
                   <Play size={8} strokeWidth={3} />
-                  {course.no} · 30s
+                  {course.no} · {Math.round(course.duration)}s
                 </span>
                 <span className="mt-1 block text-[11.5px] leading-snug font-medium text-[#0F172A]">
                   {pick(course.title)}
@@ -182,21 +182,21 @@ export default function EditorialHome() {
           </div>
 
           {/* 实时统计 */}
-          {vizCourses.length > 0 ? (
+          {courses.length > 0 ? (
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
               <StatCell
-                value={String(vizCourses.length)}
-                label={isEn ? "30s films" : tw("部 30 秒短片")}
+                value={String(courses.length)}
+                label={isEn ? "course lectures" : tw("门课程讲解")}
               />
               <StatCell
                 value={String(
-                  vizCourses.reduce((n, c) => n + c.quiz.length, 0),
+                  courses.reduce((n, c) => n + c.quiz.length, 0),
                 )}
-                label={isEn ? "situational questions" : tw("道情境题")}
+                label={isEn ? "in-class questions" : tw("道随堂测验题")}
               />
               <StatCell
-                value={String(vizCourses.length * 4)}
-                label={isEn ? "geometric acts" : tw("幕几何节奏")}
+                value={String(courses.length)}
+                label={isEn ? "English subtitle tracks" : tw("份英文字幕")}
               />
             </div>
           ) : null}

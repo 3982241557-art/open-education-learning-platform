@@ -114,15 +114,6 @@ web/public/data/*
 # 所以：**拉一次，进版本库**，让构建是确定性的。
 !web/public/data/flagship-topics.json
 
-# ⚠️ **例外五：30 秒数学可视化短片数据也必须进版本库**。
-#
-# ``viz-courses.json`` 由 ``scripts/build-viz-courses.mjs`` 从本仓库内的
-# 审校文案生成——它**不是** ``backend/data/`` 的镜像。
-#
-# 如果被忽略，静态导出出来的站点就没有任何短片：画廊空、播放器空、
-# 证书永远解锁不了。所以必须进版本库。
-!web/public/data/viz-courses.json
-
 # ⚠️ **例外四：自定义短片清单也必须进版本库**。
 #
 # ``videos/manifest.json`` 由 ``scripts/build-video-manifest.mjs`` 扫描
@@ -131,6 +122,34 @@ web/public/data/*
 # ⛔ 清单缺失 = 运行时 HEAD 探测 404 = 控制台一条红字。
 #    所以即使当前一个 MP4 都没有，清单也必须存在（内容为空数组）。
 !web/public/videos/manifest.json
+
+# ⚠️ **例外五：课程清单必须进版本库**。
+#
+# ``courses-manifest.json`` 由 ``scripts/sync-course-videos.mjs`` 生成——
+# 它汇总了桌面同步来的**全部真实课程**：编号、视频路径、封面路径、
+# 英文字幕路径、三语文案、交互设计构思蓝图与随堂测验题。
+#
+# 它不是 ``backend/data/`` 的镜像——``backend/`` 里没有对应源文件。
+# 如果被忽略，静态导出出来的站点**没有课程**：画廊空、播放器空、
+# 证书永远解锁不了。
+#
+# 同时它必须进版本库的理由还有一条：CI 没有桌面视频目录，
+# 也跑不了 Whisper，**没法现场生成**。
+!web/data/courses-manifest.json
+# 前端通过 staticUrl("/data/courses-manifest.json") 读取——所以 public
+# 下也要有一份（由 scripts/sync-course-videos.mjs 同步生成）。
+!web/public/data/courses-manifest.json
+
+# ⚠️ **例外六：课程视频本体必须进版本库**。
+#
+# ``web/public/videos/`` 下的 ``<编号>.mp4``、``posters/<编号>.jpg``
+# 与 ``subtitles/<编号>.en.vtt`` 全部是从桌面同步来的课程素材。
+#
+# GitHub Pages 靠仓库里的静态文件直接供给视频与字幕——没有后端
+# 对象存储，这是唯一的上线路径。
+!web/public/videos/*.mp4
+!web/public/videos/posters/*.jpg
+!web/public/videos/subtitles/*.vtt
 
 # ── 本地数据与缓存（不提交，但**不是**课程数据） ─────────────
 #
@@ -172,6 +191,9 @@ npm-debug.log*
 # 开源素材本地缓存（scripts/fetch-open-*.mjs 的下载缓存）
 .geometry-cache/
 .flagship-cache/
+
+# 视频同步流水线的中间缓存（Whisper 逐字稿、体积大，可随时重跑生成）
+scripts/.cache/
 
 # 校验脚本产出的截图（本地体检用，不进版本库）
 web/.screenshots/

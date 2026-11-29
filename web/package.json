@@ -4,16 +4,18 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "prebuild": "npm run build:viz && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin && npm run verify:viz && npm run verify:viz:cert",
+    "prebuild": "npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin",
     "sync:data": "node ../scripts/sync-static-data.mjs",
     "build:k12": "node ../scripts/build-k12-static.mjs",
     "build:content": "node ../scripts/build-k12-content.mjs",
     "build:authentic": "node ../scripts/build-authentic-curriculum.mjs",
     "verify:authentic": "node ../scripts/verify-authentic-data.mjs",
     "verify:k12": "node ../scripts/verify-k12-data.mjs",
+    "verify:courses": "node ../scripts/verify-course-videos.mjs",
+    "verify:cert": "node ../scripts/verify-certificate-flow.mjs",
     "harvest:k12": "node ../scripts/harvest-k12.mjs --apply",
     "build": "NEXT_DIST_DIR=.next-build next build",
-    "prebuild:static": "npm run build:viz && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin && npm run verify:viz && npm run verify:viz:cert",
+    "prebuild:static": "npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin",
     "build:static": "NEXT_DIST_DIR=.next-build NEXT_PUBLIC_STATIC_EXPORT=true next build && node ../scripts/patch-gh-pages-404.mjs",
     "start": "NEXT_DIST_DIR=.next-build next start -p 3000",
     "serve:static": "npx serve out -l 3000",
@@ -21,11 +23,7 @@
     "typecheck": "tsc --noEmit",
     "build:hanzi": "node ../scripts/build-hanzi-data.mjs",
     "build:pinyin": "node ../scripts/build-hanzi-pinyin.mjs",
-    "verify:viz": "node ../scripts/verify-viz-platform.mjs",
-    "verify:viz:render": "node ../scripts/verify-viz-render.mjs",
-    "verify:viz:cert": "node ../scripts/verify-viz-certificate.mjs",
-    "render:viz:preview": "node ../scripts/render-viz-preview.mjs",
-    "build:viz": "node ../scripts/build-viz-courses.mjs"
+    "sync:videos": "node ../scripts/sync-course-videos.mjs"
   },
   "dependencies": {
     "@types/mdast": "^4.0.4",

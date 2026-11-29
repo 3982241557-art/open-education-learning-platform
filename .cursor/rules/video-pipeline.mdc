@@ -1,0 +1,164 @@
+---
+alwaysApply: true
+---
+
+# OE · 真实课程视频同步流水线协议
+
+> **本规则永久生效。** 每当我说 **“同步新视频”**（或类似「把桌面
+> 视频加进来」「更新课程」），必须严格沿用本协议执行，**不得**自行
+> 发明新的视频体系、字幕方案或数据结构。
+
+---
+
+## 一、红线（不可违背）
+
+| # | 红线 | 机器检查 |
+|---|---|---|
+| 1 | **唯一视频源**——只读 `~/Desktop/openeducation课程视频`，**绝不修改或删除桌面原文件** | — |
+| 2 | **桌面有几个视频就做几个**——严禁省略、严禁占位符 | `verify:courses` ① |
+| 3 | **零编造**——转写内容必须来自真实 Whisper 听写 | `verify:courses` ③ |
+| 4 | **零外部引擎**——不引 GeoGebra / PhET / 任何 CDN | `verify:courses` ④ |
+| 5 | **零 `next/font/google`**——构建期不得联网 | 构建日志 |
+| 6 | **单语纯净**——任何一屏（简 / 繁 / EN）只能是单一语言 | `verify:courses` ④ |
+| 7 | **零中英混排**、零「不是……而是……」句式 | `verify:courses` ④ |
+| 8 | **零内置浏览器**——不开 localhost 刷新截图 | — |
+| 9 | **课程清单与视频进版本库**——`.gitignore` 里有专门的例外条目 | `git check-ignore` |
+
+---
+
+## 二、环境准备（首次或换机）
+
+```bash
+# 1. ffmpeg / ffprobe（静态构建，免 brew）
+pip3 install static-ffmpeg
+#    或直接下载到 ~/.local/bin/：
+#    https://evermeet.cx/ffmpeg/
+
+# 2. Python 3.12 + faster-whisper（系统 Python 3.14 没有
+#    ctranslate2 wheel，必须用独立 venv）
+export PATH="$HOME/.local/bin:$PATH"
+uv venv --python 3.12 /tmp/whisperenv
+uv pip install --python /tmp/whisperenv/bin/python faster-whisper "av==14.2.0"
+
+# 3. Whisper 模型（本地目录，避免 HF 下载卡在半截的 .incomplete）
+mkdir -p /tmp/wm && cd /tmp/wm
+for f in config.json tokenizer.json vocabulary.txt preprocessor_config.json; do
+  curl -sL -o "$f" "https://huggingface.co/Systran/faster-whisper-small/resolve/main/$f"
+done
+curl -L -C - -o model.bin \
+  "https://huggingface.co/Systran/faster-whisper-small/resolve/main/model.bin"
+```
+
+---
+
+## 三、同步流程
+
+```bash
+cd /Users/xinyuyang/Desktop/SEEK-Learning-Platform
+OE_WHISPER_MODEL_DIR=/tmp/wm node scripts/sync-course-videos.mjs
+```
+
+脚本会依次完成：
+
+1. **扫描桌面**——兼容 `.mp4` / `.mov` / `.webm` 与空格 / 下划线 /
+   短横线分隔的文件名，按开头数字编号**从小到大**排序；
+2. **裁片尾**——`ffmpeg` 精确裁到 `max(1, D - 3.0)` 秒，
+   `-c:v libx264 -crf 23 -preset fast -movflags +faststart -c:a aac`；
+3. **截封面**——在 25% 进度处抓一帧到 `posters/<编号>.jpg`；
+4. **Whisper 听写**——中文转写 + 英文翻译，输出带时间戳的逐字稿到
+   `scripts/.cache/transcripts/<编号>.json`（**断点增量缓存**：源文件
+   大小 / mtime / 裁切秒数未变就跳过）；
+5. **生成英文字幕**——按**中文转写**的逐句时间戳写标准 WebVTT 到
+   `web/public/videos/subtitles/<编号>.en.vtt`；
+6. **写课程清单**——`web/data/courses-manifest.json`。
+
+### 3.0 字幕文本：人工校订表（必读）
+
+Whisper 的机器翻译在**术语**上会翻车——「纳什均衡」被译成
+*the Nazi army*，「数轴」被译成 *the tree axis*。字幕是给真人看的，
+所以字幕文本走 `scripts/subtitle-translations.mjs` 的**人工校订表**：
+
+- 键 = 中文原句（归一化：去标点、压空白）；
+- 值 = 自然、简洁的英文；
+- 时间戳**原样取自 Whisper**——所以改文本不影响对轨。
+
+⛔ **字幕时间轴必须取中文转写（``task="transcribe"``）的时间戳。**
+Whisper 的翻译任务（``task="translate"``）会把同一句话切成**不同**的
+片段，直接拿来当时间轴会让字幕整体错位一整句。
+
+⛔ **新增课程时必须同步补校订表**——未命中的句子会回落到机器翻译，
+那正是术语出错的地方。自检脚本会打印覆盖率，低于 100% 就要补。
+
+### 3.1 补齐三语文案
+
+`scripts/course-editorial.mjs` 里每一课必须包含（**三语各一份**）：
+
+- `title` / `summary` —— 标题与一句话摘要；
+- `tags` —— 3 个核心主题标签；
+- `concept` —— `topic`（数学主题）/ `rule`（核心规律）/
+  `insight`（一句跨学科洞察）；
+- `blueprint` —— `variable` / `action` / `feedback` / `epiphany` /
+  `status`（**交互蓝图 · 待开发**）；
+- `quiz` —— **恰好 3 道**，`stem` / `options` / `answer` / `explain`，
+  中英选项数量必须一致。
+
+⛔ **文案必须紧扣该视频真实讲解的内容**——先读
+`scripts/.cache/transcripts/<编号>.json` 逐字稿，再写。
+
+### 3.2 自检（全部必须通过）
+
+```bash
+node scripts/verify-course-videos.mjs   # 视频 / 封面 / 字幕 / 三语 / 红线
+node scripts/verify-certificate-flow.mjs # 视频 → 测验 → 证书 闭环
+node scripts/verify-authentic-data.mjs   # 十条红线
+cd web && npx tsc --noEmit              # 0 报错
+```
+
+---
+
+## 四、构建与推送
+
+```bash
+cd web
+NEXT_PUBLIC_STATIC_EXPORT=true \
+NEXT_PUBLIC_BASE_PATH=/open-education-learning-platform \
+npm run build                           # 0 报错
+# 确认 web/out/videos/ 下有全部 mp4 / posters / subtitles
+cd ..
+git add -A
+git commit -m "feat: sync course videos with trimmed tails, posters, EN subtitles and course manifest"
+git push origin main
+```
+
+推送目标固定为 `3982241557-art/open-education-learning-platform` 的 `main`。
+
+---
+
+## 五、视觉与文案规范（锁死）
+
+站点外壳：深午夜牛津蓝 `#0B162C` / 交互蓝 `#1D4ED8` + 实心纯白卡
+`#FFFFFF` + 炭黑文字 `#0F172A` + 暖金点缀 `#C59B38`。
+
+- 画廊卡片：高清封面 + 左上角编号徽章 + 右下角时长 + 标题 + 标签 +
+  一句话摘要 + 状态（已观看 / 测验通过 / 已获凭证）；
+- 课程页：**影院级播放器**（默认开启 EN 字幕，一键开关）+ 右侧
+  **关键概念卡**（数学主题 / 核心规律 / 跨学科洞察）+ 下方两个原地
+  切换按钮（`✦ 交互设计构思` / `✦ 随堂能力测验`）；
+- 完播判定：播放进度 `>= 85%` 或 `ended`；
+- 测验通过线：答对 `>= 2` 题；
+- 证书：**单课通关凭证** + **结课总证书**（全部通关解锁），
+  PDF 用 `window.print()`，**不引任何 PDF 库**。
+
+---
+
+## 六、⛔ 绝对禁止
+
+1. 修改或删除桌面原视频。
+2. 编造转写内容。
+3. 在文案里出现 `PhET` / `GeoGebra` 字样或外部失效链接。
+4. 出现「不是……而是……」「并非……而是……」句式。
+5. 中英混排（同一屏里中文段落夹英文单词）。
+6. 引入 `next/font/google`。
+7. 打开内置浏览器访问 localhost 刷新截图。
+8. 把 `web/public/videos/` 或 `web/data/courses-manifest.json`
+   排除出版本库。

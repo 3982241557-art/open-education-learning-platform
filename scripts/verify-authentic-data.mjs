@@ -368,7 +368,7 @@ function checkStaticRoutes() {
   // 滚动条由共享的画廊组件持有，所以两处都要查。
   for (const r of [
     "app/(workspace)/map/page.tsx",
-    "components/viz/CourseGallery.tsx",
+    "components/course/CourseGallery.tsx",
   ]) {
     const file = join(WEB, r);
     if (!existsSync(file)) continue;
@@ -611,10 +611,10 @@ function checkBilingualAssets() {
     }
   }
 
-  // 短片数据也必须进版本库。
-  const VIZ_FILE = join(WEB, "public", "data", "viz-courses.json");
-  if (!existsSync(VIZ_FILE)) {
-    fail("IX", "缺少短片数据文件", "web/public/data/viz-courses.json");
+  // 课程清单也必须进版本库。
+  const COURSE_FILE = join(WEB, "data", "courses-manifest.json");
+  if (!existsSync(COURSE_FILE)) {
+    fail("IX", "缺少课程清单文件", "web/data/courses-manifest.json");
   }
 }
 

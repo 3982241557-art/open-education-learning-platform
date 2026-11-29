@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Compass, FlaskConical, Trophy } from "lucide-react";
+import { Award, Compass, GraduationCap } from "lucide-react";
 import { LOCALES, useLocale } from "@/context/LocaleContext";
 import { useProfile } from "@/context/ProfileContext";
 import { UserAvatar } from "@/components/profile/UserAvatar";
-import { countVizPassed } from "@/lib/viz-progress";
-import { loadVizCourses } from "@/lib/viz-courses";
+import { countPassed } from "@/lib/course-progress";
+import { loadCourses } from "@/lib/course-manifest";
 import { cn } from "@/lib/cn";
 import { useTraditional } from "@/lib/use-bilingual";
 
@@ -21,34 +21,36 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
   const { locale, setLocale } = useLocale();
   const { displayName } = useProfile();
   const [profileOpen, setProfileOpen] = useState(false);
-  const [vizStats, setVizStats] = useState({ done: 0, total: 0 });
+  const [stats, setStats] = useState({ done: 0, total: 0 });
   const tw = useTraditional();
   // 默认昵称是简体中文的「学习者」——繁体模式下需要转换。
   const displayLabel =
     displayName === "学习者" ? tw(displayName) : displayName;
 
-  /* ── 短片平台进度 ─────────────────────────────────────────── */
+  /* ── 课程进度 ─────────────────────────────────────────────── */
   useEffect(() => {
     let alive = true;
     const refresh = () => {
-      void loadVizCourses().then((list) => {
+      void loadCourses().then((list) => {
         if (!alive) return;
-        setVizStats({
-          done: countVizPassed(list.map((c) => c.id)),
+        setStats({
+          done: countPassed(list.map((course) => course.id)),
           total: list.length,
         });
       });
     };
     refresh();
     const onUpdate = () => refresh();
-    window.addEventListener("oe:viz-progress-updated", onUpdate);
+    window.addEventListener("oe:course-progress-updated", onUpdate);
     window.addEventListener("storage", onUpdate);
     return () => {
       alive = false;
-      window.removeEventListener("oe:viz-progress-updated", onUpdate);
+      window.removeEventListener("oe:course-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
   }, []);
+
+  const isEn = locale === "en";
 
   return (
     <aside className="relative flex h-screen w-60 shrink-0 flex-col bg-[#0B162C] text-white">
@@ -62,7 +64,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
         <span className="text-[13px] leading-tight">
           <span className="block font-semibold tracking-tight">Open Education</span>
           <span className="block text-[10.5px] text-white/55">
-            {locale === "en" ? "Learning Platform" : tw("开放教育学习平台")}
+            {isEn ? "Learning Platform" : tw("开放教育学习平台")}
           </span>
         </span>
       </Link>
@@ -82,7 +84,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
               )}
             >
               <item.Icon size={15} strokeWidth={2.2} />
-              {locale === "en" ? item.labelEn : tw(item.labelZh)}
+              {isEn ? item.labelEn : tw(item.labelZh)}
             </Link>
           );
         })}
@@ -95,7 +97,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
         <div
           className="flex items-center overflow-hidden rounded-lg border border-white/12"
           role="group"
-          aria-label={locale === "en" ? "Language" : tw("语言切换")}
+          aria-label={isEn ? "Language" : tw("语言切换")}
         >
           {LOCALES.map((item) => {
             const active = item.id === locale;
@@ -131,9 +133,11 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
               {displayLabel}
             </span>
             <span className="block truncate text-[10px] text-white/50">
-              {locale === "en"
-                ? `${vizStats.done} / ${vizStats.total} courses`
-                : `${vizStats.done} / ${vizStats.total} ${tw("门课")}`}
+              {isEn
+                ? `${stats.done} / ${stats.total} courses`
+                : locale === "zh-TW"
+                  ? `${stats.done} / ${stats.total} 課`
+                  : `${stats.done} / ${stats.total} 课`}
             </span>
           </span>
         </button>
@@ -144,9 +148,11 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
           <div className="border-b border-[#E2E8F0] px-3.5 py-3">
             <p className="truncate text-[13px] font-semibold">{displayLabel}</p>
             <p className="mt-0.5 text-[11px] text-[#334155]">
-              {locale === "en"
-                ? `${vizStats.done} of ${vizStats.total} courses passed`
-                : `已完成 ${vizStats.done} / ${vizStats.total} 门课`}
+              {isEn
+                ? `${stats.done} of ${stats.total} courses passed`
+                : locale === "zh-TW"
+                  ? `已完成 ${stats.done} / ${stats.total} 課`
+                  : `已完成 ${stats.done} / ${stats.total} 课`}
             </p>
           </div>
           <div className="p-1.5">
@@ -155,8 +161,8 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
               onClick={() => setProfileOpen(false)}
               className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[#F1F5F9]"
             >
-              <Trophy size={13} strokeWidth={2.2} className="text-[#C59B38]" />
-              {locale === "en" ? "Certificates" : tw("学习凭证与证书")}
+              <Award size={13} strokeWidth={2.2} className="text-[#C59B38]" />
+              {isEn ? "Certificates" : tw("学习凭证与证书")}
             </Link>
             <Link
               href="/map"
@@ -164,7 +170,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
               className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[#F1F5F9]"
             >
               <Compass size={13} strokeWidth={2.2} className="text-[#1D4ED8]" />
-              {locale === "en" ? "Math Map" : tw("数学学习地图")}
+              {isEn ? "Course Gallery" : tw("课程画廊")}
             </Link>
           </div>
         </div>
@@ -175,8 +181,12 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
 
 /** 主导航三项。 */
 const NAV_ITEMS = [
-  { href: "/map", labelZh: "学习地图", labelEn: "Math Map", Icon: Compass },
-  { href: "/lab", labelZh: "短片课堂", labelEn: "Films", Icon: FlaskConical },
-  { href: "/report", labelZh: "成长与报告", labelEn: "Report", Icon: Trophy },
+  { href: "/map", labelZh: "课程画廊", labelEn: "Gallery", Icon: Compass },
+  {
+    href: "/lab",
+    labelZh: "课程学习",
+    labelEn: "Courses",
+    Icon: GraduationCap,
+  },
+  { href: "/report", labelZh: "成长与报告", labelEn: "Report", Icon: Award },
 ];
-

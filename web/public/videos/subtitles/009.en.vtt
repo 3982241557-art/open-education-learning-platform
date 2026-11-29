@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.500
+The least common multiple decides how systems of different rates achieve spontaneous synchronisation.
+
+2
+00:00:05.500 --> 00:00:10.160
+Intuition says that to cooperate you must be forced into a single shared step.
+
+3
+00:00:10.160 --> 00:00:12.660
+The mathematical rule says otherwise.
+
+4
+00:00:12.660 --> 00:00:18.160
+Watch these two independent tracks: one ticks every four, the other every six.
+
+5
+00:00:18.160 --> 00:00:22.850
+They do not disturb each other, each advancing on its own fixed period.
+
+6
+00:00:22.850 --> 00:00:26.350
+For the first several passes their landing points miss each other perfectly.
+
+7
+00:00:26.350 --> 00:00:28.350
+As if they could never meet.
+
+8
+00:00:28.350 --> 00:00:31.350
+But as long as each keeps its own fixed interval,
+
+9
+00:00:31.350 --> 00:00:33.850
+the moment the count reaches twelve
+
+10
+00:00:33.850 --> 00:00:36.850
+the two tracks collide exactly.
+
+11
+00:00:36.850 --> 00:00:39.850
+This is exactly how spontaneous synchronisation behaves in physics.
+
+12
+00:00:39.850 --> 00:00:43.850
+Metronomes of different frequencies need not change their own beat,
+
+13
+00:00:43.850 --> 00:00:46.850
+to line up neatly at particular points.
+
+14
+00:00:46.850 --> 00:00:50.350
+Efficient collaboration never demands alignment in everyday details.
+
+15
+00:00:50.350 --> 00:00:52.350
+It does not force step-by-step agreement.
+
+16
+00:00:52.350 --> 00:00:54.850
+Instead, each one keeps its own count steady,
+
+17
+00:00:54.850 --> 00:00:57.850
+and computes the common multiple precisely.
