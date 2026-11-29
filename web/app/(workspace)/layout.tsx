@@ -3,7 +3,6 @@ import AppShell from "@/components/layout/AppShell";
 import SmartEntryRedirect from "@/components/layout/SmartEntryRedirect";
 import { ShellActionsProvider } from "@/context/ShellActionsContext";
 import { ProfileProvider } from "@/context/ProfileContext";
-import { MathTaxonomyProvider } from "@/context/MathTaxonomyContext";
 
 /**
  * 工作区路由组的外壳
@@ -41,8 +40,7 @@ export default function WorkspaceLayout({
 }>) {
   return (
     <ProfileProvider>
-      <MathTaxonomyProvider>
-        <ShellActionsProvider>
+      <ShellActionsProvider>
             <AppShell homeHref="/">
               {/*
                * 智能直达动线——已经进过站的用户再次打开根网址时，
@@ -53,8 +51,7 @@ export default function WorkspaceLayout({
               </Suspense>
               {children}
             </AppShell>
-        </ShellActionsProvider>
-      </MathTaxonomyProvider>
+      </ShellActionsProvider>
     </ProfileProvider>
   );
 }

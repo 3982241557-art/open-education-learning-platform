@@ -1,0 +1,163 @@
+---
+alwaysApply: true
+description: OE 平台「30 秒数学可视化」百集批量生产永久流水线协议——每集必须沿用 #0B101A + #52A9C7 + #D9AA4C 的渲染引擎与 MathSynthAudio 配乐系统，补齐三语数据、画廊封面、交互蓝图与 3 道测验题，离线编译 0 报错后自动推送。
+---
+
+# OE · 30 秒数学可视化流水线协议
+
+> **本规则永久生效。** 每当我贴入 NotebookLM 产出的新 30 秒脚本包
+> （如第 `004–006` 集），必须严格沿用本协议执行，**不得**自行发明新的
+> 视觉体系、音频方案或数据结构。
+
+---
+
+## 一、红线（不可违背）
+
+| # | 红线 | 机器检查 |
+|---|------|----------|
+| 1 | **零外部引擎**——不得引入 GeoGebra / PhET / jsxgraph / matter-js / 任何 CDN | `verify:viz` 红线 ① |
+| 2 | **零 `next/font/google`**——构建期不得联网 | 红线 ② |
+| 3 | **零 MP4 播放依赖**——短片本体必须 Canvas 2D 代码渲染 | 红线 ③ |
+| 4 | **画布文案零硬编码**——渲染函数里的每一个字都走 `canvasText` 字典 | 红线 ⑤ ⑦ |
+| 5 | **零音频文件**——一切声音由 Web Audio API 实时合成 | 红线 ⑥ |
+| 6 | **单语纯净**——任何一屏（含画布内部）只能是简 / 繁 / EN 一种语言 | 红线 ⑦ |
+| 7 | **零中英混排**、零「不是……而是……」句式、零鸡汤说教 | 人工 + 红线 ⑦ |
+| 8 | **100vh 一屏**——`/` `/lab` `/report` 严格零垂直滚动；仅 `/map` 内部可滚 | 红线 ⑧ |
+| 9 | **证书闭环**——`localStorage` 按课程 id 记录五字段 | 红线 ⑨ |
+| 10 | **静态路径带 basePath**——一律走 `staticUrl()` | 红线 ⑩ |
+
+---
+
+## 二、统一视觉规范（锁死，不得改）
+
+```
+画布底色   #0B101A        深邃暗蓝黑
+主色·青蓝  #52A9C7
+主色·暖金  #D9AA4C
+文字公式   #F1F5F9        极净冷白
+辅助线     rgba(255,255,255,0.12)
+```
+
+- 画布虚拟坐标系恒为 **1600 × 900**（16:9），由 `lib/viz-render.ts` 提供。
+- **严禁**卡通人物、写实图片、表情包、杂乱底色。
+- 所有图形、坐标、扇形切割、曲线、公式均由 60fps 代码实时绘制。
+- **零人声、零底部字幕条**——文字只在画面留白处淡入淡出。
+
+站点外壳：深午夜牛津蓝 `#0B162C` / 交互蓝 `#1D4ED8` + 实心纯白卡 `#FFFFFF`
++ 炭黑文字 `#0F172A`。
+
+---
+
+## 三、30 秒四幕节奏（不可改）
+
+| 幕 | 时间窗 | 职能 |
+|----|--------|------|
+| 一 | `0 – 6s`  | 日常直觉切入——一个最朴素的画面 |
+| 二 | `6 – 16s` | 数学原理可视化演变——公式与几何同步推演 |
+| 三 | `16 – 24s`| 反转 / 映射——心理学机制的具象化 |
+| 四 | `24 – 30s`| 升华定格——金句居中，留白 |
+
+---
+
+## 四、新增一集的完整步骤
+
+### 1. 写数据（`scripts/build-viz-courses.mjs`）
+
+在脚本里追加一个 `courseNNN` 对象，**必须**包含：
+
+- `no`（三位编号，如 `004`）、`id`（稳定 kebab-case）、`renderer`（渲染器键）
+- `duration: 30`
+- `title` / `subtitle`（双语文本 `{ zhCN, en }`）
+- `tags`（数学原理 × 心理学，双语）
+- `acts`：恰好 4 幕，时间窗必须是 `[0,6] [6,16] [16,24] [24,30]`
+- `canvasText`：**≥ 8 条**语义键 → 双语文本。渲染函数里**只能**通过
+  `r.text("key")` 取字。
+- `concept`：`anchor` / `formula`（LaTeX） / `essence` / `psychology` /
+  `insight` / `tags`，全部双语
+- `blueprint`：`variable` / `action` / `contrast` / `epiphany`，全部双语
+- `quiz`：恰好 **3 道**，每题 `stem` / `options` / `answer` / `explain`，
+  中英选项数量必须一致
+
+然后执行 `npm run build:viz`（在 `web/` 下）重新生成
+`web/public/data/viz-courses.json`。
+
+### 2. 写渲染器（`web/lib/viz-courses-renderers.ts`）
+
+- 新增一个 `renderNNN(r: VizRenderContext): void`；
+- **只用** `lib/viz-render.ts` 导出的工具（`clamp` / `lerp` / `smooth` /
+  `easeOut` / `span` / `withAlpha` / `mix` / `glowDot` / `glowLine` /
+  `dashedLine` / `centerText` / `leftText` / `drawCue`）；
+- 画面状态 100% 由 `r.t` 决定——**禁止**依赖任何跨帧状态；
+- 每一个字都走 `r.text("key")`；
+- 注册到 `VIZ_RENDERERS` 导出表。
+
+### 3. 写文案（若需要画廊外的内容）
+
+- 画廊卡片、概念卡、蓝图、测验题、证书全部从
+  `web/public/data/viz-courses.json` 取，**不要**在组件里另建一份文案源。
+
+### 4. 自检（**全部必须通过**）
+
+```bash
+cd web
+npx tsc --noEmit                                  # 0 报错
+npm run build:viz                                 # 重新生成数据
+npm run verify:viz                                # 十条红线 0 违规
+node ../scripts/verify-viz-render.mjs             # 渲染器运行时自检
+node ../scripts/render-viz-preview.mjs            # 出静帧，人工目视
+```
+
+`verify-viz-render.mjs` 会验证：每一帧都画得出来、画面不是空白、
+青蓝与暖金两种主色都在、同帧渲染两次**逐像素一致**（确定性）。
+
+### 5. 构建与推送
+
+```bash
+cd web
+NEXT_PUBLIC_STATIC_EXPORT=true \
+NEXT_PUBLIC_BASE_PATH=/open-education-learning-platform \
+npm run build                                    # 0 报错
+cd ..
+git add -A
+git commit -m "feat: add 30s mathematical visualisation course NNN"
+git push origin main
+```
+
+推送目标固定为 `3982241557-art/open-education-learning-platform` 的 `main`。
+
+---
+
+## 五、音频（`web/lib/MathSynthAudio.ts`）
+
+- 配乐是一张 `MathSynthEvent[]` **事件时间表**，由 `buildScore(seed, cueTimes)`
+  生成——**音画共用同一条时间轴**，拖动进度条时声画始终对齐。
+- 音色只有六种：`drone` / `pluck` / `glass` / `gear` / `hit` / `pad` / `pulse`。
+- **克制的原则**：底音常在、点缀精确、终幕释放。
+- 播放器用 `firedRef` 集合记录已触发事件——**拖动进度条要补齐中间的事件**，
+  否则跳看与连听会不一致。
+- 导出视频时用 `mathSynth.mediaStreamDestination` 把合成音轨接进
+  `MediaRecorder`。
+
+---
+
+## 六、证书体系
+
+- `web/lib/viz-progress.ts` 是唯一真相源。
+- **单课凭证**：`videoCompleted && quizPassed` → 解锁。
+- **结课总证书**：画廊里**所有已上架课程**都通关 → 解锁。
+- 成绩**单调**：重测不会把已得的凭证收回去。
+- PDF 导出用 `window.print()`（浏览器「另存为 PDF」→ 矢量 PDF，
+  文字可选可搜）。**不引入任何 PDF 库**。
+
+---
+
+## 七、⛔ 绝对禁止
+
+1. 打开内置浏览器访问 localhost 刷新截图——改用
+   `scripts/render-viz-preview.mjs` 出静帧。
+2. 引入 `next/font/google`。
+3. 在渲染函数里硬编码任何中英文案。
+4. 用 `require("canvas")` 之外的方式在生产代码里引第三方引擎。
+5. 在 `localStorage` 之外存储学习进度。
+6. 把 `web/public/data/viz-courses.json` 排除出版本库
+   （`.gitignore` 里有专门的例外条目）。

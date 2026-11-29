@@ -4,18 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "prebuild": "npm run build:videos && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin && npm run ensure:taxonomy && npm run verify:authentic && npm run verify:flagship",
+    "prebuild": "npm run build:viz && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin && npm run verify:viz && npm run verify:viz:cert",
     "sync:data": "node ../scripts/sync-static-data.mjs",
     "build:k12": "node ../scripts/build-k12-static.mjs",
     "build:content": "node ../scripts/build-k12-content.mjs",
     "build:authentic": "node ../scripts/build-authentic-curriculum.mjs",
-    "ensure:taxonomy": "node ../scripts/ensure-math-taxonomy.mjs",
-    "import:taxonomy": "node ../scripts/import-math-taxonomy.mjs",
     "verify:authentic": "node ../scripts/verify-authentic-data.mjs",
     "verify:k12": "node ../scripts/verify-k12-data.mjs",
     "harvest:k12": "node ../scripts/harvest-k12.mjs --apply",
     "build": "NEXT_DIST_DIR=.next-build next build",
-    "prebuild:static": "npm run build:videos && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin && npm run ensure:taxonomy && npm run verify:authentic && npm run verify:flagship",
+    "prebuild:static": "npm run build:viz && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin && npm run verify:viz && npm run verify:viz:cert",
     "build:static": "NEXT_DIST_DIR=.next-build NEXT_PUBLIC_STATIC_EXPORT=true next build && node ../scripts/patch-gh-pages-404.mjs",
     "start": "NEXT_DIST_DIR=.next-build next start -p 3000",
     "serve:static": "npx serve out -l 3000",
@@ -23,10 +21,11 @@
     "typecheck": "tsc --noEmit",
     "build:hanzi": "node ../scripts/build-hanzi-data.mjs",
     "build:pinyin": "node ../scripts/build-hanzi-pinyin.mjs",
-    "verify:flagship": "node ../scripts/verify-flagship.mjs",
-    "build:videos": "node ../scripts/build-video-manifest.mjs",
-    "verify:flagship:runtime": "node ../scripts/verify-flagship-runtime.mjs",
-    "audit:flagship": "node ../scripts/audit-flagship-layout.mjs && node ../scripts/audit-flagship-visual.mjs"
+    "verify:viz": "node ../scripts/verify-viz-platform.mjs",
+    "verify:viz:render": "node ../scripts/verify-viz-render.mjs",
+    "verify:viz:cert": "node ../scripts/verify-viz-certificate.mjs",
+    "render:viz:preview": "node ../scripts/render-viz-preview.mjs",
+    "build:viz": "node ../scripts/build-viz-courses.mjs"
   },
   "dependencies": {
     "@types/mdast": "^4.0.4",
@@ -35,11 +34,9 @@
     "hanzi-writer": "^3.7.3",
     "hanzi-writer-data": "^2.0.1",
     "html2canvas": "^1.4.1",
-    "jsxgraph": "^1.14.3",
     "katex": "^0.19.1",
     "lucide-react": "^0.469.0",
     "mafs": "^0.21.0",
-    "matter-js": "^0.20.0",
     "mermaid": "^12.2.0",
     "next": "^15.1.3",
     "react": "^19.0.0",
@@ -54,14 +51,17 @@
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
-    "@types/matter-js": "^0.20.2",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.20",
+    "canvas": "^3.2.3",
     "pinyin-pro": "^3.29.5",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "canvas@3.2.3": true
   }
 }

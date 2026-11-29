@@ -114,6 +114,15 @@ web/public/data/*
 # 所以：**拉一次，进版本库**，让构建是确定性的。
 !web/public/data/flagship-topics.json
 
+# ⚠️ **例外五：30 秒数学可视化短片数据也必须进版本库**。
+#
+# ``viz-courses.json`` 由 ``scripts/build-viz-courses.mjs`` 从本仓库内的
+# 审校文案生成——它**不是** ``backend/data/`` 的镜像。
+#
+# 如果被忽略，静态导出出来的站点就没有任何短片：画廊空、播放器空、
+# 证书永远解锁不了。所以必须进版本库。
+!web/public/data/viz-courses.json
+
 # ⚠️ **例外四：自定义短片清单也必须进版本库**。
 #
 # ``videos/manifest.json`` 由 ``scripts/build-video-manifest.mjs`` 扫描

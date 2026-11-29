@@ -7,17 +7,18 @@
  *
  * .. code-block:: text
  *
-    10| *   ① 0 处旧中文模块 / 0 个 B 站或 YouTube 播放器
+ *   ① 0 处旧中文模块 / 0 个 B 站或 YouTube 播放器
  *   ② 0 处毛玻璃 / 0 处半透明文字框
- *   ③ 0 处高饱和亮色（亮蓝 / 亮红 / 亮黄）
- *   ④ 四条纯静态顶级路由（/ · /map · /lab · /report）且 0 死链
+ *   ③ 0 处旧高饱和亮色（亮蓝 / 亮红 / 亮黄）
+ *   ④ 四条纯静态顶级路由（/ · /map · /lab · /report · /courses）且 0 死链
  *   ⑤ 240px 牛津海军蓝左栏 + 主舞台 flex-1 一屏锁死
- *   ⑥ 九个自研实验台必须挂真实引擎（matter-js / jsxgraph / mafs / svg）
- *   ⑦ **零 PhET**：图谱、源码、依赖里不得残留任何第三方仿真
- *   ⑧ 三阶段闯关模式（探索 / 规律 / 谜题）必须真实存在
- *   ⑨ 星星账本必须 ≥2 星才能解锁链主徽章
- *   ⑩ 图谱完整性：64 节点 / 8 链 / 0 空壳 / 0 缺失前置边
-    20| *
+ *   ⑥ **零第三方仿真**：源码里不得残留 geogebra / phet / jsxgraph /
+ *      matter-js 之类
+ *   ⑦ **零 CDN**：不得引用 jsdelivr / unpkg / cdnjs
+ *   ⑧ **零字体联网**：不得出现 next/font/google
+ *   ⑨ 三语资产齐备（繁体表进版本库）
+ *   ⑩ 静态资源路径均带 basePath
+ *
  * ⛔ 校验脚本必须看**真正生效的代码**，而不是文档注释。
  */
 
@@ -30,18 +31,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Web 目录。 */
 const WEB = join(ROOT, "web");
-
-/** 图谱数据文件。 */
-const TAXONOMY_FILE = join(WEB, "public", "data", "math-taxonomy.json");
-
-/** 期望的里程碑节点数——8 链 × 8 节点。 */
-const EXPECTED_NODES = 64;
-
-/** 期望的逻辑链数。 */
-const EXPECTED_CHAINS = 8;
-
-/** 期望的自研实验台数。 */
-const EXPECTED_LABS = 9;
 
 /** 校验结果。 */
 const violations = [];
@@ -76,6 +65,7 @@ function stripComments(source) {
 
 /** 遍历 web 目录下的 tsx / ts / css。 */
 function walk(dir, out = []) {
+  if (!existsSync(dir)) return out;
   for (const entry of readdirSync(dir)) {
     if (
       entry === "node_modules" ||
@@ -115,7 +105,6 @@ function rel(path) {
  */
 function checkLegacyPurged() {
   const legacyDirs = [
-    "app/(workspace)/courses",
     "app/(workspace)/learning",
     "app/(workspace)/learn",
     "app/(workspace)/k12",
@@ -140,6 +129,7 @@ function checkLegacyPurged() {
     "components/layout/BrandBar.tsx",
     "components/layout/FeaturePage.tsx",
     "components/layout/SplitPane.tsx",
+    "components/layout/ChainFilter.tsx",
     "components/profile/ProfileDrawer.tsx",
     "components/ai/KhanmigoCopilot.tsx",
     "components/ai/MainAiPanel.tsx",
@@ -246,10 +236,11 @@ function checkNoTranslucentTextBoxes() {
  *
  * ⛔ 新宇宙的色板是**牛津海军蓝 + 纯白 + 纯画布**：
  *    - ``#0B162C`` 主色（牛津海军蓝）
- *    - ``#F8FAFC`` 画布
+ *    - ``#0B101A`` 短片画布（暗蓝黑）
+ *    - ``#52A9C7`` 短片主色（青蓝）
+ *    - ``#D9AA4C`` 短片主色（暖金）
  *    - ``#FFFFFF`` 卡片（100% 实心 + 1px 边框）
  *    - ``#1D4ED8`` 交互蓝（这是**允许**的）
- *    - ``#C59B38`` 哑光金（星章用）
  *
  * 被禁的是**旧高饱和亮蓝 / 亮红 / 亮黄**那一套。
  */
@@ -307,7 +298,7 @@ function checkNoHighSaturation() {
 }
 
 /* ──────────────────────────────────────────────────────────────────
- * 红线 ④ · 四条纯静态顶级路由 + 全链路可达
+ * 红线 ④ · 纯静态顶级路由 + 全链路可达
  * ────────────────────────────────────────────────────────────────── */
 
 /**
@@ -315,10 +306,11 @@ function checkNoHighSaturation() {
  *
  * 必须存在且必须是**顶层静态路由**：
  *
- * - ``/``       品牌首页
- * - ``/map``    黄金因果学习地图
- * - ``/lab``    实验工坊（``?node=<skill_id>``）
- * - ``/report`` 成长与报告
+ * - ``/``        品牌首页
+ * - ``/map``     全课程视觉画廊（唯一可滚动）
+ * - ``/courses`` 课程画廊
+ * - ``/lab``     30 秒短片学习页（``?course=<id>``）
+ * - ``/report``  学习凭证与证书
  *
  * ⛔ 深层动态路由在 GitHub Pages 的子路径部署下会 404——必须不存在。
  */
@@ -326,6 +318,7 @@ function checkStaticRoutes() {
   const required = [
     ["app/(workspace)/page.tsx", "/"],
     ["app/(workspace)/map/page.tsx", "/map"],
+    ["app/(workspace)/courses/page.tsx", "/courses"],
     ["app/(workspace)/lab/page.tsx", "/lab"],
     ["app/(workspace)/report/page.tsx", "/report"],
   ];
@@ -338,7 +331,6 @@ function checkStaticRoutes() {
 
   // ── 深层动态路由必须不存在 ──
   for (const r of [
-    "app/(workspace)/courses",
     "app/(workspace)/learning",
     "app/(workspace)/hub",
   ]) {
@@ -358,7 +350,7 @@ function checkStaticRoutes() {
     if (!/useSearchParams/.test(source)) {
       fail(
         "IV",
-        "/lab 未使用 useSearchParams 读取 node 参数",
+        "/lab 未使用 useSearchParams 读取 course 参数",
         "web/app/(workspace)/lab/page.tsx",
       );
     }
@@ -372,21 +364,20 @@ function checkStaticRoutes() {
   }
 
   // ── /map 必须允许内部滚动（唯一例外） ──
-  const mapPage = join(WEB, "app", "(workspace)", "map", "page.tsx");
-  if (existsSync(mapPage)) {
-    const source = readCode(mapPage);
-    if (!/overflow-auto/.test(source)) {
+  // ── /map 是全站唯一可内部滚动的区域 ──
+  // 滚动条由共享的画廊组件持有，所以两处都要查。
+  for (const r of [
+    "app/(workspace)/map/page.tsx",
+    "components/viz/CourseGallery.tsx",
+  ]) {
+    const file = join(WEB, r);
+    if (!existsSync(file)) continue;
+    const source = readCode(file);
+    if (!/overflow-(auto|y|scroll)/.test(source)) {
       fail(
         "IV",
-        "/map 画布必须允许内部滚动——它是全站唯一可滚动区域",
-        "web/app/(workspace)/map/page.tsx",
-      );
-    }
-    if (!/setZoom/.test(source)) {
-      fail(
-        "IV",
-        "/map 画布必须支持缩放",
-        "web/app/(workspace)/map/page.tsx",
+        `${r} 必须允许内部滚动——/map 是全站唯一可滚动区域`,
+        `web/${r}`,
       );
     }
   }
@@ -420,355 +411,146 @@ function checkStaticRoutes() {
  * - 旧的底部悬浮岛 / 顶部栏必须不存在。
  */
 function checkLayoutContract() {
-  const shellPath = join(WEB, "components", "layout", "AppShell.tsx");
-  if (!existsSync(shellPath)) {
-    fail("V", "缺少 AppShell 组件", "web/components/layout/AppShell.tsx");
+  const shell = join(WEB, "components", "layout", "AppShell.tsx");
+  if (!existsSync(shell)) {
+    fail("V", "缺少 AppShell.tsx", "web/components/layout/AppShell.tsx");
     return;
   }
-  const shell = readCode(shellPath);
-  for (const token of ["h-screen", "w-screen", "overflow-hidden"]) {
-    if (!shell.includes(token)) {
-      fail(
-        "V",
-        `AppShell 缺少 ${token}——零滚动一屏契约不完整`,
-        "components/layout/AppShell.tsx",
-      );
-    }
+  const shellCode = readCode(shell);
+
+  if (!/h-screen/.test(shellCode) || !/w-screen/.test(shellCode)) {
+    fail("V", "AppShell 未锁死 h-screen w-screen", rel(shell));
   }
-  if (!shell.includes("WorkspaceSidebar")) {
-    fail("V", "AppShell 未挂载 WorkspaceSidebar", "components/layout/AppShell.tsx");
+  if (!/overflow-hidden/.test(shellCode)) {
+    fail("V", "AppShell 未锁死 overflow-hidden", rel(shell));
   }
-  if (!/flex-1/.test(shell)) {
-    fail("V", "AppShell 主舞台缺少 flex-1", "components/layout/AppShell.tsx");
+  if (!/WorkspaceSidebar/.test(shellCode)) {
+    fail("V", "AppShell 没有挂 WorkspaceSidebar", rel(shell));
+  }
+  if (!/flex-1/.test(shellCode)) {
+    fail("V", "AppShell 主舞台不是 flex-1", rel(shell));
   }
 
-  // ── 左栏：240px + 牛津海军蓝 ──
-  const sidebarPath = join(WEB, "components", "layout", "WorkspaceSidebar.tsx");
-  if (!existsSync(sidebarPath)) {
-    fail("V", "缺少 WorkspaceSidebar 组件", "web/components/layout/WorkspaceSidebar.tsx");
+  const sidebar = join(WEB, "components", "layout", "WorkspaceSidebar.tsx");
+  if (!existsSync(sidebar)) {
+    fail("V", "缺少 WorkspaceSidebar.tsx", "web/components/layout/WorkspaceSidebar.tsx");
     return;
   }
-  const sidebar = readCode(sidebarPath);
-  if (!/w-60/.test(sidebar)) {
-    fail(
-      "V",
-      "WorkspaceSidebar 宽度不是 w-60（240px）",
-      "components/layout/WorkspaceSidebar.tsx",
-    );
+  const sidebarCode = readCode(sidebar);
+  if (!/w-60/.test(sidebarCode)) {
+    fail("V", "WorkspaceSidebar 宽度不是 240px（w-60）", rel(sidebar));
   }
-  if (!sidebar.includes("#0B162C")) {
-    fail(
-      "V",
-      "WorkspaceSidebar 底色不是牛津海军蓝 #0B162C",
-      "components/layout/WorkspaceSidebar.tsx",
-    );
-  }
-  if (!/shrink-0/.test(sidebar)) {
-    fail(
-      "V",
-      "WorkspaceSidebar 必须 shrink-0——否则会被主舞台挤扁",
-      "components/layout/WorkspaceSidebar.tsx",
-    );
+  if (!/#0B162C/.test(sidebarCode)) {
+    fail("V", "WorkspaceSidebar 底色不是 #0B162C", rel(sidebar));
   }
 }
 
 /* ──────────────────────────────────────────────────────────────────
- * 红线 ⑥ · 九个自研实验台挂真实引擎
+ * 红线 ⑥ · 零第三方仿真
  * ────────────────────────────────────────────────────────────────── */
 
 /**
- * 实验台引擎校验。
+ * 第三方仿真引擎清零校验。
  *
- * ⛔ 每个实验台必须**真的**在动，而不是画假图：
- *
- * - 六个链 01 实验台 → 原生 SVG 拖拽引擎（必须有真实的 pointer/drag 交互）
- * - ``GeometryProtractorLab`` → ``jsxgraph``
- * - ``AlgebraBalanceLab``    → ``matter-js``
- * - ``FunctionStudioLab``    → ``mafs``
+ * ⛔ 30 秒短片平台的一切画面都是 Canvas 2D 代码渲染——任何第三方
+ *    仿真引擎（GeoGebra / PhET / jsxgraph / matter-js）都是架构性
+ *    倒退：它们会带来外部脚本超时、iframe 沙箱问题与不可控的加载失败。
  */
-function checkFlagshipLabs() {
-  const labs = [
-    {
-      file: "components/labs/OneToOneCountingLab.tsx",
-      engine: "svg",
-      tokens: ["onPointerDown", "onTelemetryChange"],
-    },
-    {
-      file: "components/labs/QuantityCompareLab.tsx",
-      engine: "svg",
-      tokens: ["onPointerDown", "onTelemetryChange"],
-    },
-    {
-      file: "components/labs/BaselineLengthLab.tsx",
-      engine: "svg",
-      tokens: ["onPointerDown", "onTelemetryChange"],
-    },
-    {
-      file: "components/labs/MakeTenSnapLab.tsx",
-      engine: "svg",
-      tokens: ["onPointerDown", "onTelemetryChange"],
-    },
-    {
-      file: "components/labs/BundleOfTenLab.tsx",
-      engine: "svg",
-      tokens: ["onPointerDown", "onTelemetryChange"],
-    },
-    {
-      file: "components/labs/NumberLineJumpLab.tsx",
-      engine: "svg",
-      tokens: ["onPointerDown", "onTelemetryChange"],
-    },
-    {
-      file: "components/labs/GeometryProtractorLab.tsx",
-      engine: "jsxgraph",
-      tokens: ["JSXGraph.initBoard", "board.create", "freeBoard"],
-    },
-    {
-      file: "components/labs/AlgebraBalanceLab.tsx",
-      engine: "matter-js",
-      tokens: ["Matter.Engine.create", "Matter.Bodies", "Matter.Composite"],
-    },
-    {
-      file: "components/labs/FunctionStudioLab.tsx",
-      engine: "mafs",
-      tokens: ["from \"mafs\"", "Mafs", "Coordinates.Cartesian"],
-    },
-  ];
+function checkZeroThirdPartyEngines() {
+  const banned = ["geogebra", "deployggb", "phet", "jsxgraph", "matter-js"];
 
-  for (const lab of labs) {
-    const full = join(WEB, lab.file);
-    if (!existsSync(full)) {
-      fail("VI", `缺少自研实验台：${lab.file}`, `web/${lab.file}`);
-      continue;
-    }
-    const source = readCode(full);
-
-    for (const token of lab.tokens) {
-      if (!source.includes(token)) {
+  for (const file of walk(WEB)) {
+    if (!/\.(tsx|ts)$/.test(file)) continue;
+    const source = readCode(file).toLowerCase();
+    for (const token of banned) {
+      if (source.includes(token)) {
         fail(
           "VI",
-          `${lab.file} 未真正调用 ${lab.engine} 的 ${token}——可能是空壳实现`,
-          `web/${lab.file}`,
+          `存在第三方仿真引擎「${token}」——短片必须 100% 本地代码渲染`,
+          rel(file),
         );
       }
     }
-
-    // 必须真的动起来——不能是静态图。
-    if (!/useEffect/.test(source)) {
-      fail("VI", `${lab.file} 没有 useEffect——引擎没有运行`, `web/${lab.file}`);
-    }
-    if (!/onTelemetryChange/.test(source)) {
-      fail(
-        "VI",
-        `${lab.file} 没有 onTelemetryChange——未向右侧助手回传实时上下文`,
-        `web/${lab.file}`,
-      );
-    }
   }
 
-  // ── lab-types 必须定义三阶段契约 ──
-  const typesPath = join(WEB, "components", "labs", "lab-types.tsx");
-  if (!existsSync(typesPath)) {
-    fail("VI", "缺少 labs/lab-types.tsx", "web/components/labs/lab-types.tsx");
-    return;
-  }
-  const types = readCode(typesPath);
-  for (const token of ["LabStage", "StageSwitch", "FormulaBar", "TelemetryEvent"]) {
-    if (!types.includes(token)) {
-      fail("VI", `lab-types.tsx 缺少 ${token}`, "components/labs/lab-types.tsx");
-    }
-  }
-
-  // ── 注册表必须覆盖全部九个实验台 ──
-  const registryPath = join(WEB, "components", "labs", "lab-registry.tsx");
-  if (!existsSync(registryPath)) {
-    fail("VI", "缺少 labs/lab-registry.tsx", "web/components/labs/lab-registry.tsx");
-    return;
-  }
-  const registry = readCode(registryPath);
-  for (const lab of labs) {
-    const name = lab.file.split("/").pop().replace(/\.tsx$/, "");
-    if (!registry.includes(name)) {
-      fail(
-        "VI",
-        `lab-registry.tsx 未注册 ${name}——该实验台永远不会被加载`,
-        "components/labs/lab-registry.tsx",
-      );
-    }
-  }
-  if (!/ssr:\s*false/.test(registry)) {
-    fail(
-      "VI",
-      "lab-registry.tsx 的实验台必须 ssr: false 懒加载——物理引擎在模块顶层就碰 window",
-      "components/labs/lab-registry.tsx",
-    );
-  }
-}
-
-/* ──────────────────────────────────────────────────────────────────
- * 红线 ⑦ · 零 PhET：不得残留任何第三方仿真
- * ────────────────────────────────────────────────────────────────── */
-
-/**
- * PhET 清零校验。
- *
- * ⛔ 全站**不引入任何第三方仿真 iframe**。理由有三：
- *
- * 1. 第三方 iframe 无法保证离线可用；
- * 2. 无法保证三语文案一致（官方 locale 只有部分翻译）；
- * 3. 样式完全脱离本站的视觉体系，而且线上可能直接 404。
- *
- * 所以这里同时检查三处：图谱 JSON、源码、以及 package.json 依赖。
- */
-function checkZeroPhet() {
-  // ── 图谱 JSON ──
-  if (!existsSync(TAXONOMY_FILE)) {
-    fail("VII", "缺少图谱数据文件", "web/public/data/math-taxonomy.json");
-    return;
-  }
-  const raw = readFileSync(TAXONOMY_FILE, "utf8");
-  if (/phet/i.test(raw)) {
-    fail(
-      "VII",
-      "图谱 JSON 里还有 PhET 残留字样——必须彻底清零第三方仿真",
-      "public/data/math-taxonomy.json",
-    );
-  }
-
-  // ── 源码 ──
-  //
-  // 注意：只查**真正生效的代码**，注释里可以自由讨论这件事。
-  for (const file of walk(WEB)) {
-    const source = readCode(file);
-    if (/phet/i.test(source)) {
-      fail(
-        "VII",
-        "源码里还有 PhET 残留——全站只用 OE 自研实验台",
-        rel(file),
-      );
-    }
-  }
-
-  // ── 依赖 ──
+  // package.json 里也不能再声明这些依赖。
   const pkgPath = join(WEB, "package.json");
   if (existsSync(pkgPath)) {
-    const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
-    const deps = { ...(pkg.dependencies ?? {}), ...(pkg.devDependencies ?? {}) };
-    for (const name of Object.keys(deps)) {
-      if (/phet/i.test(name)) {
+    const pkg = readFileSync(pkgPath, "utf8").toLowerCase();
+    for (const token of banned) {
+      if (pkg.includes(`"${token}"`)) {
         fail(
-          "VII",
-          `依赖里还有 ${name}——第三方仿真必须清零`,
+          "VI",
+          `package.json 里仍然依赖「${token}」`,
           "web/package.json",
         );
       }
     }
   }
 
-  // ── 不得存在任何第三方 iframe ──
+  // 0 个 iframe。
   for (const file of walk(WEB)) {
     if (!/\.tsx$/.test(file)) continue;
     const source = readCode(file);
     if (/<iframe/i.test(source)) {
-      fail(
-        "VII",
-        "存在 iframe——全站实验台必须是 OE 自研，不嵌入第三方仿真",
-        rel(file),
-      );
+      fail("VI", "存在 iframe——短片平台不引入任何外部框架", rel(file));
     }
   }
 }
 
 /* ──────────────────────────────────────────────────────────────────
- * 红线 ⑫ · 静态资源路径必须带 basePath
+ * 红线 ⑦ · 零 CDN
  * ────────────────────────────────────────────────────────────────── */
 
 /**
- * 静态资源的 URL **必须**经过 ``staticUrl()`` 拼 basePath。
+ * CDN 清零校验。
  *
- * 背景
- * ----
- *
- * GitHub Pages 的项目站点在**二级路径**下：
- *
- *     https://<用户名>.github.io/<仓库名>/
- *
- * 所以 ``/data/math-taxonomy.json`` 这种**绝对路径**在部署后会打到
- * 域名根目录（``https://<用户名>.github.io/data/...``）——那里当然
- * 没有文件，**404**。
- *
- * 正确写法是 ``staticUrl("/data/math-taxonomy.json")``，它会拼上
- * ``/open-education-learning-platform``。
- *
- * 为什么它像 bug
- * --------------
- *
- * 本地 ``next dev`` 跑在根路径上，``/data/...`` 照样能加载——**开发
- * 时完全正常**。只有部署到 GitHub Pages 才炸，而且炸得很安静：
- * ``loadTaxonomy()`` 失败时返回 ``null``，页面渲染「未能读取
- * math-taxonomy.json」的空状态，而不是整页白屏。
- *
- * 所以这里在构建期把**所有**裸静态路径揪出来。
+ * ⛔ CDN 是「构建能过、线上白屏」的经典来源。字体、KaTeX、图标
+ *    全部走本地依赖或系统字体栈。
  */
-function checkStaticPathsUseBasePath() {
-  /**
-   * 允许出现的模式：
-   *
-   * - ``staticUrl(...)`` / ``apiUrl(...)`` —— 已经处理过 basePath；
-   * - ``/api/...`` —— 后端路由，走 rewrite，不受 basePath 影响；
-   * - 注释与文档里的示例路径。
-   */
-  const ALLOWED = [
-    /staticUrl\(/,
-    /apiUrl\(/,
-    /staticFetch\w*\(/,
-    /fetchStatic\w*\(/,
-    /^\s*\*\s/, // 注释行
-  ];
-
-  /** 会被检视的裸路径模式。 */
-  const PATTERNS = [
-    // fetch("/data/...") 之类
-    { re: /\bfetch\(\s*["'`](\/(?:data|images)\/[^"'`]*)["'`]/g, kind: "fetch" },
-    // src: "/images/..." 之类（对象字面量里的静态路径）
-    { re: /\bsrc:\s*["'`](\/(?:data|images)\/[^"'`]*)["'`]/g, kind: "src" },
-    // const X = "/data/....json" 之类（导出的路径常量）
-    {
-      re: /\b(?:const|let|var)\s+\w*(?:URL|PATH|URI)\w*\s*(?::[^=]+)?=\s*["'`](\/(?:data|images)\/[^"'`]*)["'`]/g,
-      kind: "const",
-    },
+function checkZeroCdn() {
+  const banned = [
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "cdnjs.cloudflare.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "esm.sh",
+    "skypack.dev",
   ];
 
   for (const file of walk(WEB)) {
-    if (!/\.(tsx|ts)$/.test(file)) continue;
-    const source = readCode(file);
-
-    for (const { re, kind } of PATTERNS) {
-      // 每行独立判断——某一行只要出现过 staticUrl 就放行。
-      const lines = source.split("\n");
-      for (let i = 0; i < lines.length; i += 1) {
-        const line = lines[i];
-        if (!line.trim()) continue;
-        if (ALLOWED.some((a) => a.test(line))) continue;
-
-        re.lastIndex = 0;
-        let m = re.exec(line);
-        while (m !== null) {
-          fail(
-            "XII",
-            `静态资源路径「${m[1]}」没有走 staticUrl()——` +
-              "部署到 GitHub Pages 二级路径下会 404",
-            `${rel(file)}:${i + 1}`,
-          );
-          m = re.exec(line);
-        }
+    if (!/\.(tsx|ts|css)$/.test(file)) continue;
+    const source = readCode(file).toLowerCase();
+    for (const token of banned) {
+      if (source.includes(token)) {
+        fail("VII", `存在 CDN 引用「${token}」——必须全部本地化`, rel(file));
       }
     }
   }
 }
 
 /* ──────────────────────────────────────────────────────────────────
- * 红线 ⑪ · 三语资产齐备
+ * 红线 ⑧ · 零字体联网
+ * ────────────────────────────────────────────────────────────────── */
+
+/**
+ * ``next/font/google`` 校验。
+ *
+ * ⛔ 它在构建期联网拉字体——本地离线构建会**卡死**在编译阶段。
+ */
+function checkNoGoogleFont() {
+  for (const file of walk(WEB)) {
+    if (!/\.(tsx|ts)$/.test(file)) continue;
+    const source = readCode(file);
+    if (/next\/font\/google/.test(source)) {
+      fail("VIII", "存在 next/font/google——构建期会联网拉字体并可能卡死", rel(file));
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────
+ * 红线 ⑨ · 三语资产齐备
  * ────────────────────────────────────────────────────────────────── */
 
 /**
@@ -786,15 +568,12 @@ function checkStaticPathsUseBasePath() {
  * 被误伤。结果是线上 ``/data/s2t-chars.json`` 返回 404，
  * 而**页面不会报错**——``toTraditional()`` 拿到空表就原样返回，
  * 繁体模式安静地退化成简体。
- *
- * 一句话：用户在繁体模式下看到的还是简体，但没有任何报错。
- * 这种静默失败必须靠构建期红线挡住。
  */
 function checkBilingualAssets() {
   const S2T_FILE = join(WEB, "public", "data", "s2t-chars.json");
   if (!existsSync(S2T_FILE)) {
     fail(
-      "XI",
+      "IX",
       "缺少简繁转换表——繁体模式会静默退化成简体",
       "web/public/data/s2t-chars.json",
     );
@@ -805,14 +584,14 @@ function checkBilingualAssets() {
   try {
     table = JSON.parse(readFileSync(S2T_FILE, "utf8"));
   } catch (error) {
-    fail("XI", `简繁转换表不是合法 JSON：${error.message}`, rel(S2T_FILE));
+    fail("IX", `简繁转换表不是合法 JSON：${error.message}`, rel(S2T_FILE));
     return;
   }
 
   const count = Object.keys(table).length;
   if (count < 1000) {
     fail(
-      "XI",
+      "IX",
       `简繁转换表只有 ${count} 条——预期 1000 条以上`,
       "web/public/data/s2t-chars.json",
     );
@@ -824,248 +603,72 @@ function checkBilingualAssets() {
   for (const [simplified, traditional] of Object.entries(SPOT_CHECKS)) {
     if (table[simplified] !== traditional) {
       fail(
-        "XI",
+        "IX",
         `简繁转换表抽查未通过：「${simplified}」应为「${traditional}」，实际为「${table[simplified] ?? "未定义"}」`,
         "web/public/data/s2t-chars.json",
       );
       return;
     }
   }
+
+  // 短片数据也必须进版本库。
+  const VIZ_FILE = join(WEB, "public", "data", "viz-courses.json");
+  if (!existsSync(VIZ_FILE)) {
+    fail("IX", "缺少短片数据文件", "web/public/data/viz-courses.json");
+  }
 }
 
 /* ──────────────────────────────────────────────────────────────────
- * 红线 ⑧ · 三阶段闯关模式
+ * 红线 ⑩ · 静态资源路径均带 basePath
  * ────────────────────────────────────────────────────────────────── */
 
 /**
- * 三阶段模式（探索 / 规律 / 谜题）必须真实存在。
+ * 静态资源路径必须走 ``staticUrl()``。
  *
- * ⛔ 每个实验台都必须提供三个阶段，且每个阶段**有真实内容**
- *    （不是同一个画面换个标题）。
+ * 站点部署在 GitHub Pages 的**二级路径**下（``/open-education-learning-platform``），
+ * 写死 ``/data/xxx.json`` 会 404。
  */
-function checkThreeStages() {
-  const labs = [
-    "components/labs/OneToOneCountingLab.tsx",
-    "components/labs/QuantityCompareLab.tsx",
-    "components/labs/BaselineLengthLab.tsx",
-    "components/labs/MakeTenSnapLab.tsx",
-    "components/labs/BundleOfTenLab.tsx",
-    "components/labs/NumberLineJumpLab.tsx",
-    "components/labs/GeometryProtractorLab.tsx",
-    "components/labs/AlgebraBalanceLab.tsx",
-    "components/labs/FunctionStudioLab.tsx",
+function checkStaticPathsUseBasePath() {
+  const ALLOWED = [
+    /import\s+\w+\s+from\s+["']@\/lib\/static-data["']/,
+    /staticUrl\(/,
+    /staticFetch(<[^>]*>)?\(/,
+    /fetchStatic(Json|Text)(<[^>]*>)?\(/,
+    /from\s+["']@\/lib\/static-data["']/,
+    // 路径常量本身——真正的取值发生在 staticUrl() 调用处。
+    /VIZ_DATA_PATH/,
+    /staticFetch(<[^>]*>)?\(/,
+    /fetchStatic(Json|Text)(<[^>]*>)?\(/,
+    /from\s+["']next\//,
+    /from\s+["']react/,
+    /from\s+["']lucide-react["']/,
+    /from\s+["']katex["']/,
+    /from\s+["']@\/lib\//,
+    /from\s+["']@\/context\//,
+    /from\s+["']@\/data\//,
   ];
 
-  for (const r of labs) {
-    const full = join(WEB, r);
-    if (!existsSync(full)) continue;
-    const source = readCode(full);
+  for (const file of walk(WEB)) {
+    if (!/\.(tsx|ts)$/.test(file)) continue;
+    const lines = readCode(file).split("\n");
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      if (!line.trim()) continue;
+      if (ALLOWED.some((a) => a.test(line))) continue;
 
-    for (const stage of ["explore", "discover", "mystery"]) {
-      if (!source.includes(stage)) {
-        fail("VIII", `${r} 缺少 ${stage} 阶段`, `web/${r}`);
+      const re = /(?<![\w/])(["'])(\/data\/[^"'\s]+)\1/g;
+      let m;
+      re.lastIndex = 0;
+      while ((m = re.exec(line)) !== null) {
+        fail(
+          "X",
+          `静态资源路径「${m[2]}」没有走 staticUrl()——` +
+            "部署到 GitHub Pages 二级路径下会 404",
+          `${rel(file)}:${i + 1}`,
+        );
       }
     }
-
-    // 必须真的按阶段切换内容。
-    if (!/StageSwitch/.test(source)) {
-      fail(
-        "VIII",
-        `${r} 没有使用 StageSwitch——三阶段只是摆设`,
-        `web/${r}`,
-      );
-    }
   }
-}
-
-/* ──────────────────────────────────────────────────────────────────
- * 红线 ⑨ · 星星账本：≥2 星解锁链主徽章
- * ────────────────────────────────────────────────────────────────── */
-
-/**
- * 星星账本校验。
- *
- * ⛔ 徽章规则必须是「一条链里**所有可玩实验节点**都达到 ≥2 星」，
- *    而不是「任意一个达到 2 星」——后者会让徽章失去分量。
- */
-function checkStarLedger() {
-  const ledgerPath = join(WEB, "lib", "math-star-ledger.ts");
-  if (!existsSync(ledgerPath)) {
-    fail("IX", "缺少 math-star-ledger.ts", "web/lib/math-star-ledger.ts");
-    return;
-  }
-  const source = readCode(ledgerPath);
-
-  if (!/2/.test(source)) {
-    fail(
-      "IX",
-      "math-star-ledger.ts 没有体现 ≥2 星门槛",
-      "web/lib/math-star-ledger.ts",
-    );
-  }
-  if (!/playableNodeIds/.test(source) && !/status/.test(source)) {
-    fail(
-      "IX",
-      "math-star-ledger.ts 没有依据「可玩节点」判定徽章",
-      "web/lib/math-star-ledger.ts",
-    );
-  }
-  if (!/localStorage/.test(source)) {
-    fail(
-      "IX",
-      "math-star-ledger.ts 没有持久化到 localStorage",
-      "web/lib/math-star-ledger.ts",
-    );
-  }
-  // 星星必须单调——点亮后不被熄灭。
-  if (!/awardMathStar/.test(source)) {
-    fail(
-      "IX",
-      "math-star-ledger.ts 缺少 awardMathStar——星星无法点亮",
-      "web/lib/math-star-ledger.ts",
-    );
-  }
-}
-
-/* ──────────────────────────────────────────────────────────────────
- * 红线 ⑩ · 图谱完整性：64 节点 / 8 链 / 0 空壳 / 0 缺失边
- * ────────────────────────────────────────────────────────────────── */
-
-/**
- * 图谱完整性校验。
- *
- * - 节点数必须是 64（8 链 × 8 节点）；
- * - 每条链必须恰好 8 个节点；
- * - 每条边两端的节点都必须存在；
- * - 三阶因果位置必须齐备；
- * - 可玩节点必须有真实教具（挂自研实验台）；
- * - 必须写明数据来源（attribution）。
- */
-function checkTaxonomyIntegrity() {
-  if (!existsSync(TAXONOMY_FILE)) {
-    fail("X", "缺少图谱数据文件", "web/public/data/math-taxonomy.json");
-    return;
-  }
-
-  const taxonomy = JSON.parse(readFileSync(TAXONOMY_FILE, "utf8"));
-  const nodes = taxonomy.nodes ?? [];
-  const ids = new Set(nodes.map((n) => n.id));
-
-  // ── 统计自洽 ──
-  const stats = taxonomy.stats ?? {};
-  if (stats.nodeCount !== nodes.length) {
-    fail(
-      "X",
-      `stats.nodeCount=${stats.nodeCount} 与实际节点数 ${nodes.length} 不符`,
-      "public/data/math-taxonomy.json",
-    );
-  }
-  if (nodes.length !== EXPECTED_NODES) {
-    fail(
-      "X",
-      `节点数为 ${nodes.length}，要求 ${EXPECTED_NODES}（8 链 × 8 节点）`,
-      "public/data/math-taxonomy.json",
-    );
-  }
-  if (!Array.isArray(taxonomy.chains) || taxonomy.chains.length !== EXPECTED_CHAINS) {
-    fail(
-      "X",
-      `逻辑链数量为 ${taxonomy.chains?.length ?? 0}，要求 ${EXPECTED_CHAINS}`,
-      "public/data/math-taxonomy.json",
-    );
-  }
-
-  // ── 每条链恰好 8 个节点 ──
-  for (const chain of taxonomy.chains ?? []) {
-    const count = nodes.filter((n) => n.chainId === chain.id).length;
-    if (count !== 8) {
-      fail(
-        "X",
-        `链 ${chain.id} 有 ${count} 个节点，要求恰好 8 个`,
-        "public/data/math-taxonomy.json",
-      );
-    }
-  }
-
-  // ── 节点字段完整 ──
-  const VALID_TIERS = new Set(["intuition", "structure", "modeling"]);
-  for (const node of nodes) {
-    if (!node.nameEn) {
-      fail("X", `节点 ${node.id} 缺少英文名`, "public/data/math-taxonomy.json");
-    }
-    if (!node.nameZh || !/[一-龥]/.test(node.nameZh)) {
-      fail(
-        "X",
-        `节点 ${node.id} 缺少人工审定的中文名`,
-        "public/data/math-taxonomy.json",
-      );
-    }
-    if (!node.descriptionEn) {
-      fail("X", `节点 ${node.id} 缺少英文说明`, "public/data/math-taxonomy.json");
-    }
-    if (!node.descriptionZh) {
-      fail("X", `节点 ${node.id} 缺少中文说明`, "public/data/math-taxonomy.json");
-    }
-    if (!node.chainId) {
-      fail("X", `节点 ${node.id} 缺少所属链`, "public/data/math-taxonomy.json");
-    }
-    if (!VALID_TIERS.has(node.tier)) {
-      fail(
-        "X",
-        `节点 ${node.id} 的三阶因果位置非法：${node.tier}`,
-        "public/data/math-taxonomy.json",
-      );
-    }
-  }
-
-  // ── 边的两端必须存在 ──
-  for (const edge of taxonomy.edges ?? []) {
-    if (!ids.has(edge.from) || !ids.has(edge.to)) {
-      fail(
-        "X",
-        `边 ${edge.from} → ${edge.to} 有一端不存在`,
-        "public/data/math-taxonomy.json",
-      );
-    }
-  }
-
-  // ── 自研实验台数 ──
-  const labs = new Set(nodes.map((n) => n.lab).filter(Boolean));
-  if (labs.size !== EXPECTED_LABS) {
-    fail(
-      "X",
-      `自研实验台数为 ${labs.size}，要求 ${EXPECTED_LABS}`,
-      "public/data/math-taxonomy.json",
-    );
-  }
-
-  // ── 可玩节点不能是空壳 ──
-  let playable = 0;
-  for (const node of nodes) {
-    if (node.status !== "playable") continue;
-    playable += 1;
-    if (!node.lab) {
-      fail(
-        "X",
-        `可玩节点 ${node.id}「${node.nameEn}」没有挂实验台——是空壳`,
-        "public/data/math-taxonomy.json",
-      );
-    }
-  }
-  if (playable === 0) {
-    fail("X", "没有任何可玩节点", "public/data/math-taxonomy.json");
-  }
-
-  // ── 归属标注（必须写明数据来源） ──
-  if (!taxonomy.attribution?.primary?.repo) {
-    fail(
-      "X",
-      "图谱缺少来源标注（attribution）",
-      "public/data/math-taxonomy.json",
-    );
-  }
-
-  return playable;
 }
 
 /* ──────────────────────────────────────────────────────────────────
@@ -1086,36 +689,30 @@ checkNoHighSaturation();
 console.log("红线 ③    零旧高饱和色                 已检查");
 
 checkStaticRoutes();
-console.log("红线 ④    四条纯静态路由 + 全链路可达  已检查");
+console.log("红线 ④    五条纯静态路由 + 全链路可达  已检查");
 
 checkLayoutContract();
 console.log("红线 ⑤    240px 海军蓝左栏 + 一屏锁死  已检查");
 
-checkFlagshipLabs();
-console.log("红线 ⑥    九个自研实验台挂真实引擎      已检查");
+checkZeroThirdPartyEngines();
+console.log("红线 ⑥    零第三方仿真 · 零 iframe     已检查");
 
-checkZeroPhet();
-console.log("红线 ⑦    零第三方仿真 · 零 iframe   已检查");
+checkZeroCdn();
+console.log("红线 ⑦    零 CDN                       已检查");
 
-checkThreeStages();
-console.log("红线 ⑧    三阶段闯关（探索/规律/谜题）  已检查");
-
-checkStarLedger();
-console.log("红线 ⑨    星星账本 ≥2 星解锁链主徽章    已检查");
-
-const playable = checkTaxonomyIntegrity();
-console.log(`红线 ⑩    图谱完整性 + 0 空壳          ${playable} 个可玩节点已检查`);
+checkNoGoogleFont();
+console.log("红线 ⑧    零 next/font/google          已检查");
 
 checkBilingualAssets();
-console.log("红线 ⑪    三语资产齐备（繁体表进库）  已检查");
+console.log("红线 ⑨    三语资产齐备（繁体表进库）  已检查");
 
 checkStaticPathsUseBasePath();
-console.log("红线 ⑫    静态资源路径均带 basePath    已检查");
+console.log("红线 ⑩    静态资源路径均带 basePath    已检查");
 
 console.log("");
 
 if (violations.length === 0) {
-  console.log("✅ 十二条红线全部通过 —— 0 违规。\n");
+  console.log("✅ 十条红线全部通过 —— 0 违规。\n");
   process.exit(0);
 }
 

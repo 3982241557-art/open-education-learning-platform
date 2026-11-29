@@ -1,233 +1,138 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Award,
   Download,
-  Globe2,
+  GraduationCap,
   Printer,
-  Star,
-  Target,
-  TrendingUp,
+  Sparkles,
 } from "lucide-react";
-import { useLocale } from "@/context/LocaleContext";
 import { useProfile } from "@/context/ProfileContext";
-import { useMathTaxonomy } from "@/context/MathTaxonomyContext";
-import { BRAND, DREAM_CLASSROOM } from "@/data/site-config";
-import {
-  countNodeStars,
-  readMathLedger,
-  summarizeMath,
-} from "@/lib/math-star-ledger";
-import { FLAGSHIP_EDITORIALS } from "@/lib/flagship-editorial";
-import { FLAGSHIP_TOPIC_IDS } from "@/lib/flagship-topics";
-import {
-  countCompletedTopics,
-  readFlagshipProgress,
-  summarizeCognitive,
-} from "@/lib/flagship-progress";
+import { DREAM_CLASSROOM } from "@/data/site-config";
 import { cn } from "@/lib/cn";
-import { useTraditional } from "@/lib/use-bilingual";
+import { useVizLanguage } from "@/lib/viz-i18n";
+import { loadVizCourses, type VizCourse } from "@/lib/viz-courses";
+import {
+  countVizPassed,
+  isFinalCertificateUnlocked,
+  readLearnerName,
+  readVizRecord,
+  setLearnerName,
+  vizCertificateNumber,
+  vizCourseSerial,
+} from "@/lib/viz-progress";
 
 /**
- * 梦想课堂 × Open Education · Result Report（/report）
- * ====================================================
+ * 学习成果与证书（/report）
+ * ========================
  *
- * .. code-block:: text
+ * 两级证书体系
+ * ------------
  *
- *     ┌────────────────────────────────────────────────────┐
- *     │  ① 能力评估：三大核心认知维度（雷达 + 条形）        │
- *     │  ② 国际能力对标参考（AMC / AP / IB 思维层级）       │
- *     │  ③ 三个标杆专题的星星与徽章                        │
- *     │  ④ 证书 + 打印 / PDF 导出                          │
- *     └────────────────────────────────────────────────────┘
+ * 1. **单课通关凭证** —— 任一课程满足「30 秒短片完播 + 测验通过」
+ *    即立刻解锁，并给出证书编号；
+ * 2. **结课总证书（Open Education × 梦想课堂）** —— 画廊里所有
+ *    已上架课程全部通关后自动解锁，含学习者姓名编辑、课程清单、
+ *    证书编号与打印 / 导出 PDF 按钮。
  *
- * ⛔ **非应试**。这里报的是**能力刻度**，不是刷题分数——
- *    对标 AMC / AP / IB 是为了说明「这个思维层级对应国际体系
- *    的哪一段」，不是为了排名。
+ * 持久化
+ * ------
  *
- * 零滚动契约
- * ----------
+ * ``localStorage`` 按课程 ``id`` 记录 ``videoCompleted`` /
+ * ``quizPassed`` / ``quizScore`` / ``completedAt`` / ``learnerName``。
  *
- * 严格 100vh 一屏无垂直滚动。
+ * PDF
+ * ---
+ *
+ * ⛔ **不引入任何 PDF 库**——浏览器的「打印 → 另存为 PDF」产出的是
+ *    **矢量** PDF，文字可选可搜，体积比光栅化截图小一个数量级。
  */
-
-/** 防伪编号——由学习者姓名与统计哈希派生。 */
-function certNumber(name: string, stars: number, nodes: number): string {
-  let hash = 0;
-  const seed = `${name}|${stars}|${nodes}`;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-  }
-  return `OE-${hash.toString(16).toUpperCase().padStart(8, "0").slice(0, 8)}`;
-}
-
-/**
- * 生成 PDF 报告。
- *
- * ⛔ **不引入任何 PDF 库**——浏览器的「打印 → 另存为 PDF」产出
- *    的是**矢量** PDF，文字可选可搜，体积比光栅化截图小一个数量级。
- */
-function exportPdf(): void {
-  if (typeof window === "undefined") return;
-  window.print();
-}
-
-/** 三大核心认知维度的元信息。 */
-const DIMENSIONS = [
-  {
-    key: "modeling" as const,
-    zhCN: "抽象建模力",
-    zhTW: "抽象建模力",
-    en: "Abstract Modeling",
-    descZh: "把现象翻译成公式，并用它预测下一步。",
-    descEn: "Turn a phenomenon into a formula, and use it to predict.",
-    color: "#0B162C",
-  },
-  {
-    key: "calibration" as const,
-    zhCN: "直觉校准力",
-    zhTW: "直覺校準力",
-    en: "Intuition Calibration",
-    descZh: "发现自己直觉错在哪里，并知道错在第几步。",
-    descEn: "Find where your intuition slips, and know at which step.",
-    color: "#C59B38",
-  },
-  {
-    key: "transfer" as const,
-    zhCN: "跨学科迁移力",
-    zhTW: "跨學科遷移力",
-    en: "Interdisciplinary Transfer",
-    descZh: "把一个数学结构带到另一门学问里继续用。",
-    descEn: "Carry one mathematical structure into another discipline.",
-    color: "#1D4ED8",
-  },
-];
-
-/** 国际能力对标参考——作为**能力刻度**，不是刷题分数。 */
-const BENCHMARKS = [
-  {
-    id: "exp-comfort",
-    zhCN: "指数增长与复利",
-    zhTW: "指數增長與複利",
-    en: "Exponential growth and compounding",
-    cnZh: "高中数学 · 指数函数",
-    cnEn: "Secondary · Exponential functions",
-    amc: "AMC 10/12 · 约第 18–22 题难度",
-    ap: "AP Precalculus · 单元 2（指数与对数函数）",
-    ib: "IB Math AA · HL 主题 7（指数与对数）",
-  },
-  {
-    id: "seq-zeno",
-    zhCN: "等比数列与极限",
-    zhTW: "等比數列與極限",
-    en: "Geometric sequences and limits",
-    cnZh: "高中数学 · 等比数列与极限",
-    cnEn: "Secondary · Geometric sequences and limits",
-    amc: "AMC 12 · 约第 21–25 题难度",
-    ap: "AP Calculus AB · 单元 1（极限与连续）",
-    ib: "IB Math AA · SL/HL 主题 6（数列与级数）",
-  },
-  {
-    id: "prob-bayes",
-    zhCN: "条件概率与贝叶斯",
-    zhTW: "條件機率與貝葉斯",
-    en: "Conditional probability and Bayes",
-    cnZh: "初高中数学 · 概率与条件概率",
-    cnEn: "Secondary · Probability and conditional probability",
-    amc: "AMC 12 · 约第 22–25 题难度",
-    ap: "AP Statistics · 单元 3（概率）与单元 4（抽样分布）",
-    ib: "IB Math AA · SL/HL 主题 4（概率）",
-  },
-];
 
 export default function ReportPage() {
-  const { locale } = useLocale();
+  const { isEn, pick, tw } = useVizLanguage();
   const { displayName } = useProfile();
-  const { taxonomy, playableNodeIds, chainProgress, summary, refreshStars } =
-    useMathTaxonomy();
 
-  const isEn = locale === "en";
-  const tw = useTraditional();
-
+  const [courses, setCourses] = useState<VizCourse[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [tick, setTick] = useState(0);
+  const [name, setName] = useState("");
+  const [nameSaved, setNameSaved] = useState(false);
 
-  /* ── 星星账本变化时刷新 ────────────────────────────────────── */
+  useEffect(() => {
+    let alive = true;
+    loadVizCourses().then((list) => {
+      if (!alive) return;
+      setCourses(list);
+      setLoaded(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onUpdate = () => setTick((t) => t + 1);
-    window.addEventListener("oe:math-stars-updated", onUpdate);
-    window.addEventListener("oe:flagship-progress-updated", onUpdate);
+    window.addEventListener("oe:viz-progress-updated", onUpdate);
     window.addEventListener("storage", onUpdate);
     return () => {
-      window.removeEventListener("oe:math-stars-updated", onUpdate);
-      window.removeEventListener("oe:flagship-progress-updated", onUpdate);
+      window.removeEventListener("oe:viz-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
   }, []);
 
-  /* ── 文档标题（打印 → 另存为 PDF 会用它当文件名） ─────────── */
-
   useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.title = isEn
-      ? "OE Result Report"
-      : locale === "zh-TW"
-        ? "OE 學習成果報告"
-        : "OE 学习成果报告";
-  }, [isEn, locale]);
+    const stored = readLearnerName();
+    setName(stored || displayName || "");
+  }, [displayName]);
 
-  /* ── 三大认知维度得分 ──────────────────────────────────────── */
-
-  const scores = useMemo(
-    () => summarizeCognitive([...FLAGSHIP_TOPIC_IDS]),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tick],
-  );
-
-  const completed = useMemo(
-    () => countCompletedTopics([...FLAGSHIP_TOPIC_IDS]),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tick],
-  );
-
-  const topicRows = useMemo(
+  const rows = useMemo(
     () =>
-      FLAGSHIP_TOPIC_IDS.map((id) => {
-        const p = readFlagshipProgress(id);
+      courses.map((course) => {
+        const record = readVizRecord(course.id);
         return {
-          id,
-          progress: p,
-          stars:
-            (p.watched ? 1 : 0) +
-            (p.touched ? 1 : 0) +
-            (p.correct >= 3 ? 1 : 0),
+          course,
+          record,
+          passed: record.videoCompleted && record.quizPassed,
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tick],
+    [courses, tick],
   );
 
-  /* ── 覆盖度 ────────────────────────────────────────────────── */
-
-  const coverage = useMemo(() => {
-    if (!taxonomy) return { total: 0, percent: 0 };
-    const total = taxonomy.stats.nodeCount;
-    const explored = Object.keys(readMathLedger().nodes).length;
-    return {
-      total,
-      percent: total > 0 ? Math.round((explored / total) * 100) : 0,
-    };
-  }, [taxonomy, tick]);
-
-  const summaryMemo = useMemo(
-    () => summarizeMath(playableNodeIds),
+  const publishedIds = useMemo(() => rows.map((r) => r.course.id), [rows]);
+  const completed = useMemo(
+    () => countVizPassed(publishedIds),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [playableNodeIds, tick],
+    [publishedIds, tick],
+  );
+  const finalUnlocked = useMemo(
+    () => isFinalCertificateUnlocked(publishedIds),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [publishedIds, tick],
   );
 
-  if (!taxonomy) {
+  const completedAt = useMemo(() => {
+    const times = rows
+      .filter((r) => r.passed)
+      .map((r) => r.record.completedAt)
+      .filter((t) => t > 0);
+    return times.length > 0 ? Math.max(...times) : Date.now();
+  }, [rows]);
+
+  const certId = useMemo(
+    () => vizCertificateNumber(name || "learner", publishedIds, completedAt),
+    [name, publishedIds, completedAt],
+  );
+
+  const saveName = useCallback(() => {
+    setLearnerName(name.trim());
+    setNameSaved(true);
+    window.setTimeout(() => setNameSaved(false), 1800);
+  }, [name]);
+
+  if (!loaded) {
     return (
       <div className="flex h-full items-center justify-center bg-[#F8FAFC]">
         <span
@@ -238,27 +143,16 @@ export default function ReportPage() {
     );
   }
 
-  const certId = certNumber(
-    displayName,
-    summaryMemo.stars + completed * 3,
-    summaryMemo.nodesMastered,
-  );
-  void summary;
-  void chainProgress;
-  void refreshStars;
-  void countNodeStars;
-  void BRAND;
-
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#F8FAFC]">
-      {/* 顶部条 */}
+      {/* ── 顶部条 ── */}
       <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white px-6 py-3">
         <div className="min-w-0">
           <p className="text-[10px] font-medium tracking-[0.18em] text-[#94A3B8] uppercase">
-            {isEn ? "Dream Classroom × Open Education" : tw("梦想课堂 × 开放教育")}
+            {isEn ? "Open Education × Dream Classroom" : tw("开放教育 × 梦想课堂")}
           </p>
           <h1 className="mt-0.5 truncate font-serif text-[19px] leading-tight text-[#0F172A]">
-            {isEn ? "Result Report" : tw("学习成果报告")}
+            {isEn ? "Credentials & Certificates" : tw("学习凭证与证书")}
           </h1>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -275,373 +169,270 @@ export default function ReportPage() {
           </button>
           <button
             type="button"
-            onClick={exportPdf}
+            onClick={() => window.print()}
             className="no-print inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-2.5 text-[11.5px] text-[#334155] transition-colors hover:bg-[#F8FAFC]"
           >
             <Download size={12} strokeWidth={2.2} />
             PDF
           </button>
+          <Link
+            href="/courses"
+            className="no-print inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#0B162C] px-3 text-[11.5px] font-medium text-white transition-colors hover:bg-[#152a4d]"
+          >
+            {isEn ? "Gallery" : tw("课程画廊")}
+          </Link>
         </div>
       </header>
 
-      {/* 主体：两栏 */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)] lg:overflow-hidden">
-        {/* ── 左栏：三大认知维度 ── */}
-        <section className="flex min-h-0 flex-col gap-4 overflow-y-auto lg:overflow-hidden">
-          {/* 雷达 + 条形 */}
+      {/* ── 主体 ── */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)]">
+        {/* 左：单课凭证 */}
+        <section className="flex min-h-0 flex-col gap-4">
           <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
             <h2 className="text-[14px] font-semibold text-[#0F172A]">
-              {isEn ? "Three Core Cognitive Dimensions" : tw("三大核心认知维度")}
+              {isEn ? "Course Credentials" : tw("单课通关凭证")}
+              <span className="ml-1.5 text-[12px] font-normal text-[#64748B]">
+                ({completed}/{publishedIds.length})
+              </span>
             </h2>
             <p className="mt-1 text-[11.5px] leading-relaxed text-[#64748B]">
               {isEn
-                ? "Scores come from how far you got in each flagship topic: watching the film, driving the interactive canvas, and how many situational questions you answered correctly."
+                ? "A course credential unlocks the moment the 30-second film is completed and at least two of the three situational questions are answered correctly."
                 : tw(
-                    "分数来自你在每个标杆专题里的真实进度：看过短片、动过手、以及三道情境题答对了几道。",
+                    "短片完播且三道情境题答对至少 2 道，本课凭证即刻解锁。",
                   )}
             </p>
 
-            <div className="mt-4 grid grid-cols-1 items-center gap-5 sm:grid-cols-[190px_minmax(0,1fr)]">
-              <Radar scores={scores} isEn={isEn} />
-              <div className="space-y-3.5">
-                {DIMENSIONS.map((d) => {
-                  const v = scores[d.key];
-                  return (
-                    <div key={d.key}>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[12.5px] font-medium text-[#0F172A]">
-                          {isEn ? d.en : tw(d.zhCN)}
+            <div className="mt-3.5 space-y-2">
+              {rows.map(({ course, record, passed }) => (
+                <div
+                  key={course.id}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-2.5",
+                    passed ? "border-[#D9AA4C] bg-[#FDF8EC]" : "border-[#E2E8F0]",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2 text-[12.5px] font-medium text-[#0F172A]">
+                        <span className="font-mono text-[10.5px] text-[#94A3B8]">
+                          {course.no}
                         </span>
-                        <span className="font-mono text-[13px] font-semibold tabular-nums text-[#0F172A]">
-                          {v}
-                        </span>
-                      </div>
-                      <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#F1F5F9]">
-                        <div
-                          className="h-full rounded-full transition-[width] duration-700"
-                          style={{ width: `${v}%`, backgroundColor: d.color }}
-                        />
-                      </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
-                        {isEn ? d.descEn : tw(d.descZh)}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* 三个标杆专题的星星与徽章 */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-            <h2 className="text-[14px] font-semibold text-[#0F172A]">
-              {isEn ? "Flagship Topics" : tw("标杆专题")}
-              <span className="ml-1.5 text-[12px] font-normal text-[#64748B]">
-                ({completed}/{FLAGSHIP_TOPIC_IDS.length})
-              </span>
-            </h2>
-            <div className="mt-3 space-y-2">
-              {topicRows.map(({ id, progress, stars }) => {
-                const ed = FLAGSHIP_EDITORIALS[id];
-                return (
-                  <Link
-                    key={id}
-                    href={`/lab?topic=${encodeURIComponent(id)}`}
-                    className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] px-3 py-2 transition-colors hover:bg-[#F8FAFC]"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12.5px] font-medium text-[#0F172A]">
-                        {isEn ? ed.anchor.en : tw(ed.anchor.zhCN)}
+                        {pick(course.title)}
                       </p>
                       <p className="mt-0.5 text-[10.5px] text-[#94A3B8]">
                         {isEn
-                          ? `film ${progress.watched ? "✓" : "—"} · lab ${progress.touched ? "✓" : "—"} · ${progress.correct}/3 correct`
+                          ? `film ${record.videoCompleted ? "✓" : "—"} · quiz ${record.quizPassed ? "✓" : "—"} · ${record.quizScore}/3`
                           : tw(
-                              `短片 ${progress.watched ? "✓" : "—"} · 交互 ${progress.touched ? "✓" : "—"} · 答对 ${progress.correct}/3`,
+                              `短片 ${record.videoCompleted ? "✓" : "—"} · 测验 ${record.quizPassed ? "✓" : "—"} · 答对 ${record.quizScore}/3`,
                             )}
                       </p>
                     </div>
-                    <div className="flex shrink-0 gap-0.5">
-                      {[0, 1, 2].map((s) => (
-                        <Star
-                          key={s}
-                          size={12}
-                          strokeWidth={2.4}
-                          className={
-                            s < stars
-                              ? "fill-[#C59B38] text-[#C59B38]"
-                              : "text-[#E2E8F0]"
-                          }
-                        />
-                      ))}
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 右栏：国际能力对标 + 证书 ── */}
-        <section className="flex min-h-0 flex-col gap-4 overflow-y-auto lg:overflow-hidden">
-          {/* 对标表 */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-            <h2 className="text-[14px] font-semibold text-[#0F172A]">
-              {isEn
-                ? "Curriculum & International Benchmarks"
-                : tw("大纲与国际能力对标参考")}
-            </h2>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-[#64748B]">
-              {isEn
-                ? "This is a thinking-level ruler, not a scoreboard. It shows where each topic's reasoning sits relative to AMC, AP and IB."
-                : tw(
-                    "这是**思维层级刻度**，不是分数榜——它标出每个专题的推理方式对应 AMC / AP / IB 的哪一段。",
-                  )}
-            </p>
-
-            <div className="mt-3.5 space-y-2.5">
-              {BENCHMARKS.map((b) => (
-                <div
-                  key={b.id}
-                  className="rounded-xl border border-[#E2E8F0] p-3"
-                >
-                  <p className="text-[12.5px] font-semibold text-[#0F172A]">
-                    {isEn ? b.en : tw(b.zhCN)}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#64748B]">
-                    {isEn ? b.cnEn : tw(b.cnZh)}
-                  </p>
-                  <dl className="mt-2 space-y-1">
-                    <div className="flex gap-2 text-[11px]">
-                      <dt className="w-14 shrink-0 font-mono text-[#94A3B8]">AMC</dt>
-                      <dd className="min-w-0 text-[#334155]">{b.amc}</dd>
-                    </div>
-                    <div className="flex gap-2 text-[11px]">
-                      <dt className="w-14 shrink-0 font-mono text-[#94A3B8]">AP</dt>
-                      <dd className="min-w-0 text-[#334155]">{b.ap}</dd>
-                    </div>
-                    <div className="flex gap-2 text-[11px]">
-                      <dt className="w-14 shrink-0 font-mono text-[#94A3B8]">IB</dt>
-                      <dd className="min-w-0 text-[#334155]">{b.ib}</dd>
-                    </div>
-                  </dl>
+                    {passed ? (
+                      <span className="shrink-0 text-right">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#D9AA4C] bg-white px-2 py-0.5 text-[10px] font-medium text-[#8A6A20]">
+                          <Award size={9} strokeWidth={2.8} />
+                          {isEn ? "Unlocked" : tw("已解锁")}
+                        </span>
+                        <span className="mt-1 block font-mono text-[9.5px] text-[#A98B45]">
+                          {vizCourseSerial(course.id, record.completedAt)}
+                        </span>
+                      </span>
+                    ) : (
+                      <Link
+                        href={`/lab?course=${encodeURIComponent(course.id)}`}
+                        className="no-print inline-flex h-7 shrink-0 items-center rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-[10.5px] font-medium text-[#0B162C] transition-colors hover:bg-[#F8FAFC]"
+                      >
+                        {isEn ? "Continue" : tw("去完成")}
+                      </Link>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
+        </section>
 
-          {/* 证书 */}
-          <div className="overflow-hidden rounded-2xl border border-[#0B162C] bg-white">
-            <div className="bg-[#0B162C] px-6 py-4 text-white">
-              <p className="text-[10px] tracking-[0.2em] text-white/55 uppercase">
-                {isEn ? "Certificate of Completion" : tw("结业证书")}
-              </p>
-              <p className="mt-1 font-serif text-[19px] leading-tight">
-                {isEn ? "Everything is Math" : tw("一切皆数学")}
-              </p>
-              <p className="mt-0.5 text-[11px] text-white/55">
-                {DREAM_CLASSROOM.name}
-                {isEn
-                  ? " (Houhai, Shenzhen Bay HQ)"
-                  : tw(`（${DREAM_CLASSROOM.hqLabel}）`)}
-              </p>
-            </div>
-            <div className="px-6 py-4">
-              <p className="text-[11.5px] text-[#334155]">
-                {isEn ? "This certifies that" : tw("兹证明")}
-              </p>
-              <p className="mt-0.5 font-serif text-[21px] leading-tight text-[#0F172A]">
-                {displayName}
-              </p>
-              <p className="mt-2 text-[12px] leading-relaxed text-[#334155]">
-                {isEn
-                  ? `has completed ${completed} of ${FLAGSHIP_TOPIC_IDS.length} flagship topics — each with a sound-and-light film, a hands-on canvas and three situational questions — and scored ${scores.modeling} / ${scores.calibration} / ${scores.transfer} on abstract modeling, intuition calibration and interdisciplinary transfer.`
-                  : tw(
-                      `已完成 ${FLAGSHIP_TOPIC_IDS.length} 个标杆专题中的 ${completed} 个——每个专题都包含一段声画短片、一次动手交互与三道情境思考题——并在抽象建模力、直觉校准力、跨学科迁移力上分别取得 ${scores.modeling} / ${scores.calibration} / ${scores.transfer} 分。`,
-                    )}
-              </p>
-
-              <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <MetricCard
-                  Icon={Globe2}
-                  value={String(coverage.total)}
-                  label={isEn ? "knowledge nodes" : tw("个知识点")}
-                  accent="#0B162C"
-                />
-                <MetricCard
-                  Icon={Star}
-                  value={String(summaryMemo.stars + completed * 3)}
-                  label={isEn ? "stars" : tw("颗星")}
-                  accent="#C59B38"
-                />
-                <MetricCard
-                  Icon={TrendingUp}
-                  value={String(summaryMemo.nodesMastered)}
-                  label={isEn ? "mastered" : tw("个精通")}
-                  accent="#1D4ED8"
-                />
-                <MetricCard
-                  Icon={Award}
-                  value={String(summaryMemo.badges)}
-                  label={isEn ? "badges" : tw("枚徽章")}
-                  accent="#8A6A20"
-                />
+        {/* 右：结课总证书 */}
+        <section className="flex min-h-0 flex-col gap-4">
+          <div
+            data-oe-final-certificate
+            className={cn(
+              "overflow-hidden rounded-2xl border bg-white",
+              finalUnlocked ? "border-[#0B162C]" : "border-[#E2E8F0]",
+            )}
+          >
+            {/* 证书头 */}
+            <div className="relative bg-[#0B162C] px-7 py-6 text-white">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10px] tracking-[0.24em] text-white/55 uppercase">
+                    {isEn
+                      ? "Certificate of Completion"
+                      : tw("结课总证书")}
+                  </p>
+                  <p className="mt-1 font-serif text-[22px] leading-tight">
+                    {isEn ? "Everything is Math" : tw("一切皆数学")}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-white/55">
+                    {DREAM_CLASSROOM.name}
+                    {isEn
+                      ? " (Dream Classroom)"
+                      : tw(`（${DREAM_CLASSROOM.hqLabel}）`)}
+                  </p>
+                </div>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8]">
+                  <GraduationCap size={22} strokeWidth={2} />
+                </span>
               </div>
+            </div>
+
+            <div className="px-7 py-5">
+              {!finalUnlocked ? (
+                /* ── 未解锁：进度条 ── */
+                <div>
+                  <p className="text-[12.5px] leading-relaxed text-[#334155]">
+                    {isEn
+                      ? `Complete every published course — the film watched through and the quiz passed — to unlock the final certificate. ${completed} of ${publishedIds.length} done.`
+                      : tw(
+                          `完成全部已上架课程（短片完播 + 测验通过）即可解锁结课总证书。当前已完成 ${completed} / ${publishedIds.length} 课。`,
+                        )}
+                  </p>
+                  <div className="mt-3.5 h-2 overflow-hidden rounded-full bg-[#F1F5F9]">
+                    <div
+                      className="h-full rounded-full bg-[#52A9C7] transition-[width] duration-700"
+                      style={{
+                        width: `${
+                          publishedIds.length > 0
+                            ? (completed / publishedIds.length) * 100
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {rows.map(({ course, passed }) => (
+                      <span
+                        key={course.id}
+                        className={cn(
+                          "rounded-full border px-2.5 py-1 text-[10px]",
+                          passed
+                            ? "border-[#52A9C7] bg-[#52A9C7]/8 text-[#1F6E86]"
+                            : "border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]",
+                        )}
+                      >
+                        {course.no} {pick(course.title)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                /* ── 已解锁：正式证书 ── */
+                <div>
+                  <p className="text-[11.5px] text-[#334155]">
+                    {isEn ? "This certifies that" : tw("兹证明")}
+                  </p>
+
+                  {/* 学习者姓名 */}
+                  <div className="no-print mt-1.5">
+                    <input
+                      value={name}
+                      onChange={(event) => {
+                        setName(event.target.value);
+                        setNameSaved(false);
+                      }}
+                      onBlur={saveName}
+                      placeholder={
+                        isEn ? "Your name on the certificate" : tw("证书上的姓名")
+                      }
+                      className="w-full border-b border-dashed border-[#CBD5E1] bg-transparent pb-1 font-serif text-[21px] leading-tight text-[#0F172A] outline-none transition-colors focus:border-[#0B162C]"
+                    />
+                    <p className="mt-1 text-[10.5px] text-[#94A3B8]">
+                      {nameSaved
+                        ? isEn
+                          ? "Saved"
+                          : tw("已保存")
+                        : isEn
+                          ? "Edit the name, then click outside to save"
+                          : tw("可编辑姓名，点击空白处保存")}
+                    </p>
+                  </div>
+
+                  <p className="mt-3 text-[12px] leading-relaxed text-[#334155]">
+                    {isEn
+                      ? `has completed all ${publishedIds.length} published 30-second mathematical visualisation courses — each rendered entirely in code with a live synthesised score — and passed the situational assessment of every one of them.`
+                      : tw(
+                          `已完成全部 ${publishedIds.length} 门已上架的 30 秒数学可视化课程——每一集都由代码完整渲染并配实时合成音乐——且每一门的情境测验均已通过。`,
+                        )}
+                  </p>
+
+                  {/* 课程清单 */}
+                  <ul className="mt-3.5 space-y-1">
+                    {rows.map(({ course, record }) => (
+                      <li
+                        key={course.id}
+                        className="flex items-center gap-2 border-b border-[#F1F5F9] pb-1 text-[11.5px] text-[#334155] last:border-0"
+                      >
+                        <Sparkles size={10} strokeWidth={2.6} className="text-[#D9AA4C]" />
+                        <span className="font-mono text-[10px] text-[#94A3B8]">
+                          {course.no}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate">
+                          {pick(course.title)}
+                        </span>
+                        <span className="font-mono text-[10px] text-[#94A3B8]">
+                          {record.quizScore}/3
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* 编号与日期 */}
+                  <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-[#E2E8F0] pt-3">
+                    <div>
+                      <p className="text-[9.5px] tracking-[0.16em] text-[#94A3B8] uppercase">
+                        {isEn ? "Certificate No." : tw("证书编号")}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[12px] text-[#0F172A]">
+                        {certId}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[9.5px] tracking-[0.16em] text-[#94A3B8] uppercase">
+                        {isEn ? "Issued" : tw("颁发日期")}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[12px] text-[#0F172A]">
+                        {new Date(completedAt).toISOString().slice(0, 10)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           {/* 数据来源 */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4">
             <h2 className="text-[12.5px] font-semibold text-[#0F172A]">
-              {isEn ? "Data Provenance" : tw("数据来源")}
+              {isEn ? "How the credential works" : tw("凭证机制说明")}
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-[#334155]">
               {isEn
-                ? "Concept definitions, exercises and hints come from OpenStax College Algebra, OpenStax Statistics, Khan Academy exercises and the cn-k12 knowledge graph — every entry is traceable to a repository path."
+                ? "Every film is rendered live by Canvas 2D from a deterministic timeline — there is no MP4 file and no external engine. The soundtrack is synthesised in real time by the Web Audio API, and the audio events are driven by the same timeline as the picture, so scrubbing the progress bar keeps sound and image aligned."
                 : tw(
-                    "概念定义、练习与提示来自 OpenStax College Algebra、OpenStax Statistics、Khan Academy 题库与 cn-k12 知识图谱——每一条都可追溯到仓库路径。",
+                    "每一集短片都由 Canvas 2D 依据确定性时间轴实时渲染——没有 MP4 文件，也没有外部引擎。配乐由 Web Audio API 实时合成，音频事件与画面共用同一条时间轴，所以拖动进度条时声画始终对齐。",
                   )}
             </p>
-            <p className="mt-2 font-mono text-[10px] text-[#94A3B8]">
-              openstax/osbooks-college-algebra-bundle · openstax/osbooks-statistics ·
-              Khan/khan-exercises · haojing8312/cn-k12-math-knowledge-graph
+            <p className="mt-2 text-[11px] leading-relaxed text-[#334155]">
+              {isEn
+                ? "Progress is stored per course id in this browser only. Nothing is uploaded."
+                : tw(
+                    "学习进度只按课程 id 存放在本机浏览器里，不会上传到任何服务器。",
+                  )}
             </p>
           </div>
         </section>
       </div>
-    </div>
-  );
-}
-
-/* ── 雷达图 ───────────────────────────────────────────────────── */
-
-function Radar({
-  scores,
-  isEn,
-}: {
-  scores: { modeling: number; calibration: number; transfer: number };
-  isEn: boolean;
-}) {
-  const size = 170;
-  const cx = size / 2;
-  const cy = size / 2;
-  const radius = size / 2 - 26;
-  const values = [scores.modeling, scores.calibration, scores.transfer];
-
-  const point = (i: number, v: number) => {
-    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
-    const r = (Math.max(0, Math.min(100, v)) / 100) * radius;
-    return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
-  };
-
-  const polygon = values
-    .map((v, i) => {
-      const p = point(i, v);
-      return `${p.x},${p.y}`;
-    })
-    .join(" ");
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      role="img"
-      aria-label={isEn ? "cognitive radar" : "认知能力雷达"}
-      className="mx-auto shrink-0"
-    >
-      {/* 网格 */}
-      {[0.25, 0.5, 0.75, 1].map((k) => (
-        <polygon
-          key={k}
-          points={values
-            .map((_, i) => {
-              const p = point(i, k * 100);
-              return `${p.x},${p.y}`;
-            })
-            .join(" ")}
-          fill="none"
-          stroke="#E2E8F0"
-          strokeWidth="1"
-        />
-      ))}
-      {[0, 1, 2].map((i) => {
-        const p = point(i, 100);
-        return (
-          <line
-            key={i}
-            x1={cx}
-            y1={cy}
-            x2={p.x}
-            y2={p.y}
-            stroke="#E2E8F0"
-            strokeWidth="1"
-          />
-        );
-      })}
-
-      {/* 数据多边形 */}
-      <polygon points={polygon} fill="rgba(197,155,56,0.22)" stroke="#C59B38" strokeWidth="1.8" />
-      {values.map((v, i) => {
-        const p = point(i, v);
-        return <circle key={i} cx={p.x} cy={p.y} r="3.4" fill="#C59B38" />;
-      })}
-
-      {/* 轴标签 */}
-      {DIMENSIONS.map((d, i) => {
-        const p = point(i, 128);
-        return (
-          <text
-            key={d.key}
-            x={p.x}
-            y={p.y}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fontSize="9"
-            fill="#64748B"
-          >
-            {isEn
-              ? ["Modeling", "Calibration", "Transfer"][i]
-              : ["建模", "校准", "迁移"][i]}
-          </text>
-        );
-      })}
-    </svg>
-  );
-}
-
-/* ── 指标卡 ───────────────────────────────────────────────────── */
-
-function MetricCard({
-  Icon,
-  value,
-  label,
-  accent,
-}: {
-  Icon: typeof Globe2;
-  value: string;
-  label: string;
-  accent: string;
-}) {
-  return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
-      <div className="flex items-center gap-1.5">
-        <span
-          className="flex h-6 w-6 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accent}12`, color: accent }}
-        >
-          <Icon size={12} strokeWidth={2.2} />
-        </span>
-        <p className="truncate text-[10px] tracking-[0.08em] text-[#64748B] uppercase">
-          {label}
-        </p>
-      </div>
-      <p
-        className="mt-1.5 text-[20px] leading-none font-semibold tabular-nums"
-        style={{ color: accent }}
-      >
-        {value}
-      </p>
     </div>
   );
 }
