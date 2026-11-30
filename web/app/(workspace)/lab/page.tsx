@@ -3,18 +3,13 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Award, Lightbulb, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Award, Lightbulb, Sparkles } from "lucide-react";
 import CourseBlueprintPanel from "@/components/course/CourseBlueprintPanel";
 import CourseQuizPanel from "@/components/course/CourseQuizPanel";
 import CourseVideoPlayer from "@/components/course/CourseVideoPlayer";
 import { cn } from "@/lib/cn";
 import { useCourseLanguage } from "@/lib/course-i18n";
-import {
-  assetUrl,
-  findCourse,
-  loadCourses,
-  type Course,
-} from "@/lib/course-manifest";
+import { findCourse, loadCourses, type Course } from "@/lib/course-manifest";
 import {
   isCoursePassed,
   markVideoCompleted,
@@ -27,21 +22,41 @@ import {
  *
  * .. code-block:: text
  *
- *     ┌──────────────────────────────────────────┬───────────────────┐
- *     │  左 68%                                  │  右 32%           │
- *     │  ┌────────────────────────────────────┐  │  关键概念卡        │
- *     │  │ 影院级视频播放器（16:9）           │  │  · 数学主题        │
- *     │  │ 真实录屏 · EN 字幕开关             │  │  · 核心规律        │
- *     │  └────────────────────────────────────┘  │  · 跨学科洞察      │
- *     │  [ ✦ 交互设计构思 ]  [ ✦ 随堂能力测验 ] │  · 学习进度        │
- *     └──────────────────────────────────────────┴───────────────────┘
+ *     竖屏（videoHeight > videoWidth）        横屏（videoWidth >= videoHeight）
+ *     ┌────────────┬──────────────────────┐   ┌────────────────────┬──────────┐
+ *     │ 左 350/380 │  右 flex-1 min-w-0   │   │ 左 flex-[1.3]      │ 右 380px │
+ *     │ shrink-0   │                      │   │ min-w-[520px]      │ shrink-0 │
+ *     │            │  [概念|蓝图|测验]     │   │                    │          │
+ *     │ 播放器卡片  │                      │   │  播放器卡片         │ 概念卡   │
+ *     │  ①画面     │  ← 切换展示           │   │                    │          │
+ *     │  ②字幕带   │                      │   │  ①画面             │          │
+ *     │  ③控制栏   │                      │   │  ②字幕带           │          │
+ *     │ [构思][测验]│                      │   │  ③控制栏           │          │
+ *     └────────────┴──────────────────────┘   └────────────────────┴──────────┘
+ *
+ * 竖屏三原则
+ * ----------
+ *
+ * 1. **左栏锁死不压缩** —— ``w-[350px] xl:w-[380px] shrink-0``，
+ *    播放器绝不被 flex 压扁；
+ * 2. **零黑边** —— 画面区 ``w-full`` + 自然高度，视频边缘即卡片边缘；
+ * 3. **控制栏不截断** —— 进度条通栏独占一行，按钮行左右分置，
+ *    350px 宽度下所有按钮完整可见。
+ *
+ * 右侧主区
+ * --------
+ *
+ * ``关键概念卡`` / ``交互设计构思`` / ``随堂能力测验`` 三者在右侧
+ * 宽敞区域**原地切换**——测验题与设计稿不会被挤进狭窄左栏。
  *
  * 零滚动契约
  * ----------
  *
- * 严格 ``100vh`` 一屏无垂直滚动。蓝图与测验都是**原地覆盖**在
- * 左侧主舞台上的弹出层——任何时候都不靠整页滚动容纳内容。
+ * 严格 ``100vh`` 一屏无垂直滚动，超出内容在卡片内部自行滚动。
  */
+
+/** 右侧主区当前展示的板块。 */
+type PanelTab = "concept" | "blueprint" | "quiz";
 
 function LabSkeleton() {
   return (
@@ -69,15 +84,10 @@ function LabStage() {
 
   const [courses, setCourses] = useState<Course[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const [overlay, setOverlay] = useState<"quiz" | "blueprint" | null>(null);
+  const [tab, setTab] = useState<PanelTab>("concept");
   const [tick, setTick] = useState(0);
-  /** 视频方向——竖屏时左栏收紧、右栏扩展。 */
+  /** 视频方向——竖屏时左栏锁死 350/380px，右栏吃掉剩余空间。 */
   const [isPortrait, setIsPortrait] = useState(true);
-  /** 播放器卡片尺寸——下方按钮要与播放器同宽。 */
-  const [frameSize, setFrameSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -107,7 +117,7 @@ function LabStage() {
   );
 
   useEffect(() => {
-    setOverlay(null);
+    setTab("concept");
   }, [courseParam]);
 
   const record = useMemo(
@@ -125,13 +135,6 @@ function LabStage() {
   const handleOrientation = useCallback((portrait: boolean) => {
     setIsPortrait(portrait);
   }, []);
-
-  const handleFrameSize = useCallback(
-    (size: { width: number; height: number } | null) => {
-      setFrameSize(size);
-    },
-    [],
-  );
 
   const labels = useMemo(() => {
     const tw = locale === "zh-TW";
@@ -157,6 +160,11 @@ function LabStage() {
         : tw
           ? "隨堂能力測驗"
           : "随堂能力测验",
+      concept: isEn
+        ? "Key concept"
+        : tw
+          ? "關鍵概念卡"
+          : "关键概念卡",
       unlocked: isEn
         ? "Credential unlocked"
         : tw
@@ -175,11 +183,6 @@ function LabStage() {
       filmDone: isEn ? "Video" : tw ? "影片" : "视频",
       quizDone: isEn ? "Quiz" : tw ? "測驗" : "测验",
       correct: isEn ? "correct" : tw ? "答對" : "答对",
-      blueprintTitle: isEn
-        ? "Interaction Blueprint"
-        : tw
-          ? "互動設計構思"
-          : "交互设计构思",
       quizTitle: isEn
         ? "In-class assessment"
         : tw
@@ -229,271 +232,238 @@ function LabStage() {
 
   if (!course) return <LabSkeleton />;
 
+  const tabs: { key: PanelTab; label: string; Icon: typeof Lightbulb }[] = [
+    { key: "concept", label: labels.concept, Icon: Lightbulb },
+    { key: "blueprint", label: labels.blueprint, Icon: Lightbulb },
+    { key: "quiz", label: labels.quiz, Icon: Sparkles },
+  ];
+
   return (
-    <div className="relative flex h-full min-h-0 flex-col bg-[#F8FAFC]">
-      {/* ══ 主体：竖屏时左栏收紧、右栏扩展；横屏时左宽右窄 ══ */}
-      <div
-        data-oe-lab-grid
-        data-oe-lab-orientation={isPortrait ? "portrait" : "landscape"}
+    <div
+      data-oe-lab-page
+      data-oe-lab-orientation={isPortrait ? "portrait" : "landscape"}
+      className="flex h-full min-h-0 flex-row gap-4 overflow-hidden bg-[#F8FAFC] p-4"
+    >
+      {/* ══ 左栏 · 播放器 + 功能按钮 ══ */}
+      <section
+        data-oe-lab-stage
         className={cn(
-          "grid min-h-0 flex-1 gap-4 p-4",
+          "flex min-h-0 flex-col gap-3",
           isPortrait
-            ? // 竖屏：左栏 = 播放器实际宽度（紧凑），右栏吃掉剩余空间。
-              "grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)]"
-            : // 横屏：标准宽屏比例，左宽右窄。
-              "grid-cols-1 lg:grid-cols-[minmax(0,62fr)_minmax(0,38fr)]",
+            ? // 竖屏：锁死宽度，绝不被压缩变形。
+              "w-[350px] shrink-0 xl:w-[380px]"
+            : // 横屏：标准宽屏比例。
+              "min-w-[520px] flex-[1.3]",
         )}
       >
-        {/* ── 左栏 · 影院舞台 + 行动条 ── */}
-        <section
-          data-oe-lab-stage
-          className="flex min-h-0 flex-col gap-3"
-          style={
-            isPortrait && frameSize
-              ? { width: `${frameSize.width + 2}px` }
-              : undefined
-          }
-        >
-          <div
-            data-oe-lab-player
-            className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden"
-          >
-            {/* 播放器 */}
-            <div
-              className={cn(
-                "absolute inset-0 flex items-center justify-center transition-opacity duration-300",
-                overlay ? "pointer-events-none opacity-0" : "opacity-100",
-              )}
-            >
-              <CourseVideoPlayer
-                course={course}
-                onComplete={onComplete}
-                onOrientationChange={handleOrientation}
-                onFrameSizeChange={handleFrameSize}
-                isEn={isEn}
-                locale={locale}
-              />
-            </div>
-          </div>
+        {/* 播放器卡片 */}
+        <div data-oe-lab-player className="min-h-0">
+          <CourseVideoPlayer
+            course={course}
+            onComplete={onComplete}
+            onOrientationChange={handleOrientation}
+            isEn={isEn}
+            locale={locale}
+          />
+        </div>
 
-          {/* 行动条 */}
-          <div
-            data-oe-lab-actions
+        {/* 两个功能按钮 —— 与播放器同宽，单行完整显示 */}
+        <div
+          data-oe-lab-actions
+          className="grid shrink-0 grid-cols-2 gap-2.5"
+        >
+          <button
+            type="button"
+            onClick={() => setTab(tab === "blueprint" ? "concept" : "blueprint")}
             className={cn(
-              "flex min-h-0 flex-[1] items-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-3",
-              // 竖屏窄列：两个按钮上下排；横屏宽栏：左右并排。
-              isPortrait ? "flex-col gap-2" : "justify-center gap-3",
+              "inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-sm font-medium whitespace-nowrap transition-colors",
+              tab === "blueprint"
+                ? "bg-[#0B162C] text-white"
+                : "border border-[#0B162C] bg-white text-[#0B162C] hover:bg-[#F1F5F9]",
             )}
           >
-            <button
-              type="button"
-              onClick={() =>
-                setOverlay((v) => (v === "blueprint" ? null : "blueprint"))
-              }
-              className={cn(
-                "inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-[13px] font-medium transition-colors",
-                isPortrait ? "w-full" : "",
-                overlay === "blueprint"
-                  ? "bg-white text-[#0B162C] ring-1 ring-[#0B162C]"
-                  : "bg-[#0B162C] text-white hover:bg-[#152a4d]",
-              )}
-            >
-              <Lightbulb size={15} strokeWidth={2.2} />
-              {labels.blueprint}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOverlay((v) => (v === "quiz" ? null : "quiz"))}
-              className={cn(
-                "inline-flex h-11 items-center justify-center gap-2 rounded-lg border px-6 text-[13px] font-medium transition-colors",
-                isPortrait ? "w-full" : "",
-                overlay === "quiz"
-                  ? "border-[#0B162C] bg-[#0B162C] text-white"
-                  : "border-[#0B162C] text-[#0B162C] hover:bg-[#F8FAFC]",
-              )}
-            >
-              <Sparkles size={15} strokeWidth={2.2} />
-              {labels.quiz}
-            </button>
-            {passed ? (
-              <span
+            <Lightbulb size={14} strokeWidth={2.2} />
+            {labels.blueprint}
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab(tab === "quiz" ? "concept" : "quiz")}
+            className={cn(
+              "inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-sm font-medium whitespace-nowrap transition-colors",
+              tab === "quiz"
+                ? "bg-[#0B162C] text-white"
+                : "border border-[#0B162C] bg-white text-[#0B162C] hover:bg-[#F1F5F9]",
+            )}
+          >
+            <Sparkles size={14} strokeWidth={2.2} />
+            {labels.quiz}
+          </button>
+        </div>
+      </section>
+
+      {/* ══ 右栏 · 概念卡 / 蓝图 / 测验 原地切换 ══ */}
+      <aside
+        data-oe-lab-concept
+        className={cn(
+          "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white",
+          isPortrait
+            ? // 竖屏：右侧吃掉剩余空间，宽敞优雅。
+              "flex-1"
+            : // 横屏：标准右侧窄栏。
+              "w-[380px] shrink-0",
+        )}
+      >
+        {/* 板块切换条 */}
+        <div
+          data-oe-lab-tabs
+          className="flex shrink-0 items-center gap-1 border-b border-[#E2E8F0] px-3 py-2"
+        >
+          {tabs.map((item) => {
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setTab(item.key)}
+                aria-pressed={active}
                 className={cn(
-                  "inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#C59B38] bg-[#FDF8EC] px-3 text-[11px] font-medium text-[#8A6A20]",
-                  isPortrait ? "w-full" : "",
+                  "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium whitespace-nowrap transition-colors",
+                  active
+                    ? "bg-[#0B162C] text-white"
+                    : "text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]",
                 )}
               >
-                <Award size={12} strokeWidth={2.6} />
-                {labels.unlocked}
-              </span>
-            ) : null}
-          </div>
-        </section>
+                <item.Icon size={12} strokeWidth={2.3} />
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
 
-        {/* ── 右 32% · 关键概念卡 ── */}
-        <aside
-          data-oe-lab-concept
-          className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
-        >
-          <div className="min-h-0 flex-1 overflow-y-auto p-5">
-            {/* 编号 + 时长 */}
-            <div className="flex items-center gap-2">
-              <span className="flex h-6 w-8 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">
-                {course.no}
-              </span>
-              <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
-                {formatDuration(course.duration)}
-              </span>
-            </div>
-
-            {/* 标题 */}
-            <h1 className="mt-2.5 font-serif text-[17px] leading-snug font-semibold text-[#0F172A]">
-              {pick(course.title)}
-            </h1>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-[#64748B]">
-              {pick(course.summary)}
-            </p>
-
-            {/* 封面 —— 竖屏片给窄幅，横屏片给宽幅 */}
-            <div
-              className={cn(
-                "mt-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#0B162C]",
-                isPortrait ? "aspect-[4/3]" : "aspect-video",
-              )}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetUrl(course.posterPath)}
-                alt=""
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-
-            {/* 标签 */}
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {course.tags.map((tag) => (
-                <span
-                  key={tag.en}
-                  className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[10.5px] text-[#334155]"
-                >
-                  {pick(tag)}
+        {/* 内容区 */}
+        <div className="min-h-0 flex-1 overflow-hidden">
+          {tab === "concept" ? (
+            <div className="h-full overflow-y-auto p-5">
+              {/* 编号 + 时长 */}
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-8 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">
+                  {course.no}
                 </span>
-              ))}
-            </div>
+                <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
+                  {formatDuration(course.duration)}
+                </span>
+              </div>
 
-            <div className="my-4 h-px bg-[#E2E8F0]" />
+              {/* 标题与导语 */}
+              <h1 className="mt-2.5 font-serif text-[17px] leading-snug font-semibold text-[#0F172A]">
+                {pick(course.title)}
+              </h1>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-[#64748B]">
+                {pick(course.summary)}
+              </p>
 
-            {/* 数学主题 */}
-            <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {labels.topic}
-            </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[#0F172A]">
-              {pickConcept(course.concept, "topic")}
-            </p>
+              {/* 标签 */}
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {course.tags.map((tag) => (
+                  <span
+                    key={tag.en}
+                    className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[10.5px] text-[#334155]"
+                  >
+                    {pick(tag)}
+                  </span>
+                ))}
+              </div>
 
-            <div className="my-4 h-px bg-[#E2E8F0]" />
+              <div className="my-4 h-px bg-[#E2E8F0]" />
 
-            {/* 核心规律 */}
-            <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {labels.rule}
-            </p>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#334155]">
-              {pickConcept(course.concept, "rule")}
-            </p>
+              {/* 数学主题 */}
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+                {labels.topic}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[#0F172A]">
+                {pickConcept(course.concept, "topic")}
+              </p>
 
-            <div className="my-4 h-px bg-[#E2E8F0]" />
+              <div className="my-4 h-px bg-[#E2E8F0]" />
 
-            {/* 跨学科洞察 */}
-            <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-              {labels.insight}
-            </p>
-            <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[#0F172A]">
-              {pickConcept(course.concept, "insight")}
-            </p>
+              {/* 核心规律 */}
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+                {labels.rule}
+              </p>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#334155]">
+                {pickConcept(course.concept, "rule")}
+              </p>
 
-            {/* 进度 */}
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] tracking-[0.12em] text-[#94A3B8] uppercase">
-                  {labels.progress}
-                </p>
-                <p className="mt-0.5 text-[11.5px] text-[#334155]">
-                  {`${labels.filmDone} ${record?.videoCompleted ? "✓" : "—"} · ${labels.quizDone} ${record?.quizPassed ? "✓" : "—"} · ${labels.correct} ${record?.quizScore ?? 0}/3`}
-                </p>
+              <div className="my-4 h-px bg-[#E2E8F0]" />
+
+              {/* 跨学科洞察 */}
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+                {labels.insight}
+              </p>
+              <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[#0F172A]">
+                {pickConcept(course.concept, "insight")}
+              </p>
+
+              {/* 学习进度 */}
+              <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] tracking-[0.12em] text-[#94A3B8] uppercase">
+                    {labels.progress}
+                  </p>
+                  <p className="mt-0.5 text-[11.5px] text-[#334155]">
+                    {`${labels.filmDone} ${record?.videoCompleted ? "✓" : "—"} · ${labels.quizDone} ${record?.quizPassed ? "✓" : "—"} · ${labels.correct} ${record?.quizScore ?? 0}/3`}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          ) : null}
 
-          {/* 证书入口 */}
-          <div className="flex shrink-0 gap-2 border-t border-[#E2E8F0] p-4">
-            <Link
-              href="/courses"
-              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
-            >
-              <ArrowLeft size={14} strokeWidth={2.1} />
-              {labels.gallery}
-            </Link>
-            <Link
-              href="/report"
-              className={cn(
-                "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg text-[12px] font-medium transition-colors",
-                passed
-                  ? "bg-[#0B162C] text-white hover:bg-[#152a4d]"
-                  : "pointer-events-none border border-[#E2E8F0] text-[#CBD5E1]",
-              )}
-            >
-              <Award size={14} strokeWidth={2.1} />
-              {labels.credential}
-            </Link>
-          </div>
-        </aside>
-      </div>
-
-      {/* ══ 覆盖层：蓝图 / 测验（跨全宽，不被窄列困住） ══ */}
-      {overlay ? (
-        <div
-          data-oe-lab-overlay
-          className="absolute inset-0 z-30 flex flex-col overflow-hidden bg-white"
-        >
-          <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] px-6 py-3.5">
-            <div className="min-w-0">
-              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
-                {overlay === "blueprint"
-                  ? labels.blueprintTitle
-                  : labels.quizTitle}
-              </p>
-              <h2 className="mt-0.5 truncate text-[16px] font-semibold text-[#0F172A]">
-                {overlay === "blueprint"
-                  ? pick(course.title)
-                  : labels.quizSubtitle}
-              </h2>
-            </div>
-            <CloseButton onClick={() => setOverlay(null)} />
-          </header>
-          {overlay === "blueprint" ? (
+          {tab === "blueprint" ? (
             <CourseBlueprintPanel course={course} />
-          ) : (
-            <CourseQuizPanel
-              course={course}
-              onPassed={() => setTick((t) => t + 1)}
-            />
-          )}
-        </div>
-      ) : null}
-    </div>
-  );
-}
+          ) : null}
 
-/** 关闭按钮。 */
-function CloseButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label="close"
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#64748B] transition-colors hover:bg-[#F1F5F9]"
-    >
-      <X size={14} strokeWidth={2.2} />
-    </button>
+          {tab === "quiz" ? (
+            <div className="flex h-full flex-col">
+              <div className="shrink-0 border-b border-[#E2E8F0] px-5 py-3">
+                <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+                  {labels.quizTitle}
+                </p>
+                <p className="mt-0.5 text-[13px] font-semibold text-[#0F172A]">
+                  {labels.quizSubtitle}
+                </p>
+              </div>
+              <CourseQuizPanel
+                course={course}
+                onPassed={() => setTick((t) => t + 1)}
+              />
+            </div>
+          ) : null}
+        </div>
+
+        {/* 底部：画廊 + 本课凭证 */}
+        <div className="flex shrink-0 gap-2 border-t border-[#E2E8F0] p-4">
+          <Link
+            href="/courses"
+            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
+          >
+            <ArrowLeft size={14} strokeWidth={2.1} />
+            {labels.gallery}
+          </Link>
+          <Link
+            href="/report"
+            className={cn(
+              "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg text-[12px] font-medium transition-colors",
+              passed
+                ? "bg-[#0B162C] text-white hover:bg-[#152a4d]"
+                : "pointer-events-none border border-[#E2E8F0] text-[#CBD5E1]",
+            )}
+          >
+            <Award size={14} strokeWidth={2.1} />
+            {labels.credential}
+          </Link>
+        </div>
+      </aside>
+    </div>
   );
 }
 

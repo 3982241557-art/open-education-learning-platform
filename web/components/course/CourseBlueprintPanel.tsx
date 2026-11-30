@@ -100,7 +100,7 @@ export default function CourseBlueprintPanel({
   return (
     <div
       data-oe-blueprint-panel
-      className="min-h-0 flex-1 overflow-y-auto bg-white px-6 py-5"
+      className="h-full overflow-y-auto bg-white px-6 py-5"
     >
       <p className="text-[11.5px] leading-relaxed text-[#64748B]">
         {labels.intro}

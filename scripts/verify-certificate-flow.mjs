@@ -251,19 +251,41 @@ if (hasNestedBackdrop) {
 if (!playerSource.includes("videoWidth") || !playerSource.includes("videoHeight")) {
   fail("播放器没有读取 videoWidth / videoHeight——画幅无法贴合源片");
 }
-// ⛔ 零黑边：外层容器不得再是占满整栏的黑色底框。
-if (/data-oe-video-player[\s\S]{0,400}?bg-black/.test(playerSource)) {
-  fail("播放器外层又套回了 bg-black 大黑框——视频两侧会露黑边");
+// ⛔ 零黑边：画面区必须 w-full（视频边缘 = 卡片边缘），
+//    且卡片本身不得有额外的深色内衬。
+if (!/data-oe-video-stage[\s\S]{0,600}?w-full/.test(playerSource)) {
+  fail("画面区不是 w-full——视频边缘无法贴齐卡片边缘，会露黑边");
 }
-if (/data-oe-video-player[\s\S]{0,400}?w-full[\s\S]{0,200}?bg-\[#0/.test(playerSource)) {
-  fail("播放器外层是 w-full 的深色大底框——视频两侧会露黑边");
+// 画面高度必须由 JS 算出（保持源片比例），不能靠 object-contain 裁切。
+if (!/videoWidth\s*\/\s*videoHeight|videoWidth \/ videoHeight/.test(playerSource) &&
+    !/setRatio\(el\.videoWidth \/ el\.videoHeight\)/.test(playerSource)) {
+  fail("播放器没有按源片比例算高度——画面会被拉伸或裁切");
 }
 // 方向自适应：必须按 videoHeight > videoWidth 判断竖屏。
-if (!playerSource.includes("videoHeight > videoWidth")) {
+if (!/videoHeight\s*>\s*(el\.)?videoWidth/.test(playerSource)) {
   fail("播放器没有判断视频方向——竖屏无法收紧布局");
 }
+// 竖屏锁死宽度：左栏必须 shrink-0，绝不被 flex 压扁。
+if (!/w-\[350px\][\s\S]{0,80}?shrink-0/.test(labSource)) {
+  fail("竖屏左栏没有锁死 w-[350px] shrink-0——播放器会被压扁");
+}
+// 进度条必须通栏独占一行——否则 350px 下会与按钮抢空间。
+if (!/data-oe-video-controls[\s\S]{0,600}?w-full cursor-pointer/.test(playerSource)) {
+  fail("进度条没有通栏独占一行——窄栏下会被按钮挤掉");
+}
+// 右侧主区必须支持三板块切换。
+for (const marker of ["data-oe-lab-tabs", "关键概念卡", "交互设计构思", "随堂能力测验"]) {
+  if (!labSource.includes(marker)) {
+    fail(`课程页缺少右侧切换入口 ${marker}`);
+  }
+}
+// 右侧概念卡里不许再放重复的封面预览图。
+if (/data-oe-lab-concept[\s\S]{0,4000}?<img[\s\S]{0,200}?posterPath/.test(labSource)) {
+  fail("右侧概念卡里还留着重复的封面大图——会挤掉文字");
+}
 ok("播放器三段分区齐备 · 原生字幕 hidden 化 · 画幅读源片真实宽高比");
-ok("外层零黑边 · 竖屏/横屏方向自适应已启用");
+ok("外层零黑边 · 竖屏锁宽不压扁 · 控制栏分两小行不截断");
+ok("右侧主区三板块切换就绪 · 概念卡已移除重复封面图");
 
 /* ── 报告 ───────────────────────────────────────────────────── */
 

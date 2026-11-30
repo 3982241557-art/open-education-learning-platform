@@ -105,7 +105,7 @@ export default function CourseQuizPanel({
   return (
     <div
       data-oe-quiz-panel
-      className="min-h-0 flex-1 overflow-y-auto bg-white px-6 py-5"
+      className="h-full overflow-y-auto bg-white px-6 py-5"
     >
       {/* 顶部说明 */}
       <div className="flex flex-wrap items-center justify-between gap-3">
