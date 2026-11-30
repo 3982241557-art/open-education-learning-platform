@@ -169,20 +169,36 @@ export default function CourseVideoPlayer({
     if (!shell) return;
 
     const measure = () => {
-      const availWidth = shell.clientWidth;
-      // 一屏高度减去：页面留白(32) + 字幕带(64) + 控制栏(55)
-      //                + 功能按钮(44) + 间距(12) ≈ 207px 的余量。
-      const availHeight =
-        (typeof window !== "undefined" ? window.innerHeight : 900) - 210;
-      if (availWidth <= 0 || availHeight <= 0) return;
+      const viewportHeight =
+        typeof window !== "undefined" ? window.innerHeight : 900;
+      // 一屏高度减去：页面留白(24) + 字幕带(52) + 控制栏(44)
+      //                ≈ 120px 的余量——多出来的全给画面。
+      const availHeight = viewportHeight - 155;
+      if (availHeight <= 0) return;
 
-      // 宽度优先——卡片宽度已被外层栏锁死，画满它最划算。
-      let width = availWidth;
-      let height = width / ratio;
-      // 太高就按可用高度回缩（保持比例，不裁切、不拉伸）。
-      if (height > availHeight) {
+      let width: number;
+      let height: number;
+
+      if (ratio < 1) {
+        /* 竖屏：由**高度**反推宽度——这样视频能撑满近乎整屏高度。 */
         height = availHeight;
         width = height * ratio;
+        // 但宽度上限 480px——9:16 竖屏不该无限横向扩张。
+        if (width > 480) {
+          width = 480;
+          height = width / ratio;
+        }
+      } else {
+        /* 横屏：由**宽度**驱动——卡片铺满左栏就是影院宽屏。 */
+        const availWidth = shell.clientWidth;
+        if (availWidth <= 0) return;
+        width = availWidth;
+        height = width / ratio;
+        // 太高就按可用高度回缩（保持比例，不裁切、不拉伸）。
+        if (height > availHeight) {
+          height = availHeight;
+          width = height * ratio;
+        }
       }
 
       setFrame((prev) =>
@@ -292,17 +308,33 @@ export default function CourseVideoPlayer({
     };
   }, [isEn, locale]);
 
+  const isPortraitRatio = ratio < 1;
+
   return (
     <div
       ref={shellRef}
       data-oe-video-player
-      className="w-full"
+      data-oe-video-orientation={isPortraitRatio ? "portrait" : "landscape"}
+      style={
+        isPortraitRatio && frame ? { width: `${frame.width}px` } : undefined
+      }
+      className={cn(
+        "flex min-h-0 flex-1 flex-col items-center justify-center",
+        // 竖屏：外壳宽度 = 卡片宽度 = 视频宽度——左栏随之收紧，
+        //       绝不留大片空隙。
+        // 横屏：外壳铺满左栏——视频直接当宽屏影院。
+        isPortraitRatio ? "min-w-[320px]" : "w-full",
+      )}
     >
       {/* 单一圆角卡片——三段无缝上下拼接，卡片边缘 = 视频边缘。 */}
       <div
         data-oe-video-frame
         style={frame ? { width: `${frame.width}px` } : undefined}
-        className="mx-auto w-full overflow-hidden rounded-2xl bg-[#0F172A] shadow-md"
+        className={cn(
+          "mx-auto overflow-hidden rounded-2xl bg-[#0F172A] shadow-xl ring-1 ring-slate-900/10",
+          // 测量完成前先占满——横屏不闪一下窄条。
+          frame ? "" : "w-full",
+        )}
       >
         {/* ══ ① 视频画面区 ══ */}
         <div
@@ -362,7 +394,7 @@ export default function CourseVideoPlayer({
         {/* ══ ② 独立英文字幕区 ══ */}
         <div
           data-oe-subtitle-dock
-          className="flex h-[64px] shrink-0 items-center justify-center overflow-hidden border-t border-white/10 bg-[#0F172A] px-4"
+          className="flex h-[52px] shrink-0 items-center justify-center overflow-hidden border-t border-white/10 bg-[#0F172A] px-4"
         >
           {subtitlesOn ? (
             <p
@@ -399,8 +431,7 @@ export default function CourseVideoPlayer({
           />
 
           {/* ③b · 按钮行 —— 左播放/重播/时长，右字幕开关。 */}
-          <div className="flex items-center gap-2 px-2.5 py-2">
-            {/* 播放 / 暂停 */}
+          <div className="flex items-center gap-2 px-2.5 py-2">            {/* 播放 / 暂停 */}
             <button
               type="button"
               onClick={togglePlayback}

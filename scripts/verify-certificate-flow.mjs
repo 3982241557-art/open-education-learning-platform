@@ -265,13 +265,45 @@ if (!/videoWidth\s*\/\s*videoHeight|videoWidth \/ videoHeight/.test(playerSource
 if (!/videoHeight\s*>\s*(el\.)?videoWidth/.test(playerSource)) {
   fail("播放器没有判断视频方向——竖屏无法收紧布局");
 }
-// 竖屏锁死宽度：左栏必须 shrink-0，绝不被 flex 压扁。
-if (!/w-\[350px\][\s\S]{0,80}?shrink-0/.test(labSource)) {
-  fail("竖屏左栏没有锁死 w-[350px] shrink-0——播放器会被压扁");
+// ⛔ 主次比例：右栏必须锁死紧凑宽度，绝不让它 flex-1 撑满大半个屏幕。
+if (!/w-\[340px\][\s\S]{0,120}?shrink-0/.test(labSource)) {
+  fail("右侧栏没有锁死 w-[340px] shrink-0——右栏会撑满大半个屏幕");
 }
-// 进度条必须通栏独占一行——否则 350px 下会与按钮抢空间。
+if (/data-oe-lab-concept[\s\S]{0,300}?flex-1/.test(labSource)) {
+  fail("右侧栏还是 flex-1——主次颠倒，右大左小");
+}
+// 左栏必须是 flex-1（视频是主角）。
+if (!/data-oe-lab-stage[\s\S]{0,300}?flex-1/.test(labSource)) {
+  fail("左侧视频主舞台不是 flex-1——视频不再是视觉主角");
+}
+// 双栏容器必须居中限宽——竖屏 960 / 横屏 1320。
+for (const marker of ["max-w-[960px]", "max-w-[1320px]"]) {
+  if (!labSource.includes(marker)) {
+    fail(`双栏容器缺少 ${marker} 居中限宽`);
+  }
+}
+// ⛔ 视频下方不得再有重复的切换按钮。
+if (/data-oe-lab-actions/.test(labSource)) {
+  fail("视频下方还留着重复的切换按钮——与右栏标签栏重复");
+}
+// 进度条必须通栏独占一行——否则窄栏下会与按钮抢空间。
 if (!/data-oe-video-controls[\s\S]{0,600}?w-full cursor-pointer/.test(playerSource)) {
   fail("进度条没有通栏独占一行——窄栏下会被按钮挤掉");
+}
+// 竖屏视频必须由**高度**反推宽度（撑满近乎整屏），且宽度封顶 480px。
+if (!/height = availHeight[\s\S]{0,120}?width = height \* ratio/.test(playerSource)) {
+  fail("竖屏视频没有由高度反推宽度——视频撑不满一屏，浪费垂直空间");
+}
+if (!/width > 480[\s\S]{0,80}?width = 480/.test(playerSource)) {
+  fail("竖屏视频宽度没有封顶 480px——9:16 会横向无限扩张");
+}
+// 竖屏左栏必须贴着视频卡片（w-fit），绝不留大片空隙。
+if (!/data-oe-lab-stage[\s\S]{0,400}?w-fit shrink-0/.test(labSource)) {
+  fail("竖屏左栏没有 w-fit shrink-0——视频旁边会留大片空心白底");
+}
+// 字幕带与控制栏必须收紧。
+if (!playerSource.includes("h-[52px]")) {
+  fail("字幕带没有收紧到 h-[52px]——垂直空间没让给画面");
 }
 // 右侧主区必须支持三板块切换。
 for (const marker of ["data-oe-lab-tabs", "关键概念卡", "交互设计构思", "随堂能力测验"]) {
@@ -284,7 +316,9 @@ if (/data-oe-lab-concept[\s\S]{0,4000}?<img[\s\S]{0,200}?posterPath/.test(labSou
   fail("右侧概念卡里还留着重复的封面大图——会挤掉文字");
 }
 ok("播放器三段分区齐备 · 原生字幕 hidden 化 · 画幅读源片真实宽高比");
-ok("外层零黑边 · 竖屏锁宽不压扁 · 控制栏分两小行不截断");
+ok("外层零黑边 · 控制栏分两小行不截断 · 字幕带收紧到 52px");
+ok("主次比例正确：左 flex-1 视频主角 · 右 w-[340px] 紧凑伴学栏");
+ok("双栏居中限宽（竖屏 960 / 横屏 1320）· 视频下方无重复按钮");
 ok("右侧主区三板块切换就绪 · 概念卡已移除重复封面图");
 
 /* ── 报告 ───────────────────────────────────────────────────── */
