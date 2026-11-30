@@ -232,6 +232,17 @@ const nextConfig = {
      * 没设则为空字符串，前端退到「用户自填 Key」或「离线引导」。
      */
     NEXT_PUBLIC_AI_PROXY_URL: envString("NEXT_PUBLIC_AI_PROXY_URL"),
+    /**
+     * 构建版本号——当前 commit 的短哈希。
+     *
+     * 侧栏左下角会显示它（``v·a1b2c3``），这样**一眼**就能确认
+     * 线上部署刷没刷到最新代码——省掉「页面看起来还是旧版」的
+     * 排查时间。
+     *
+     * 由 ``scripts/next-build-with-version.mjs`` 在构建前从
+     * ``git rev-parse --short HEAD`` 注入；拿不到就退回 ``dev``。
+     */
+    NEXT_PUBLIC_BUILD_VERSION: envString("NEXT_PUBLIC_BUILD_VERSION") || "dev",
   },
 
   /**

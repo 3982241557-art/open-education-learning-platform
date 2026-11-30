@@ -112,6 +112,9 @@ jobs:
       # ``npm run build:static`` 会：
       #
       # * 先跑 ``prebuild``——把后端数据同步到 ``public/data/``；
+      # * 通过 ``scripts/next-build-with-version.mjs`` 包装 ``next build``，
+      #   注入 ``NEXT_PUBLIC_BUILD_VERSION``（= 当前 commit 短哈希）——
+      #   侧栏左下角会显示它，用来一眼确认线上刷没刷到最新版；
       # * 再执行 ``next build``（``output: export``）；
       # * 最后给 ``404.html`` 打上 GitHub Pages 回退补丁。
       #

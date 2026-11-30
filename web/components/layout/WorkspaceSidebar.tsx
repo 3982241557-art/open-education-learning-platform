@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useCallback, type ReactNode } from "react";
 import { Award, Compass, GraduationCap } from "lucide-react";
 import { LOCALES, useLocale } from "@/context/LocaleContext";
 import { useProfile } from "@/context/ProfileContext";
@@ -51,6 +51,29 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
   }, []);
 
   const isEn = locale === "en";
+
+  /**
+   * 构建版本号——当前 commit 的短哈希。
+   *
+   * 由构建时注入的 ``NEXT_PUBLIC_BUILD_VERSION`` 提供（见
+   * ``scripts/next-build-with-version.mjs``）。本地开发拿不到时
+   * 退回 ``dev``。
+   */
+  const buildVersion = process.env.NEXT_PUBLIC_BUILD_VERSION || "dev";
+
+  /**
+   * 强制刷新到最新部署。
+   *
+   * GitHub Pages 的 CDN 对 HTML 有 10 分钟缓存——部署成功了，用户
+   * 却可能还看着旧版。点一下版本号就走 ``location.reload()`` 绕过
+   * 本地缓存；带时间戳的查询串还能顺手打散 CDN 的键。
+   */
+  const forceRefresh = useCallback(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", buildVersion);
+    window.location.replace(url.toString());
+  }, [buildVersion]);
 
   return (
     <aside className="relative flex h-screen w-60 shrink-0 flex-col bg-[#0B162C] text-white">
@@ -140,6 +163,21 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
                   : `${stats.done} / ${stats.total} 课`}
             </span>
           </span>
+        </button>
+
+        {/* ── 版本号 —— 一眼确认部署刷没刷到最新版 ── */}
+        <button
+          type="button"
+          data-oe-build-version
+          onClick={forceRefresh}
+          title={
+            isEn
+              ? "Build version — click to force-refresh the latest deploy"
+              : tw("构建版本号——点击强制刷新到最新部署")
+          }
+          className="mt-1.5 w-full truncate pl-2 text-left font-mono text-[9.5px] tracking-[0.14em] text-white/25 transition-colors hover:text-white/55 select-none"
+        >
+          v·{buildVersion}
         </button>
       </div>
 
