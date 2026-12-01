@@ -70,15 +70,15 @@ export interface ClassiqueLogoProps {
  */
 const LOGO_META = {
   /** 字母 ``E`` 右边缘的横向位置（占整图宽度百分比）。 */
-  eRightPct: 0.97225,
+  eRightPct: 0.97634,
   /** 字母 ``E`` 顶部的纵向位置（占整图高度百分比）。 */
-  eTopPct: 0.27612,
+  eTopPct: 0.2971,
   /** 大写字高（占整图高度百分比）——用来定 ``®`` 的字号。 */
-  capHeightPct: 0.52239,
+  capHeightPct: 0.50725,
   /** 商标内容宽度（占整图宽度百分比）。 */
-  contentWidthPct: 0.97064,
+  contentWidthPct: 0.97472,
   /** PNG 原始宽高比（宽 / 高）。 */
-  aspectRatio: 1400 / 242,
+  aspectRatio: 1400 / 250,
 } as const;
 
 /** 静态资源基础路径。 */
@@ -113,8 +113,16 @@ export default function ClassiqueLogo({
   const anchorLeft = LOGO_META.eRightPct * width;
   const anchorTop = LOGO_META.eTopPct * height;
 
-  // ``®`` 的字号 = 大写字高的 ~24%——克制协调。
-  const registerSize = LOGO_META.capHeightPct * height * 0.24;
+  /**
+   * ``®`` 的字号。
+   *
+   * ⛔ **必须落在字标的 18%–22%**——这是印刷体注册商标的标准
+   *    比例区间。低于 18% 会小到几乎看不见（上一版就是这个问题）；
+   *    高于 22% 会喧宾夺主，像山寨。
+   *
+   * 这里取 20%——区间正中，清晰锐利又克制。
+   */
+  const registerSize = LOGO_META.capHeightPct * height * 0.2;
 
   return (
     <span
@@ -147,8 +155,8 @@ export default function ClassiqueLogo({
             // 字体用系统衬线——``®`` 在衬线体里最像印刷品。
             fontFamily:
               '"Didot", "Bodoni MT", "Palatino Linotype", Georgia, serif',
-            // 上标略微右移、抬高——紧贴 ``E`` 的右上角。
-            transform: "translate(-6%, -46%)",
+            // 上标略微右移、抬高——紧贴 ``E`` 的右上肩齐平。
+            transform: "translate(-4%, -42%)",
           }}
         >
           &reg;

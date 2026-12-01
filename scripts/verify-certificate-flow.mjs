@@ -196,8 +196,8 @@ if (progressSource.includes("oe:viz-progress")) {
 ok("源码存储 key / 广播事件 / 函数签名与测试一致");
 
 /* ⑧ 前端订阅的事件名必须与账本广播的一致。 */
-const gallerySource = fs.readFileSync(
-  path.join(REPO, "web", "components", "course", "CourseGallery.tsx"),
+const pathMapSource = fs.readFileSync(
+  path.join(REPO, "web", "components", "LearningPathMap.tsx"),
   "utf8",
 );
 const labSource = fs.readFileSync(
@@ -209,7 +209,7 @@ const reportSource = fs.readFileSync(
   "utf8",
 );
 for (const [name, source] of [
-  ["CourseGallery", gallerySource],
+  ["LearningPathMap", pathMapSource],
   ["lab/page", labSource],
   ["report/page", reportSource],
 ]) {
@@ -217,7 +217,7 @@ for (const [name, source] of [
     fail(`${name} 没有订阅进度更新事件——跨页进度会不同步`);
   }
 }
-ok("画廊 / 课程页 / 证书页三处订阅同一进度事件");
+ok("学习链路 / 课程页 / 证书页三处订阅同一进度事件");
 
 /* ⑨ 播放器结构：三段垂直分区，字幕不压画面、不撞控制栏。 */
 const playerSource = fs.readFileSync(
@@ -315,34 +315,33 @@ for (const marker of ["data-oe-lab-tabs", "关键概念卡", "交互设计构思
 if (/data-oe-lab-concept[\s\S]{0,4000}?<img[\s\S]{0,200}?posterPath/.test(labSource)) {
   fail("右侧概念卡里还留着重复的封面大图——会挤掉文字");
 }
-// ⛔ 版本号标识必须存在——用来一眼确认线上刷没刷到最新版。
+/*
+ * ⛔ **侧栏不得再出现版本号**。
+ *
+ * 上一版在左下角挂了一行 ``v·ef9a633``，点一下强制刷新。
+ * 那是面向开发者的部署指示，不是写给真实学习者的东西——现在
+ * 整条已经删除。
+ */
 const sidebarSource = fs.readFileSync(
   path.join(REPO, "web", "components", "layout", "WorkspaceSidebar.tsx"),
   "utf8",
 );
-if (!sidebarSource.includes("data-oe-build-version")) {
-  fail("侧栏缺少版本号标识——无法确认线上部署是否已刷新");
+if (sidebarSource.includes("data-oe-build-version")) {
+  fail("侧栏仍在渲染版本号标识——面向开发者的部署指示必须删除");
 }
-if (!sidebarSource.includes("NEXT_PUBLIC_BUILD_VERSION")) {
-  fail("侧栏版本号没有接上 NEXT_PUBLIC_BUILD_VERSION");
+if (/v·\{/.test(sidebarSource)) {
+  fail("侧栏仍渲染 commit 短哈希——必须彻底删除");
 }
-// 版本号必须由构建脚本注入 commit 短哈希。
-const versionScript = path.join(REPO, "scripts", "next-build-with-version.mjs");
-if (!fs.existsSync(versionScript)) {
-  fail("缺少 scripts/next-build-with-version.mjs——构建时不会注入版本号");
+if (sidebarSource.includes("NEXT_PUBLIC_BUILD_VERSION")) {
+  fail("侧栏仍依赖 NEXT_PUBLIC_BUILD_VERSION——版本号链路应彻底移除");
 }
-const pkg = JSON.parse(
-  fs.readFileSync(path.join(REPO, "web", "package.json"), "utf8"),
-);
-if (!String(pkg.scripts?.build ?? "").includes("next-build-with-version")) {
-  fail("package.json 的 build 没有走版本号包装脚本");
-}
+// 构建脚本仍可保留（无害），但侧栏不得再消费它。
+ok("侧栏版本号已彻底删除 · 无任何开发部署痕迹");
 ok("播放器三段分区齐备 · 原生字幕 hidden 化 · 画幅读源片真实宽高比");
 ok("外层零黑边 · 控制栏分两小行不截断 · 字幕带收紧到 52px");
 ok("主次比例正确：左 flex-1 视频主角 · 右 w-[340px] 紧凑伴学栏");
 ok("双栏居中限宽（竖屏 960 / 横屏 1320）· 视频下方无重复按钮");
 ok("右侧主区三板块切换就绪 · 概念卡已移除重复封面图");
-ok("侧栏版本号标识就位 · 构建期注入 commit 短哈希");
 
 /* ── 报告 ───────────────────────────────────────────────────── */
 

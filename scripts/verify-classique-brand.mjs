@@ -87,6 +87,15 @@ if (logo) {
     logo.includes("#0F172A") && logo.includes("#FFFFFF"),
   );
   check("引用两张品牌 PNG", logo.includes("classique-dark.png") && logo.includes("classique-light.png"));
+  /*
+   * ⛔ ``®`` 的字号必须落在字标高度的 18%–22%——这是印刷体注册
+   *    商标的标准比例区间。低于 18% 会小到几乎看不见。
+   */
+  const ratio = logo.match(/capHeightPct \* height \* ([\d.]+)/);
+  check(
+    "® 比例为字标高度的 18%–22%",
+    ratio !== null && Number(ratio[1]) >= 0.18 && Number(ratio[1]) <= 0.22,
+  );
 }
 
 /* ── ③ 外观上下文接线 ───────────────────────────────────────── */
@@ -110,6 +119,23 @@ check("侧栏有外观开关", sidebar?.includes("data-oe-appearance-toggle"));
 check("开关调用 useAppearance", sidebar?.includes("useAppearance"));
 check("侧栏顶部为 CLASSIQUE 商标", sidebar?.includes("ClassiqueLogo"));
 check("侧栏保留 OPEN EDUCATION 副标", sidebar?.includes("Open Education"));
+/*
+ * ⛔ 副标必须**独占一行**——上一版和商标并排放在同一个 flex 里，
+ *    宽度不够被 ``truncate`` 截成「OPEN ED…」。
+ */
+check(
+  "副标独占一行（不被 truncate 截断）",
+  sidebar !== null &&
+    !/className="block truncate font-\[family-name:var\(--font-display\)\]/.test(
+      sidebar,
+    ),
+);
+check("侧栏已删除版本号", !/v·\{|data-oe-build-version/.test(sidebar ?? ""));
+check(
+  "导航「课程画廊」已改名为「学习链路」",
+  /labelZh: "学习链路"/.test(sidebar ?? "") &&
+    /labelEn: "Learning Path"/.test(sidebar ?? ""),
+);
 
 /* ── ⑤ 站点标题 ─────────────────────────────────────────────── */
 console.log("\n── ⑤ 站点标题与元数据");
@@ -151,20 +177,27 @@ if (home) {
   check("首页使用主题令牌底色", home.includes("var(--background)"));
 }
 
-/* ── ⑦ 水滴涟漪画布 ─────────────────────────────────────────── */
-console.log("\n── ⑦ 水滴涟漪动态画布");
-const ripple = read("web/components/layout/RippleCanvas.tsx");
-check("RippleCanvas 存在", ripple !== null);
-if (ripple) {
-  check("使用原生 canvas", ripple.includes("<canvas"));
-  check("不引任何图形库 / CDN", !/from ["'](three|d3|konva|pixi)/.test(ripple));
-  check("同心椭圆涟漪", ripple.includes("arc") && ripple.includes("scale(1, squash)"));
-  check("尊重 prefers-reduced-motion", ripple.includes("prefers-reduced-motion"));
+/* ── ⑦ 水滴穿云落水动画 ─────────────────────────────────────── */
+console.log("\n── ⑦ 水滴穿云落水动画");
+const drop = read("web/components/WaterDropHeroAnimation.tsx");
+check("WaterDropHeroAnimation 存在", drop !== null);
+if (drop) {
+  check("使用原生 canvas", drop.includes("<canvas"));
+  check("不引任何图形库 / CDN", !/from ["'](three|d3|konva|pixi)/.test(drop));
+  check("云层之上 · 城市掠过 · 落入水面 三段式", drop.includes("T_CLOUD") && drop.includes("T_CITY") && drop.includes("T_IMPACT"));
+  check("单次叙事约 5.5 秒", /CYCLE = 5\.5/.test(drop));
+  check("同心椭圆涟漪", drop.includes("ctx.ellipse"));
+  check("回弹水珠", drop.includes("DAMPING"));
+  check("浅色 / 深色两套色板", drop.includes("LIGHT_PALETTE") && drop.includes("DARK_PALETTE"));
+  check("深色底为 #070D19", drop.includes("#070D19"));
+  check("点击画布重新触发水滴", drop.includes("onClick={replay}"));
+  check("Retina 高清适配", drop.includes("devicePixelRatio"));
 }
-const carousel = read("web/components/layout/HeroPhotoCarousel.tsx");
-check("轮播保留实拍图能力", carousel?.includes("hero-1.jpg"));
-check("轮播缺图时回退到涟漪画布", carousel?.includes("RippleCanvas"));
-check("画布角落有 on-dark 商标", /RippleCanvas[\s\S]{0,600}?tone="on-dark"/.test(carousel ?? ""));
+check("首页已接入水滴动画", (home ?? "").includes("WaterDropHeroAnimation"));
+check(
+  "首页已移除旧图片轮播",
+  !fs.existsSync(path.join(REPO, "web", "components", "layout", "HeroPhotoCarousel.tsx")),
+);
 
 /* ── ⑧ 证书页品牌 ───────────────────────────────────────────── */
 console.log("\n── ⑧ 证书页品牌");
@@ -173,7 +206,55 @@ check("证书页存在", report !== null);
 if (report) {
   check("抬头用 on-light 商标", /ClassiqueLogo[\s\S]{0,200}?tone="on-light"/.test(report));
   check("抬头有 OPEN EDUCATION 副标", report.includes("Open Education"));
-  check("落款 DreamClass 三语", report.includes("BRAND_TEAM_ZH_CN"));
+  check(
+    "落款 DreamClass 三语",
+    report.includes("DreamClass 梦想课堂") &&
+      report.includes("DreamClass 夢想課堂") &&
+      report.includes('"DreamClass"'),
+  );
+  /*
+   * ⛔ 荣誉展厅硬红线：
+   *    - 纸面**永远浅色**（深色模式下也保持浅纸底）；
+   *    - 不出现「凭证机制说明」这类内部机制文案；
+   *    - 不铺开未学课程大清单。
+   */
+  check("证书纸面恒为浅纸底 #FDFCF9", report.includes("#FDFCF9"));
+  // ⛔ 剥掉注释再扫——文档说明里提到「删掉了什么」不算违规。
+  const reportCode = report
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\/\/.*$/gm, "");
+  check(
+    "零「凭证机制说明」文案",
+    !reportCode.includes("凭证机制说明") &&
+      !reportCode.includes("憑證機制說明") &&
+      !reportCode.includes("How the credential works"),
+  );
+  check("零未学课程大清单", !reportCode.includes("stillNeed") && !reportCode.includes("尚待完成"));
+  check("已获勋章展架只陈列已通关课程", report.includes("earned.length === 0"));
+  check("单课凭证弹窗可单独打印", report.includes("setPreview") && report.includes("printPreview"));
+}
+
+/* ── ⑧b 学习链路思维导图 ───────────────────────────────────── */
+console.log("\n── ⑧b 学习链路思维导图");
+const pathMap = read("web/components/LearningPathMap.tsx");
+const pathCfg = read("web/lib/learning-path.ts");
+check("LearningPathMap 存在", pathMap !== null);
+check("拓扑配置存在", pathCfg !== null);
+if (pathMap && pathCfg) {
+  check("使用平滑贝塞尔曲线连线", pathMap.includes("C ${edge.x1 + dx}"));
+  check("支持横向滚动", pathMap.includes("overflow-x-auto"));
+  check("鼠标滚轮转横向", pathMap.includes("onWheel"));
+  check("按住拖拽漫游", pathMap.includes("onPointerDown"));
+  check("学段定位胶囊", pathMap.includes("scrollToStage"));
+  check("左右轻滑箭头", pathMap.includes("ChevronLeft") && pathMap.includes("ChevronRight"));
+  check("进度计数", pathMap.includes("courses passed"));
+  check("节点悬停浮卡", pathMap.includes("setHovered") && pathMap.includes("hoverCard"));
+  check("浮卡自动避开屏幕边缘", pathMap.includes("window.innerWidth") && pathMap.includes("window.innerHeight"));
+  check("节点点击进入课程", pathMap.includes("/lab?course="));
+  check("未来延展占位分支", pathMap.includes("FUTURE_BRANCHES") && pathCfg.includes("FUTURE_BRANCHES"));
+  check("延展分支为虚线半透明", pathMap.includes("strokeDasharray"));
+  check("五个学段阶段", (pathCfg.match(/order: \d+/g) ?? []).length === 5);
+  check("拓扑覆盖全部课程", /LEARNING_NODES[\s\S]*course-020/.test(pathCfg));
 }
 
 /* ── ⑨ 红线 ─────────────────────────────────────────────────── */

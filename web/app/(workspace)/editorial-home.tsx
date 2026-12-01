@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import ContactUsContent from "@/components/layout/ContactUsContent";
 import DreamClassModal from "@/components/layout/DreamClassModal";
-import HeroPhotoCarousel from "@/components/layout/HeroPhotoCarousel";
+import WaterDropHeroAnimation from "@/components/WaterDropHeroAnimation";
 import WhoWeAreContent from "@/components/layout/WhoWeAreContent";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
 import { cn } from "@/lib/cn";
@@ -23,7 +23,7 @@ import { useTraditional } from "@/lib/use-bilingual";
  *     │                                                        │
  *     │   CLASSIQUE®                        ┌──────────────┐   │
  *     │   ──────────                        │              │   │
- *     │   OPEN EDUCATION                   │  水滴涟漪     │   │
+ *     │   OPEN EDUCATION                   │  水滴穿云落水 │   │
  *     │   随时随地，让思考自然发生。          │  （动态画布） │   │
  *     │                                                        │
  *     │   [ 开始学习 → ]                     └──────────────┘   │
@@ -128,43 +128,57 @@ export default function EditorialHome() {
           </button>
         </div>
 
-        {/* ── 右 视觉画框 ── */}
+        {/* ── 右 视觉画框 ·「水滴穿云落水」动画 ── */}
         <div className="min-h-[200px] lg:min-h-0">
-          <HeroPhotoCarousel isEn={isEn} />
+          <WaterDropHeroAnimation />
         </div>
       </section>
 
-      {/* ══════════════ 底部极简 DreamClass 栏 ══════════════ */}
+      {/*
+       * ══════════════ 底部 DreamClass 品牌条 ══════════════
+       *
+       * 上一版这里只有一行小字 + 两个小按钮，几乎没人看得见。
+       * 现在升级成**端庄醒目的底部品牌条**：顶部一道清晰精致的
+       * 分隔线，内边距加大到 ``py-6 px-8``，左侧字号提到
+       * ``text-lg sm:text-xl``，右侧按钮放大到 ``px-5 py-2.5``。
+       */}
       <footer
         data-oe-home-footer
-        className="shrink-0 border-t border-[var(--border)] bg-[var(--card)] px-6 py-5 sm:px-10 lg:px-16"
+        className="shrink-0 border-t border-[var(--border)] bg-[var(--card)] px-6 py-6 sm:px-8 lg:px-16"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
           {/* 左：发起团队 */}
-          <p className="font-[family-name:var(--font-serif-sc)] text-[15px] font-semibold tracking-[0.02em] text-[var(--foreground)]">
-            {isEn ? (
-              "DreamClass"
-            ) : (
-              <>
-                DreamClass{" "}
-                <span className="text-[var(--primary)]">{tw("梦想课堂")}</span>
-              </>
-            )}
-          </p>
+          <div className="min-w-0">
+            <p className="font-[family-name:var(--font-serif-sc)] text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl">
+              {isEn ? (
+                "DreamClass"
+              ) : (
+                <>
+                  DreamClass{" "}
+                  <span className="text-[var(--primary)]">{tw("梦想课堂")}</span>
+                </>
+              )}
+            </p>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+              {isEn
+                ? "Founding Team of Borderless Education"
+                : tw("无边界创新教育发起团队")}
+            </p>
+          </div>
 
-          {/* 右：两个精致按钮 */}
-          <div className="flex items-center gap-2.5">
+          {/* 右：两个饱满易点的按钮 */}
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setModal("about")}
-              className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--muted)]"
+              className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-all hover:border-[var(--primary)] hover:bg-[var(--muted)] hover:shadow-[0_8px_20px_-10px_rgba(11,22,44,0.3)]"
             >
               {isEn ? "Who Are We" : tw("我们是谁")}
             </button>
             <button
               type="button"
               onClick={() => setModal("contact")}
-              className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--muted)]"
+              className="rounded-xl border border-[var(--primary)] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--primary-foreground)] transition-all hover:opacity-92 hover:shadow-[0_10px_24px_-10px_rgba(29,78,216,0.55)]"
             >
               {isEn ? "How to Contact Us" : tw("如何联系我们")}
             </button>

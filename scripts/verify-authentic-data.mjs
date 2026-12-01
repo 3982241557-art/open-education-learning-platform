@@ -363,20 +363,21 @@ function checkStaticRoutes() {
     }
   }
 
-  // ── /map 必须允许内部滚动（唯一例外） ──
-  // ── /map 是全站唯一可内部滚动的区域 ──
-  // 滚动条由共享的画廊组件持有，所以两处都要查。
+  // ── /map 必须允许横向滚动（唯一例外） ──
+  //
+  // 学习链路的思维导图画布从左向右生长，所以它是全站**唯一**允许
+  // 横向滚动的区域。纵向依旧一屏装下。
   for (const r of [
     "app/(workspace)/map/page.tsx",
-    "components/course/CourseGallery.tsx",
+    "components/LearningPathMap.tsx",
   ]) {
     const file = join(WEB, r);
     if (!existsSync(file)) continue;
     const source = readCode(file);
-    if (!/overflow-(auto|y|scroll)/.test(source)) {
+    if (!/overflow-x-(auto|scroll)/.test(source)) {
       fail(
         "IV",
-        `${r} 必须允许内部滚动——/map 是全站唯一可滚动区域`,
+        `${r} 必须允许横向滚动——/map 是全站唯一可横向漫游的区域`,
         `web/${r}`,
       );
     }

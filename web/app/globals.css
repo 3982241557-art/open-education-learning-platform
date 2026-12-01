@@ -57,6 +57,11 @@
   --primary: #1d4ed8;
   --primary-foreground: #ffffff;
   --border: #e2e8f0;
+  /**
+   * 强边框——比 ``--border`` 深一档，用于**连线、箭头**这类需要
+   * 在浅底上看得清的结构性线条。
+   */
+  --border-strong: #c3cede;
   --ring: #1d4ed8;
   --destructive: #b42318;
   --overlay: rgba(11, 22, 44, 0.5);
@@ -234,6 +239,8 @@ html.theme-transition *::after {
   --primary: #5b8def;
   --primary-foreground: #060b14;
   --border: #222c3f;
+  /** 强边框——深色下连线要更亮一档才看得清。 */
+  --border-strong: #3a4761;
   --ring: #7fa8f5;
   --destructive: #e08579;
   --overlay: rgba(0, 0, 0, 0.68);
@@ -1100,6 +1107,25 @@ body {
   /* 报告容器不再受屏幕布局约束。 */
   main {
     padding: 0 !important;
+  }
+
+  /*
+   * 荣誉展厅打印
+   * ============
+   *
+   * 打印时**只保留主证书**：顶部荣誉条、勋章展架、单课凭证弹窗
+   * 全部隐藏。证书居中独占一页，纸面永远是微暖浅纸底。
+   */
+  [data-oe-final-certificate] {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+  }
+
+  /* 隐藏勋章展架区域（打印时只留证书）。 */
+  [data-oe-medals] {
+    display: none !important;
   }
 
   /* 每一节不跨页断裂。 */

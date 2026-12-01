@@ -42,7 +42,7 @@ function read(...parts) {
 /* ── 首页组件 ──────────────────────────────────────────────── */
 
 const home = read("web", "app", "(workspace)", "editorial-home.tsx");
-const carousel = read("web", "components", "layout", "HeroPhotoCarousel.tsx");
+const waterDrop = read("web", "components", "WaterDropHeroAnimation.tsx");
 const modal = read("web", "components", "layout", "DreamClassModal.tsx");
 const whoWeAre = read("web", "components", "layout", "WhoWeAreContent.tsx");
 const contact = read("web", "components", "layout", "ContactUsContent.tsx");
@@ -82,13 +82,34 @@ if (/JOIN\.channels|GLOBAL_VIEW\.paragraphs\.map|LEARNING_LOOP|DUAL_ENGINE/.test
 /* ── ⑤ 右侧视觉画框不得出现开发占位字 ─────────────────────── */
 
 // ⛔ 只看**渲染出来的**占位字——注释里的历史说明不算。
-const carouselCode = carousel.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+const carouselCode = waterDrop
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\/\/.*$/gm, "");
 if (/RESERVED/.test(carouselCode)) {
   fail("右侧视觉画框仍显示 RESERVED 开发占位字");
 } else if (/web\/public\/images\/hero-/.test(carouselCode)) {
   fail("右侧视觉画框仍显示文件路径提示");
 } else {
   ok("右侧视觉画框无开发占位字 · 纯几何光影留白");
+}
+
+/* ── ⑤b 右侧画框必须是「水滴穿云落水」动画 ────────────────── */
+
+if (!/WaterDropHeroAnimation/.test(home)) {
+  fail("首页未接入水滴穿云落水动画");
+} else if (fs.existsSync(path.join(REPO, "web", "components", "layout", "HeroPhotoCarousel.tsx"))) {
+  fail("旧图片轮播组件仍在——右侧画框应完全由代码动画接管");
+} else {
+  ok("右侧画框已替换为水滴穿云落水纯代码动画");
+}
+
+// 动画必须是三段式叙事，且明暗自适应。
+if (!/T_CLOUD/.test(waterDrop) || !/T_CITY/.test(waterDrop) || !/T_IMPACT/.test(waterDrop)) {
+  fail("水滴动画缺少云层 / 城市 / 落水三段式叙事");
+} else if (!/LIGHT_PALETTE/.test(waterDrop) || !/DARK_PALETTE/.test(waterDrop)) {
+  fail("水滴动画缺少浅色 / 深色两套色板");
+} else {
+  ok("水滴动画三段式叙事 + 明暗自适应齐备");
 }
 
 /* ── ⑥ 底部栏只有 DreamClass 标题 + 两个按钮 ──────────────── */
@@ -104,6 +125,26 @@ if (!/data-oe-home-footer/.test(home)) {
   } else {
     ok("底部栏仅保留 DreamClass 标题与双按钮");
   }
+}
+
+/* ── ⑥b 底部 DreamClass 条必须足够醒目 ────────────────────── */
+
+// 字号必须放大到 text-lg / sm:text-xl。
+if (!/text-lg sm:text-xl/.test(home)) {
+  fail("底部 DreamClass 标题字号未放大到 text-lg sm:text-xl");
+}
+// 两个按钮必须是饱满易点的 px-5 py-2.5 text-sm。
+if (!/px-5 py-2\.5 text-sm/.test(home)) {
+  fail("底部双按钮未放大到 px-5 py-2.5 text-sm");
+}
+// 副标三语齐备。
+if (
+  !home.includes("无边界创新教育发起团队") ||
+  !home.includes("Founding Team of Borderless Education")
+) {
+  fail("底部 DreamClass 副标三语不齐备");
+} else {
+  ok("底部 DreamClass 品牌条已放大 · 字号与按钮均醒目");
 }
 
 /* ── ⑦ 双弹窗 ─────────────────────────────────────────────── */
@@ -161,7 +202,7 @@ for (const [name, src] of [
   ["editorial-home", home],
   ["WhoWeAreContent", whoWeAre],
   ["ContactUsContent", contact],
-  ["HeroPhotoCarousel", carousel],
+  ["WaterDropHeroAnimation", waterDrop],
 ]) {
   if (/PhET|GeoGebra/i.test(src)) {
     fail(`${name} 出现 PhET / GeoGebra 字样`);

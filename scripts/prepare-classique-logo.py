@@ -219,11 +219,12 @@ def add_register_padding(image, e_right, e_top, cap_height):
     """
     width, height = image.size
 
-    # ``®`` 的字号 = 大写字高的 24%（与前端组件保持一致）。
-    register_ratio = 0.24
+    # ``®`` 的字号 = 大写字高的 20%（与前端组件保持一致）。
+    # ⛔ 必须落在 18%–22% 的标准印刷区间——更小会看不见，更大会喧宾夺主。
+    register_ratio = 0.20
     register_size = height * cap_height * register_ratio
 
-    top_pad = round(height * 0.30)
+    top_pad = round(height * 0.34)
     # 右侧：``®`` 的宽度 + 一点余量。
     right_pad = round(register_size * 1.18)
     left_pad = round(width * 0.004)

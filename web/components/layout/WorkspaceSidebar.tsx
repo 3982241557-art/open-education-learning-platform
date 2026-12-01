@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useCallback, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Award, Compass, GraduationCap, Moon, Sun } from "lucide-react";
 import { LOCALES, useLocale } from "@/context/LocaleContext";
 import { useProfile } from "@/context/ProfileContext";
@@ -55,44 +55,28 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
   const isEn = locale === "en";
 
   /** 外观（明 / 暗）——用于侧栏的切换开关。 */
-  const { appearance, isDark, toggleAppearance } = useAppearance();
-
-  /**
-   * 构建版本号——当前 commit 的短哈希。
-   *
-   * 由构建时注入的 ``NEXT_PUBLIC_BUILD_VERSION`` 提供（见
-   * ``scripts/next-build-with-version.mjs``）。本地开发拿不到时
-   * 退回 ``dev``。
-   */
-  const buildVersion = process.env.NEXT_PUBLIC_BUILD_VERSION || "dev";
-
-  /**
-   * 强制刷新到最新部署。
-   *
-   * GitHub Pages 的 CDN 对 HTML 有 10 分钟缓存——部署成功了，用户
-   * 却可能还看着旧版。点一下版本号就走 ``location.reload()`` 绕过
-   * 本地缓存；带时间戳的查询串还能顺手打散 CDN 的键。
-   */
-  const forceRefresh = useCallback(() => {
-    if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("v", buildVersion);
-    window.location.replace(url.toString());
-  }, [buildVersion]);
+  const { isDark, toggleAppearance } = useAppearance();
 
   return (
     <aside className="relative flex h-screen w-60 shrink-0 flex-col bg-[#0B162C] text-white">
+      {/*
+       * 品牌区 · 上下两行
+       * ====================
+       *
+       * 第一行是纯白版 ``CLASSIQUE®`` 商标；第二行紧贴下方是
+       * ``OPEN EDUCATION`` 副标。
+       *
+       * ⛔ 副标**独占一行**。上一版把它和商标并排放在同一个
+       *    ``flex`` 容器里，``flex-1`` 的可用宽度不够，文字被
+       *    ``truncate`` 截成「OPEN ED…」——一行放不下就不该硬塞。
+       */}
       <Link
         href="/?home=1"
-        className="flex items-center gap-3 border-b border-white/10 px-5 py-4"
+        className="block shrink-0 border-b border-white/10 px-5 py-4"
       >
-        {/* 主品牌：纯白版 CLASSIQUE®（侧栏是固定深色区域） */}
-        <ClassiqueLogo tone="on-dark" width={116} />
-        {/* 教育理念副标——极小号的大写字距 */}
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-[family-name:var(--font-display)] text-[8.5px] leading-tight font-medium tracking-[0.26em] text-white/55 uppercase">
-            Open Education
-          </span>
+        <ClassiqueLogo tone="on-dark" width={132} />
+        <span className="mt-1.5 block font-[family-name:var(--font-display)] text-[9px] leading-none font-medium tracking-[0.3em] text-white/55 uppercase">
+          Open Education
         </span>
       </Link>
       <nav className="shrink-0 px-3 py-3">
@@ -204,21 +188,6 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
             </span>
           </span>
         </button>
-
-        {/* ── 版本号 —— 一眼确认部署刷没刷到最新版 ── */}
-        <button
-          type="button"
-          data-oe-build-version
-          onClick={forceRefresh}
-          title={
-            isEn
-              ? "Build version — click to force-refresh the latest deploy"
-              : tw("构建版本号——点击强制刷新到最新部署")
-          }
-          className="mt-1.5 w-full truncate pl-2 text-left font-mono text-[9.5px] tracking-[0.14em] text-white/25 transition-colors hover:text-white/55 select-none"
-        >
-          v·{buildVersion}
-        </button>
       </div>
 
       {profileOpen ? (
@@ -248,7 +217,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
               className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[var(--muted)]"
             >
               <Compass size={13} strokeWidth={2.2} className="text-[#1D4ED8]" />
-              {isEn ? "Course Gallery" : tw("课程画廊")}
+              {isEn ? "Learning Path" : tw("学习链路")}
             </Link>
           </div>
         </div>
@@ -257,9 +226,14 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
   );
 }
 
-/** 主导航三项。 */
+/**
+ * 主导航三项。
+ *
+ * ⛔ ``labelZh`` 是**简体**原文——繁体由 ``useTraditional`` 自动
+ *    转换（``学习链路`` → ``學習鏈路``），英文走 ``labelEn``。
+ */
 const NAV_ITEMS = [
-  { href: "/map", labelZh: "课程画廊", labelEn: "Gallery", Icon: Compass },
+  { href: "/map", labelZh: "学习链路", labelEn: "Learning Path", Icon: Compass },
   {
     href: "/lab",
     labelZh: "课程学习",

@@ -149,7 +149,7 @@ function LabStage() {
         : tw
           ? "每一課都是真實錄製的講解影片，附英文字幕與三道隨堂測驗題。"
           : "每一课都是真实录制的讲解视频，附英文字幕与三道随堂测验题。",
-      back: isEn ? "Back to gallery" : tw ? "返回畫廊" : "返回画廊",
+      back: isEn ? "Back to learning path" : tw ? "返回學習鏈路" : "返回学习链路",
       blueprint: isEn
         ? "Interaction blueprint"
         : tw
@@ -170,7 +170,7 @@ function LabStage() {
         : tw
           ? "本課憑證已解鎖"
           : "本课凭证已解锁",
-      gallery: isEn ? "Gallery" : tw ? "畫廊" : "画廊",
+      gallery: isEn ? "Learning Path" : tw ? "學習鏈路" : "学习链路",
       credential: isEn ? "Credential" : tw ? "本課憑證" : "本课凭证",
       topic: isEn ? "Math topic" : tw ? "數學主題" : "数学主题",
       rule: isEn ? "Core rule" : tw ? "核心規律" : "核心规律",
@@ -219,7 +219,7 @@ function LabStage() {
             </Link>
           ))}
           <Link
-            href="/courses"
+            href="/map"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
           >
             <ArrowLeft size={14} strokeWidth={2.2} />
@@ -415,7 +415,7 @@ function LabStage() {
         {/* 底部：画廊 + 本课凭证 —— 贴底稳固对齐 */}
         <div className="flex shrink-0 gap-2 border-t border-[var(--border)] p-3">
           <Link
-            href="/courses"
+            href="/map"
             className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
           >
             <ArrowLeft size={13} strokeWidth={2.1} />

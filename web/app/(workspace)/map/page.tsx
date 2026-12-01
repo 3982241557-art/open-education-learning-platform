@@ -1,34 +1,24 @@
 "use client";
 
-import CourseGallery from "@/components/course/CourseGallery";
-import { useCourseLanguage } from "@/lib/course-i18n";
+import LearningPathMap from "@/components/LearningPathMap";
 
 /**
- * 课程画廊（/map）
+ * 学习链路（/map）
  * ================
  *
- * 全站**唯一**可内部滚动的页面。其余页面严格 100vh 一屏。
+ * 全站**唯一**允许横向滚动的页面。其余页面严格 100vh 一屏。
  *
- * 它是**全课程视觉画廊**的入口——一张干净的响应式卡片网格，
- * 每张卡片带一张从真实视频里自动截取的高清封面。
+ * 这里不再是平铺的卡片网格——而是一张**从左向右生长的课程知识
+ * 思维导图**。课程按国内现行中小学数学教材的真实年级顺序分成
+ * 五个学段阶段，前置知识与后续分叉之间用平滑贝塞尔曲线相连。
  *
- * ⛔ 旧的链状树图、因果连线与旧节点 JSON 已全部移除。这里**不再**
- *    画任何交叉线——几何只在每张卡的封面里出现。
+ * ⛔ 只有这张图的画布允许向右滑动（触控板 / 滚轮 / 拖拽都支持）。
+ *    纵向依旧一屏装下，不制造多余的滚动条。
  */
 export default function MapPage() {
-  const { isEn, locale } = useCourseLanguage();
-
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-y-auto">
-      <CourseGallery
-        title={
-          isEn
-            ? "Course Gallery"
-            : locale === "zh-TW"
-              ? "課程畫廊"
-              : "课程画廊"
-        }
-      />
+    <div className="flex h-full min-h-0 flex-col overflow-x-auto overflow-y-hidden">
+      <LearningPathMap />
     </div>
   );
 }
