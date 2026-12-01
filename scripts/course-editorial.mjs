@@ -18,6 +18,10 @@
  * 三列（简 / 繁 / EN）**各自完整**，任何一屏只可能出现一种语言。
  */
 
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+
 /** 三语文本。 */
 function t(zhCN, zhTW, en) {
   return { "zh-CN": zhCN, "zh-TW": zhTW, en };
@@ -27,6 +31,14 @@ function t(zhCN, zhTW, en) {
 function l(zhCN, zhTW, en) {
   return { "zh-CN": zhCN, "zh-TW": zhTW, en };
 }
+
+/**
+ * 增量分卷 —— ``011``–``020`` 的三语文案。
+ *
+ * 放在独立文件里，是为了**冻结** ``001–010`` 已上线的文案：
+ * 那一卷一个字节都不用动，新课走自己的文件。
+ */
+const INCREMENTAL = require("./course-editorial-011-020.mjs").EDITORIAL_011_020;
 
 /** 全课程编辑文案表（按编号索引）。 */
 const EDITORIAL = {
@@ -1486,10 +1498,13 @@ const EDITORIAL = {
 /**
  * 取一节课的编辑文案。
  *
+ * 查找顺序：主表 ``EDITORIAL`` → 增量分卷 ``course-editorial-011-020``。
+ * 这样 ``001–010`` 的文案一行不动，新增课程走独立文件。
+ *
  * @param no 三位编号
  */
 export function getEditorial(no) {
-  const entry = EDITORIAL[no];
+  const entry = EDITORIAL[no] ?? INCREMENTAL[no];
   if (!entry) {
     throw new Error(`缺少课程文案：${no}`);
   }
@@ -1498,5 +1513,5 @@ export function getEditorial(no) {
 
 /** 全部编号。 */
 export function editorialNumbers() {
-  return Object.keys(EDITORIAL).sort();
+  return [...new Set([...Object.keys(EDITORIAL), ...Object.keys(INCREMENTAL)])].sort();
 }

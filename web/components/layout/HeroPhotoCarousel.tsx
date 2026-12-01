@@ -106,7 +106,7 @@ export default function HeroPhotoCarousel({ isEn }: { isEn: boolean }) {
             aria-hidden={!isActive}
           >
             {isMissing ? (
-              <PlaceholderFrame isEn={isEn} index={i} />
+              <PlaceholderFrame />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -191,7 +191,7 @@ export default function HeroPhotoCarousel({ isEn }: { isEn: boolean }) {
  *
  * ⛔ 绝不显示浏览器默认的「裂图」图标，也**绝不**抛错。
  */
-function PlaceholderFrame({ isEn, index }: { isEn: boolean; index: number }) {
+function PlaceholderFrame() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0B162C]">
       {/* 细腻的摄影棚渐层 */}
@@ -203,9 +203,9 @@ function PlaceholderFrame({ isEn, index }: { isEn: boolean; index: number }) {
         }}
       />
 
-      {/* 建筑感网格纹理 */}
+      {/* 极简几何光影——没有任何开发提示，纯粹留白 */}
       <svg
-        className="absolute inset-0 h-full w-full opacity-[0.16]"
+        className="absolute inset-0 h-full w-full opacity-[0.14]"
         aria-hidden
       >
         {Array.from({ length: 22 }, (_, i) => (
@@ -251,20 +251,17 @@ function PlaceholderFrame({ isEn, index }: { isEn: boolean; index: number }) {
         <circle cx="390" cy="90" r="6" fill="none" stroke="#93C5FD" strokeWidth={1.4} />
       </svg>
 
-      {/* 提示 */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-        <span className="font-mono text-[10.5px] tracking-[0.18em] text-white/40 uppercase">
-          {String(index + 1).padStart(2, "0")} · RESERVED
-        </span>
-        <p className="mt-3 max-w-[16rem] text-[13px] leading-relaxed text-white/70">
-          {isEn
-            ? "Place hero-1~3.jpg in web/public/images/ and this frame renders in full high definition automatically."
-            : "请将图片放入 web/public/images/hero-1~3.jpg —— 放入后此处立刻自动高清渲染。"}
-        </p>
-        <span className="mt-4 rounded-md border border-white/15 px-3 py-1.5 font-mono text-[10.5px] text-white/45">
-          web/public/images/hero-{index + 1}.jpg
-        </span>
-      </div>
+      {/*
+       * ⛔ **这里曾经有一行开发提示**（``02 · RESERVED`` +
+       *    「请将图片放入 web/public/images/hero-1~3.jpg」）——
+       *    长得像报错，会被误认为页面坏了。
+       *
+       * 现在**彻底删除**：实拍图还没到位时，就渲染一幅克制的
+       * 深午夜蓝几何光影画布——优雅、无干扰、零开发痕迹。
+       *
+       * 一旦把 ``hero-1.jpg`` 放进 ``web/public/images/``，刷新
+       * 页面就会自动高清渲染真实图片，无需改任何代码。
+       */}
     </div>
   );
 }

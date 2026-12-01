@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.240
+Whenever data carry different bases,
+
+2
+00:00:02.240 --> 00:00:04.520
+the surface sizes are misleading.
+
+3
+00:00:04.520 --> 00:00:06.400
+How do you strip the disguise away?
+
+4
+00:00:06.400 --> 00:00:07.800
+You normalise.
+
+5
+00:00:07.800 --> 00:00:11.240
+A truck covers 300 kilometres on 24 litres.
+
+6
+00:00:11.240 --> 00:00:13.760
+A car covers 100 kilometres on 9 litres.
+
+7
+00:00:13.760 --> 00:00:16.000
+Intuitively, which burns more?
+
+8
+00:00:16.000 --> 00:00:18.410
+The true litres per kilometre
+
+9
+00:00:18.410 --> 00:00:21.850
+is distorted by that large surface base of 300.
+
+10
+00:00:21.850 --> 00:00:23.850
+While both remain tied by a multiple,
+
+11
+00:00:23.850 --> 00:00:25.730
+comparing 24 with 9 directly
+
+12
+00:00:25.730 --> 00:00:26.890
+means nothing.
+
+13
+00:00:26.890 --> 00:00:28.550
+The way out
+
+14
+00:00:28.550 --> 00:00:30.830
+is to divide both sides by three hundred.
+
+15
+00:00:30.830 --> 00:00:33.070
+That uproots the surface multiple.
+
+16
+00:00:33.430 --> 00:00:35.750
+In mathematics this is called normalising to one.
+
+17
+00:00:35.950 --> 00:00:39.310
+The total breaks apart into a pure per-kilometre scale.
+
+18
+00:00:39.750 --> 00:00:41.390
+The car gets the same treatment,
+
+19
+00:00:41.390 --> 00:00:43.550
+sweeping away the large distance as a confounder.
+
+20
+00:00:43.910 --> 00:00:45.710
+Both are forced onto the same footing
+
+21
+00:00:45.710 --> 00:00:48.310
+of one kilometre on one single scale.
+
+22
+00:00:48.670 --> 00:00:50.750
+Whether computing density or pressure,
+
+23
+00:00:50.750 --> 00:00:52.550
+the essence is removing the dimension.
+
+24
+00:00:52.550 --> 00:00:54.750
+It presses the system back onto the baseline.
+
+25
+00:00:55.190 --> 00:00:56.870
+With the starting point levelled absolutely,
+
+26
+00:00:56.870 --> 00:00:58.870
+0.08 stands against 0.09.
+
+27
+00:00:58.870 --> 00:01:00.510
+The car that looks thriftier
+
+28
+00:01:00.510 --> 00:01:01.830
+is in fact the heavier drinker.
+
+29
+00:01:01.830 --> 00:01:03.700
+Divide away the surface multiple,
+
+30
+00:01:03.700 --> 00:01:05.540
+and the truth is simple.

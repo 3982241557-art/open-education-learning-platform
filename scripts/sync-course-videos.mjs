@@ -84,6 +84,28 @@ const argv = new Set(process.argv.slice(2));
 const FORCE = argv.has("--force");
 const NO_TRANSCRIBE = argv.has("--no-transcribe");
 
+/**
+ * 编号区间过滤——``--min=11 --max=20``。
+ *
+ * ⛔ **纯增量上架的关键**：只处理区间内的视频，区间外的**一个都不碰**。
+ *    已上线的 ``001–010`` 的 mp4 / jpg / vtt 与清单数据因此绝对安全。
+ *
+ * 不传 ``--min`` / ``--max`` 时处理**全部**视频（保持旧行为）。
+ */
+function readRangeFlag(name) {
+  const prefix = `--${name}=`;
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith(prefix)) {
+      const value = Number.parseInt(arg.slice(prefix.length), 10);
+      if (Number.isFinite(value)) return value;
+    }
+  }
+  return null;
+}
+
+const MIN_ORDER = readRangeFlag("min");
+const MAX_ORDER = readRangeFlag("max");
+
 /* ── 工具二进制定位 ─────────────────────────────────────────── */
 
 /**
@@ -168,17 +190,38 @@ function scanVideos() {
     .filter(Boolean)
     .sort((a, b) => a.order - b.order || a.no.localeCompare(b.no));
 
-  // 编号重复检查。
+  // 编号重复检查——**只在本次处理的区间内**查。
   const seen = new Map();
   for (const video of videos) {
-    if (seen.has(video.no)) {
+    if (inRange(video.order) && seen.has(video.no)) {
       console.error(`✗ 编号重复：${video.no}（${seen.get(video.no)} / ${video.sourceName}）`);
       process.exit(1);
     }
-    seen.set(video.no, video.sourceName);
+    if (inRange(video.order)) seen.set(video.no, video.sourceName);
   }
 
-  return videos;
+  // ⛔ 区间过滤——区间外的视频**完全不受影响**（不裁、不截、不听写）。
+  const scoped = videos.filter((video) => inRange(video.order));
+
+  if (scoped.length === 0) {
+    console.error(
+      `✗ 区间 [${MIN_ORDER ?? "-∞"}, ${MAX_ORDER ?? "+∞"}] 内没有任何视频。`,
+    );
+    process.exit(1);
+  }
+
+  return scoped;
+}
+
+/**
+ * 编号是否落在本次处理区间内。
+ *
+ * 区间是**闭区间**（``11 <= order <= 20``）。
+ */
+function inRange(order) {
+  if (MIN_ORDER !== null && order < MIN_ORDER) return false;
+  if (MAX_ORDER !== null && order > MAX_ORDER) return false;
+  return true;
 }
 
 /* ── ffmpeg 步骤 ────────────────────────────────────────────── */
@@ -493,14 +536,16 @@ async function main() {
   }
 
   // ── 生成课程清单 ──
-  const manifest = {
-    generatedAt: new Date().toISOString(),
-    trimTailSeconds: TRIM_TAIL_SECONDS,
-    totalCourses: results.length,
-    courses: results.map((result) =>
-      buildCourseEntry(result, loadEditorial(result.video)),
-    ),
-  };
+  //
+  // ⛔ **增量合并**：只把本次区间内的课写进清单，区间外**已上线的课
+  //    原样保留**。这就是「纯增量上架」的安全阀——``001–010`` 的
+  //    标题、摘要、标签、概念卡、蓝图、测验、时长、路径**一个字节
+  //    都不动**。
+  const freshCourses = results.map((result) =>
+    buildCourseEntry(result, loadEditorial(result.video)),
+  );
+
+  const manifest = mergeManifest(freshCourses);
 
   fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 
@@ -516,9 +561,9 @@ async function main() {
   // ── 汇总 ──
   const totalSize = results.reduce((sum, r) => sum + r.size, 0);
   console.log("\n══ 同步完成 ══");
-  console.log(`课程数：${results.length}`);
+  console.log(`本次处理：${results.length} 课（${manifest.courses.length} 课在库）`);
   console.log(
-    `视频总体积：${(totalSize / 1024 / 1024).toFixed(2)} MB`,
+    `本次视频体积：${(totalSize / 1024 / 1024).toFixed(2)} MB`,
   );
   console.log(`清单：${path.relative(REPO, MANIFEST_PATH)}`);
   for (const result of results) {
@@ -528,6 +573,50 @@ async function main() {
         `字幕 ${result.subtitleOk ? "✓" : "✗"}`,
     );
   }
+}
+
+/**
+ * 把本次结果**合并**进已有清单。
+ *
+ * 规则：
+ *
+ * 1. 已有的课（区间外的）——**原样保留**，一个字节都不改；
+ * 2. 本次处理的课——用新结果覆盖（编号相同即替换）；
+ * 3. 全部课程按 ``order`` 升序排列。
+ *
+ * @param {object[]} freshCourses 本次处理得到的课程条目。
+ */
+function mergeManifest(freshCourses) {
+  /** @type {Map<string, object>} */
+  const byNo = new Map();
+
+  // ① 先装入已有清单里的课（保持原样）。
+  if (fs.existsSync(MANIFEST_PATH)) {
+    try {
+      const existing = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+      for (const course of existing.courses ?? []) {
+        byNo.set(course.no, course);
+      }
+    } catch {
+      console.warn("  ! 已有清单解析失败——将只写本次结果。");
+    }
+  }
+
+  // ② 本次结果覆盖同编号的课。
+  for (const course of freshCourses) {
+    byNo.set(course.no, course);
+  }
+
+  const courses = [...byNo.values()].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.no.localeCompare(b.no),
+  );
+
+  return {
+    generatedAt: new Date().toISOString(),
+    trimTailSeconds: TRIM_TAIL_SECONDS,
+    totalCourses: courses.length,
+    courses,
+  };
 }
 
 /* ── 课程条目构造 ───────────────────────────────────────────── */

@@ -17,6 +17,10 @@
  * ``scripts/sync-course-videos.mjs``），所以这张表**可以增量补充**。
  */
 
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+
 /** 归一化：去标点与空白，只留下实质字符。 */
 export function normalizeZh(text) {
   return (text || "")
@@ -24,6 +28,15 @@ export function normalizeZh(text) {
     .replace(/[，,。.！!？?；;：:、"'“”‘’（）()《》【】\[\]—…·~～\-—]/g, "")
     .toLowerCase();
 }
+
+/**
+ * 增量分卷 —— ``011``–``020`` 的校订条目。
+ *
+ * 放在独立文件里，是为了**冻结** ``001–010`` 已上线的字幕校订：
+ * 那一卷一个字节都不用动。
+ */
+const INCREMENTAL_OVERRIDES =
+  require("./subtitle-translations-011-020.mjs").ENGLISH_OVERRIDES_011_020;
 
 /** 校订对照表：中文归一化原句 → 英文。 */
 export const ENGLISH_OVERRIDES = {
@@ -448,8 +461,14 @@ export function lookupEnglish(zh) {
   if (Object.prototype.hasOwnProperty.call(ENGLISH_OVERRIDES, key)) {
     return ENGLISH_OVERRIDES[key];
   }
+  // 增量分卷 —— ``011``–``020`` 的校订条目。
+  if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES, key)) {
+    return INCREMENTAL_OVERRIDES[key];
+  }
   return null;
 }
 
 /** 校订条数。 */
-export const OVERRIDE_COUNT = Object.keys(ENGLISH_OVERRIDES).length;
+export const OVERRIDE_COUNT =
+  Object.keys(ENGLISH_OVERRIDES).length +
+  Object.keys(INCREMENTAL_OVERRIDES).length;

@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.240
+Hick's law says two buttons let you choose instantly.
+
+2
+00:00:04.240 --> 00:00:08.600
+Set out sixteen options at once and your reaction slows manyfold.
+
+3
+00:00:08.600 --> 00:00:13.180
+Intuitively we assume the brain checks them one by one in the dark.
+
+4
+00:00:13.180 --> 00:00:15.660
+In fact the options multiply exponentially.
+
+5
+00:00:15.660 --> 00:00:17.980
+One starting point splits in two.
+
+6
+00:00:17.980 --> 00:00:21.340
+Fold it four times and you get sixteen endpoints.
+
+7
+00:00:21.340 --> 00:00:25.300
+This repeated doubling is the power of a rational number.
+
+8
+00:00:25.300 --> 00:00:30.130
+Compare sixteen times and the brain's bandwidth would be spent at once.
+
+9
+00:00:30.130 --> 00:00:33.780
+In reality the brain performs the inverse of exponentiation.
+
+10
+00:00:33.780 --> 00:00:38.380
+It folds the options into a tree, cutting left-or-right at each step.
+
+11
+00:00:38.380 --> 00:00:41.780
+The first cut removes half the distractors at once.
+
+12
+00:00:41.780 --> 00:00:45.480
+Four successive judgments pin down the target instantly.
+
+13
+00:00:45.480 --> 00:00:49.680
+All the extra decision time lives in those four exponential steps.
+
+14
+00:00:49.680 --> 00:00:52.910
+So when those sixteen buttons freeze you,
+
+15
+00:00:52.910 --> 00:00:55.910
+cut away the surplus branches and return to two choices,
+
+16
+00:00:55.910 --> 00:00:57.910
+and the brain fires again at once.

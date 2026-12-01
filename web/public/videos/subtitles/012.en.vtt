@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+What, underneath, is completing the square really filling in?
+
+2
+00:00:04.000 --> 00:00:06.630
+The human brain carries one deep instinct:
+
+3
+00:00:06.630 --> 00:00:09.030
+it loathes the sense of something unfinished.
+
+4
+00:00:09.030 --> 00:00:13.630
+Take x squared plus 2ax, that scattered tangle of terms.
+
+5
+00:00:13.630 --> 00:00:17.430
+You cannot simply expand it; every routine calculation jams here.
+
+6
+00:00:17.430 --> 00:00:21.030
+Yet as a geometric figure it is only a jigsaw missing a corner.
+
+7
+00:00:21.030 --> 00:00:23.030
+The large block is x squared.
+
+8
+00:00:23.030 --> 00:00:25.030
+The two strips are a times x.
+
+9
+00:00:25.030 --> 00:00:29.030
+And the upper right leaves a small square of side a.
+
+10
+00:00:29.030 --> 00:00:33.100
+Without it nothing closes, and the equation hangs unresolved.
+
+11
+00:00:33.100 --> 00:00:37.190
+The move that breaks it open is to compute the area of that gap exactly.
+
+12
+00:00:37.190 --> 00:00:42.290
+Then push that a squared squarely into the opening.
+
+13
+00:00:42.290 --> 00:00:47.350
+A click, and the scattered pieces mesh together perfectly.
+
+14
+00:00:47.350 --> 00:00:50.350
+The whole equation collapses into a perfect square.
+
+15
+00:00:50.350 --> 00:00:55.350
+Supply the one missing term and the knot comes undone.
+
+16
+00:00:55.350 --> 00:00:56.950
+Close the gap, and the deadlock opens.
+
+17
+00:00:56.950 --> 00:00:59.950
+What was chaos resolves itself.
