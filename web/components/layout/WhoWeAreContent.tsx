@@ -36,17 +36,17 @@ export default function WhoWeAreContent() {
           {isEn ? (
             <>
               Education without boundaries:{" "}
-              <span className="text-[#7FA8F5]">fuse the disciplines</span>,{" "}
-              <span className="text-[#7FA8F5]">raise the thinking</span>,{" "}
-              <span className="text-[#C59B38]">open the world</span> — awaken
+              <span className="text-[var(--primary)]">fuse the disciplines</span>,{" "}
+              <span className="text-[var(--primary)]">raise the thinking</span>,{" "}
+              <span className="text-[var(--gold)]">open the world</span> — awaken
               thinking through inspiration.
             </>
           ) : (
             <>
               无边界创新教育：
-              <span className="text-[#7FA8F5]">把学科融合</span>，
-              <span className="text-[#7FA8F5]">把思维拉高</span>，
-              <span className="text-[#C59B38]">把世界打开</span>
+              <span className="text-[var(--primary)]">把学科融合</span>，
+              <span className="text-[var(--primary)]">把思维拉高</span>，
+              <span className="text-[var(--gold)]">把世界打开</span>
               ——以启发唤醒思考。
             </>
           )}
@@ -122,7 +122,7 @@ export default function WhoWeAreContent() {
               ? GLOBAL_VIEW.paragraphs[0].en
               : tw(GLOBAL_VIEW.paragraphs[0].zh)}
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#6B551F] bg-[#2A2312] px-3 py-1.5 text-[11.5px] text-[#E0BE6E]">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#6B551F] bg-[#2A2312] px-3 py-1.5 text-[11.5px] text-[var(--gold)]">
             <Sparkles size={12} strokeWidth={2.3} />
             {isEn
               ? "A family learning community built for long-term companionship and deep growth"

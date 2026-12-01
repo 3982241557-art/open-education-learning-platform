@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useCallback, type ReactNode } from "react";
-import { Award, Compass, GraduationCap } from "lucide-react";
+import { Award, Compass, GraduationCap, Moon, Sun } from "lucide-react";
 import { LOCALES, useLocale } from "@/context/LocaleContext";
 import { useProfile } from "@/context/ProfileContext";
 import { UserAvatar } from "@/components/profile/UserAvatar";
@@ -11,6 +11,8 @@ import { countPassed } from "@/lib/course-progress";
 import { loadCourses } from "@/lib/course-manifest";
 import { cn } from "@/lib/cn";
 import { useTraditional } from "@/lib/use-bilingual";
+import { useAppearance } from "@/context/AppearanceContext";
+import ClassiqueLogo from "@/components/ClassiqueLogo";
 
 export interface WorkspaceSidebarProps {
   children?: ReactNode;
@@ -52,6 +54,9 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
 
   const isEn = locale === "en";
 
+  /** 外观（明 / 暗）——用于侧栏的切换开关。 */
+  const { appearance, isDark, toggleAppearance } = useAppearance();
+
   /**
    * 构建版本号——当前 commit 的短哈希。
    *
@@ -79,15 +84,14 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
     <aside className="relative flex h-screen w-60 shrink-0 flex-col bg-[#0B162C] text-white">
       <Link
         href="/?home=1"
-        className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4"
+        className="flex items-center gap-3 border-b border-white/10 px-5 py-4"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] text-[13px] font-bold">
-          OE
-        </span>
-        <span className="text-[13px] leading-tight">
-          <span className="block font-semibold tracking-tight">Open Education</span>
-          <span className="block text-[10.5px] text-white/55">
-            {isEn ? "Learning Platform" : tw("开放教育学习平台")}
+        {/* 主品牌：纯白版 CLASSIQUE®（侧栏是固定深色区域） */}
+        <ClassiqueLogo tone="on-dark" width={116} />
+        {/* 教育理念副标——极小号的大写字距 */}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-[family-name:var(--font-display)] text-[8.5px] leading-tight font-medium tracking-[0.26em] text-white/55 uppercase">
+            Open Education
           </span>
         </span>
       </Link>
@@ -144,6 +148,42 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
           })}
         </div>
 
+        {/* ── 外观切换：浅色 / 深色 ── */}
+        <button
+          type="button"
+          data-oe-appearance-toggle
+          onClick={toggleAppearance}
+          aria-pressed={isDark}
+          title={
+            isEn
+              ? isDark
+                ? "Switch to light appearance"
+                : "Switch to dark appearance"
+              : tw(isDark ? "切换到浅色外观" : "切换到深色外观")
+          }
+          className="mt-2 flex w-full items-center gap-2 rounded-lg border border-white/12 px-2.5 py-2 text-left transition-colors hover:bg-white/8"
+        >
+          {/* 图标随当前外观变化——指向「切换后的样子」 */}
+          <span className="flex h-4 w-4 shrink-0 items-center justify-center">
+            {isDark ? (
+              <Sun size={14} strokeWidth={2.1} className="text-[#C59B38]" />
+            ) : (
+              <Moon size={14} strokeWidth={2.1} className="text-[#C59B38]" />
+            )}
+          </span>
+          <span className="min-w-0 flex-1 text-[11.5px] text-white/70">
+            {isEn ? (isDark ? "Dark" : "Light") : tw(isDark ? "深色" : "浅色")}
+          </span>
+          {/* 极克制的状态点 */}
+          <span
+            aria-hidden
+            className={cn(
+              "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
+              isDark ? "bg-[#C59B38]" : "bg-white/30",
+            )}
+          />
+        </button>
+
         <button
           type="button"
           onClick={() => setProfileOpen((v) => !v)}
@@ -182,10 +222,10 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
       </div>
 
       {profileOpen ? (
-        <div className="absolute bottom-16 left-3 z-50 w-[216px] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] shadow-[0_18px_44px_-14px_rgba(11,22,44,0.35)]">
-          <div className="border-b border-[#E2E8F0] px-3.5 py-3">
+        <div className="absolute bottom-16 left-3 z-50 w-[216px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[0_18px_44px_-14px_rgba(11,22,44,0.35)]">
+          <div className="border-b border-[var(--border)] px-3.5 py-3">
             <p className="truncate text-[13px] font-semibold">{displayLabel}</p>
-            <p className="mt-0.5 text-[11px] text-[#334155]">
+            <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
               {isEn
                 ? `${stats.done} of ${stats.total} courses passed`
                 : locale === "zh-TW"
@@ -197,7 +237,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
             <Link
               href="/report"
               onClick={() => setProfileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[#F1F5F9]"
+              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[var(--muted)]"
             >
               <Award size={13} strokeWidth={2.2} className="text-[#C59B38]" />
               {isEn ? "Certificates" : tw("学习凭证与证书")}
@@ -205,7 +245,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
             <Link
               href="/map"
               onClick={() => setProfileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[#F1F5F9]"
+              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[var(--muted)]"
             >
               <Compass size={13} strokeWidth={2.2} className="text-[#1D4ED8]" />
               {isEn ? "Course Gallery" : tw("课程画廊")}

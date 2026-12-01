@@ -154,12 +154,12 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
   );
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#F8FAFC]">
+    <div className="flex h-full min-h-0 flex-col bg-[var(--background)]">
       {/* ── 顶部工具栏 ── */}
-      <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[#E2E8F0] bg-white px-5 py-3">
+      <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--border)] bg-[var(--card)] px-5 py-3">
         <div className="min-w-0 shrink-0">
           {title ? (
-            <h1 className="truncate font-serif text-[16px] leading-tight font-semibold text-[#0F172A]">
+            <h1 className="truncate font-serif text-[16px] leading-tight font-semibold text-[var(--foreground)]">
               {title}
             </h1>
           ) : null}
@@ -167,7 +167,7 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-5">
           {/* 状态筛选 */}
-          <div className="flex shrink-0 items-stretch rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
+          <div className="flex shrink-0 items-stretch rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
             {(
               [
                 { id: "all" as const, label: labels.all },
@@ -183,8 +183,8 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                 className={cn(
                   "rounded-md px-3 py-1.5 text-[11.5px] font-medium transition-colors",
                   filter === item.id
-                    ? "bg-[#0B162C] text-white"
-                    : "text-[#334155] hover:bg-white",
+                    ? "bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[var(--card)]",
                 )}
               >
                 {item.label}
@@ -197,22 +197,22 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
             <Search
               size={13}
               strokeWidth={2.2}
-              className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[#94A3B8]"
+              className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[var(--muted-foreground)]"
             />
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={labels.search}
-              className="h-8 w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pr-2.5 pl-7.5 text-[11.5px] text-[#0F172A] outline-none transition-colors focus:border-[#0B162C]"
+              className="h-8 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] pr-2.5 pl-7.5 text-[11.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ink-inverse)]"
             />
           </div>
 
           {/* 实时总进度 */}
           <div className="flex shrink-0 items-center gap-2.5">
-            <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[#F1F5F9]">
+            <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
               <div
-                className="h-full rounded-full bg-[#1D4ED8] transition-[width] duration-500"
+                className="h-full rounded-full bg-[var(--primary)] transition-[width] duration-500"
                 style={{
                   width: `${
                     courses.length > 0 ? (completed / courses.length) * 100 : 0
@@ -220,7 +220,7 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                 }}
               />
             </div>
-            <span className="font-mono text-[11px] whitespace-nowrap text-[#334155]">
+            <span className="font-mono text-[11px] whitespace-nowrap text-[var(--muted-foreground)]">
               {labels.progress}
             </span>
           </div>
@@ -236,15 +236,15 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
             <div className="flex items-center justify-center py-24">
               <span
                 aria-busy="true"
-                className="block h-6 w-6 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0B162C]"
+                className="block h-6 w-6 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--ink-inverse)]"
               />
             </div>
           ) : visible.length === 0 ? (
             <div className="py-24 text-center">
-              <p className="text-[13px] font-medium text-[#0F172A]">
+              <p className="text-[13px] font-medium text-[var(--foreground)]">
                 {labels.empty}
               </p>
-              <p className="mt-1 text-[12px] text-[#64748B]">{labels.hint}</p>
+              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">{labels.hint}</p>
             </div>
           ) : (
             <div
@@ -256,10 +256,10 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                   key={course.id}
                   href={`/lab?course=${encodeURIComponent(course.id)}`}
                   data-oe-course-card
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-colors hover:border-[#0B162C]"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-[var(--ink-inverse)]"
                 >
                   {/* 高清封面 */}
-                  <div className="relative aspect-video overflow-hidden border-b border-[#E2E8F0] bg-[#0B162C]">
+                  <div className="relative aspect-video overflow-hidden border-b border-[var(--border)] bg-[#0B162C]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={assetUrl(course.posterPath)}
@@ -268,16 +268,16 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                       className="h-full w-full object-cover object-top"
                     />
                     {/* 编号徽章 */}
-                    <span className="absolute top-2.5 left-2.5 flex h-6 w-9 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">
+                    <span className="absolute top-2.5 left-2.5 flex h-6 w-9 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
                       {course.no}
                     </span>
                     {/* 时长 */}
-                    <span className="absolute right-2.5 bottom-2.5 rounded bg-[#0B162C] px-1.5 py-0.5 font-mono text-[10px] text-white">
+                    <span className="absolute right-2.5 bottom-2.5 rounded bg-[var(--ink-inverse)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-inverse-foreground)]">
                       {formatDuration(course.duration)}
                     </span>
                     {/* 悬停播放 */}
-                    <span className="absolute inset-0 flex items-center justify-center bg-[#0B162C] opacity-0 transition-opacity group-hover:opacity-100">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B162C] text-white">
+                    <span className="absolute inset-0 flex items-center justify-center bg-[var(--ink-inverse)] opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]">
                         <Play size={16} strokeWidth={2.4} className="ml-0.5" />
                       </span>
                     </span>
@@ -285,10 +285,10 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
 
                   {/* 卡片正文 */}
                   <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-serif text-[15px] leading-snug font-semibold text-[#0F172A]">
+                    <h3 className="font-serif text-[15px] leading-snug font-semibold text-[var(--foreground)]">
                       {pick(course.title)}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-[#64748B]">
+                    <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
                       {pick(course.summary)}
                     </p>
 
@@ -297,7 +297,7 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                       {course.tags.map((tag) => (
                         <span
                           key={tag.en}
-                          className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] text-[#64748B]"
+                          className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[10px] text-[var(--muted-foreground)]"
                         >
                           {pick(tag)}
                         </span>
@@ -305,7 +305,7 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                     </div>
 
                     {/* 状态 */}
-                    <div className="mt-3 flex items-center gap-2 border-t border-[#E2E8F0] pt-3">
+                    <div className="mt-3 flex items-center gap-2 border-t border-[var(--border)] pt-3">
                       <StatusChip
                         active={record.videoCompleted}
                         label={labels.watched}
@@ -323,7 +323,7 @@ export default function CourseGallery({ title, extra }: CourseGalleryProps) {
                           label={labels.credential}
                         />
                       ) : null}
-                      <span className="ml-auto font-mono text-[10.5px] text-[#94A3B8]">
+                      <span className="ml-auto font-mono text-[10.5px] text-[var(--muted-foreground)]">
                         {record.quizScore}/3
                       </span>
                     </div>
@@ -361,8 +361,8 @@ function StatusChip({
       className={cn(
         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px]",
         active
-          ? "border-[#1D4ED8]/35 bg-[#1D4ED8]/8 text-[#1D4ED8]"
-          : "border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]",
+          ? "border-[var(--primary)]/35 bg-[var(--primary)]/8 text-[var(--primary)]"
+          : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]",
       )}
     >
       {icon ?? <Check size={9} strokeWidth={3} />}

@@ -43,7 +43,7 @@ export default function AppShell({
   maxWidth = "wide",
 }: AppShellProps) {
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#F8FAFC] text-[#0F172A]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
       <WorkspaceSidebar />
 
       <main className="min-h-0 min-w-0 flex-1 overflow-hidden">
@@ -51,7 +51,7 @@ export default function AppShell({
           fallback={
             <div
               aria-busy="true"
-              className="h-full w-full bg-[#F8FAFC]"
+              className="h-full w-full bg-[var(--background)]"
             />
           }
         >

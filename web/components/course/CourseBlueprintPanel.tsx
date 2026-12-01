@@ -100,9 +100,9 @@ export default function CourseBlueprintPanel({
   return (
     <div
       data-oe-blueprint-panel
-      className="h-full overflow-y-auto bg-white px-6 py-5"
+      className="h-full overflow-y-auto bg-[var(--card)] px-6 py-5"
     >
-      <p className="text-[11.5px] leading-relaxed text-[#64748B]">
+      <p className="text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
         {labels.intro}
       </p>
 
@@ -110,20 +110,20 @@ export default function CourseBlueprintPanel({
         {sections.map((section) => (
           <section
             key={section.key}
-            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+            className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
           >
             <div className="flex items-start gap-2.5">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0B162C] text-[11px] text-white">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--ink-inverse)] text-[11px] text-[var(--ink-inverse-foreground)]">
                 <section.Icon size={12} strokeWidth={2.3} />
               </span>
               <div className="min-w-0 flex-1">
-                <h3 className="text-[12.5px] font-semibold text-[#0F172A]">
-                  <span className="mr-1.5 font-mono text-[#94A3B8]">
+                <h3 className="text-[12.5px] font-semibold text-[var(--foreground)]">
+                  <span className="mr-1.5 font-mono text-[var(--muted-foreground)]">
                     {section.index}
                   </span>
                   {section.title}
                 </h3>
-                <p className="mt-1.5 text-[12px] leading-relaxed text-[#334155]">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {section.body}
                 </p>
               </div>
@@ -133,7 +133,7 @@ export default function CourseBlueprintPanel({
       </div>
 
       {/* 状态标注 */}
-      <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1.5 text-[11px] font-medium text-[#64748B]">
+      <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)]">
         <Sparkles size={11} strokeWidth={2.4} />
         {labels.status}
       </p>

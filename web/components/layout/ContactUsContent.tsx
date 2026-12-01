@@ -46,8 +46,8 @@ export default function ContactUsContent() {
       {/* ── ① 官方合作邮箱 ── */}
       <section className="rounded-xl border border-[#22304D] bg-[#101C33] p-5">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8]/26">
-            <Mail size={13} strokeWidth={2.2} className="text-[#7FA8F5]" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--primary)]/26">
+            <Mail size={13} strokeWidth={2.2} className="text-[var(--primary)]" />
           </span>
           <p className="text-[10px] font-medium tracking-[0.2em] text-[#7C8DAA] uppercase">
             {isEn ? "Official Email" : tw("官方合作邮箱")}
@@ -62,7 +62,7 @@ export default function ContactUsContent() {
           >
             <span className="truncate text-[13px] text-white">{CONTACT_EMAIL}</span>
             {copied ? (
-              <Sparkles size={14} strokeWidth={2.3} className="shrink-0 text-[#C59B38]" />
+              <Sparkles size={14} strokeWidth={2.3} className="shrink-0 text-[var(--gold)]" />
             ) : (
               <Copy size={14} strokeWidth={2.2} className="shrink-0 text-[#8FA0BC]" />
             )}
@@ -81,8 +81,8 @@ export default function ContactUsContent() {
       {/* ── ② 官方微信 / 二维码 ── */}
       <section className="rounded-xl border border-[#22304D] bg-[#101C33] p-5">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#C59B38]/20">
-            <QrCode size={13} strokeWidth={2.2} className="text-[#C59B38]" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--gold)]/20">
+            <QrCode size={13} strokeWidth={2.2} className="text-[var(--gold)]" />
           </span>
           <p className="text-[10px] font-medium tracking-[0.2em] text-[#7C8DAA] uppercase">
             {isEn ? "Official WeChat" : tw("官方微信")}
@@ -97,7 +97,7 @@ export default function ContactUsContent() {
               className="flex h-[84px] flex-1 items-center gap-2 rounded-lg border border-white/12 bg-white/[0.05] px-3.5 text-[12.5px] text-white transition-colors hover:bg-[#16243F]"
             >
               {copied ? (
-                <Sparkles size={13} strokeWidth={2.3} className="text-[#C59B38]" />
+                <Sparkles size={13} strokeWidth={2.3} className="text-[var(--gold)]" />
               ) : (
                 <Copy size={13} strokeWidth={2.2} className="text-[#8FA0BC]" />
               )}
@@ -142,7 +142,7 @@ export default function ContactUsContent() {
         <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-[#1E2B46] bg-[#0E1930] p-3.5">
             <div className="flex items-center gap-1.5">
-              <Heart size={13} strokeWidth={2.2} className="text-[#7FA8F5]" />
+              <Heart size={13} strokeWidth={2.2} className="text-[var(--primary)]" />
               <span className="text-[11.5px] font-semibold text-white">
                 {isEn ? "Family Community Enquiries" : tw("家庭共同体加入咨询")}
               </span>
@@ -158,7 +158,7 @@ export default function ContactUsContent() {
 
           <div className="rounded-lg border border-[#1E2B46] bg-[#0E1930] p-3.5">
             <div className="flex items-center gap-1.5">
-              <Handshake size={13} strokeWidth={2.2} className="text-[#C59B38]" />
+              <Handshake size={13} strokeWidth={2.2} className="text-[var(--gold)]" />
               <span className="text-[11.5px] font-semibold text-white">
                 {isEn ? "Overseas Schools & Institutions" : tw("海外学校与教育机构战略合作")}
               </span>

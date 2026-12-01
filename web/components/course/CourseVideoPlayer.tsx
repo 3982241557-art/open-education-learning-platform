@@ -331,7 +331,7 @@ export default function CourseVideoPlayer({
         data-oe-video-frame
         style={frame ? { width: `${frame.width}px` } : undefined}
         className={cn(
-          "mx-auto overflow-hidden rounded-2xl bg-[#0F172A] shadow-xl ring-1 ring-slate-900/10",
+          "mx-auto overflow-hidden rounded-2xl bg-[var(--stage)] shadow-xl ring-1 ring-slate-900/10",
           // 测量完成前先占满——横屏不闪一下窄条。
           frame ? "" : "w-full",
         )}
@@ -339,7 +339,7 @@ export default function CourseVideoPlayer({
         {/* ══ ① 视频画面区 ══ */}
         <div
           data-oe-video-stage
-          className="relative flex items-center justify-center bg-[#0F172A]"
+          className="relative flex items-center justify-center bg-[var(--stage)]"
         >
           <video
             ref={videoRef}
@@ -382,7 +382,7 @@ export default function CourseVideoPlayer({
 
           {/* 载入失败提示 */}
           {failed ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[#0F172A] px-6 text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[var(--stage)] px-6 text-center">
               <p className="text-[13px] font-medium text-white/90">
                 {labels.failed}
               </p>
@@ -394,7 +394,7 @@ export default function CourseVideoPlayer({
         {/* ══ ② 独立英文字幕区 ══ */}
         <div
           data-oe-subtitle-dock
-          className="flex h-[52px] shrink-0 items-center justify-center overflow-hidden border-t border-white/10 bg-[#0F172A] px-4"
+          className="flex h-[52px] shrink-0 items-center justify-center overflow-hidden border-t border-[var(--stage-border)] bg-[var(--stage)] px-4"
         >
           {subtitlesOn ? (
             <p
@@ -416,7 +416,7 @@ export default function CourseVideoPlayer({
         {/* ══ ③ 底部控制栏 ══ */}
         <div
           data-oe-video-controls
-          className="shrink-0 border-t border-white/10 bg-[#0F172A]"
+          className="shrink-0 border-t border-[var(--stage-border)] bg-[var(--stage)]"
         >
           {/* ③a · 通栏进度条 —— 独占一行，不与按钮抢空间。 */}
           <input
@@ -427,7 +427,7 @@ export default function CourseVideoPlayer({
             value={progress}
             onChange={seek}
             aria-label="progress"
-            className="block h-1.5 w-full cursor-pointer appearance-none rounded-none bg-white/25 accent-[#1D4ED8] outline-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
+            className="block h-1.5 w-full cursor-pointer appearance-none rounded-none bg-white/25 accent-[var(--primary)] outline-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
           />
 
           {/* ③b · 按钮行 —— 左播放/重播/时长，右字幕开关。 */}
@@ -475,7 +475,7 @@ export default function CourseVideoPlayer({
               className={cn(
                 "inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-[10.5px] font-medium whitespace-nowrap transition-colors",
                 subtitlesOn
-                  ? "bg-[#1D4ED8] text-white"
+                  ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                   : "bg-white/10 text-white/70 hover:bg-white/20",
               )}
             >

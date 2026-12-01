@@ -60,10 +60,10 @@ type PanelTab = "concept" | "blueprint" | "quiz";
 
 function LabSkeleton() {
   return (
-    <div className="flex h-full items-center justify-center bg-[#F8FAFC]">
+    <div className="flex h-full items-center justify-center bg-[var(--background)]">
       <span
         aria-busy="true"
-        className="block h-6 w-6 animate-spin rounded-full border-2 border-[#E2E8F0] border-t-[#0B162C]"
+        className="block h-6 w-6 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--ink-inverse)]"
       />
     </div>
   );
@@ -199,12 +199,12 @@ function LabStage() {
   /* ── 无课程 → 引导 ─────────────────────────────────────────── */
   if (loaded && !course) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#F8FAFC] p-8 text-center">
+      <div className="flex h-full flex-col items-center justify-center gap-4 bg-[var(--background)] p-8 text-center">
         <div>
-          <p className="text-[15px] font-semibold text-[#0F172A]">
+          <p className="text-[15px] font-semibold text-[var(--foreground)]">
             {labels.pick}
           </p>
-          <p className="mt-1.5 max-w-md text-[12px] leading-relaxed text-[#334155]">
+          <p className="mt-1.5 max-w-md text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {labels.pickHint}
           </p>
         </div>
@@ -220,7 +220,7 @@ function LabStage() {
           ))}
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
           >
             <ArrowLeft size={14} strokeWidth={2.2} />
             {labels.back}
@@ -242,7 +242,7 @@ function LabStage() {
     <div
       data-oe-lab-page
       data-oe-lab-orientation={isPortrait ? "portrait" : "landscape"}
-      className="flex h-full min-h-0 flex-col overflow-hidden bg-[#F8FAFC] py-3 px-5"
+      className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] py-3 px-5"
     >
       {/* 双栏容器 —— 竖屏紧凑聚焦(960px)，横屏铺开影院(1320px)。 */}
       <div
@@ -283,12 +283,12 @@ function LabStage() {
       {/* ══ 右栏 · 紧凑伴学栏（概念卡 / 蓝图 / 测验） ══ */}
       <aside
         data-oe-lab-concept
-        className="flex min-h-0 w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm xl:w-[370px]"
+        className="flex min-h-0 w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm xl:w-[370px]"
       >
         {/* 板块切换条 */}
         <div
           data-oe-lab-tabs
-          className="flex shrink-0 items-center gap-1 border-b border-slate-200/80 px-2.5 py-2"
+          className="flex shrink-0 items-center gap-1 border-b border-[var(--border)] px-2.5 py-2"
         >
           {tabs.map((item) => {
             const active = tab === item.key;
@@ -301,8 +301,8 @@ function LabStage() {
                 className={cn(
                   "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
                   active
-                    ? "bg-[#0B162C] text-white"
-                    : "text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]",
+                    ? "bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]",
                 )}
               >
                 <item.Icon size={12} strokeWidth={2.3} />
@@ -318,19 +318,19 @@ function LabStage() {
             <div className="h-full overflow-y-auto p-4">
               {/* 编号 + 时长 */}
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-8 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">
+                <span className="flex h-6 w-8 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
                   {course.no}
                 </span>
-                <span className="rounded-full border border-slate-200/80 bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]">
                   {formatDuration(course.duration)}
                 </span>
               </div>
 
               {/* 标题与导语 */}
-              <h1 className="mt-2.5 font-serif text-[16px] leading-snug font-semibold text-[#0F172A]">
+              <h1 className="mt-2.5 font-serif text-[16px] leading-snug font-semibold text-[var(--foreground)]">
                 {pick(course.title)}
               </h1>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-[#64748B]">
+              <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
                 {pick(course.summary)}
               </p>
 
@@ -339,50 +339,50 @@ function LabStage() {
                 {course.tags.map((tag) => (
                   <span
                     key={tag.en}
-                    className="rounded-full border border-slate-200/80 bg-[#F8FAFC] px-2 py-0.5 text-[10px] text-[#334155]"
+                    className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[10px] text-[var(--muted-foreground)]"
                   >
                     {pick(tag)}
                   </span>
                 ))}
               </div>
 
-              <div className="my-4 h-px bg-[#E2E8F0]" />
+              <div className="my-4 h-px bg-[var(--border)]" />
 
               {/* 数学主题 */}
-              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                 {labels.topic}
               </p>
-              <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[#0F172A]">
+              <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[var(--foreground)]">
                 {pickConcept(course.concept, "topic")}
               </p>
 
-              <div className="my-4 h-px bg-[#E2E8F0]" />
+              <div className="my-4 h-px bg-[var(--border)]" />
 
               {/* 核心规律 */}
-              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                 {labels.rule}
               </p>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#334155]">
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
                 {pickConcept(course.concept, "rule")}
               </p>
 
-              <div className="my-4 h-px bg-[#E2E8F0]" />
+              <div className="my-4 h-px bg-[var(--border)]" />
 
               {/* 跨学科洞察 */}
-              <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                 {labels.insight}
               </p>
-              <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[#0F172A]">
+              <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[var(--foreground)]">
                 {pickConcept(course.concept, "insight")}
               </p>
 
               {/* 学习进度 */}
-              <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
+              <div className="mt-4 flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] tracking-[0.12em] text-[#94A3B8] uppercase">
+                  <p className="text-[10px] tracking-[0.12em] text-[var(--muted-foreground)] uppercase">
                     {labels.progress}
                   </p>
-                  <p className="mt-0.5 text-[11.5px] text-[#334155]">
+                  <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
                     {`${labels.filmDone} ${record?.videoCompleted ? "✓" : "—"} · ${labels.quizDone} ${record?.quizPassed ? "✓" : "—"} · ${labels.correct} ${record?.quizScore ?? 0}/3`}
                   </p>
                 </div>
@@ -396,11 +396,11 @@ function LabStage() {
 
           {tab === "quiz" ? (
             <div className="flex h-full flex-col">
-              <div className="shrink-0 border-b border-[#E2E8F0] px-5 py-3">
-                <p className="text-[10px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase">
+              <div className="shrink-0 border-b border-[var(--border)] px-5 py-3">
+                <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                   {labels.quizTitle}
                 </p>
-                <p className="mt-0.5 text-[13px] font-semibold text-[#0F172A]">
+                <p className="mt-0.5 text-[13px] font-semibold text-[var(--foreground)]">
                   {labels.quizSubtitle}
                 </p>
               </div>
@@ -413,10 +413,10 @@ function LabStage() {
         </div>
 
         {/* 底部：画廊 + 本课凭证 —— 贴底稳固对齐 */}
-        <div className="flex shrink-0 gap-2 border-t border-slate-200/80 p-3">
+        <div className="flex shrink-0 gap-2 border-t border-[var(--border)] p-3">
           <Link
             href="/courses"
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 text-[11.5px] font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
           >
             <ArrowLeft size={13} strokeWidth={2.1} />
             {labels.gallery}
@@ -426,8 +426,8 @@ function LabStage() {
             className={cn(
               "inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg text-[11.5px] font-medium transition-colors",
               passed
-                ? "bg-[#0B162C] text-white hover:bg-[#152a4d]"
-                : "pointer-events-none border border-slate-200/80 text-[#CBD5E1]",
+                ? "bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)] hover:bg-[var(--ink-inverse-hover)]"
+                : "pointer-events-none border border-[var(--border)] text-[var(--border)]",
             )}
           >
             <Award size={14} strokeWidth={2.1} />

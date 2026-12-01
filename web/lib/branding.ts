@@ -68,8 +68,47 @@ export const FOOTER_BRAND_EN =
 export const PLATFORM_DESCRIPTION =
   "汇聚全球顶尖高校的公开课，为海外华人提供流媒体式的自学闭环：视频、时间戳知识节点与 AI 助教伴读。";
 
-/** 站点元信息（供 layout.tsx 使用）。 */
+/**
+ * 站点元信息（供 layout.tsx 使用）。
+ *
+ * ⛔ 标题固定为 ``CLASSIQUE® · Open Education``——主品牌在前，
+ *    教育理念在后。所有语言下都一致：品牌名是注册商标，理念是
+ *    英文大写标识。
+ */
 export const PLATFORM_METADATA = {
-  title: `${PLATFORM_NAME} · ${HQ_LABEL}`,
+  title: "CLASSIQUE® · Open Education",
   description: PLATFORM_DESCRIPTION,
 } as const;
+
+/**
+ * 品牌层级
+ * =========
+ *
+ * 四层品牌架构——主品牌、教育理念、核心描述、发起团队。
+ * 页面各处都从这里取值，改一处即可全局生效。
+ */
+
+/** 主品牌（注册商标）。所有语言下固定。 */
+export const BRAND_MAIN = "CLASSIQUE®";
+
+/** 教育理念。所有语言下保留英文大写标识。 */
+export const BRAND_PHILOSOPHY = "OPEN EDUCATION";
+
+/** 核心描述（中文简体）。 */
+export const BRAND_TAGLINE_ZH_CN = "随时随地，让思考自然发生。";
+
+/** 核心描述（中文繁体）。 */
+export const BRAND_TAGLINE_ZH_TW = "隨時隨地，讓思考自然發生。";
+
+/** 核心描述（英文）。 */
+export const BRAND_TAGLINE_EN =
+  "Where curiosity turns into clear thinking, anywhere.";
+
+/** 发起团队（中文简体）。 */
+export const BRAND_TEAM_ZH_CN = "DreamClass 梦想课堂";
+
+/** 发起团队（中文繁体）。 */
+export const BRAND_TEAM_ZH_TW = "DreamClass 夢想課堂";
+
+/** 发起团队（英文）。 */
+export const BRAND_TEAM_EN = "DreamClass";

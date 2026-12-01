@@ -124,6 +124,24 @@
   --seek-bean: #0b162c;
   --seek-plum: #1d4ed8;
 
+  /* ── 反白面（深色底上的「实心块」）────────────────────────────
+     有些位置**必须**是深色块 + 白字：徽章、序号方块、加载圈、
+     主按钮。浅色模式下用深午夜牛津蓝，深色模式下提亮到蓝灰
+     ——否则深底上的深块会「消失」。 */
+  --ink-inverse: #0b162c;
+  --ink-inverse-hover: #152a4d;
+  --ink-inverse-foreground: #ffffff;
+  --ink-inverse-border: #3b537f;
+
+  /* ── 影院舞台（视频画面 / 字幕坞）──────────────────────────
+     视频播放区**永远保持深色**——画面本身才是主角，外壳越暗，
+     画面越突出。浅色模式下用深炭，深色模式下用更深的墨蓝，
+     让画面与页面背景自然分离。 */
+  --stage: #0b1220;
+  --stage-foreground: #ffffff;
+  --stage-muted: rgba(255, 255, 255, 0.62);
+  --stage-border: rgba(255, 255, 255, 0.12);
+
   /* 浅底按钮——「可点击」的信号。 */
   --seek-bean-soft: #eff6ff;
   --seek-bean-soft-border: #bfdbfe;
@@ -153,80 +171,143 @@
   --seek-rail-active: #1d4ed8;
 }
 
+/*
+ * 外观切换的平滑过渡
+ * ==================
+ *
+ * 切换明暗时，底色、边框与文字**渐变**过去——而不是「啪」地一下
+ * 换掉。180 毫秒足够让人看清变化，又短到不拖沓。
+ *
+ * ⛔ 只过渡**颜色类**属性——``background`` 简写会把 ``background
+ *    -image``（渐变）一起动画，代价高。分开写更稳。
+ */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    fill 180ms ease,
+    stroke 180ms ease,
+    box-shadow 180ms ease !important;
+}
+
+/*
+ * 深色模式下的滚动条
+ * ==================
+ *
+ * 不处理的话，深色页面配着浅色滚动条会很突兀。
+ */
+.dark {
+  scrollbar-color: #2b3750 #090e1a;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2b3750;
+  border-radius: 8px;
+}
+
 .dark {
   /* 深色模式沿用同一套「雾感低饱和」逻辑，只是反过来：
-     底变深、正文变亮、强调色提亮一档。 */
-  --background: #171b20;
-  --foreground: #e6e9ec;
-  --card: #1e242b;
-  --card-foreground: #e6e9ec;
-  --muted: #262d35;
-  --muted-foreground: #a2abb4;
-  --primary: #e6e9ec;
-  --primary-foreground: #1e242b;
-  --border: #333c45;
-  --ring: #7b95a9;
-  --destructive: #b39085;
-  --overlay: rgba(0, 0, 0, 0.6);
+     底变深、正文变亮、强调色提亮一档。
 
-  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-panel: 0 8px 28px rgba(0, 0, 0, 0.5);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-lift: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --shadow-dock: 0 8px 30px rgba(0, 0, 0, 0.45);
+     这一版按品牌升级重做了**底色层级**：
 
-  --math: #8fa8bd;
-  --math-soft: #232c34;
-  --math-line: #38444f;
-  --chinese: #b99c8f;
-  --chinese-soft: #2b2725;
-  --chinese-line: #463c37;
+     - 画布 = 深邃暗炭蓝 ``#090E1A``（比原先的 ``#171B20`` 更深、
+       更蓝，与 CLASSIQUE 商标的深午夜蓝同族）；
+     - 卡片 = 柔和深蓝灰 ``#111827``（比画布亮一档，卡片因此
+       「浮」在底上）；
+     - 文字 = 冷白 ``#E6EAF2``（带一点蓝，比纯白柔和）；
+     - 主交互色提亮到 ``#5B8DEF``——深底上 ``#1D4ED8`` 太闷。 */
+  --background: #090e1a;
+  --foreground: #e6eaf2;
+  --card: #111827;
+  --card-foreground: #e6eaf2;
+  --muted: #161e2e;
+  --muted-foreground: #9aa8c0;
+  --primary: #5b8def;
+  --primary-foreground: #060b14;
+  --border: #222c3f;
+  --ring: #7fa8f5;
+  --destructive: #e08579;
+  --overlay: rgba(0, 0, 0, 0.68);
 
-  --gold: #c0a678;
-  --gold-soft: #2c2820;
-  --gold-deep: #d3c19a;
-  --gold-line: #4a4133;
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-panel: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-dock: 0 8px 30px rgba(0, 0, 0, 0.55);
+
+  --math: #7fa8f5;
+  --math-soft: #141d31;
+  --math-line: #26344f;
+  --chinese: #5fc6d6;
+  --chinese-soft: #0f2028;
+  --chinese-line: #1d3a45;
+
+  --gold: #d8b566;
+  --gold-soft: #211c11;
+  --gold-deep: #e2c98a;
+  --gold-line: #40372a;
 
   /* 深色模式下划线色要更亮一点才看得见。 */
-  --seek-color-amber: #8fa8bd;
+  --seek-color-amber: #7fa8f5;
   --seek-color-haze: #9db4c6;
   --seek-color-bean: #b99c8f;
   --seek-color-rose: #9aa9b5;
   --seek-color-lilac: #a89cae;
 
-  --seek-bg-amber: #232c34;
-  --seek-bg-haze: #232c34;
-  --seek-bg-bean: #2b2725;
-  --seek-bg-rose: #262d35;
-  --seek-bg-lilac: #262d35;
+  --seek-bg-amber: #141d31;
+  --seek-bg-haze: #161e2e;
+  --seek-bg-bean: #1f1a18;
+  --seek-bg-rose: #161e2e;
+  --seek-bg-lilac: #161e2e;
 
-  --seek-cream: #171b20;
-  --seek-cool: #171b20;
-  --seek-warm: #171b20;
-  --seek-bean: #e6e9ec;
-  --seek-plum: #8fa8bd;
+  --seek-cream: #090e1a;
+  --seek-cool: #090e1a;
+  --seek-warm: #090e1a;
+  --seek-bean: #e6eaf2;
+  --seek-plum: #7fa8f5;
 
-  --seek-bean-soft: #232c34;
-  --seek-bean-soft-border: #38444f;
-  --seek-bean-soft-hover: #2c363f;
+  --seek-bean-soft: #141d31;
+  --seek-bean-soft-border: #26344f;
+  --seek-bean-soft-hover: #1b2740;
 
-  --seek-muted-foreground: #a2abb4;
+  --seek-muted-foreground: #9aa8c0;
 
-  --seek-divider: #333c45;
-  --seek-divider-cool: #333c45;
-  --seek-divider-warm: #333c45;
+  --seek-divider: #222c3f;
+  --seek-divider-cool: #222c3f;
+  --seek-divider-warm: #222c3f;
 
-  --seek-key-border: #3d4852;
+  --seek-key-border: #2b3750;
   --seek-key-shadow: none;
   --seek-key-shadow-sm: none;
 
-  --seek-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --seek-shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --seek-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --seek-shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.4);
 
-  --seek-rail: #12171c;
+  --seek-rail: #060b14;
   --seek-rail-foreground: #ffffff;
   --seek-rail-muted: rgba(255, 255, 255, 0.58);
-  --seek-rail-active: #8fa8bd;
+  --seek-rail-active: #5b8def;
+
+  /* 深色模式下的反白面——提亮到蓝灰，避免深块消失在深底里。 */
+  --ink-inverse: #26344f;
+  --ink-inverse-hover: #32435f;
+  --ink-inverse-foreground: #eaf0fb;
+  --ink-inverse-border: #3d4f70;
+
+  /* 深色模式下的影院舞台——比页面底色更深，让画面「浮」起来。 */
+  --stage: #05080f;
+  --stage-foreground: #ffffff;
+  --stage-muted: rgba(255, 255, 255, 0.62);
+  --stage-border: rgba(255, 255, 255, 0.12);
 }
 
 /* ── 划线渲染 ──────────────────────────────────────────────────────────
@@ -965,6 +1046,41 @@ body {
   html,
   body {
     background: #ffffff !important;
+  }
+
+  /*
+   * 打印时的商标与配色
+   * ==================
+   *
+   * ⛔ 打印版**永远保持经典典雅的浅色纸质排版**——不管屏幕上是
+   *    浅色还是深色，纸就是纸。
+   *
+   * 所以这里做两件事：
+   *
+   * 1. 把深色主题的令牌**打回浅色**——深色用户打印出来的证书
+   *    也必须是白纸黑字；
+   * 2. 把 ``on-dark`` 的纯白版商标**换成深色版**——白底上印白
+   *    商标会整块消失。
+   */
+  .dark {
+    --background: #ffffff !important;
+    --foreground: #0f172a !important;
+    --card: #ffffff !important;
+    --card-foreground: #0f172a !important;
+    --muted: #f1f5f9 !important;
+    --muted-foreground: #334155 !important;
+    --primary: #1d4ed8 !important;
+    --primary-foreground: #ffffff !important;
+    --border: #e2e8f0 !important;
+  }
+
+  /* 白底上不印纯白商标——强制用深色版。 */
+  [data-oe-logo-light] {
+    display: none !important;
+  }
+
+  [data-oe-logo-dark] {
+    display: inline-flex !important;
   }
 
   /* 隐藏悬浮岛与所有工具按钮。 */

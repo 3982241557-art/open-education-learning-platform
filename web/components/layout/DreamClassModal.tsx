@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import ClassiqueLogo from "@/components/ClassiqueLogo";
 
 /**
  * 居中毛玻璃弹窗
@@ -97,8 +98,15 @@ export default function DreamClassModal({
         {/* 顶部：眉标 + 标题 + 关闭。 */}
         <header className="flex shrink-0 items-start justify-between gap-6 border-b border-[#22304D] px-7 py-5">
           <div className="min-w-0">
+            {/*
+             * 主品牌标识 —— 纯白版 CLASSIQUE®。
+             *
+             * ⛔ 弹窗面板是**固定的深午夜蓝**，所以强制 ``on-dark``
+             *    纯白版商标，不跟随屏幕主题。
+             */}
+            <ClassiqueLogo tone="on-dark" width={112} />
             {eyebrow ? (
-              <p className="text-[10px] font-medium tracking-[0.22em] text-[#C59B38] uppercase">
+              <p className="mt-3 text-[10px] font-medium tracking-[0.22em] text-[var(--gold)] uppercase">
                 {eyebrow}
               </p>
             ) : null}

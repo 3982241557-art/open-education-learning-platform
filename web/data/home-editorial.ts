@@ -237,7 +237,7 @@ export const LEARNING_LOOP = {
       no: "01",
       title: { zh: "课前精准摸底", en: "Precise Pre-Assessment" },
       body: {
-        zh: "进课先来两道真实考点题——不是「你懂不懂」，而是直接考这一讲的前置基础。助教会据此调整讲解的深浅。",
+        zh: "进课先来两道真实考点题——直接考这一讲的前置基础。助教会据此调整讲解的深浅。",
         en: "Two real exam-point questions come first — not “do you get it”, but directly testing the prerequisites of this lesson. The tutor adjusts its depth accordingly.",
       },
       accent: "#1e242b",

@@ -105,18 +105,18 @@ export default function CourseQuizPanel({
   return (
     <div
       data-oe-quiz-panel
-      className="h-full overflow-y-auto bg-white px-6 py-5"
+      className="h-full overflow-y-auto bg-[var(--card)] px-6 py-5"
     >
       {/* 顶部说明 */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[11.5px] text-[#64748B]">{labels.threshold}</p>
+        <p className="text-[11.5px] text-[var(--muted-foreground)]">{labels.threshold}</p>
         {submitted ? (
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium",
               passed
-                ? "bg-[#1D4ED8]/10 text-[#1D4ED8]"
-                : "bg-[#F1F5F9] text-[#64748B]",
+                ? "bg-[var(--primary)]/10 text-[var(--primary)]"
+                : "bg-[var(--muted)] text-[var(--muted-foreground)]",
             )}
           >
             <Award size={11} strokeWidth={2.6} />
@@ -134,10 +134,10 @@ export default function CourseQuizPanel({
           return (
             <li key={index}>
               <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#0B162C] font-mono text-[10.5px] font-semibold text-white">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
                   {index + 1}
                 </span>
-                <p className="text-[13px] leading-relaxed font-medium text-[#0F172A]">
+                <p className="text-[13px] leading-relaxed font-medium text-[var(--foreground)]">
                   {pickStem(item)}
                 </p>
               </div>
@@ -162,12 +162,12 @@ export default function CourseQuizPanel({
                       className={cn(
                         "flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[12px] transition-colors",
                         right
-                          ? "border-[#1D4ED8] bg-[#1D4ED8]/8 text-[#0F172A]"
+                          ? "border-[var(--primary)] bg-[var(--primary)]/8 text-[var(--foreground)]"
                           : wrong
-                            ? "border-[#8A6A20] bg-[#C59B38]/12 text-[#0F172A]"
+                            ? "border-[var(--gold-deep)] bg-[var(--gold)]/12 text-[var(--foreground)]"
                             : selected
-                              ? "border-[#0B162C] bg-[#F8FAFC] text-[#0F172A]"
-                              : "border-[#E2E8F0] bg-white text-[#334155] hover:border-[#94A3B8]",
+                              ? "border-[var(--ink-inverse)] bg-[var(--background)] text-[var(--foreground)]"
+                              : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--muted-foreground)]",
                         !submitted && "cursor-pointer",
                       )}
                     >
@@ -175,12 +175,12 @@ export default function CourseQuizPanel({
                         className={cn(
                           "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[9px]",
                           right
-                            ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
+                            ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                             : wrong
-                              ? "border-[#8A6A20] bg-[#C59B38] text-white"
+                              ? "border-[var(--gold-deep)] bg-[var(--gold)] text-[#1a1305]"
                               : selected
-                                ? "border-[#0B162C] bg-[#0B162C] text-white"
-                                : "border-[#CBD5E1]",
+                                ? "border-[#0B162C] bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]"
+                                : "border-[var(--border)]",
                         )}
                       >
                         {right ? (
@@ -198,18 +198,18 @@ export default function CourseQuizPanel({
               </div>
 
               {submitted ? (
-                <div className="mt-2 ml-[30px] rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
-                  <p className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.12em] text-[#94A3B8] uppercase">
+                <div className="mt-2 ml-[30px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+                  <p className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.12em] text-[var(--muted-foreground)] uppercase">
                     <Lightbulb size={10} strokeWidth={2.4} />
                     {labels.explanation}
                   </p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-[#334155]">
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
                     {pickExplain(item)}
                   </p>
                   <p
                     className={cn(
                       "mt-1 text-[11px] font-medium",
-                      isCorrect ? "text-[#1D4ED8]" : "text-[#8A6A20]",
+                      isCorrect ? "text-[var(--primary)]" : "text-[var(--gold-deep)]",
                     )}
                   >
                     {isCorrect ? labels.correct : labels.incorrect}
@@ -222,7 +222,7 @@ export default function CourseQuizPanel({
       </ol>
 
       {/* 底部操作 */}
-      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[#E2E8F0] pt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-4">
         {!submitted ? (
           <button
             type="button"
@@ -231,8 +231,8 @@ export default function CourseQuizPanel({
             className={cn(
               "inline-flex h-9 items-center rounded-lg px-5 text-[12.5px] font-medium transition-colors",
               answeredCount < course.quiz.length
-                ? "cursor-not-allowed bg-[#E2E8F0] text-[#94A3B8]"
-                : "bg-[#0B162C] text-white hover:bg-[#152a4d]",
+                ? "cursor-not-allowed bg-[var(--border)] text-[var(--muted-foreground)]"
+                : "bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)] hover:bg-[var(--ink-inverse-hover)]",
             )}
           >
             {labels.submit}
@@ -241,7 +241,7 @@ export default function CourseQuizPanel({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex h-9 items-center rounded-lg bg-[#0B162C] px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#152a4d]"
+            className="inline-flex h-9 items-center rounded-lg bg-[var(--ink-inverse)] px-5 text-[12.5px] font-medium text-[var(--ink-inverse-foreground)] transition-colors hover:bg-[var(--ink-inverse-hover)]"
           >
             {labels.retake}
           </button>
@@ -252,15 +252,15 @@ export default function CourseQuizPanel({
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium",
               passed
-                ? "bg-[#1D4ED8]/10 text-[#1D4ED8]"
-                : "bg-[#F1F5F9] text-[#64748B]",
+                ? "bg-[var(--primary)]/10 text-[var(--primary)]"
+                : "bg-[var(--muted)] text-[var(--muted-foreground)]",
             )}
           >
             <Award size={12} strokeWidth={2.6} />
             {passed ? labels.passed : labels.failed}
           </span>
         ) : (
-          <span className="font-mono text-[11px] text-[#94A3B8]">
+          <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
             {answeredCount}/{course.quiz.length} {labels.answered}
           </span>
         )}

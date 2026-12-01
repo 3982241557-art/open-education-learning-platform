@@ -137,7 +137,7 @@ function buildHanziQuestion(
       ],
       correctIndex: 1,
       explanation:
-        `「${target}」出现在「${target}天」里。识字的关键不是死记硬背字形，而是能把它**放回词语里**理解。`,
+        `「${target}」出现在「${target}天」里。识字的关键在于能把它**放回词语里**理解。`,
       concept: `生字「${target}」`,
     };
   }
@@ -560,7 +560,7 @@ function backgroundQuestions(
         ],
         correctIndex: 2,
         explanation:
-          "小学数学的核心不是「算得快」，而是「算得明白」——能解释竖式每一步的依据，才是真正的掌握。",
+          "小学数学的核心在于「算得明白」——能解释竖式每一步的依据，才是真正的掌握。",
         concept: "运算与算理",
         isBackground: true,
       },
@@ -759,7 +759,7 @@ export function buildBilingualQuestion(): K12DiagnosticQuestion {
     options: ["需要，请在中英之间对照讲解", "不用，用中文讲就好"],
     correctIndex: 1,
     explanation:
-      "海外华人学生最常卡住的地方不是「中文难懂」，而是**术语**——国内教材的词在英文里没有对应物。勾选后，助教会在核心概念上补充 English equivalent。",
+      "海外华人学生最常卡住的地方是**术语**——国内教材的词在英文里没有对应物。勾选后，助教会在核心概念上补充 English equivalent。",
     concept: "__bilingual__",
     isBackground: true,
   };

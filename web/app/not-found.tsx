@@ -51,7 +51,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/hub/"
-          className="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-white px-4 text-[12.5px] transition-colors hover:bg-[var(--muted)]"
+          className="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 text-[12.5px] transition-colors hover:bg-[var(--muted)]"
         >
           去课程大厅
         </Link>
