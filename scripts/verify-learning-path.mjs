@@ -6,13 +6,17 @@
  * 校验 ``web/lib/learning-path.ts`` 的拓扑配置与
  * ``web/data/courses-manifest.json`` 的已上架课程**严格一致**。
  *
- * 三条硬红线
+ * 六条硬红线
  * ----------
  *
  * 1. **一课不漏**——清单里的每一课都必须出现在拓扑里；
- * 2. **不多不少**——拓扑里不能出现清单外��课程 id；
- * 3. **父节点有效**——每条 ``parentId`` 必须指向存在的课程，且
- *    不得成环。
+ * 2. **不多不少**——拓扑里不能出现清单外的课程 id；
+ * 3. **父节点有效**——每条 ``parent`` 必须指向存在的课程，且
+ *    不得成环；
+ * 4. **阶段 key 有效**——每条节点的 ``stage`` 必须在阶段表里；
+ * 5. **学段顺序与先修方向一致**——子节点的学段不得早于父节点；
+ * 6. **零重叠**——任意两个节点的 ``(col, row)`` 组合不得相同，
+ *    且不得有任何节点落在列标题安全区之内。
  *
  * 运行：
  *
@@ -73,13 +77,6 @@ if (!cfgSource) {
  *    这里只做括号配平扫描，够用且无依赖。
  */
 function extractArray(source, name) {
-  /*
-   * 声明可能跨行——用正则匹配 `export const <name> ... = [`。
-   *
-   * ⛔ 注意 `source.indexOf("[", match.index)` 是**错的**：类型标注
-   *    里的 ``LearningNode[]`` 也有一个左方括号，会把括号配平算
-   *    歪。这里必须用正则捕获到的那个 ``[`` 的位置。
-   */
   const re = new RegExp(`export const ${name}[^=]*=\\s*(\\[[\\s\\S]*?\\n\\]);`);
   const match = re.exec(source);
   if (!match) return null;
@@ -93,14 +90,15 @@ function extractArray(source, name) {
 function parseNodes(body) {
   const nodes = [];
   const re =
-    /courseId:\s*"([^"]+)"\s*,\s*stageId:\s*"([^"]+)"\s*,\s*parentId:\s*(null|"[^"]+")\s*,\s*row:\s*(\d+)/g;
+    /courseId:\s*"([^"]+)"\s*,\s*stage:\s*"([^"]+)"\s*,\s*col:\s*(\d+)\s*,\s*row:\s*(\d+)(?:\s*,\s*parent:\s*"([^"]+)")?/g;
   let match;
   while ((match = re.exec(body)) !== null) {
     nodes.push({
       courseId: match[1],
-      stageId: match[2],
-      parentId: match[3] === "null" ? null : match[3].slice(1, -1),
+      stage: match[2],
+      col: Number(match[3]),
       row: Number(match[4]),
+      parent: match[5] ?? null,
     });
   }
   return nodes;
@@ -113,10 +111,10 @@ function parseStages(source) {
   const body = extractArray(source, "LEARNING_STAGES");
   if (!body) return [];
   const stages = [];
-  const re = /id:\s*"([^"]+)"[\s\S]*?order:\s*(\d+)/g;
+  const re = /key:\s*"([^"]+)"[\s\S]*?order:\s*(\d+)/g;
   let match;
   while ((match = re.exec(body)) !== null) {
-    stages.push({ id: match[1], order: Number(match[2]) });
+    stages.push({ key: match[1], order: Number(match[2]) });
   }
   return stages;
 }
@@ -141,20 +139,21 @@ console.log("");
 const nodeIds = new Set(nodes.map((n) => n.courseId));
 for (const course of courses) {
   if (!nodeIds.has(course.id)) {
-    fail(`课程 ${course.no}（${course.id}）未挂载到学习链路`, "web/lib/learning-path.ts");
+    fail(
+      `课程 ${course.no}（${course.id}）未挂载到学习链路`,
+      "web/lib/learning-path.ts",
+    );
   }
 }
-console.log(
-  violations === 0
-    ? "  ✓ 红线 1 · 一课不漏 —— 已上架课程全部入图"
-    : "",
-);
 
 /* ── 红线 2 · 不多不少 ────────────────────────────────────── */
 const manifestIds = new Set(courses.map((c) => c.id));
 for (const node of nodes) {
   if (!manifestIds.has(node.courseId)) {
-    fail(`拓扑节点 ${node.courseId} 在课程清单中不存在`, "web/lib/learning-path.ts");
+    fail(
+      `拓扑节点 ${node.courseId} 在课程清单中不存在`,
+      "web/lib/learning-path.ts",
+    );
   }
 }
 const dupes = nodes
@@ -167,10 +166,10 @@ for (const id of new Set(dupes)) {
 /* ── 红线 3 · 父节点有效且不成环 ──────────────────────────── */
 const byId = new Map(nodes.map((n) => [n.courseId, n]));
 for (const node of nodes) {
-  if (!node.parentId) continue;
-  if (!byId.has(node.parentId)) {
+  if (!node.parent) continue;
+  if (!byId.has(node.parent)) {
     fail(
-      `节点 ${node.courseId} 的父节点 ${node.parentId} 不存在`,
+      `节点 ${node.courseId} 的父节点 ${node.parent} 不存在`,
       "web/lib/learning-path.ts",
     );
     continue;
@@ -179,7 +178,7 @@ for (const node of nodes) {
   let cursor = node.courseId;
   const seen = new Set([cursor]);
   for (let step = 0; step < nodes.length + 1; step += 1) {
-    const parent = byId.get(cursor)?.parentId;
+    const parent = byId.get(cursor)?.parent;
     if (!parent) break;
     if (seen.has(parent)) {
       fail(`节点 ${node.courseId} 的父链成环`, "web/lib/learning-path.ts");
@@ -190,55 +189,96 @@ for (const node of nodes) {
   }
 }
 
-/* ── 红线 4 · 阶段 id 有效 ────────────────────────────────── */
-const stageIds = new Set(stages.map((s) => s.id));
+/* ── 红线 4 · 阶段 key 有效 ──────────────────────────────── */
+const stageKeys = new Set(stages.map((s) => s.key));
 for (const node of nodes) {
-  if (!stageIds.has(node.stageId)) {
+  if (!stageKeys.has(node.stage)) {
     fail(
-      `节点 ${node.courseId} 挂在不存在的阶段 ${node.stageId}`,
+      `节点 ${node.courseId} 挂在不存在的学段 ${node.stage}`,
       "web/lib/learning-path.ts",
     );
   }
 }
 
 /* ── 红线 5 · 学段顺序与先修方向一致 ──────────────────────── */
-const stageOrder = new Map(stages.map((s) => [s.id, s.order]));
+const stageOrder = new Map(stages.map((s) => [s.key, s.order]));
 for (const node of nodes) {
-  if (!node.parentId) continue;
-  const parent = byId.get(node.parentId);
+  if (!node.parent) continue;
+  const parent = byId.get(node.parent);
   if (!parent) continue;
-  const childOrder = stageOrder.get(node.stageId);
-  const parentOrder = stageOrder.get(parent.stageId);
+  const childOrder = stageOrder.get(node.stage);
+  const parentOrder = stageOrder.get(parent.stage);
   if (childOrder === undefined || parentOrder === undefined) continue;
   if (childOrder < parentOrder) {
     fail(
-      `节点 ${node.courseId}（阶段 ${childOrder}）的父节点 ${node.parentId}（阶段 ${parentOrder}）来自更晚的学段`,
+      `节点 ${node.courseId}（阶段 ${childOrder}）的父节点 ${node.parent}（阶段 ${parentOrder}）来自更晚的学段`,
       "web/lib/learning-path.ts",
     );
   }
 }
 
-/* ── 红线 6 · 未来延展分支的起点必须存在 ──────────────────── */
+/* ── 红线 6 · 零重叠 + 列标题安全区 ───────────────────────── */
+const occupied = new Map();
+for (const node of nodes) {
+  const key = `${node.col}:${node.row}`;
+  if (occupied.has(key)) {
+    fail(
+      `节点 ${node.courseId} 与 ${occupied.get(key)} 抢同一格 (col ${node.col}, row ${node.row})`,
+      "web/lib/learning-path.ts",
+    );
+  } else {
+    occupied.set(key, node.courseId);
+  }
+  // 列标题安全区：任何节点都必须落在 HEADER_H 之下。
+  if (node.row < 0) {
+    fail(
+      `节点 ${node.courseId} 的行号 ${node.row} 落进列标题安全区`,
+      "web/lib/learning-path.ts",
+    );
+  }
+}
+
+// 同一列内，任意两个节点的行号必须不同（上面的 (col,row) 已覆盖）。
+// 跨列的横向步距由布局层固定，配置层只需保证列号合法。
+for (const node of nodes) {
+  if (node.col < 0 || node.row < 0) {
+    fail(
+      `节点 ${node.courseId} 的坐标为负 (col ${node.col}, row ${node.row})`,
+      "web/lib/learning-path.ts",
+    );
+  }
+}
+
+/* ── 红线 7 · 未来延展分支的起点必须存在 ──────────────────── */
 const futureBody = cfgSource.match(
   /export const FUTURE_BRANCHES: FutureBranch\[\] = \[([\s\S]*?)\n\];/,
 );
 if (!futureBody) {
   fail("无法定位 FUTURE_BRANCHES 配置", "web/lib/learning-path.ts");
 } else {
-  const re = /fromCourseId:\s*"([^"]+)"/g;
+  const re = /col:\s*(\d+)\s*,\s*row:\s*(\d+)/g;
   let match;
   let count = 0;
+  const futureCells = new Set();
   while ((match = re.exec(futureBody[1])) !== null) {
     count += 1;
-    if (!byId.has(match[1])) {
+    const cell = `${match[1]}:${match[2]}`;
+    if (futureCells.has(cell)) {
+      fail(`未来延展分支抢同一格 (${cell})`, "web/lib/learning-path.ts");
+    }
+    futureCells.add(cell);
+    if (occupied.has(cell)) {
       fail(
-        `未来延展分支的起点 ${match[1]} 不在拓扑中`,
+        `未来延展分支与课程节点 ${occupied.get(cell)} 抢同一格 (${cell})`,
         "web/lib/learning-path.ts",
       );
     }
   }
   if (count === 0) {
-    fail("未来延展分支为空——图谱看不出「还会继续向右生长」", "web/lib/learning-path.ts");
+    fail(
+      "未来延展分支为空——图谱看不出「还会继续向右生长」",
+      "web/lib/learning-path.ts",
+    );
   }
 }
 
@@ -247,13 +287,16 @@ console.log("");
 if (violations === 0) {
   console.log("✅ 学习链路拓扑自检通过 —— 0 违规。");
   console.log("");
-  console.log("  阶段划分：");
+  console.log("  学段划分：");
   for (const stage of stages.sort((a, b) => a.order - b.order)) {
-    const inStage = nodes.filter((n) => n.stageId === stage.id);
+    const inStage = nodes.filter((n) => n.stage === stage.key);
+    const cols = inStage.map((n) => n.col);
     console.log(
-      `    ${String(stage.order).padStart(2, "0")} · ${stage.id} —— ${inStage.length} 课`,
+      `    ${String(stage.order).padStart(2, "0")} · ${stage.key} —— ${inStage.length} 课 · 列 ${Math.min(...cols)}–${Math.max(...cols)}`,
     );
   }
+  console.log("");
+  console.log(`  坐标占用格数：${occupied.size}（节点 ${nodes.length} 个，互不重叠）`);
   process.exit(0);
 } else {
   console.log(`❌ 发现 ${violations} 条违规。`);

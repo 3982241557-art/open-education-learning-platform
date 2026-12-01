@@ -177,27 +177,19 @@ if (home) {
   check("首页使用主题令牌底色", home.includes("var(--background)"));
 }
 
-/* ── ⑦ 水滴穿云落水动画 ─────────────────────────────────────── */
-console.log("\n── ⑦ 水滴穿云落水动画");
-const drop = read("web/components/WaterDropHeroAnimation.tsx");
-check("WaterDropHeroAnimation 存在", drop !== null);
-if (drop) {
-  check("使用原生 canvas", drop.includes("<canvas"));
-  check("不引任何图形库 / CDN", !/from ["'](three|d3|konva|pixi)/.test(drop));
-  check("云层之上 · 城市掠过 · 落入水面 三段式", drop.includes("T_CLOUD") && drop.includes("T_CITY") && drop.includes("T_IMPACT"));
-  check("单次叙事约 5.5 秒", /CYCLE = 5\.5/.test(drop));
-  check("同心椭圆涟漪", drop.includes("ctx.ellipse"));
-  check("回弹水珠", drop.includes("DAMPING"));
-  check("浅色 / 深色两套色板", drop.includes("LIGHT_PALETTE") && drop.includes("DARK_PALETTE"));
-  check("深色底为 #070D19", drop.includes("#070D19"));
-  check("点击画布重新触发水滴", drop.includes("onClick={replay}"));
-  check("Retina 高清适配", drop.includes("devicePixelRatio"));
-}
-check("首页已接入水滴动画", (home ?? "").includes("WaterDropHeroAnimation"));
+/* ── ⑦ 首页年鉴宣言碑 ─────────────────────────────────────── */
+console.log("\n── ⑦ 首页年鉴宣言碑");
+check("首页已删除水滴动画组件", !fs.existsSync(path.join(REPO, "web", "components", "WaterDropHeroAnimation.tsx")));
+check("首页不再引用水滴动画", !(home ?? "").includes("WaterDropHeroAnimation"));
 check(
-  "首页已移除旧图片轮播",
-  !fs.existsSync(path.join(REPO, "web", "components", "layout", "HeroPhotoCarousel.tsx")),
+  "首页右栏无任何画布 / 图片轮播",
+  !(home ?? "").includes("data-oe-hero-animation") &&
+    !(home ?? "").includes("<canvas"),
 );
+check("首页保留左中右双栏格局", (home ?? "").includes("lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"));
+check("中缝为一道垂直发丝线", (home ?? "").includes("bg-slate-200 lg:block dark:bg-slate-800"));
+check("宣言碑三组品牌锚点", (home ?? "").includes("ANCHORS.map"));
+check("DreamClass 展带显著放大", /py-8/.test(home ?? "") && /px-6/.test(home ?? ""));
 
 /* ── ⑧ 证书页品牌 ───────────────────────────────────────────── */
 console.log("\n── ⑧ 证书页品牌");
@@ -230,8 +222,14 @@ if (report) {
       !reportCode.includes("How the credential works"),
   );
   check("零未学课程大清单", !reportCode.includes("stillNeed") && !reportCode.includes("尚待完成"));
-  check("已获勋章展架只陈列已通关课程", report.includes("earned.length === 0"));
+  check("掌握度星图只陈列已通关课程", report.includes("row.mastered"));
   check("单课凭证弹窗可单独打印", report.includes("setPreview") && report.includes("printPreview"));
+  /* ⛔ 荣誉展厅硬红线：顶部必须是成就与星级总览带。 */
+  check("顶部有总星数与满星课数总览", report.includes("data-oe-total-stars") && report.includes("data-oe-mastered-count"));
+  check("有阶段性成就勋章墙", report.includes("milestones.map"));
+  check("未达成时证书呈灰度锁定态", report.includes("grayscale("));
+  check("达成后解锁正式签发按钮", report.includes("正式签发") && report.includes("confirmIssue"));
+  check("掌握度星图含四档筛选", report.includes("untouched") && report.includes("mastered"));
 }
 
 /* ── ⑧b 学习链路思维导图 ───────────────────────────────────── */
@@ -250,10 +248,12 @@ if (pathMap && pathCfg) {
   check("进度计数", pathMap.includes("courses passed"));
   check("节点悬停浮卡", pathMap.includes("setHovered") && pathMap.includes("hoverCard"));
   check("浮卡自动避开屏幕边缘", pathMap.includes("window.innerWidth") && pathMap.includes("window.innerHeight"));
+  check("零重叠：显式 (col, row) 坐标", pathCfg.includes("col:") && pathCfg.includes("row:"));
+  check("节点显示 3 颗掌握星", pathMap.includes("bestStars") && pathMap.includes("<Star"));
   check("节点点击进入课程", pathMap.includes("/lab?course="));
   check("未来延展占位分支", pathMap.includes("FUTURE_BRANCHES") && pathCfg.includes("FUTURE_BRANCHES"));
   check("延展分支为虚线半透明", pathMap.includes("strokeDasharray"));
-  check("五个学段阶段", (pathCfg.match(/order: \d+/g) ?? []).length === 5);
+  check("四个学段阶段", (pathCfg.match(/order: \d+/g) ?? []).length === 4);
   check("拓扑覆盖全部课程", /LEARNING_NODES[\s\S]*course-020/.test(pathCfg));
 }
 

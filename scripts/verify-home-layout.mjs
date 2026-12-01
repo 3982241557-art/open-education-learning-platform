@@ -42,7 +42,11 @@ function read(...parts) {
 /* ── 首页组件 ──────────────────────────────────────────────── */
 
 const home = read("web", "app", "(workspace)", "editorial-home.tsx");
-const waterDrop = read("web", "components", "WaterDropHeroAnimation.tsx");
+const waterDrop = fs.existsSync(
+  path.join(REPO, "web", "components", "WaterDropHeroAnimation.tsx"),
+)
+  ? read("web", "components", "WaterDropHeroAnimation.tsx")
+  : "";
 const modal = read("web", "components", "layout", "DreamClassModal.tsx");
 const whoWeAre = read("web", "components", "layout", "WhoWeAreContent.tsx");
 const contact = read("web", "components", "layout", "ContactUsContent.tsx");
@@ -79,37 +83,39 @@ if (/JOIN\.channels|GLOBAL_VIEW\.paragraphs\.map|LEARNING_LOOP|DUAL_ENGINE/.test
   ok("底部大块介绍区与双通道卡片已删除");
 }
 
-/* ── ⑤ 右侧视觉画框不得出现开发占位字 ─────────────────────── */
+/* ── ⑤ 右栏必须是纯粹的理念宣言碑（无画布 / 无图片） ─────── */
 
-// ⛔ 只看**渲染出来的**占位字——注释里的历史说明不算。
-const carouselCode = waterDrop
+const homeCode = home
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/\/\/.*$/gm, "");
-if (/RESERVED/.test(carouselCode)) {
-  fail("右侧视觉画框仍显示 RESERVED 开发占位字");
-} else if (/web\/public\/images\/hero-/.test(carouselCode)) {
-  fail("右侧视觉画框仍显示文件路径提示");
-} else {
-  ok("右侧视觉画框无开发占位字 · 纯几何光影留白");
-}
 
-/* ── ⑤b 右侧画框必须是「水滴穿云落水」动画 ────────────────── */
-
-if (!/WaterDropHeroAnimation/.test(home)) {
-  fail("首页未接入水滴穿云落水动画");
+if (/RESERVED/.test(homeCode)) {
+  fail("首页仍显示 RESERVED 开发占位字");
+} else if (/web\/public\/images\/hero-/.test(homeCode)) {
+  fail("首页仍显示文件路径提示");
+} else if (/<canvas/.test(homeCode)) {
+  fail("首页仍渲染画布动画——方案 C 的右栏只放宣言");
+} else if (/WaterDropHeroAnimation/.test(home)) {
+  fail("首页仍接入水滴动画——方案 C 已彻底移除它");
 } else if (fs.existsSync(path.join(REPO, "web", "components", "layout", "HeroPhotoCarousel.tsx"))) {
-  fail("旧图片轮播组件仍在——右侧画框应完全由代码动画接管");
+  fail("旧图片轮播组件仍在");
 } else {
-  ok("右侧画框已替换为水滴穿云落水纯代码动画");
+  ok("右栏为纯理念宣言碑 · 无画布 · 无图片 · 无开发占位字");
 }
 
-// 动画必须是三段式叙事，且明暗自适应。
-if (!/T_CLOUD/.test(waterDrop) || !/T_CITY/.test(waterDrop) || !/T_IMPACT/.test(waterDrop)) {
-  fail("水滴动画缺少云层 / 城市 / 落水三段式叙事");
-} else if (!/LIGHT_PALETTE/.test(waterDrop) || !/DARK_PALETTE/.test(waterDrop)) {
-  fail("水滴动画缺少浅色 / 深色两套色板");
-} else {
-  ok("水滴动画三段式叙事 + 明暗自适应齐备");
+/* ── ⑤b 方案 C 结构要件 ───────────────────────────────────── */
+
+// 左中右双栏 + 中缝发丝线。
+if (!/lg:grid-cols-\[minmax\(0,1fr\)_minmax\(0,1fr\)\]/.test(home)) {
+  fail("首页缺少左右双栏格局");
+}
+// 宣言碑的三组锚点。
+if (!/ANCHORS\.map/.test(home)) {
+  fail("首页缺少三组品牌锚点");
+}
+// 唯一主按钮。
+if (!/开始学习/.test(home)) {
+  fail("首页缺少唯一主按钮「开始学习」");
 }
 
 /* ── ⑥ 底部栏只有 DreamClass 标题 + 两个按钮 ──────────────── */
@@ -129,13 +135,17 @@ if (!/data-oe-home-footer/.test(home)) {
 
 /* ── ⑥b 底部 DreamClass 条必须足够醒目 ────────────────────── */
 
-// 字号必须放大到 text-lg / sm:text-xl。
-if (!/text-lg sm:text-xl/.test(home)) {
-  fail("底部 DreamClass 标题字号未放大到 text-lg sm:text-xl");
+// 字号必须放大到 text-[22px] / sm:text-[26px]。
+if (!/text-\[22px\][\s\S]{0,80}sm:text-\[26px\]/.test(home)) {
+  fail("底部 DreamClass 标题字号未放大");
 }
-// 两个按钮必须是饱满易点的 px-5 py-2.5 text-sm。
-if (!/px-5 py-2\.5 text-sm/.test(home)) {
-  fail("底部双按钮未放大到 px-5 py-2.5 text-sm");
+// 两个按钮必须是饱满易点的 px-6 py-3 text-sm。
+if (!/px-6 py-3 text-sm/.test(home)) {
+  fail("底部双按钮未放大到 px-6 py-3 text-sm");
+}
+// 展带必须占满全宽并显著加高。
+if (!/py-8/.test(home)) {
+  fail("底部 DreamClass 展带未显著加高到 py-8");
 }
 // 副标三语齐备。
 if (
@@ -165,6 +175,14 @@ if (!/data-oe-modal/.test(modal)) {
 
 if (!/<WhoWeAreContent\s*\/>/.test(home) || !/<ContactUsContent\s*\/>/.test(home)) {
   fail("首页未挂载双弹窗内容");
+}
+
+// ⛔ 浅色模式下弹窗必须是纯净白纸感卡片，深色模式才切暗蓝。
+if (!/bg-white text-slate-900/.test(modal)) {
+  fail("浅色模式弹窗不是纯净白纸感卡片");
+}
+if (!/dark:bg-\[#0F172A\]/.test(modal)) {
+  fail("深色模式弹窗未切换为深邃暗蓝卡片");
 }
 
 /* ── ⑧ 三语切换完整性 ─────────────────────────────────────── */

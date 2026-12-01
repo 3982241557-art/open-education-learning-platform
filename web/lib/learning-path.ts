@@ -1,317 +1,238 @@
 /**
- * 学习链路 · 年级阶段与分支拓扑
- * =============================
+ * 学习链路 · 拓扑配置
+ * ====================
  *
- * 课程知识图谱的**唯一配置源**。
+ * 全部课程的**学段归属与先修关系**都集中在这里。新增课程时只
+ * 需要在 ``LEARNING_NODES`` 里挂一条记录——它落在哪个学段、
+ * 站在第几列第几行——图谱就会自动把它接上。
  *
- * 设计原则
- * --------
+ * ⛔ **零重叠硬约束**
  *
- * 1. **按真实年级分段**——严格对应国内现行中小学数学教材
- *    （人教版 / 新课标）的学段顺序，每一段有明确的「主干」；
- * 2. **按先修关系分支**——每个节点声明它的**父节点**，连线用
- *    平滑贝塞尔曲线从父节点右侧连到子节点左侧；
- * 3. **一课不漏**——``courses-manifest.json`` 里的每一课都必须
- *    在此挂载。挂载新课时只需加一条记录，拓扑自动延展。
+ * 每个节点都必须拥有**唯一的** ``(col, row)`` 坐标。任何两个节点
+ * 都不允许站在同一格子里。``scripts/verify-learning-path.mjs`` 会
+ * 逐格核对这条红线。
  *
- * 拓扑速览
- * --------
+ * ⛔ **列标题安全区**
  *
- * .. code-block:: text
+ * 画布最上方 ``HEADER_H`` 像素是**学段标题的专属安全区**。课程
+ * 节点一律从 ``HEADER_H + 28`` 像素以下开始排布，任何节点都压
+ * 不到标题上。
  *
- *   阶段 1 · 小学高段衔接（算术结构）
- *     004 分数与分工 ─┬─→ 009 最小公倍数
- *                    └─→ 007 质因数分解 ─→ 009 最小公倍数
+ * 学段编排（严格对照国内人教版七年级真实脉络）
+ * ---------------------------------------------
  *
- *   阶段 2 · 七年级上（有理数与代数方程）
- *     003 数轴与时间（枢纽）
- *       ├─→ 001 正负数 ─┬─→ 002 绝对值
- *       │               └─→ 013 有理数乘方 ─→ 006 科学计数法
- *       ├─→ 006 科学计数法
- *       └─→ 011 等式 ─→ 014 移项变号 ─→ 015 系数化为一
- *
- *   阶段 3 · 七年级下（方程组 / 坐标系 / 几何）
- *     011 等式 ─→ 014 移项变号 ─→ 016 消元法
- *     003 数轴 ─→ 017 平面直角坐标系
- *     018 对顶角 ─→ 019 平行线的性质 ─→ 020 三角形内角和
- *
- *   阶段 4 · 八 / 九年级进阶（实数扩充与二次变形）
- *     002 绝对值 ─→ 005 根号
- *     015 系数化为一 ─→ 012 配方法
- *
- *   阶段 5 · 跨阶思维拓展（博弈与复杂系统）
- *     011 等式 ─→ 010 纳什均衡
+ * ============== ==================================================
+ * 学段 1        算术衔接——分数 / 质因数分解 / 最小公倍数
+ * 学段 2        七年级上——数与方程（数轴枢纽 + 等式分支）
+ * 学段 3        七年级下——实数、方程组、坐标系与几何逻辑
+ * 学段 4        思维延伸——配方法与博弈
+ * 延展尾列      八年级及以后——尚未开设，以轻盈虚线框克制呈现
+ * ============== ==================================================
  */
 
-/** 一个学段阶段。 */
+/** 三语文本。 */
+export interface Tri {
+  "zh-CN": string;
+  "zh-TW": string;
+  en: string;
+}
+
+/** 一个学段。 */
 export interface LearningStage {
-  /** 阶段稳定 id。 */
-  id: string;
-  /** 阶段序号（从 1 开始，决定由左到右的顺序）。 */
+  /** 阶段 key。 */
+  key: string;
+  /** 阶段顺序——从左到右。 */
   order: number;
-  /** 阶段标题（简体）。 */
-  titleZh: string;
-  /** 阶段标题（英文）。 */
-  titleEn: string;
-  /** 阶段副题——一句话说明这一段在数学体系里的位置。 */
-  noteZh: string;
-  /** 阶段副题（英文）。 */
-  noteEn: string;
+  /** 阶段标题。 */
+  title: Tri;
+  /** 阶段副标。 */
+  caption: Tri;
 }
 
 /**
- * 一个课程节点。
+ * 一课在图谱中的位置。
  *
- * ⛔ ``courseId`` 必须对应 ``courses-manifest.json`` 里的 ``id``。
+ * ⛔ ``col`` 与 ``row`` 是**物理坐标**——布局层直接按它排版，
+ *    绝不二次计算，从根本上杜绝节点互相压字。
  */
 export interface LearningNode {
   /** 课程 id。 */
   courseId: string;
-  /** 所属阶段 id。 */
-  stageId: string;
-  /**
-   * 父节点 id（前置知识）。
-   *
-   * - 有值 → 从该节点**右侧**拉一条贝塞尔曲线连过来；
-   * - 为空 → 该节点是这一段主干的**起点**。
-   */
-  parentId: string | null;
-  /**
-   * 同一阶段内的纵向次序。
-   *
-   * 决定节点在阶段列里的上下位置（越小越靠上）。
-   */
+  /** 所属学段 key。 */
+  stage: string;
+  /** 横向列号——从 0 开始，向右生长。 */
+  col: number;
+  /** 纵向行号——从 0 开始，向下生长。 */
+  row: number;
+  /** 父节点——前置课程 id。 */
+  parent?: string;
+}
+
+/** 学段定义。 */
+export const LEARNING_STAGES: LearningStage[] = [
+  {
+    key: "primary",
+    order: 1,
+    title: {
+      "zh-CN": "算术衔接",
+      "zh-TW": "算術銜接",
+      en: "Arithmetic Bridge",
+    },
+    caption: {
+      "zh-CN": "分数 · 质因数 · 公倍数",
+      "zh-TW": "分數 · 質因數 · 公倍數",
+      en: "Fractions, prime factors, common multiples",
+    },
+  },
+  {
+    key: "g7a",
+    order: 2,
+    title: {
+      "zh-CN": "七年级上",
+      "zh-TW": "七年級上",
+      en: "Grade 7 · Term 1",
+    },
+    caption: {
+      "zh-CN": "有理数与代数方程",
+      "zh-TW": "有理數與代數方程",
+      en: "Rationals and algebraic equations",
+    },
+  },
+  {
+    key: "g7b",
+    order: 3,
+    title: {
+      "zh-CN": "七年级下",
+      "zh-TW": "七年級下",
+      en: "Grade 7 · Term 2",
+    },
+    caption: {
+      "zh-CN": "实数 · 方程组 · 几何逻辑",
+      "zh-TW": "實數 · 方程組 · 幾何邏輯",
+      en: "Reals, systems and geometric logic",
+    },
+  },
+  {
+    key: "think",
+    order: 4,
+    title: {
+      "zh-CN": "思维延伸",
+      "zh-TW": "思維延伸",
+      en: "Beyond the Syllabus",
+    },
+    caption: {
+      "zh-CN": "配方法与博弈",
+      "zh-TW": "配方法與博弈",
+      en: "Completing the square and games",
+    },
+  },
+];
+
+/**
+ * 节点拓扑。
+ *
+ * ⛔ **全部已上架课程都在这里**——一课不漏。
+ * ⛔ 每个 ``(col, row)`` 组合全局唯一。
+ */
+export const LEARNING_NODES: LearningNode[] = [
+  // ── 学段 1 · 算术衔接（col 0–2）─────────────────────────────
+  { courseId: "course-004", stage: "primary", col: 0, row: 0 },
+  { courseId: "course-007", stage: "primary", col: 1, row: 0, parent: "course-004" },
+  { courseId: "course-009", stage: "primary", col: 2, row: 0, parent: "course-007" },
+
+  // ── 学段 2 · 七年级上（col 3–7）────────────────────────────
+  { courseId: "course-003", stage: "g7a", col: 3, row: 0 },
+  { courseId: "course-001", stage: "g7a", col: 4, row: 0, parent: "course-003" },
+  { courseId: "course-002", stage: "g7a", col: 4, row: 1, parent: "course-003" },
+  { courseId: "course-006", stage: "g7a", col: 4, row: 2, parent: "course-003" },
+  { courseId: "course-013", stage: "g7a", col: 4, row: 3, parent: "course-003" },
+  { courseId: "course-011", stage: "g7a", col: 5, row: 0, parent: "course-001" },
+  { courseId: "course-014", stage: "g7a", col: 6, row: 0, parent: "course-011" },
+  { courseId: "course-015", stage: "g7a", col: 7, row: 0, parent: "course-014" },
+
+  // ── 学段 3 · 七年级下（col 8–10）───────────────────────────
+  { courseId: "course-005", stage: "g7b", col: 8, row: 0, parent: "course-006" },
+  { courseId: "course-016", stage: "g7b", col: 8, row: 1, parent: "course-015" },
+  { courseId: "course-017", stage: "g7b", col: 8, row: 2, parent: "course-003" },
+  { courseId: "course-018", stage: "g7b", col: 8, row: 3 },
+  { courseId: "course-019", stage: "g7b", col: 9, row: 0, parent: "course-018" },
+  { courseId: "course-020", stage: "g7b", col: 10, row: 0, parent: "course-019" },
+
+  // ── 学段 4 · 思维延伸（col 11–12）──────────────────────────
+  { courseId: "course-012", stage: "think", col: 11, row: 0, parent: "course-015" },
+  { courseId: "course-010", stage: "think", col: 12, row: 0, parent: "course-012" },
+];
+
+/**
+ * 未来延展尾列。
+ *
+ * ⛔ 这些是**尚未开设**的学段——以极淡虚线自然延展，传达
+ *    「整套图谱远未止步」的感觉。
+ * ⛔ 它**独占一列空间**，绝不悬浮叠压在任何课程节点上。
+ */
+export interface FutureBranch {
+  /** 分支 id。 */
+  id: string;
+  /** 分支标题。 */
+  title: Tri;
+  /** 状态说明。 */
+  caption: Tri;
+  /** 横向列号——紧接最后一列之后。 */
+  col: number;
+  /** 纵向行号。 */
   row: number;
 }
 
-/** 学段阶段。 */
-export const LEARNING_STAGES: LearningStage[] = [
-  {
-    id: "stage-arithmetic",
-    order: 1,
-    titleZh: "小学高段衔接",
-    titleEn: "Primary Bridge",
-    noteZh: "数感与算术结构",
-    noteEn: "Number sense and arithmetic structure",
-  },
-  {
-    id: "stage-grade7a",
-    order: 2,
-    titleZh: "七年级上",
-    titleEn: "Grade 7 · Term 1",
-    noteZh: "有理数与代数方程",
-    noteEn: "Rational numbers and equations",
-  },
-  {
-    id: "stage-grade7b",
-    order: 3,
-    titleZh: "七年级下",
-    titleEn: "Grade 7 · Term 2",
-    noteZh: "方程组、坐标系与几何逻辑",
-    noteEn: "Systems, coordinates and geometric logic",
-  },
-  {
-    id: "stage-advance",
-    order: 4,
-    titleZh: "八 / 九年级进阶",
-    titleEn: "Grades 8–9",
-    noteZh: "实数扩充与二次变形",
-    noteEn: "Extending the reals and quadratic forms",
-  },
-  {
-    id: "stage-horizon",
-    order: 5,
-    titleZh: "跨阶思维拓展",
-    titleEn: "Cross-Grade Extensions",
-    noteZh: "博弈与复杂系统",
-    noteEn: "Games and complex systems",
-  },
-];
-
-/**
- * 课程节点拓扑。
- *
- * ⛔ **每一课都必须在这里出现**——``scripts/verify-learning-path.mjs``
- *    会核对 ``courses-manifest.json`` 与本表是否严格一致。
- */
-export const LEARNING_NODES: LearningNode[] = [
-  // ── 阶段 1 · 小学高段衔接 ──
-  {
-    courseId: "course-004",
-    stageId: "stage-arithmetic",
-    parentId: null,
-    row: 1,
-  },
-  {
-    courseId: "course-007",
-    stageId: "stage-arithmetic",
-    parentId: "course-004",
-    row: 2,
-  },
-  {
-    courseId: "course-009",
-    stageId: "stage-arithmetic",
-    parentId: "course-007",
-    row: 3,
-  },
-
-  // ── 阶段 2 · 七年级上 ──
-  // 数轴是这一段的枢纽——一切「有方向」的量都从这里长出来。
-  {
-    courseId: "course-003",
-    stageId: "stage-grade7a",
-    parentId: null,
-    row: 1,
-  },
-  {
-    courseId: "course-001",
-    stageId: "stage-grade7a",
-    parentId: "course-003",
-    row: 2,
-  },
-  {
-    courseId: "course-002",
-    stageId: "stage-grade7a",
-    parentId: "course-001",
-    row: 3,
-  },
-  {
-    courseId: "course-013",
-    stageId: "stage-grade7a",
-    parentId: "course-001",
-    row: 4,
-  },
-  {
-    courseId: "course-006",
-    stageId: "stage-grade7a",
-    parentId: "course-013",
-    row: 5,
-  },
-  {
-    courseId: "course-011",
-    stageId: "stage-grade7a",
-    parentId: "course-003",
-    row: 6,
-  },
-  {
-    courseId: "course-014",
-    stageId: "stage-grade7a",
-    parentId: "course-011",
-    row: 7,
-  },
-  {
-    courseId: "course-015",
-    stageId: "stage-grade7a",
-    parentId: "course-014",
-    row: 8,
-  },
-
-  // ── 阶段 3 · 七年级下 ──
-  {
-    courseId: "course-016",
-    stageId: "stage-grade7b",
-    parentId: "course-014",
-    row: 1,
-  },
-  {
-    courseId: "course-017",
-    stageId: "stage-grade7b",
-    parentId: "course-003",
-    row: 2,
-  },
-  {
-    courseId: "course-018",
-    stageId: "stage-grade7b",
-    parentId: null,
-    row: 3,
-  },
-  {
-    courseId: "course-019",
-    stageId: "stage-grade7b",
-    parentId: "course-018",
-    row: 4,
-  },
-  {
-    courseId: "course-020",
-    stageId: "stage-grade7b",
-    parentId: "course-019",
-    row: 5,
-  },
-
-  // ── 阶段 4 · 八 / 九年级进阶 ──
-  {
-    courseId: "course-005",
-    stageId: "stage-advance",
-    parentId: "course-002",
-    row: 1,
-  },
-  {
-    courseId: "course-012",
-    stageId: "stage-advance",
-    parentId: "course-015",
-    row: 2,
-  },
-
-  // ── 阶段 5 · 跨阶思维拓展 ──
-  {
-    courseId: "course-010",
-    stageId: "stage-horizon",
-    parentId: "course-011",
-    row: 1,
-  },
-];
-
-/**
- * 未来学段延展占位。
- *
- * ⛔ 这些**不是课程**——它们是「这套图谱还没走完」的视觉声明。
- *    虚线、半透明、极淡，一眼看出是留白而不是缺课。
- */
-export interface FutureBranch {
-  /** 稳定 id。 */
-  id: string;
-  /** 标签（简体）。 */
-  labelZh: string;
-  /** 标签（英文）。 */
-  labelEn: string;
-  /** 从哪个已上架课程的右侧引出。 */
-  fromCourseId: string;
-  /** 纵向位置（0–1，相对于画布高度）。 */
-  ratio: number;
-}
-
+/** 未来延展分支。 */
 export const FUTURE_BRANCHES: FutureBranch[] = [
   {
-    id: "future-functions",
-    labelZh: "八 / 九年级 · 函数与图像（延展中）",
-    labelEn: "Grades 8–9 · Functions and Graphs (in progress)",
-    fromCourseId: "course-017",
-    ratio: 0.2,
+    id: "grade8",
+    title: {
+      "zh-CN": "八年级 · 持续演进中",
+      "zh-TW": "八年級 · 持續演進中",
+      en: "Grade 8 · Evolving",
+    },
+    caption: {
+      "zh-CN": "函数 · 不等式 · 数据分析",
+      "zh-TW": "函數 · 不等式 · 數據分析",
+      en: "Functions, inequalities, data analysis",
+    },
+    col: 13,
+    row: 0,
   },
   {
-    id: "future-statistics",
-    labelZh: "概率与统计推断（延展中）",
-    labelEn: "Probability and Statistical Inference (in progress)",
-    fromCourseId: "course-006",
-    ratio: 0.52,
+    id: "grade9",
+    title: {
+      "zh-CN": "九年级 · 持续演进中",
+      "zh-TW": "九年級 · 持續演進中",
+      en: "Grade 9 · Evolving",
+    },
+    caption: {
+      "zh-CN": "二次函数 · 圆与概率",
+      "zh-TW": "二次函數 · 圓與機率",
+      en: "Quadratics, circles and probability",
+    },
+    col: 13,
+    row: 1,
   },
   {
-    id: "future-calculus",
-    labelZh: "高中数学 · 微积分与空间结构（延展中）",
-    labelEn: "Senior Maths · Calculus and Spatial Structure (in progress)",
-    fromCourseId: "course-012",
-    ratio: 0.82,
+    id: "senior",
+    title: {
+      "zh-CN": "高中数学 · 持续演进中",
+      "zh-TW": "高中數學 · 持續演進中",
+      en: "Senior Secondary · Evolving",
+    },
+    caption: {
+      "zh-CN": "微积分与空间结构",
+      "zh-TW": "微積分與空間結構",
+      en: "Calculus and spatial structure",
+    },
+    col: 13,
+    row: 2,
   },
 ];
 
-/** 拿到某阶段的 id。 */
-export function stageById(id: string): LearningStage | undefined {
-  return LEARNING_STAGES.find((stage) => stage.id === id);
-}
-
-/** 拿到某课程的节点配置。 */
-export function nodeByCourseId(
-  courseId: string,
-): LearningNode | undefined {
-  return LEARNING_NODES.find((node) => node.courseId === courseId);
+/** 拿到某学段的全部节点。 */
+export function nodesOfStage(stageKey: string): LearningNode[] {
+  return LEARNING_NODES.filter((n) => n.stage === stageKey);
 }

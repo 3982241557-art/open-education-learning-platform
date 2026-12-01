@@ -36,6 +36,19 @@ export interface CourseRecord {
   quizScore: number;
   /** 通关时间戳（毫秒）。 */
   completedAt: number;
+  /**
+   * 历史最高星数（0–3）。
+   *
+   * ⛔ **单调**——重测成绩再差也不会把已得的星数收回去。
+   */
+  bestStars: number;
+  /**
+   * 已抽过的题目 id。
+   *
+   * ⛔ 这是「重测出新题」的关键——抽过的记下来，下次优先挑
+   *    **没抽过**的，直到整池子轮完才重置。
+   */
+  seenQuestionIds: string[];
 }
 
 /** 整个账本。 */
@@ -56,6 +69,8 @@ function emptyRecord(): CourseRecord {
     quizPassed: false,
     quizScore: 0,
     completedAt: 0,
+    bestStars: 0,
+    seenQuestionIds: [],
   };
 }
 
@@ -86,10 +101,11 @@ export function readLedger(): CourseLedger {
       return { courses: {}, learnerName: "", updated_at: 0 };
     }
     return {
-      courses:
+      courses: normalizeCourses(
         parsed.courses && typeof parsed.courses === "object"
           ? parsed.courses
           : {},
+      ),
       learnerName:
         typeof parsed.learnerName === "string" ? parsed.learnerName : "",
       updated_at: parsed.updated_at ?? 0,
@@ -97,6 +113,32 @@ export function readLedger(): CourseLedger {
   } catch {
     return { courses: {}, learnerName: "", updated_at: 0 };
   }
+}
+
+/**
+ * 补齐每条记录的缺省字段。
+ *
+ * ⛔ 旧账本里没有 ``bestStars`` / ``seenQuestionIds``——这里统一
+ *    补上，读取时不会拿到 ``undefined``。
+ */
+function normalizeCourses(
+  raw: Record<string, Partial<CourseRecord>>,
+): Record<string, CourseRecord> {
+  const out: Record<string, CourseRecord> = {};
+  for (const [id, record] of Object.entries(raw)) {
+    if (!record || typeof record !== "object") continue;
+    out[id] = {
+      videoCompleted: Boolean(record.videoCompleted),
+      quizPassed: Boolean(record.quizPassed),
+      quizScore: Number(record.quizScore ?? 0),
+      completedAt: Number(record.completedAt ?? 0),
+      bestStars: Number(record.bestStars ?? 0),
+      seenQuestionIds: Array.isArray(record.seenQuestionIds)
+        ? record.seenQuestionIds.filter((v) => typeof v === "string")
+        : [],
+    };
+  }
+  return out;
 }
 
 /** 写账本 + 广播。 */
@@ -135,16 +177,19 @@ export function markVideoCompleted(courseId: string): void {
   };
   write(ledger);
 }
-
 /**
  * 记录测验成绩。
  *
  * @param passed 是否达到通过线（答对 ≥ 2 题）
+ * @param stars 本次答对题数换算出的星数（0–3）
+ * @param seenQuestionIds 本轮抽过的题目 id——写进账本供下次避开
  */
 export function recordQuiz(
   courseId: string,
   correct: number,
   passed: boolean,
+  stars?: number,
+  seenQuestionIds?: string[],
 ): void {
   const ledger = readLedger();
   const prev = readCourseRecord(courseId);
@@ -154,12 +199,63 @@ export function recordQuiz(
   const quizScore = Math.max(prev.quizScore, correct);
   const completedAt =
     videoCompleted && quizPassed ? prev.completedAt || now : prev.completedAt;
+  // ⛔ 最高星数单调——重测成绩再差也不收星星。
+  const earned = stars ?? correct;
+  const bestStars = Math.max(prev.bestStars, earned);
+  // ⛔ 已抽过的题目 id 只增不减——保证「重测出新题」。
+  const seen = new Set(prev.seenQuestionIds);
+  for (const id of seenQuestionIds ?? []) seen.add(id);
   ledger.courses[courseId] = {
     videoCompleted,
     quizPassed,
     quizScore,
     completedAt,
+    bestStars,
+    seenQuestionIds: [...seen],
   };
+  write(ledger);
+}
+
+/**
+ * 读一课当前的掌握星数（0–3）。
+ *
+ * ⛔ **满星精通**的定义是「3/3 星 + 视频完播」——两者缺一不可。
+ */
+export function readStars(courseId: string): number {
+  const record = readCourseRecord(courseId);
+  if (!record.videoCompleted) return 0;
+  return Math.max(0, Math.min(3, record.bestStars));
+}
+
+/**
+ * 一课是否达成**满星精通**（3 星 + 视频完播）。
+ */
+export function isCourseMastered(courseId: string): boolean {
+  const record = readCourseRecord(courseId);
+  return record.videoCompleted && record.bestStars >= 3;
+}
+
+/**
+ * 一课已抽过的题目 id。
+ */
+export function readSeenQuestionIds(courseId: string): string[] {
+  return readCourseRecord(courseId).seenQuestionIds;
+}
+
+/**
+ * 记下本轮抽过的题目 id（不改动成绩）。
+ *
+ * 用于「重新抽题」——立刻换 3 道全新题。
+ */
+export function markQuestionsSeen(
+  courseId: string,
+  questionIds: string[],
+): void {
+  const ledger = readLedger();
+  const prev = readCourseRecord(courseId);
+  const seen = new Set(prev.seenQuestionIds);
+  for (const id of questionIds) seen.add(id);
+  ledger.courses[courseId] = { ...prev, seenQuestionIds: [...seen] };
   write(ledger);
 }
 

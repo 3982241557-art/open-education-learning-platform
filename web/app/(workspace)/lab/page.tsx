@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Award, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowLeft, Award, Beaker, Lightbulb, Sparkles } from "lucide-react";
 import CourseBlueprintPanel from "@/components/course/CourseBlueprintPanel";
+import { getInteractiveLab } from "@/components/interactives/registry";
 import CourseQuizPanel from "@/components/course/CourseQuizPanel";
 import CourseVideoPlayer from "@/components/course/CourseVideoPlayer";
 import { cn } from "@/lib/cn";
@@ -56,7 +57,7 @@ import {
  */
 
 /** 右侧主区当前展示的板块。 */
-type PanelTab = "concept" | "blueprint" | "quiz";
+type PanelTab = "concept" | "blueprint" | "interact" | "quiz";
 
 function LabSkeleton() {
   return (
@@ -155,6 +156,7 @@ function LabStage() {
         : tw
           ? "互動設計構思"
           : "交互设计构思",
+      interact: isEn ? "Interactive Lab" : tw ? "互動實驗" : "互动实验",
       quiz: isEn
         ? "In-class assessment"
         : tw
@@ -232,8 +234,16 @@ function LabStage() {
 
   if (!course) return <LabSkeleton />;
 
+  // ⛔ 只有真正存在互动实验的课程才显示「互动实验室」标签。
+  const InteractiveLab = getInteractiveLab(course.id);
+
   const tabs: { key: PanelTab; label: string; Icon: typeof Lightbulb }[] = [
     { key: "concept", label: labels.concept, Icon: Lightbulb },
+    ...(InteractiveLab
+      ? ([
+          { key: "interact", label: labels.interact, Icon: Beaker },
+        ] as { key: PanelTab; label: string; Icon: typeof Lightbulb }[])
+      : []),
     { key: "blueprint", label: labels.blueprint, Icon: Lightbulb },
     { key: "quiz", label: labels.quiz, Icon: Sparkles },
   ];
@@ -388,6 +398,10 @@ function LabStage() {
                 </div>
               </div>
             </div>
+          ) : null}
+
+          {tab === "interact" && InteractiveLab ? (
+            <InteractiveLab />
           ) : null}
 
           {tab === "blueprint" ? (

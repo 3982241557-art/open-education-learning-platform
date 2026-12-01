@@ -9,15 +9,12 @@ import type { Course } from "@/lib/course-manifest";
  * 交互设计构思蓝图
  * ================
  *
- * 为本课**量身构思**的交互方案，按四��结构化呈现：
+ * 为本课**量身构思**的交互方案，按四段结构化呈现：
  *
  * 1. **① 核心可调变量** —— 学生能拖动的旋钮有哪些；
  * 2. **② 学生交互动作** —— 拖动之外还能做什么；
  * 3. **③ 画面实时反馈与反差** —— 画面怎么跟着变，哪里会出乎意料；
  * 4. **④ 预期思维顿悟点** —— 看完应该想通什么。
- *
- * 本期只出蓝图，不实现重型交互代码——所以面板底部明确标注
- * ``交互蓝图 · 待开发`` 状态。
  */
 
 export interface CourseBlueprintPanelProps {
@@ -54,10 +51,10 @@ export default function CourseBlueprintPanel({
           ? "預期思維頓悟點"
           : "预期思维顿悟点",
       status: isEn
-        ? "Interaction blueprint · to be developed"
+        ? "Design notes"
         : tw
-          ? "互動藍圖 · 待開發"
-          : "交互蓝图 · 待开发",
+          ? "設計要點"
+          : "设计要点",
       intro: isEn
         ? "A structured interaction plan designed for this specific lecture."
         : tw
@@ -132,7 +129,7 @@ export default function CourseBlueprintPanel({
         ))}
       </div>
 
-      {/* 状态标注 */}
+      {/* 设计要点标注 */}
       <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)]">
         <Sparkles size={11} strokeWidth={2.4} />
         {labels.status}

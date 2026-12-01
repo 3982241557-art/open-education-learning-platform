@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
 
 /**
- * 居中毛玻璃弹窗
- * ==============
+ * 居中弹窗
+ * =========
  *
- * 首页底部「DreamClass」栏的两个入口共用它。
+ * 首页底部「DreamClass」展带的两个入口共用它。
  *
  * 行为
  * ----
@@ -19,11 +19,18 @@ import ClassiqueLogo from "@/components/ClassiqueLogo";
  * - 右上角关闭按钮；
  * - 打开时把焦点移进弹窗，并锁住背景滚动。
  *
- * 视觉
- * ----
+ * 视觉 · 严格跟随明暗主题
+ * -----------------------
  *
- * 深午夜蓝的**毛玻璃**面板：背景模糊 + 半透明深色 + 极细金蓝描边，
- * 与站点的克制高级感一致。内容区可**内部滚动**，弹窗本身始终在视口中央。
+ * ⛔ **浅色模式下弹窗必须是纯净白纸感卡片**——
+ *    ``bg-white text-slate-900 border border-slate-200/90 shadow-2xl``，
+ *    配柔亮浅色遮罩。上一版面板写死深午夜蓝 ``#0B162C``，浅色
+ *    页面里弹出深蓝黑底，割裂感极重。
+ *
+ * ⛔ **深色模式才切换为深邃暗蓝卡片** ``bg-[#0F172A] text-slate-100``，
+ *    与当前网页浑然一体，零割裂感。
+ *
+ * 弹窗里的商标也跟着走：浅色用深色版、深色用纯白版。
  */
 export interface DreamClassModalProps {
   /** 是否打开。 */
@@ -78,12 +85,17 @@ export default function DreamClassModal({
       aria-modal="true"
       aria-label={title}
     >
-      {/* 遮罩——点击关闭。 */}
+      {/*
+       * 遮罩——点击关闭。
+       *
+       * ⛔ 浅色模式用**柔亮浅色**遮罩（白雾感），深色模式才用
+       *    深色遮罩。绝不在浅色页面里盖一层黑纱。
+       */}
       <button
         type="button"
         aria-label="close"
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-[#060d1c]"
+        className="absolute inset-0 cursor-default bg-white/80 dark:bg-[#060d1c]/82"
       />
 
       {/* 面板。 */}
@@ -92,25 +104,27 @@ export default function DreamClassModal({
         tabIndex={-1}
         className={cn(
           "relative flex max-h-full w-full max-w-[860px] flex-col overflow-hidden outline-none",
-          "rounded-2xl border border-[#2B3E63] bg-[#0B162C] shadow-[0_32px_90px_-24px_rgba(4,10,22,0.85)]",
+          "rounded-2xl shadow-2xl",
+          // 浅色：纯净白纸感卡片。
+          "border border-slate-200/90 bg-white text-slate-900",
+          // 深色：深邃暗蓝卡片。
+          "dark:border-[#2B3E63] dark:bg-[#0F172A] dark:text-slate-100",
         )}
       >
         {/* 顶部：眉标 + 标题 + 关闭。 */}
-        <header className="flex shrink-0 items-start justify-between gap-6 border-b border-[#22304D] px-7 py-5">
+        <header className="flex shrink-0 items-start justify-between gap-6 border-b border-slate-200/80 px-7 py-5 dark:border-[#22304D]">
           <div className="min-w-0">
             {/*
-             * 主品牌标识 —— 纯白版 CLASSIQUE®。
-             *
-             * ⛔ 弹窗面板是**固定的深午夜蓝**，所以强制 ``on-dark``
-             *    纯白版商标，不跟随屏幕主题。
+             * 主品牌标识 —— 随主题切换商标版本：
+             * 浅色底用深色版、深色底用纯白版。
              */}
-            <ClassiqueLogo tone="on-dark" width={112} />
+            <ClassiqueLogo tone="auto" width={112} />
             {eyebrow ? (
-              <p className="mt-3 text-[10px] font-medium tracking-[0.22em] text-[var(--gold)] uppercase">
+              <p className="mt-3 text-[10px] font-medium tracking-[0.22em] text-[#1D4ED8] uppercase dark:text-[var(--gold)]">
                 {eyebrow}
               </p>
             ) : null}
-            <h2 className="mt-1.5 font-[family-name:var(--font-serif-sc)] text-[clamp(19px,2.6vw,27px)] leading-tight font-semibold text-white">
+            <h2 className="mt-1.5 font-[family-name:var(--font-serif-sc)] text-[clamp(19px,2.6vw,27px)] leading-tight font-semibold text-slate-900 dark:text-white">
               {title}
             </h2>
           </div>
@@ -118,7 +132,7 @@ export default function DreamClassModal({
             type="button"
             onClick={onClose}
             aria-label="close"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2B3E63] text-[#9FB0CC] transition-colors hover:bg-[#16243F] hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F] dark:hover:text-white"
           >
             <X size={15} strokeWidth={2.2} />
           </button>

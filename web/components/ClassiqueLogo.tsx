@@ -116,13 +116,23 @@ export default function ClassiqueLogo({
   /**
    * ``®`` 的字号。
    *
-   * ⛔ **必须落在字标的 18%–22%**——这是印刷体注册商标的标准
-   *    比例区间。低于 18% 会小到几乎看不见（上一版就是这个问题）；
+   * ⛔ **渲染出的字形高度必须落在字标大写字高的 18%–22%**——这是
+   *    印刷体注册商标的标准比例区间。低于 18% 会小到几乎看不见，
    *    高于 22% 会喧宾夺主，像山寨。
    *
-   * 这里取 20%——区间正中，清晰锐利又克制。
+   * 这里有两个系数要分清：
+   *
+   * 1. ``capHeightPct``——``CLASSIQUE`` **大写字高**占整图高度的比例；
+   * 2. ``REGISTER_GLYPH_RATIO``——衬线体里 ``®`` 这个字符的**实际
+   *    字形高度**只占 ``font-size`` 的约 72%（它本身就是一枚造好的
+   *    小型大写字母 R 加圆圈）。
+   *
+   * 所以 ``font-size`` 必须除以这个 72% 才能让**画出来的圆圈**真正
+   * 达到 20% 的字高。目标取 20%——区间正中，清晰锐利又克制。
    */
-  const registerSize = LOGO_META.capHeightPct * height * 0.2;
+  const REGISTER_GLYPH_RATIO = 0.72;
+  const registerSize =
+    (LOGO_META.capHeightPct * height * 0.2) / REGISTER_GLYPH_RATIO;
 
   return (
     <span
@@ -156,7 +166,9 @@ export default function ClassiqueLogo({
             fontFamily:
               '"Didot", "Bodoni MT", "Palatino Linotype", Georgia, serif',
             // 上标略微右移、抬高——紧贴 ``E`` 的右上肩齐平。
-            transform: "translate(-4%, -42%)",
+            transform: "translate(-6%, -38%)",
+            // 衬线体的 ``®`` 天然偏细——加一点点字重让线条锐利。
+            fontWeight: 600,
           }}
         >
           &reg;

@@ -240,5 +240,5 @@ const NAV_ITEMS = [
     labelEn: "Courses",
     Icon: GraduationCap,
   },
-  { href: "/report", labelZh: "成长与报告", labelEn: "Report", Icon: Award },
+  { href: "/report", labelZh: "成长与荣誉", labelEn: "Honours", Icon: Award },
 ];

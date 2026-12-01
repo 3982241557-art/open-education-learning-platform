@@ -1,25 +1,44 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { Award, Check, Lightbulb, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Award, Check, Lightbulb, RefreshCw, Star, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useCourseLanguage } from "@/lib/course-i18n";
+import { useTraditional } from "@/lib/use-bilingual";
 import type { Course } from "@/lib/course-manifest";
-import { recordQuiz } from "@/lib/course-progress";
+import {
+  isCourseMastered,
+  markQuestionsSeen,
+  readSeenQuestionIds,
+  recordQuiz,
+} from "@/lib/course-progress";
+import { getQuizBank, type BankQuestion } from "@/lib/quiz-bank";
 
 /**
  * 随堂能力测验
  * ============
  *
- * 三道**紧扣本视频真实讲解内容**的选择题。
+ * **动态不重复题库** + **3 星掌握度引擎**。
  *
- * 交互
- * ----
+ * 抽题机制
+ * --------
  *
- * - 逐题作答，提交后**立即批改**并逐题展示解析；
- * - 支持**随时重测**——重测不会把已得的凭证收回去（单调）；
- * - 答对 ``>= 2`` 题即标记本课「测验通过」。
+ * 每课题库有 **10 道**独立题目。每次进入测验或点击「重新抽题」
+ * 时随机抽 **3 道**，并把抽过的题目 id 记进 ``seenQuestionIds``。
+ * 下次重测**优先抽取尚未做过的新题**，直到 10 题全部轮完才重置池子。
+ * 这样每次重测都真正出新题。
+ *
+ * 星级机制
+ * --------
+ *
+ * 答对题数实时点亮 ``0 / 1 / 2 / 3`` 颗蓝星。``bestStars`` 持久化
+ * 记录**历史最高星数**（单调，不回收），同时保留最近一次得分。
+ *
+ * ⛔ **满星精通 = 3/3 满星 + 视频完播（≥ 85%）**，两者缺一不可。
  */
+
+/** 每轮抽取的题目数。 */
+export const QUIZ_ROUND_SIZE = 3;
 
 /** 答对几道算通过。 */
 export const QUIZ_PASS_THRESHOLD = 2;
@@ -31,114 +50,233 @@ export interface CourseQuizPanelProps {
   onPassed?: () => void;
 }
 
+/**
+ * 抽题。
+ *
+ * ⛔ **优先抽没做过的**——池子里还有新题时，新题优先；全部轮完
+ *    才允许重复，并在此刻重置 ``seenQuestionIds``。
+ */
+function drawQuestions(
+  bank: BankQuestion[],
+  seen: string[],
+  count: number,
+): BankQuestion[] {
+  if (bank.length === 0) return [];
+  const fresh = bank.filter((q) => !seen.includes(q.id));
+  // 全部轮完——重置池子，从头再来。
+  const pool = fresh.length >= count ? fresh : bank;
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, Math.min(count, shuffled.length));
+}
+
 export default function CourseQuizPanel({
   course,
   onPassed,
 }: CourseQuizPanelProps) {
-  const { isEn, locale, pickStem, pickOptions, pickExplain } =
-    useCourseLanguage();
+  const { isEn, locale } = useCourseLanguage();
+  const tw = useTraditional();
 
+  /** 本轮抽到的题目。 */
+  const [questions, setQuestions] = useState<BankQuestion[]>([]);
+
+  /** 作答。 */
   const [answers, setAnswers] = useState<Record<number, number>>({});
+
+  /** 是否已提交。 */
   const [submitted, setSubmitted] = useState(false);
 
+  /** 本课题库。 */
+  const bank = useMemo(() => getQuizBank(course.id), [course.id]);
+
+  /**
+   * 首次进入时抽题。
+   *
+   * ⛔ 抽题**不写账本**——只有真正作答后才记录「已做过」，
+   *    否则用户只是看了一眼就被算作做过。
+   */
+  useEffect(() => {
+    if (bank.length === 0) return;
+    const seen = readSeenQuestionIds(course.id);
+    setQuestions(drawQuestions(bank, seen, QUIZ_ROUND_SIZE));
+    setAnswers({});
+    setSubmitted(false);
+  }, [bank, course.id]);
+
   const labels = useMemo(() => {
-    const tw = locale === "zh-TW";
     return {
-      submit: isEn ? "Submit answers" : tw ? "提交作答" : "提交作答",
-      retake: isEn ? "Retake" : tw ? "重新測驗" : "重新测验",
-      reset: isEn ? "Reset" : tw ? "重置" : "重置",
-      passed: isEn ? "Passed" : tw ? "已通過" : "已通过",
-      failed: isEn ? "Not passed yet" : tw ? "尚未通過" : "尚未通过",
-      score: isEn ? "Score" : tw ? "得分" : "得分",
+      submit: isEn ? "Submit answers" : tw("提交作答"),
+      retake: isEn
+        ? "Draw 3 new questions"
+        : tw("重新抽题冲击满星"),
+      reset: isEn ? "Reset" : tw("重置"),
+      passed: isEn ? "Passed" : tw("已通过"),
+      failed: isEn ? "Not passed yet" : tw("尚未通过"),
+      score: isEn ? "Score" : tw("得分"),
       threshold: isEn
-        ? "Pass with 2 of 3 correct."
-        : tw
-          ? "答對 2 題即通過。"
-          : "答对 2 题即通过。",
-      explanation: isEn ? "Explanation" : tw ? "解析" : "解析",
-      correct: isEn ? "Correct" : tw ? "正確" : "正确",
-      incorrect: isEn ? "Incorrect" : tw ? "錯誤" : "错误",
-      answered: isEn ? "answered" : tw ? "已作答" : "已作答",
+        ? "Answer 2 of 3 correctly to pass. Each round draws 3 new questions from a bank of 10."
+        : tw(
+            "答对 2 题即通过。每一轮从 10 题题库中抽取 3 道新题。",
+          ),
+      explanation: isEn ? "Explanation" : tw("解析"),
+      correct: isEn ? "Correct" : tw("正确"),
+      incorrect: isEn ? "Incorrect" : tw("错误"),
+      answered: isEn ? "answered" : tw("已作答"),
       needMore: isEn
         ? "Choose an option for every question first."
-        : tw
-          ? "請先為每題選擇一個選項。"
-          : "请先为每题选择一个选项。",
-      credential: isEn
-        ? "Course credential unlocked"
-        : tw
-          ? "本課憑證已解鎖"
-          : "本课凭证已解锁",
+        : tw("请先为每题选择一个选项。"),
+      mastered: isEn ? "Mastered" : tw("满星精通"),
+      progress: isEn
+        ? "You have lit 2 of 3 stars. One more correct answer unlocks full mastery."
+        : tw("已点亮 2/3 颗星 · 还差 1 颗即可达成满星精通"),
+      progressOne: isEn
+        ? "You have lit 1 of 3 stars. Two more correct answers unlock full mastery."
+        : tw("已点亮 1/3 颗星 · 还差 2 颗即可达成满星精通"),
+      needVideo: isEn
+        ? "Watch the video to 85% to seal full mastery."
+        : tw("视频完播至 85% 后即可锁定满星精通"),
+      newRound: isEn ? "3 fresh questions drawn" : tw("已换 3 道全新题目"),
+      poolLeft: isEn ? "questions left" : tw("道新题可抽"),
     };
-  }, [isEn, locale]);
+  }, [isEn, tw]);
 
   const answeredCount = Object.keys(answers).length;
 
   const correctCount = useMemo(
     () =>
-      course.quiz.reduce(
+      questions.reduce(
         (sum, item, index) =>
           sum + (answers[index] === item.answer ? 1 : 0),
         0,
       ),
-    [answers, course.quiz],
+    [answers, questions],
   );
 
   const passed = correctCount >= QUIZ_PASS_THRESHOLD;
 
+  /** 本次作答点亮几颗星。 */
+  const earnedStars = correctCount;
+
+  /** 是否已满星精通（3 星 + 视频完播）。 */
+  const mastered = isCourseMastered(course.id);
+
   const submit = useCallback(() => {
-    if (answeredCount < course.quiz.length) return;
-    const correct = course.quiz.reduce(
+    if (answeredCount < questions.length || questions.length === 0) return;
+    const correct = questions.reduce(
       (sum, item, index) => sum + (answers[index] === item.answer ? 1 : 0),
       0,
     );
-    recordQuiz(course.id, correct, correct >= QUIZ_PASS_THRESHOLD);
+    // ⛔ 记下本轮抽过的题 + 成绩 + 星数。
+    recordQuiz(
+      course.id,
+      correct,
+      correct >= QUIZ_PASS_THRESHOLD,
+      correct,
+      questions.map((q) => q.id),
+    );
     setSubmitted(true);
     onPassed?.();
-  }, [answeredCount, answers, course.id, course.quiz, onPassed]);
+  }, [answeredCount, answers, course.id, onPassed, questions]);
+
+  /**
+   * 重新抽题——立刻换 3 道全新题。
+   */
+  const redraw = useCallback(() => {
+    if (bank.length === 0) return;
+    const seen = readSeenQuestionIds(course.id);
+    const next = drawQuestions(bank, seen, QUIZ_ROUND_SIZE);
+    if (next.length === 0) return;
+    // ⛔ 抽题即入账——保证下次重测一定避开这 3 道。
+    markQuestionsSeen(course.id, next.map((q) => q.id));
+    setQuestions(next);
+    setAnswers({});
+    setSubmitted(false);
+  }, [bank, course.id]);
 
   const reset = useCallback(() => {
     setAnswers({});
     setSubmitted(false);
   }, []);
 
+  /** 池子里还剩多少道新题。 */
+  const freshCount = useMemo(() => {
+    const seen = readSeenQuestionIds(course.id);
+    return bank.filter((q) => !seen.includes(q.id)).length;
+  }, [bank, course.id]);
+
+  if (bank.length === 0) {
+    return (
+      <div className="h-full overflow-y-auto bg-[var(--card)] px-6 py-5">
+        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+          {isEn
+            ? "The question bank for this lesson is being prepared."
+            : tw("本课题库正在筹备中。")}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div
       data-oe-quiz-panel
       className="h-full overflow-y-auto bg-[var(--card)] px-6 py-5"
     >
-      {/* 顶部说明 */}
+      {/* 顶部说明 + 星级 */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[11.5px] text-[var(--muted-foreground)]">{labels.threshold}</p>
-        {submitted ? (
+        <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          {labels.threshold}
+        </p>
+        <div className="flex items-center gap-2.5">
+          {/* 3 颗星 */}
           <span
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium",
-              passed
-                ? "bg-[var(--primary)]/10 text-[var(--primary)]"
-                : "bg-[var(--muted)] text-[var(--muted-foreground)]",
-            )}
+            className="flex items-center gap-0.5"
+            title={labels.mastered}
+            aria-label={labels.mastered}
           >
-            <Award size={11} strokeWidth={2.6} />
-            {labels.score} {correctCount}/{course.quiz.length}
+            {[0, 1, 2].map((index) => (
+              <Star
+                key={index}
+                size={14}
+                strokeWidth={2}
+                className={
+                  index < (submitted ? earnedStars : 0)
+                    ? "fill-[#1D4ED8] text-[#1D4ED8]"
+                    : "fill-transparent text-[var(--muted-foreground)] opacity-40"
+                }
+              />
+            ))}
           </span>
-        ) : null}
+          {submitted ? (
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium",
+                passed
+                  ? "bg-[var(--primary)]/10 text-[var(--primary)]"
+                  : "bg-[var(--muted)] text-[var(--muted-foreground)]",
+              )}
+            >
+              <Award size={11} strokeWidth={2.6} />
+              {labels.score} {correctCount}/{questions.length}
+            </span>
+          ) : null}
+        </div>
       </div>
 
       {/* 题目 */}
       <ol className="mt-4 space-y-4">
-        {course.quiz.map((item, index) => {
-          const options = pickOptions(item);
+        {questions.map((item, index) => {
+          const options = item.options[locale] ?? item.options["zh-CN"];
+          const stem = item.stem[locale] ?? item.stem["zh-CN"];
+          const explain = item.explain[locale] ?? item.explain["zh-CN"];
           const chosen = answers[index];
           const isCorrect = chosen === item.answer;
           return (
-            <li key={index}>
+            <li key={item.id}>
               <div className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
                   {index + 1}
                 </span>
                 <p className="text-[13px] leading-relaxed font-medium text-[var(--foreground)]">
-                  {pickStem(item)}
+                  {stem}
                 </p>
               </div>
 
@@ -204,7 +342,7 @@ export default function CourseQuizPanel({
                     {labels.explanation}
                   </p>
                   <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
-                    {pickExplain(item)}
+                    {explain}
                   </p>
                   <p
                     className={cn(
@@ -221,16 +359,75 @@ export default function CourseQuizPanel({
         })}
       </ol>
 
+      {/* 提交后的正向提示 */}
+      {submitted && earnedStars > 0 && earnedStars < 3 ? (
+        <div className="mt-5 rounded-xl border border-[#1D4ED8]/30 bg-[#1D4ED8]/6 px-4 py-3.5">
+          <div className="flex items-start gap-2.5">
+            <span className="flex shrink-0 items-center gap-0.5 pt-0.5">
+              {[0, 1, 2].map((index) => (
+                <Star
+                  key={index}
+                  size={13}
+                  strokeWidth={2}
+                  className={
+                    index < earnedStars
+                      ? "fill-[#1D4ED8] text-[#1D4ED8]"
+                      : "fill-transparent text-[#1D4ED8]/35"
+                  }
+                />
+              ))}
+            </span>
+            <p className="text-[12px] leading-relaxed text-[var(--foreground)]">
+              {earnedStars === 2 ? labels.progress : labels.progressOne}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={redraw}
+            className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg bg-[#1D4ED8] px-4 text-[12px] font-medium text-white transition-opacity hover:opacity-90"
+          >
+            <RefreshCw size={13} strokeWidth={2.4} />
+            {labels.retake}
+          </button>
+          {freshCount > 0 ? (
+            <p className="mt-2 text-[10.5px] text-[var(--muted-foreground)]">
+              {freshCount} {labels.poolLeft}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* 满星精通 */}
+      {submitted && earnedStars === 3 ? (
+        <div className="mt-5 rounded-xl border border-[#1D4ED8]/40 bg-[#1D4ED8]/8 px-4 py-3.5">
+          <p className="flex items-center gap-2 text-[13px] font-semibold text-[var(--primary)]">
+            <Star size={14} strokeWidth={2.4} className="fill-[#1D4ED8]" />
+            {labels.mastered}
+          </p>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+            {labels.progress}
+          </p>
+          <button
+            type="button"
+            onClick={redraw}
+            className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+          >
+            <RefreshCw size={13} strokeWidth={2.4} />
+            {labels.retake}
+          </button>
+        </div>
+      ) : null}
+
       {/* 底部操作 */}
       <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-4">
         {!submitted ? (
           <button
             type="button"
             onClick={submit}
-            disabled={answeredCount < course.quiz.length}
+            disabled={answeredCount < questions.length}
             className={cn(
               "inline-flex h-9 items-center rounded-lg px-5 text-[12.5px] font-medium transition-colors",
-              answeredCount < course.quiz.length
+              answeredCount < questions.length
                 ? "cursor-not-allowed bg-[var(--border)] text-[var(--muted-foreground)]"
                 : "bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)] hover:bg-[var(--ink-inverse-hover)]",
             )}
@@ -240,9 +437,10 @@ export default function CourseQuizPanel({
         ) : (
           <button
             type="button"
-            onClick={reset}
-            className="inline-flex h-9 items-center rounded-lg bg-[var(--ink-inverse)] px-5 text-[12.5px] font-medium text-[var(--ink-inverse-foreground)] transition-colors hover:bg-[var(--ink-inverse-hover)]"
+            onClick={redraw}
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink-inverse)] px-5 text-[12.5px] font-medium text-[var(--ink-inverse-foreground)] transition-colors hover:bg-[var(--ink-inverse-hover)]"
           >
+            <RefreshCw size={13} strokeWidth={2.4} />
             {labels.retake}
           </button>
         )}
@@ -261,7 +459,7 @@ export default function CourseQuizPanel({
           </span>
         ) : (
           <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-            {answeredCount}/{course.quiz.length} {labels.answered}
+            {answeredCount}/{questions.length} {labels.answered}
           </span>
         )}
       </div>
