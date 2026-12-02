@@ -1,17 +1,25 @@
 "use client";
 
+import Image from "next/image";
+import { useAppearance } from "@/context/AppearanceContext";
+import { cn } from "@/lib/cn";
+import { LOGO_META } from "@/lib/brand-logo-meta";
+
 /**
  * CLASSIQUE® 商标 · 自适应组件
  * =============================
  *
- * 全站所有 ``CLASSIQUE®`` 标识都由这个组件渲染。三件事集中在这里做：
+ * 全站所有 ``CLASSIQUE®`` 标识都由这个组件渲染。四件事集中在这里做：
  *
  * 1. **深浅自适应**——``tone="auto"`` 时跟随全局明暗主题切换
  *    深色版 / 纯白版商标；
- * 2. **印刷体 ``®``**——用纯文本字符 ``&reg;`` 叠在字母 ``E`` 的
- *    右上角，颜色随深浅版本自动匹配；
+ * 2. **矢量注册商标标**——``®`` 用手写的**纯矢量 ``<svg>``** 绘制
+ *    （细圆环 + 居中 ``R``），完全不用系统字体字符，避免不同
+ *    浏览器把 ``&reg;`` 渲染得忽大忽小；
  * 3. **basePath 拼接**——GitHub Pages 部署在子路径下，图片引用
- *    必须拼上 ``NEXT_PUBLIC_BASE_PATH``。
+ *    必须拼上 ``NEXT_PUBLIC_BASE_PATH``；
+ * 4. **纯比例几何**——``®`` 的直径与偏移全部表达成**商标图片宽度
+ *    的百分比**，因此无论商标被缩放到多大，比例都锁死不变。
  *
  * 三种 tone
  * ---------
@@ -24,19 +32,23 @@
  *                    用于**跟随明暗变化的主页面**——首页大标题。
  * ================== ==============================================
  *
- * ``®`` 的定位
- * -----------
+ * ``®`` 的尺寸与定位
+ * -----------------
  *
- * 商标 PNG 在生成时（``scripts/prepare-classique-logo.py``）已经在
- * **顶部与右上角**留出了空白，并把字母 ``E`` 的右上角位置记录在
- * ``web/public/brand/classique-logo-meta.json``。这里读那份元数据，
- * 用**百分比**定位——所以商标在任何显示尺寸下，``®`` 都精确地贴在
- * ``E`` 的右上角。
+ * ⛔ **尺寸锁死**——``®`` 的直径固定为**整个商标渲染高度**的
+ *    ``26%–28%``，也就是与左侧水滴图标那颗圆珠的视觉直径完全
+ *    一致。这个比例是 ``scripts/crop-classique-logo.py`` 从 PNG
+ *    **实测**出来的（``beadPct``），不手写。
+ *
+ * ⛔ **紧贴定位**——锚点取自同一份元数据的 ``eTopPct``，也就是
+ *    字母 ``E`` 上沿的精确位置。商标 PNG 已由那个脚本**裁净四周
+ *    透明留白**，图片右边缘紧贴 ``E`` 末端，``®`` 就悬在 ``E``
+ *    右上肩的外侧，顶边与 ``E`` 上沿齐平，浑然一体。
+ *
+ * ⛔ **矢量而非字体**——``<svg>`` 用 ``viewBox="0 0 24 24"``，
+ *    圆环与字母 ``R`` 都用 ``stroke="currentColor"``。深浅版本
+ *    只改 ``color``，几何完全一致，永远清晰锐利。
  */
-
-import Image from "next/image";
-import { useAppearance } from "@/context/AppearanceContext";
-import { cn } from "@/lib/cn";
 
 /** 商标色调。 */
 export type ClassiqueTone = "auto" | "on-light" | "on-dark";
@@ -50,8 +62,10 @@ export interface ClassiqueLogoProps {
    * - ``on-dark`` —— 强制纯白版（深色底）。
    */
   tone?: ClassiqueTone;
-  /** 显示宽度（像素）。高度按商标比例自动推导。 */
+  /** 显示宽度（像素）。``®`` 需要的额外空间由组件自行留出。 */
   width?: number;
+  /** 宽度上限——默认填满父容器。 */
+  maxWidth?: string;
   /** 额外类名。 */
   className?: string;
   /** ``®`` 是否显示。默认显示。 */
@@ -62,31 +76,81 @@ export interface ClassiqueLogoProps {
   priority?: boolean;
 }
 
-/**
- * ``®`` 的定位元数据。
- *
- * ⛔ 这些数值由 ``scripts/prepare-classique-logo.py`` 生成，与 PNG
- *    的留白严格对应。改 PNG 就必须重跑那个脚本。
- */
-const LOGO_META = {
-  /** 字母 ``E`` 右边缘的横向位置（占整图宽度百分比）。 */
-  eRightPct: 0.97634,
-  /** 字母 ``E`` 顶部的纵向位置（占整图高度百分比）。 */
-  eTopPct: 0.2971,
-  /** 大写字高（占整图高度百分比）——用来定 ``®`` 的字号。 */
-  capHeightPct: 0.50725,
-  /** 商标内容宽度（占整图宽度百分比）。 */
-  contentWidthPct: 0.97472,
-  /** PNG 原始宽高比（宽 / 高）。 */
-  aspectRatio: 1400 / 250,
-} as const;
-
 /** 静态资源基础路径。 */
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+/**
+ * 几何比例——以**商标图片宽度**为基准的纯小数。
+ *
+ * ⛔ ``REGISTER_FRAC`` = ``®`` 直径 ÷ 图片宽度
+ *    = (``beadPct`` × 图片高度) ÷ 图片宽度
+ *    = ``beadPct`` ÷ ``aspectRatio``。
+ *
+ * ⛔ ``TOP_FRAC`` = ``E`` 上沿距顶 ÷ 图片高度——直接就是
+ *    ``eTopPct``。
+ *
+ * ⛔ ``GAP_FRAC`` = ``®`` 与 ``E`` 末端之间的细缝——取直径的
+ *    26%，刚好让 ``®`` 悬在肩外侧而不压住笔画。
+ */
+const REGISTER_FRAC = LOGO_META.beadPct / LOGO_META.aspectRatio;
+const GAP_FRAC = REGISTER_FRAC * 0.26;
+const TOP_FRAC = LOGO_META.eTopPct;
+
+/**
+ * 整个视觉单元（图片 + 间隙 + ``®``）相对图片宽度的总占比。
+ *
+ * ⛔ 容器按这个总宽撑开，``®`` 落在**容器内**——不会溢出，页面
+ *    居中不会偏。
+ */
+const UNIT_FRAC = 1 + GAP_FRAC + REGISTER_FRAC;
+
+/** 图片在容器里占的份额。 */
+const IMAGE_PCT = (1 / UNIT_FRAC) * 100;
+
+/** ``®`` 占位在容器里占的份额。 */
+const RESERVE_PCT = ((GAP_FRAC + REGISTER_FRAC) / UNIT_FRAC) * 100;
+
+/**
+ * 矢量注册商标标。
+ *
+ * ⛔ **手写 SVG，不依赖任何字体**——系统字体的 ``&reg;`` 在不同
+ *    浏览器里大小与形状都不一致，做不到「锁死比例」。
+ *
+ * 几何
+ * ----
+ *
+ * - 外圆环：圆心 ``(12, 12)``、半径 ``10``；
+ * - 字母 ``R``：手工路径，落在圆环正中，字高约 ``11``。
+ */
+function RegisterMark() {
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className="block"
+    >
+      {/* 细圆环 */}
+      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.7" />
+      {/* 居中的 R——竖笔 + 上半环 + 右下斜笔 */}
+      <path
+        d="M9.2 6.5 h3.4 a2.8 2.8 0 0 1 0 5.6 H9.2 M9.2 12.1 h4.1 l2.8 5.4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
 
 export default function ClassiqueLogo({
   tone = "auto",
   width = 320,
+  maxWidth = "100%",
   className,
   showRegister = true,
   alt = "CLASSIQUE®",
@@ -106,73 +170,71 @@ export default function ClassiqueLogo({
   // ``®`` 的颜色随版本走：深色版配炭黑，纯白版配白。
   const registerColor = resolvedTone === "on-dark" ? "#FFFFFF" : "#0F172A";
 
-  // 显示高度 = 宽度 / 宽高比。
-  const height = width / LOGO_META.aspectRatio;
-
-  // ``®`` 的锚点换算成像素。
-  const anchorLeft = LOGO_META.eRightPct * width;
-  const anchorTop = LOGO_META.eTopPct * height;
-
-  /**
-   * ``®`` 的字号。
-   *
-   * ⛔ **渲染出的字形高度必须落在字标大写字高的 18%–22%**——这是
-   *    印刷体注册商标的标准比例区间。低于 18% 会小到几乎看不见，
-   *    高于 22% 会喧宾夺主，像山寨。
-   *
-   * 这里有两个系数要分清：
-   *
-   * 1. ``capHeightPct``——``CLASSIQUE`` **大写字高**占整图高度的比例；
-   * 2. ``REGISTER_GLYPH_RATIO``——衬线体里 ``®`` 这个字符的**实际
-   *    字形高度**只占 ``font-size`` 的约 72%（它本身就是一枚造好的
-   *    小型大写字母 R 加圆圈）。
-   *
-   * 所以 ``font-size`` 必须除以这个 72% 才能让**画出来的圆圈**真正
-   * 达到 20% 的字高。目标取 20%——区间正中，清晰锐利又克制。
-   */
-  const REGISTER_GLYPH_RATIO = 0.72;
-  const registerSize =
-    (LOGO_META.capHeightPct * height * 0.2) / REGISTER_GLYPH_RATIO;
+  // 整个视觉单元的总宽——含 ``®`` 需要的空间。
+  const unitWidth = width * UNIT_FRAC;
 
   return (
     <span
-      className={cn("relative inline-block select-none", className)}
-      style={{ width, height }}
+      className={cn("inline-flex items-start", className)}
+      style={{ width: unitWidth, maxWidth }}
       // 打印时：浅色底只用深色版商标。
       data-oe-logo-dark={resolvedTone === "on-light" ? "true" : undefined}
       data-oe-logo-light={resolvedTone === "on-dark" ? "true" : undefined}
     >
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        unoptimized
-        className="block h-auto w-full"
-        style={{ width, height }}
-      />
+      {/*
+       * 图片块——``®`` 绝对定位在它的右上肩外侧。
+       */}
+      <span
+        className="relative block shrink-0"
+        style={{ width: `${IMAGE_PCT.toFixed(4)}%` }}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={width / LOGO_META.aspectRatio}
+          priority={priority}
+          unoptimized
+          className="block h-auto w-full"
+          style={{ width: "100%", height: "auto" }}
+        />
 
+        {showRegister ? (
+          /*
+           * ⛔ **紧贴字母 ``E`` 的右上肩**——
+           *
+           * - ``left: calc(100% + 间隙)`` —— 从图片右边缘（也就是
+           *   ``E`` 末端）向右让出一个细缝；
+           * - ``top: E 上沿的百分比`` —— 顶边与 ``E`` 上沿齐平；
+           * - ``width`` —— 直径锁死为商标高度的 26%–28%。
+           */
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute block"
+            style={{
+              left: `calc(100% + ${(GAP_FRAC * 100).toFixed(4)}%)`,
+              top: `${(TOP_FRAC * 100).toFixed(4)}%`,
+              width: `${(REGISTER_FRAC * 100).toFixed(4)}%`,
+              // 正方形——用 aspect-ratio 保证圆环不变形。
+              aspectRatio: "1 / 1",
+              color: registerColor,
+            }}
+          >
+            <RegisterMark />
+          </span>
+        ) : null}
+      </span>
+
+      {/*
+       * 为 ``®`` 预留的占位——让整个视觉单元严格落在容器内，
+       * 页面上「字标 + ®」作为一个整体居中。
+       */}
       {showRegister ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute leading-none"
-          style={{
-            left: anchorLeft,
-            top: anchorTop,
-            fontSize: registerSize,
-            color: registerColor,
-            // 字体用系统衬线——``®`` 在衬线体里最像印刷品。
-            fontFamily:
-              '"Didot", "Bodoni MT", "Palatino Linotype", Georgia, serif',
-            // 上标略微右移、抬高——紧贴 ``E`` 的右上肩齐平。
-            transform: "translate(-6%, -38%)",
-            // 衬线体的 ``®`` 天然偏细——加一点点字重让线条锐利。
-            fontWeight: 600,
-          }}
-        >
-          &reg;
-        </span>
+          className="block shrink-0"
+          style={{ width: `${RESERVE_PCT.toFixed(4)}%` }}
+        />
       ) : null}
     </span>
   );

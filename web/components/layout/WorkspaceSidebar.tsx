@@ -74,7 +74,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
         href="/?home=1"
         className="block shrink-0 border-b border-white/10 px-5 py-4"
       >
-        <ClassiqueLogo tone="on-dark" width={132} />
+        <ClassiqueLogo tone="on-dark" width={200} />
         <span className="mt-1.5 block font-[family-name:var(--font-display)] text-[9px] leading-none font-medium tracking-[0.3em] text-white/55 uppercase">
           Open Education
         </span>

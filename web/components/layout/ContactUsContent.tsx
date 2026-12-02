@@ -46,7 +46,7 @@ export default function ContactUsContent() {
       {/* ── 双列预留卡 ── */}
       <div className="grid gap-4 sm:grid-cols-2">
         {/* ① 官方合作邮箱 */}
-        <section className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-5 dark:border-[#22304D] dark:bg-[#101C33]">
+        <section className="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-[#22304D] dark:bg-[#101C33]">
           <div className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8]/10 dark:bg-[var(--primary)]/26">
               <Mail
@@ -64,7 +64,7 @@ export default function ContactUsContent() {
             <button
               type="button"
               onClick={() => copy(CONTACT_EMAIL)}
-              className="mt-3.5 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200/90 bg-white px-3.5 py-2.5 text-left transition-colors hover:bg-slate-100 dark:border-[#2B3E63] dark:bg-[#0B1526] dark:hover:bg-[#16243F]"
+              className="mt-3.5 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-left transition-colors hover:bg-slate-100 dark:border-[#2B3E63] dark:bg-[#0B1526] dark:hover:bg-[#16243F]"
             >
               <span className="truncate text-[13px] text-slate-800 dark:text-white">
                 {CONTACT_EMAIL}
@@ -95,7 +95,7 @@ export default function ContactUsContent() {
         </section>
 
         {/* ② 微信二维码 */}
-        <section className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-5 dark:border-[#22304D] dark:bg-[#101C33]">
+        <section className="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-[#22304D] dark:bg-[#101C33]">
           <div className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#C59B38]/14 dark:bg-[var(--gold)]/20">
               <QrCode
@@ -114,7 +114,7 @@ export default function ContactUsContent() {
               <button
                 type="button"
                 onClick={() => copy(WECHAT_ID)}
-                className="flex h-[84px] flex-1 items-center gap-2 rounded-lg border border-slate-200/90 bg-white px-3.5 text-[12.5px] text-slate-800 transition-colors hover:bg-slate-100 dark:border-white/12 dark:bg-white/[0.05] dark:text-white dark:hover:bg-[#16243F]"
+                className="flex h-[84px] flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] text-slate-800 transition-colors hover:bg-slate-100 dark:border-[#2B3E63] dark:bg-[#101C33] dark:text-white dark:hover:bg-[#16243F]"
               >
                 {copied ? (
                   <Sparkles
@@ -142,7 +142,7 @@ export default function ContactUsContent() {
             )}
 
             {/* 精致方形二维码预留框 */}
-            <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white/70 dark:border-[#2B3E63] dark:bg-[#0B1526]">
+            <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white dark:border-[#2B3E63] dark:bg-[#0B1526]">
               {hasQrCode() ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -168,7 +168,7 @@ export default function ContactUsContent() {
       </div>
 
       {/* ── 一行合作通道说明 ── */}
-      <section className="flex items-start gap-3 rounded-xl border border-slate-200/90 bg-slate-50/60 px-5 py-4 dark:border-[#22304D] dark:bg-[#101C33]">
+      <section className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 dark:border-[#22304D] dark:bg-[#101C33]">
         <Handshake
           size={14}
           strokeWidth={2.2}

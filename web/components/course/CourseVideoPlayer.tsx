@@ -427,7 +427,7 @@ export default function CourseVideoPlayer({
             value={progress}
             onChange={seek}
             aria-label="progress"
-            className="block h-1.5 w-full cursor-pointer appearance-none rounded-none bg-white/25 accent-[var(--primary)] outline-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
+            className="block h-1.5 w-full cursor-pointer appearance-none rounded-none bg-[#3A4A66] accent-[var(--primary)] outline-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
           />
 
           {/* ③b · 按钮行 —— 左播放/重播/时长，右字幕开关。 */}

@@ -83,7 +83,7 @@ if (/JOIN\.channels|GLOBAL_VIEW\.paragraphs\.map|LEARNING_LOOP|DUAL_ENGINE/.test
   ok("底部大块介绍区与双通道卡片已删除");
 }
 
-/* ── ⑤ 右栏必须是纯粹的理念宣言碑（无画布 / 无图片） ─────── */
+/* ── ⑤ 首页必须无画布 / 无图片 / 无开发占位字 ─────────────── */
 
 const homeCode = home
   .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -100,22 +100,39 @@ if (/RESERVED/.test(homeCode)) {
 } else if (fs.existsSync(path.join(REPO, "web", "components", "layout", "HeroPhotoCarousel.tsx"))) {
   fail("旧图片轮播组件仍在");
 } else {
-  ok("右栏为纯理念宣言碑 · 无画布 · 无图片 · 无开发占位字");
+  ok("首页无画布 · 无图片 · 无开发占位字");
 }
 
-/* ── ⑤b 方案 C 结构要件 ───────────────────────────────────── */
+/* ── ⑤b 极简垂直居中结构要件 ─────────────────────────────── */
 
-// 左中右双栏 + 中缝发丝线。
-if (!/lg:grid-cols-\[minmax\(0,1fr\)_minmax\(0,1fr\)\]/.test(home)) {
-  fail("首页缺少左右双栏格局");
+// 主舞台必须是 flex-1 + 居中。
+if (!/flex-1[\s\S]{0,80}flex-col items-center justify-center/.test(home)) {
+  fail("首页缺少 flex-1 垂直居中主舞台");
 }
-// 宣言碑的三组锚点。
-if (!/ANCHORS\.map/.test(home)) {
-  fail("首页缺少三组品牌锚点");
+// ⛔ 已删除左右双栏与中缝。
+if (/lg:grid-cols-\[minmax\(0,1fr\)_minmax\(0,1fr\)\]/.test(home)) {
+  fail("首页仍保留左右双栏格局");
+}
+if (/bg-slate-200 lg:block dark:bg-slate-800/.test(home)) {
+  fail("首页仍保留中缝垂直分割线");
+}
+// ⛔ 已删除宣言碑与其三组锚点。
+if (/ANCHORS\.map/.test(home)) {
+  fail("首页仍保留宣言碑三组品牌锚点");
+}
+if (/打破学科孤岛/.test(home)) {
+  fail("首页仍保留「打破学科孤岛」文案");
+}
+if (/跨学科同构|互动直觉|满星认证/.test(home)) {
+  fail("首页仍保留三栏指标项");
 }
 // 唯一主按钮。
 if (!/开始学习/.test(home)) {
   fail("首页缺少唯一主按钮「开始学习」");
+}
+// 底部 DreamClass 展带 + 双按钮。
+if (!/DreamClass/.test(home) || !/我们是谁/.test(home) || !/如何联系我们/.test(home)) {
+  fail("首页底部 DreamClass 展带缺少品牌名或双按钮");
 }
 
 /* ── ⑥ 底部栏只有 DreamClass 标题 + 两个按钮 ──────────────── */

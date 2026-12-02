@@ -118,7 +118,7 @@ export default function DreamClassModal({
              * 主品牌标识 —— 随主题切换商标版本：
              * 浅色底用深色版、深色底用纯白版。
              */}
-            <ClassiqueLogo tone="auto" width={112} />
+            <ClassiqueLogo tone="auto" width={126} />
             {eyebrow ? (
               <p className="mt-3 text-[10px] font-medium tracking-[0.22em] text-[#1D4ED8] uppercase dark:text-[var(--gold)]">
                 {eyebrow}

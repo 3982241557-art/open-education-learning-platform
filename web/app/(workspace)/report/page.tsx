@@ -590,7 +590,7 @@ export default function ReportPage() {
               {/* ── 抬头 ── */}
               <header className="flex flex-col items-center text-center">
                 {/* ⛔ 深色版商标——黑字贴浅纸，永远清晰。 */}
-                <ClassiqueLogo tone="on-light" width={208} />
+                <ClassiqueLogo tone="on-light" width={460} />
                 <p className="mt-2 font-[family-name:var(--font-display)] text-[9.5px] leading-none font-medium tracking-[0.34em] text-[#0F172A]/55 uppercase">
                   Open Education
                 </p>
@@ -939,7 +939,7 @@ export default function ReportPage() {
               />
 
               <div className="relative text-center">
-                <ClassiqueLogo tone="on-light" width={150} />
+                <ClassiqueLogo tone="on-light" width={300} />
                 <p className="mt-1.5 font-[family-name:var(--font-display)] text-[8px] tracking-[0.3em] text-[#0F172A]/50 uppercase">
                   Open Education
                 </p>

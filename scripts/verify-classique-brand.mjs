@@ -80,7 +80,8 @@ if (logo) {
     "支持三种色调 auto / on-light / on-dark",
     logo.includes('"auto"') && logo.includes("on-light") && logo.includes("on-dark"),
   );
-  check("使用印刷体 &reg;（非 emoji）", logo.includes("&reg;"));
+  check("放弃系统字体 &reg;，改用纯矢量 SVG 圆标", logo.includes("<svg") && logo.includes("viewBox=\"0 0 24 24\""));
+  check("矢量圆标用 currentColor 描边", logo.includes('stroke="currentColor"'));
   check("拼接 NEXT_PUBLIC_BASE_PATH", logo.includes("NEXT_PUBLIC_BASE_PATH"));
   check(
     "深色版配 #0F172A、纯白版配 #FFFFFF",
@@ -88,13 +89,32 @@ if (logo) {
   );
   check("引用两张品牌 PNG", logo.includes("classique-dark.png") && logo.includes("classique-light.png"));
   /*
-   * ⛔ ``®`` 的字号必须落在字标高度的 18%–22%——这是印刷体注册
-   *    商标的标准比例区间。低于 18% 会小到几乎看不见。
+   * ⛔ ``®`` 的直径必须落在**商标渲染高度**的 26%–28%——也就是
+   *    与左侧水滴图标那颗圆珠的视觉直径完全一致。
+   *
+   *    比例来自 ``scripts/crop-classique-logo.py`` 的**实测值**
+   *    ``beadPct``，不手写。
    */
-  const ratio = logo.match(/capHeightPct \* height \* ([\d.]+)/);
+  const meta = read("web/lib/brand-logo-meta.ts");
+  const beadMatch = meta ? meta.match(/beadPct: ([\d.]+)/) : null;
+  const bead = beadMatch ? Number(beadMatch[1]) : 0;
   check(
-    "® 比例为字标高度的 18%–22%",
-    ratio !== null && Number(ratio[1]) >= 0.18 && Number(ratio[1]) <= 0.22,
+    "® 直径为商标高度的 26%–28%（与水滴圆珠等大）",
+    bead >= 0.26 && bead <= 0.28,
+  );
+  check(
+    "® 直径取自实测元数据 beadPct",
+    logo.includes("beadPct") && logo.includes("LOGO_META"),
+  );
+  check("® 紧贴字母 E 右上肩（top 用 eTopPct 定位）", logo.includes("eTopPct") && logo.includes("TOP_FRAC"));
+  /*
+   * ⛔ 商标 PNG 必须**裁净四周透明留白**——图片右边缘紧贴字母
+   *    ``E`` 末端，``®`` 才会悬在肩外侧而不是飘在远处。
+   */
+  const cropScript = read("scripts/crop-classique-logo.py");
+  check(
+    "商标 PNG 已裁净透明留白（含裁边脚本）",
+    cropScript !== null && cropScript.includes("content_bbox"),
   );
 }
 
@@ -186,9 +206,16 @@ check(
   !(home ?? "").includes("data-oe-hero-animation") &&
     !(home ?? "").includes("<canvas"),
 );
-check("首页保留左中右双栏格局", (home ?? "").includes("lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"));
-check("中缝为一道垂直发丝线", (home ?? "").includes("bg-slate-200 lg:block dark:bg-slate-800"));
-check("宣言碑三组品牌锚点", (home ?? "").includes("ANCHORS.map"));
+/*
+ * ⛔ 首页是**极简垂直居中**结构——没有双栏、没有中缝、没有
+ *    右侧宣言碑。
+ */
+check("首页为单栏居中主舞台", (home ?? "").includes("flex-1 flex-col items-center justify-center"));
+check("首页已删除左右双栏网格", !(home ?? "").includes("lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"));
+check("首页已删除中缝垂直分割线", !(home ?? "").includes("bg-slate-200 lg:block dark:bg-slate-800"));
+check("首页已删除宣言碑三组品牌锚点", !(home ?? "").includes("ANCHORS.map"));
+check("首页已删除『打破学科孤岛』文案", !(home ?? "").includes("打破学科孤岛"));
+check("首页已删除三栏指标项", !(home ?? "").includes("跨学科同构"));
 check("DreamClass 展带显著放大", /py-8/.test(home ?? "") && /px-6/.test(home ?? ""));
 
 /* ── ⑧ 证书页品牌 ───────────────────────────────────────────── */
