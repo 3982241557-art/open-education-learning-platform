@@ -49,7 +49,7 @@ import {
 export type Appearance = "light" | "dark";
 
 /** localStorage 键。 */
-export const APPEARANCE_STORAGE_KEY = "oe:appearance";
+export const APPEARANCE_STORAGE_KEY = "classique:appearance";
 
 interface AppearanceContextValue {
   /** 当前外观。 */

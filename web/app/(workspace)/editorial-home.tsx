@@ -61,7 +61,7 @@ export default function EditorialHome() {
    */
   const enterLearning = () => {
     try {
-      window.localStorage.setItem("oe_entered", "1");
+      window.localStorage.setItem("classique_entered", "1");
     } catch {
       /* 隐私模式——忽略，站点照常工作 */
     }

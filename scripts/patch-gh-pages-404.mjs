@@ -52,7 +52,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "web", "out");
 
 /** sessionStorage 里存路径的键。 */
-export const PENDING_PATH_KEY = "seek.ghpages.pendingPath";
+export const PENDING_PATH_KEY = "classique.ghpages.pendingPath";
 
 function main() {
   const notFoundPath = path.join(OUT_DIR, "404.html");

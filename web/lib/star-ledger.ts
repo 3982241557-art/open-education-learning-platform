@@ -56,10 +56,10 @@
  */
 
 /** localStorage 键。 */
-const STORAGE_KEY = "oe:stars";
+const STORAGE_KEY = "classique:stars";
 
 /** 跨标签页同步事件名。 */
-export const STARS_UPDATED_EVENT = "oe:stars-updated";
+export const STARS_UPDATED_EVENT = "classique:stars-updated";
 
 /** 一堂小课的三颗星状态。 */
 export interface LessonStarRecord {

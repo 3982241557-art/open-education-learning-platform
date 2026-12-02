@@ -47,7 +47,8 @@ const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL ?? "deepseek-chat";
 /**
  * CORS 白名单。
  *
- * 只允许**本站**（GitHub Pages 上的固定仓库）与本地开发。
+ * 只允许**本站**（GitHub Pages 上的固定仓库、dreamclass.cn 官网下的
+ * 「数学」子栏目）与本地开发。
  *
  * 为什么不用 ``*``
  * --------------
@@ -60,6 +61,12 @@ const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL ?? "deepseek-chat";
  */
 const DEFAULT_ORIGINS = [
   "https://3982241557-art.github.io",
+  // ── dreamclass.cn 官网下的「数学」子栏目 ──
+  //
+  // 本项目部署在 ``https://dreamclass.cn/classique/``，与官网**同源**。
+  // 浏览器发跨域请求到代理时，``Origin`` 头是 ``https://dreamclass.cn``
+  // （不带路径），所以白名单要写**域名**。
+  "https://dreamclass.cn",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
   "http://localhost:8099",

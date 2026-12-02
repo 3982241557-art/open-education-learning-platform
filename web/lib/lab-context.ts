@@ -25,7 +25,7 @@
  */
 
 /** 教具行为事件名。 */
-export const LAB_CONTEXT_EVENT = "seek:lab-context";
+export const LAB_CONTEXT_EVENT = "classique:lab-context";
 
 /** 教具上报的上下文。 */
 export interface LabContextDetail {

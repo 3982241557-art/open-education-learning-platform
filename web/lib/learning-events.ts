@@ -54,13 +54,13 @@ export interface InteractiveNodeLike {
 }
 
 /** 笔记变化。 */
-export const NOTE_UPDATED = "seek:note-updated";
+export const NOTE_UPDATED = "classique:note-updated";
 /** 计划变化。 */
-export const PLAN_UPDATED = "seek:plan-updated";
+export const PLAN_UPDATED = "classique:plan-updated";
 /** 进度 / 测验结果变化。 */
-export const PROGRESS_UPDATED = "seek:progress-updated";
+export const PROGRESS_UPDATED = "classique:progress-updated";
 /** 学习轨迹整体变化。 */
-export const TRACE_UPDATED = "seek:trace-updated";
+export const TRACE_UPDATED = "classique:trace-updated";
 
 /* ── 动作分发中心 ──────────────────────────────────────────────────────
  *
@@ -78,7 +78,7 @@ export const TRACE_UPDATED = "seek:trace-updated";
  * - ``ChatContext`` 订阅它 → 填输入框 + 发消息；
  * - ``ArchiveDrawer`` 订阅它 → 打时间戳标记。
  */
-export const CONCEPT_ACTIVATED = "seek:concept-activated";
+export const CONCEPT_ACTIVATED = "classique:concept-activated";
 
 /* ── 资源切换 ──────────────────────────────────────────────────────────
  *
@@ -92,7 +92,7 @@ export const CONCEPT_ACTIVATED = "seek:concept-activated";
  * 所以资源切换会广播一次 ``seek:resource-activated``，携带当前资源
  * 的元数据与预置摘要。``ChatContext`` 订阅它，更新自己的「当前资源」。
  */
-export const RESOURCE_ACTIVATED = "seek:resource-activated";
+export const RESOURCE_ACTIVATED = "classique:resource-activated";
 
 /* ── 时间戳引用 ────────────────────────────────────────────────────────
  *
@@ -109,7 +109,7 @@ export const RESOURCE_ACTIVATED = "seek:resource-activated";
  * 后者之所以不自动发送，原因见 ``buildTimestampQuotePrompt`` 的
  * 文档——引用本身已经是完整的一句话了，用户多半要往上追加。
  */
-export const TIMESTAMP_QUOTE = "seek:timestamp-quote";
+export const TIMESTAMP_QUOTE = "classique:timestamp-quote";
 
 /** 时间戳引用事件的载荷。 */
 export interface TimestampQuoteDetail {
@@ -139,7 +139,7 @@ export interface TimestampQuoteDetail {
  * 载荷要带**资源 id**：一节课可能有多个视频资源，不带 id 就会跳到
  * 错误的那一个。
  */
-export const VIDEO_SEEK = "seek:video-seek";
+export const VIDEO_SEEK = "classique:video-seek";
 
 /**
  * 「切到另一条视频资源」的请求。
@@ -147,7 +147,7 @@ export const VIDEO_SEEK = "seek:video-seek";
  * 左侧的切片导航里列着多条视频，点其中一条时，中间栏的播放器要换成
  * 它。两个组件树没有父子关系，所以靠这条事件联动。
  */
-export const RESOURCE_SWITCH = "seek:resource-switch";
+export const RESOURCE_SWITCH = "classique:resource-switch";
 
 /** 切换资源事件的载荷。 */
 export interface ResourceSwitchDetail {
@@ -403,7 +403,7 @@ export function emitResourceSwitch(detail: ResourceSwitchDetail): void {
  *
  * 所以这里**只填入 + 聚焦**，等用户补一句再按发送。
  */
-export const PREDICT_DEEPEN = "seek:predict-deepen";
+export const PREDICT_DEEPEN = "classique:predict-deepen";
 
 /** 「发给助教深挖」事件的载荷。 */
 export interface PredictDeepenDetail {

@@ -103,7 +103,7 @@ export function currentS2TTable(): Record<string, string> | null {
 }
 
 /** 表就绪事件名。 */
-export const S2T_READY_EVENT = "oe:s2t-ready";
+export const S2T_READY_EVENT = "classique:s2t-ready";
 
 /**
  * 确保表已加载（幂等）。

@@ -90,6 +90,26 @@ export async function probeBackend(): Promise<boolean> {
     return false;
   }
 
+  /*
+   * ⛔ **没有配置后端绝对地址时，直接判定为不可达。**
+   *
+   * 否则探测会打到**静态托管**的 ``/api/health``——那个路径上只有
+   * 404 的 HTML 页。``response.ok`` 是 false，本来也不会误判成
+   * 「可用」，但那是一次**无意义的跨域请求**，而且在子栏目部署下
+   * 会污染 CDN 缓存与访问日志。
+   *
+   * 更要紧的是：静态托管**不会**把 ``/api/health`` 路由到后端，
+   * 探测必然失败——那就别探了。
+   */
+  const apiOrigin = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(
+    /\/+$/,
+    "",
+  );
+  if (!apiOrigin) {
+    backendReachable = false;
+    return false;
+  }
+
   try {
     // 用带超时的 fetch——后端连不上时不能无限期挂着。
     const controller = new AbortController();
@@ -100,7 +120,7 @@ export async function probeBackend(): Promise<boolean> {
     // 里那份文件本来就在。于是「后端在线」被误判，静态分支永远走不到，
     // 前端转而去请求 ``/api/xxx``，拿到 SPA 兜底页（200 + HTML），
     // JSON 解析失败 → 数据为空 → 页面显示「0 个技能」这类静默故障。
-    const response = await fetch(staticUrl("/api/health"), {
+    const response = await fetch(`${apiOrigin}/api/health`, {
       signal: controller.signal,
       cache: "no-store",
     });

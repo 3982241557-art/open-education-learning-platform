@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { useTraditional } from "@/lib/use-bilingual";
 import { useAppearance } from "@/context/AppearanceContext";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
+import { OFFICIAL_SITE_URL } from "@/lib/official-site";
 
 export interface WorkspaceSidebarProps {
   children?: ReactNode;
@@ -43,11 +44,11 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
     };
     refresh();
     const onUpdate = () => refresh();
-    window.addEventListener("oe:course-progress-updated", onUpdate);
+    window.addEventListener("classique:course-progress-updated", onUpdate);
     window.addEventListener("storage", onUpdate);
     return () => {
       alive = false;
-      window.removeEventListener("oe:course-progress-updated", onUpdate);
+      window.removeEventListener("classique:course-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
   }, []);
@@ -71,7 +72,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
        *    ``truncate`` 截成「OPEN ED…」——一行放不下就不该硬塞。
        */}
       <Link
-        href="/?home=1"
+        href={OFFICIAL_SITE_URL}
         className="block shrink-0 border-b border-white/10 px-5 py-4"
       >
         <ClassiqueLogo tone="on-dark" width={200} />

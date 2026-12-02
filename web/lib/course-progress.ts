@@ -59,8 +59,8 @@ export interface CourseLedger {
   updated_at: number;
 }
 
-const STORAGE_KEY = "oe:course-progress";
-const UPDATED_EVENT = "oe:course-progress-updated";
+const STORAGE_KEY = "classique:course-progress";
+const UPDATED_EVENT = "classique:course-progress-updated";
 
 /** 空记录。 */
 function emptyRecord(): CourseRecord {

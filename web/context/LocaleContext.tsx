@@ -92,8 +92,8 @@ export const REGIONS: Array<{
   { id: "anz", label: "澳新", nativeLabel: "澳新" },
 ];
 
-const LOCALE_KEY = "dreamclass.locale";
-const REGION_KEY = "dreamclass.region";
+const LOCALE_KEY = "classique.locale";
+const REGION_KEY = "classique.region";
 
 /**
  * 繁体中文词表。

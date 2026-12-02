@@ -47,7 +47,7 @@ export default function SmartEntryRedirect() {
     // 从没进过站 → 第一次，展示品牌首页。
     let entered: string | null = null;
     try {
-      entered = window.localStorage.getItem("oe_entered");
+      entered = window.localStorage.getItem("classique_entered");
     } catch {
       entered = null;
     }

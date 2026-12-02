@@ -115,7 +115,7 @@ export interface LocalProgressResult {
 }
 
 /** localStorage 的键前缀。 */
-const PREFIX = "dreamclass";
+const PREFIX = "classique";
 
 /**
  * 会话记录的前缀。
@@ -125,7 +125,7 @@ const PREFIX = "dreamclass";
  * 之前学情中心统计「提问次数」用的是 ``dreamclass.session.*``，
  * 那个键从来没人写过，所以数字永远是 0。
  */
-const SESSION_PREFIX = "seek.chat.session.";
+const SESSION_PREFIX = "classique.chat.session.";
 
 /** 观看进度的键（静态模式下由 ``hub-watch.ts`` 写入）。 */
 const HUB_WATCH_KEY = `${PREFIX}.progress.global`;
@@ -134,7 +134,7 @@ const HUB_WATCH_KEY = `${PREFIX}.progress.global`;
 function safeStore(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    const probe = "__seek_local_probe__";
+    const probe = "__classique_local_probe__";
     window.localStorage.setItem(probe, "1");
     window.localStorage.removeItem(probe);
     return window.localStorage;

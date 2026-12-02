@@ -141,7 +141,7 @@ const DEFAULT_PROFILE: UserProfile = {
   updated_at: 0,
 };
 
-const STORAGE_KEY = "dreamclass.profile";
+const STORAGE_KEY = "classique.profile";
 
 interface ProfileValue {
   profile: UserProfile;

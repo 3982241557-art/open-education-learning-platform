@@ -116,11 +116,11 @@ export default function LearningPathMap() {
     };
     refresh();
     const onUpdate = () => refresh();
-    window.addEventListener("oe:course-progress-updated", onUpdate);
+    window.addEventListener("classique:course-progress-updated", onUpdate);
     window.addEventListener("storage", onUpdate);
     return () => {
       alive = false;
-      window.removeEventListener("oe:course-progress-updated", onUpdate);
+      window.removeEventListener("classique:course-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
   }, []);
@@ -523,7 +523,7 @@ export default function LearningPathMap() {
               aria-hidden
             >
               <defs>
-                <linearGradient id="oe-edge" x1="0" y1="0" x2="1" y2="0">
+                <linearGradient id="classique-edge" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.42" />
                   <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.16" />
                 </linearGradient>

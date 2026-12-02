@@ -20,7 +20,7 @@ import { useEffect } from "react";
  */
 
 /** sessionStorage 里存路径的键——必须与补丁脚本里的完全一致。 */
-const PENDING_PATH_KEY = "seek.ghpages.pendingPath";
+const PENDING_PATH_KEY = "classique.ghpages.pendingPath";
 
 /**
  * 从 pathname 里剥掉 basePath。

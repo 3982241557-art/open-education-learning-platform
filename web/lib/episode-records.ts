@@ -69,13 +69,13 @@ export interface ResourceWatchRecord {
 }
 
 /** localStorage 的键。 */
-const STORAGE_KEY = "dreamclass.progress.global";
+const STORAGE_KEY = "classique.progress.global";
 
 /** 安全地拿到 localStorage。 */
 function store(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    const probe = "__seek_ep_probe__";
+    const probe = "__classique_ep_probe__";
     window.localStorage.setItem(probe, "1");
     window.localStorage.removeItem(probe);
     return window.localStorage;

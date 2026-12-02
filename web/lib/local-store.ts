@@ -38,8 +38,24 @@
  * 但写入前会先检查**配额**，避免 QuotaExceededError 把整个函数炸掉。
  */
 
-/** 存储键的统一前缀。 */
-const PREFIX = "dreamclass";
+/**
+ * 存储键的统一前缀。
+ *
+ * ⛔ **必须与官网的键名错开**
+ * --------------------------------
+ *
+ * 本项目作为**子栏目**部署在 ``dreamclass.cn/classique/`` 下，和官网
+ * **同源**（同一个域名、同一个 localStorage 分区）。如果键名撞了，
+ * 两边会互相覆盖用户数据——官网的语言选择、访客信息都可能被本项目
+ * 写坏。
+ *
+ * 官网已经在用 ``dreamclass_lang``，所以本项目**一律**加自己的前缀
+ * ``classique.``：``classique.profile`` / ``classique.locale`` ……
+ *
+ * ⛔ 注意本地存储**没有路径隔离**（不像 Cookie 有 Path）——同源下
+ *    键名就是唯一的隔离手段，所以前缀不能省。
+ */
+const PREFIX = "classique";
 
 /** 各类数据的键。 */
 export const StorageKeys = {
@@ -61,6 +77,9 @@ export const StorageKeys = {
   predictHooks: `${PREFIX}.predict-hooks`,
 } as const;
 
+/** 存储键前缀——供散落在各处的裸键名统一引用。 */
+export const STORAGE_PREFIX = PREFIX;
+
 /**
  * localStorage 是否可用。
  *
@@ -70,7 +89,7 @@ export const StorageKeys = {
 function storage(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    const probe = "__seek_probe__";
+    const probe = "__classique_probe__";
     window.localStorage.setItem(probe, "1");
     window.localStorage.removeItem(probe);
     return window.localStorage;

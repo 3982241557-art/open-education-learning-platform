@@ -37,7 +37,7 @@ import {
  * 而年级是**必须立刻生效**的。
  */
 
-const STORAGE_KEY = "dreamclass.grade";
+const STORAGE_KEY = "classique.grade";
 
 /** 年级选项——12 个年级 + 「未选」。 */
 export interface GradeOption {

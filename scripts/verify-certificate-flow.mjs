@@ -181,8 +181,8 @@ const progressSource = fs.readFileSync(
   path.join(REPO, "web", "lib", "course-progress.ts"),
   "utf8",
 );
-if (!progressSource.includes('const STORAGE_KEY = "oe:course-progress"')) {
-  fail("账本存储 key 与约定不一致（应为 oe:course-progress）");
+if (!progressSource.includes('const STORAGE_KEY = "classique:course-progress"')) {
+  fail("账本存储 key 与约定不一致（应为 classique:course-progress）");
 }
 if (!progressSource.includes("PROGRESS_EVENT")) {
   fail("账本缺少广播事件常量");
@@ -213,7 +213,7 @@ for (const [name, source] of [
   ["lab/page", labSource],
   ["report/page", reportSource],
 ]) {
-  if (!source.includes("oe:course-progress-updated")) {
+  if (!source.includes("classique:course-progress-updated")) {
     fail(`${name} 没有订阅进度更新事件——跨页进度会不同步`);
   }
 }

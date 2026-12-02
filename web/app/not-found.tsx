@@ -28,6 +28,7 @@
  */
 
 import Link from "next/link";
+import { OFFICIAL_SITE_URL } from "@/lib/official-site";
 
 export default function NotFound() {
   return (
@@ -43,17 +44,22 @@ export default function NotFound() {
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <Link
-          href="/"
+        {/*
+         * ⛔ **绝对地址**——本项目挂在 ``/classique/`` 子路径下，
+         *    写 ``href="/"`` 会被 basePath 带到 ``/classique/``。
+         *    回官网首页必须用绝对地址。
+         */}
+        <a
+          href={OFFICIAL_SITE_URL}
           className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-[12.5px] font-medium text-white transition-opacity hover:opacity-90"
         >
-          回到首页
-        </Link>
+          回到官网首页
+        </a>
         <Link
-          href="/hub/"
+          href="/map/"
           className="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 text-[12.5px] transition-colors hover:bg-[var(--muted)]"
         >
-          去课程大厅
+          去学习链路
         </Link>
       </div>
     </main>

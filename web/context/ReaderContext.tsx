@@ -53,7 +53,7 @@ export const DEFAULT_TYPOGRAPHY: TypographySettings = {
 };
 
 /** localStorage 键。 */
-const TYPOGRAPHY_KEY = "seek.reader.typography";
+const TYPOGRAPHY_KEY = "classique.reader.typography";
 
 /**
  * 留存文档的本地镜像键。
@@ -63,7 +63,7 @@ const TYPOGRAPHY_KEY = "seek.reader.typography";
  * 后端返回之间有一小段空窗。本地镜像让界面**立刻**显示刚写下的字，
  * 后端返回后再以权威版本覆盖。
  */
-const NOTES_KEY = "seek.reader.notes";
+const NOTES_KEY = "classique.reader.notes";
 
 /** 读出某门课的本地镜像。 */
 function readLocalNotes(courseId: string): LearningNote[] {
@@ -338,7 +338,7 @@ export function ReaderProvider({
   const askAiToRevise = useCallback((id: string) => {
     // 通过自定义事件交给主 AI 面板处理——ReaderContext 不该直接依赖 Chat。
     window.dispatchEvent(
-      new CustomEvent("seek:revise-note", { detail: { noteId: id } }),
+      new CustomEvent("classique:revise-note", { detail: { noteId: id } }),
     );
   }, []);
 

@@ -42,11 +42,46 @@ export interface RequestOptions extends RequestInit {
  * 静态模式下**不能**用 API 路径——那些端点在纯静态站点里根本不存在。
  * 所以静态模式的调用方必须改用专门的数据函数，不能走这里。
  *
- * 这里仍然返回相对路径，是为了让联调模式的代码保持原样。
+ * ⛔ **绝对后端地址**
+ * --------------------
+ *
+ * 本项目作为**子栏目**部署在静态托管上（腾讯云 CloudBase）。静态托管
+ * 上**没有** ``/api/*`` 端点——那个路径会返回 404 的 HTML。
+ *
+ * 所以只要配置了 ``NEXT_PUBLIC_API_BASE_URL``（后端绝对地址），这里
+ * 就把相对路径拼成**绝对地址**，浏览器直连后端。这样：
+ *
+ * * 绝不会打到静态托管的 ``/api/...``；
+ * * 后端只要配好 CORS 白名单（允许 ``https://dreamclass.cn``）就能用；
+ * * 后端换域名不用重新构建前端——不，构建期内联，还是要用环境变量
+ *   重建，但至少不用改代码。
+ *
+ * 没配后端时返回**空字符串**——调用方会看到请求失败并自动降级，
+ * 不会误打到静态托管上。
  */
 export function apiUrl(path: string): string {
   if (!path.startsWith("/")) return `/${path}`;
+  if (API_ORIGIN) return `${API_ORIGIN}${path}`;
   return path;
+}
+
+/**
+ * 后端绝对地址（可能为空）。
+ *
+ * 来自 ``NEXT_PUBLIC_API_BASE_URL``——构建期内联进前端 bundle。
+ */
+const API_ORIGIN: string = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || ""
+).replace(/\/+$/, "");
+
+/**
+ * 后端是否配置了绝对地址。
+ *
+ * ⛔ 静态托管场景下这是**唯一**能安全发起后端请求的方式——没有它，
+ *    所有 ``/api/*`` 请求都会落到静态托管上。
+ */
+export function hasApiOrigin(): boolean {
+  return API_ORIGIN.length > 0;
 }
 
 /**
@@ -99,12 +134,38 @@ export async function apiFetch(
   init?: RequestOptions,
 ): Promise<Response> {
   const { skipAuthRedirect: _skip, ...fetchInit } = init ?? {};
-  const scopedInput =
+
+  const rawUrl =
     typeof input === "string"
       ? apiUrl(input)
       : input instanceof URL
         ? new URL(apiUrl(input.toString()))
         : new Request(apiUrl(input.url), input);
+
+  /*
+   * ⛔ **静态托管下绝不发起相对 ``/api/*`` 请求。**
+   *
+   * 静态托管（CloudBase / GitHub Pages）上**没有** ``/api/*`` 端点——
+   * 那个路径会返回 404 的 HTML。请求打过去会：
+   *
+   * 1. 浪费一次往返；
+   * 2. 拿到 HTML 却按 JSON 解析 → 抛出一个语义不明的错误；
+   * 3. 在 CDN 日志里留下一堆无意义的 404。
+   *
+   * 没有配置后端绝对地址时**直接抛错**，让调用方的降级分支接手
+   * （所有数据都从静态 JSON / localStorage 读）。
+   */
+  if (STATIC_FORCED && !API_ORIGIN && typeof rawUrl === "string" && rawUrl.startsWith("/")) {
+    throw new Error(
+      "静态模式：未配置后端地址，已跳过 API 请求（数据走本地静态资源）。",
+    );
+  }
+
+  const scopedInput =
+    rawUrl instanceof Request && typeof input !== "string" && !(input instanceof URL)
+      ? rawUrl
+      : rawUrl;
+
   return fetch(scopedInput, { credentials: "include", ...fetchInit });
 }
 

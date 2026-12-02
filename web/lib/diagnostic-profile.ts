@@ -66,13 +66,13 @@ export interface DiagnosticRecord {
 }
 
 /** localStorage 的键。 */
-const STORAGE_KEY = "dreamclass.diagnostics";
+const STORAGE_KEY = "classique.diagnostics";
 
 /** 安全地拿到 localStorage。 */
 function store(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    const probe = "__seek_diag_probe__";
+    const probe = "__classique_diag_probe__";
     window.localStorage.setItem(probe, "1");
     window.localStorage.removeItem(probe);
     return window.localStorage;

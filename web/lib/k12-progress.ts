@@ -82,13 +82,13 @@ export interface K12ProgressSummary {
 }
 
 /** localStorage 的键。 */
-const PREFIX = "dreamclass";
+const PREFIX = "classique";
 
 /** 安全地拿到 localStorage。 */
 function store(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    const probe = "__seek_k12_probe__";
+    const probe = "__classique_k12_probe__";
     window.localStorage.setItem(probe, "1");
     window.localStorage.removeItem(probe);
     return window.localStorage;
@@ -151,7 +151,7 @@ export function aggregateK12Progress(
   const notes = readArray<any>(`${PREFIX}.notes.k12`);
 
   // ── 提问 ──
-  const messages = readArray<any>("seek.chat.session.k12");
+  const messages = readArray<any>("classique.chat.session.k12");
   const asks = messages.filter((message: any) => message?.role === "user").length;
 
   const courses: K12CourseProgress[] = [];

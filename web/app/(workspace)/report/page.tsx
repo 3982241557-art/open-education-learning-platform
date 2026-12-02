@@ -109,10 +109,10 @@ export default function ReportPage() {
 
   useEffect(() => {
     const onUpdate = () => setTick((t) => t + 1);
-    window.addEventListener("oe:course-progress-updated", onUpdate);
+    window.addEventListener("classique:course-progress-updated", onUpdate);
     window.addEventListener("storage", onUpdate);
     return () => {
-      window.removeEventListener("oe:course-progress-updated", onUpdate);
+      window.removeEventListener("classique:course-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
   }, []);
