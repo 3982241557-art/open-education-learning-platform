@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Award,
   Check,
+  Compass,
   Download,
   Medal,
   Printer,
@@ -12,6 +13,10 @@ import {
   X,
 } from "lucide-react";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
+import BackButton, {
+  BACK_HOME_HREF,
+  BACK_LABELS,
+} from "@/components/layout/BackButton";
 import { cn } from "@/lib/cn";
 import { useCourseLanguage } from "@/lib/course-i18n";
 import { loadCourses, type Course } from "@/lib/course-manifest";
@@ -138,6 +143,12 @@ export default function ReportPage() {
       totalStars: isEn ? "Stars earned" : tw ? "總星數" : "总星数",
       masteredCount: isEn ? "Courses mastered" : tw ? "滿星精通" : "满星精通",
       milestones: isEn ? "Milestones" : tw ? "階段勳章" : "阶段勋章",
+      /** 顶部快捷入口 —— 前往课程目录。 */
+      goCurriculum: isEn
+        ? "Go to Curriculum"
+        : tw
+          ? "前往課程目錄"
+          : "前往课程目录",
       certTitle: isEn
         ? "Certificate of Mastery · Everything Is Mathematics"
         : tw
@@ -405,11 +416,39 @@ export default function ReportPage() {
 
   if (!loaded) {
     return (
-      <div className="flex h-full items-center justify-center bg-[var(--background)]">
-        <span
-          aria-busy="true"
-          className="block h-6 w-6 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--ink-inverse)]"
-        />
+      <div className="flex h-full min-h-0 flex-col overflow-y-auto bg-[var(--background)]">
+        {/*
+         * ⛔ **载入态也要留一条退路**——课程清单是客户端异步拉取的，
+         *    静态导出时首屏 HTML 里内容区是空的。如果返回键也在这道
+         *    门后面，用户在数据到货前就**没有任何退路**。
+         *    所以这里先渲染顶部操作栏，再渲染加载指示。
+         */}
+        <header className="no-print shrink-0 border-b border-[var(--border)] bg-[var(--card)] px-6 py-5">
+          <div className="mx-auto w-full max-w-[1080px]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <BackButton
+                href={BACK_HOME_HREF}
+                labelZh={BACK_LABELS.home.zh}
+                labelTw={BACK_LABELS.home.tw}
+                labelEn={BACK_LABELS.home.en}
+              />
+              <Link
+                href="/map"
+                data-oe-report-to-curriculum
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-[11.5px] font-medium text-[var(--muted-foreground)] transition-all duration-200 hover:border-[var(--primary)]/45 hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+              >
+                <Compass size={13} strokeWidth={2.1} />
+                {L.goCurriculum}
+              </Link>
+            </div>
+          </div>
+        </header>
+        <div className="flex min-h-0 flex-1 items-center justify-center">
+          <span
+            aria-busy="true"
+            className="block h-6 w-6 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--ink-inverse)]"
+          />
+        </div>
       </div>
     );
   }
@@ -425,6 +464,34 @@ export default function ReportPage() {
         className="no-print shrink-0 border-b border-[var(--border)] bg-[var(--card)] px-6 py-5"
       >
         <div className="mx-auto w-full max-w-[1080px]">
+          {/*
+           * ══ 顶部操作栏 · 返回 ══
+           *
+           * ⛔ **返回键在标题栏最前方**——全站统一的返回控件。
+           *
+           * ⛔ 左侧是「返回首页」，右侧是「前往课程目录」快捷入口——
+           *    两条确定性的出站路径，不依赖浏览器历史。
+           *
+           * ⛔ 侧栏收起时返回键自动右移 48px——给左上角那枚悬浮的
+           *    「展开边栏」按钮让出安全边距，两者绝不重叠。
+           */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <BackButton
+              href={BACK_HOME_HREF}
+              labelZh={BACK_LABELS.home.zh}
+              labelTw={BACK_LABELS.home.tw}
+              labelEn={BACK_LABELS.home.en}
+            />
+            <Link
+              href="/map"
+              data-oe-report-to-curriculum
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-[11.5px] font-medium text-[var(--muted-foreground)] transition-all duration-200 hover:border-[var(--primary)]/45 hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+            >
+              <Compass size={13} strokeWidth={2.1} />
+              {L.goCurriculum}
+            </Link>
+          </div>
+
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             {/* 标题 */}
             <div className="min-w-0">

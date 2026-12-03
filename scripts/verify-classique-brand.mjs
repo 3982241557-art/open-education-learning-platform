@@ -291,7 +291,7 @@ if (directory && curriculumLib) {
   check("目录项显示导语", directory.includes("pickText(course.summary"));
   check("目录项年龄胶囊", directory.includes("highSchoolAgeChip"));
   check("节点显示 3 颗掌握星", directory.includes("bestStars") && directory.includes("<Star"));
-  check("节点点击进入课程", directory.includes("/lab?course="));
+  check("节点点击进入课程", directory.includes("/lab?") && directory.includes("course: courseId"));
   check("筹备中预告卡", directory.includes("data-oe-curriculum-preparing"));
   check("备注浮卡入口", read("web/components/curriculum/CourseNoteButton.tsx")?.includes("data-oe-curriculum-note"));
   check("备注存储键 oe_course_notes", notesLib !== null && notesLib.includes("oe_course_notes"));

@@ -28,7 +28,9 @@
  */
 
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { OFFICIAL_SITE_URL } from "@/lib/official-site";
+import { HOME_HREF } from "@/lib/home-href";
 
 export default function NotFound() {
   return (
@@ -55,6 +57,15 @@ export default function NotFound() {
         >
           回到官网首页
         </a>
+        <Link
+          href={HOME_HREF}
+          data-oe-back-button
+          data-oe-back-href={HOME_HREF}
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+        >
+          <ArrowLeft size={14} strokeWidth={2.2} />
+          返回首页
+        </Link>
         <Link
           href="/map/"
           className="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 text-[12.5px] transition-colors hover:bg-[var(--muted)]"

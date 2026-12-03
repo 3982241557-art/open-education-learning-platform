@@ -161,7 +161,7 @@ check("目录显示年龄胶囊", map.includes("highSchoolAgeChip"));
 check("目录显示学段总进度", map.includes("data-oe-curriculum-progress"));
 check("目录有搜索框", map.includes("data-oe-curriculum-search"));
 check("目录有状态筛选", map.includes("data-oe-curriculum-filter"));
-check("目录点击直达学习页", map.includes("/lab?course="));
+check("目录点击直达学习页", map.includes("/lab?") && map.includes("course: courseId"));
 check("筹备中年龄段预告卡", map.includes("data-oe-curriculum-preparing"));
 
 /* ── ⑤ 每课备注 ───────────────────────────────────────────── */

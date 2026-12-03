@@ -17,6 +17,7 @@ import CourseQuizPanel from "@/components/course/CourseQuizPanel";
 import CourseVideoPlayer from "@/components/course/CourseVideoPlayer";
 import { cn } from "@/lib/cn";
 import { useCourseLanguage } from "@/lib/course-i18n";
+import { useLocale } from "@/context/LocaleContext";
 import { findCourse, loadCourses, type Course } from "@/lib/course-manifest";
 import {
   isCoursePassed,
@@ -30,6 +31,7 @@ import {
   writeCourseNote,
   type CourseNotes,
 } from "@/lib/course-notes";
+import BackButton, { BACK_LABELS } from "@/components/layout/BackButton";
 
 /**
  * 课程学习页（/lab?course=<id>）
@@ -84,18 +86,120 @@ function LabSkeleton() {
   );
 }
 
+/**
+ * 课程学习页
+ * =========
+ *
+ * .. code-block:: text
+ *
+ *     ┌──────────────────────────────────────────────┐
+ *     │ [← 返回课程目录]                              │  ← 顶部操作栏
+ *     ├──────────────────────────────────────────────┤
+ *     │  视频主舞台            │  辅助栏              │
+ *     └──────────────────────────────────────────────┘
+ *
+ * ⛔ **返回键放在 ``Suspense`` 边界之外**。
+ *
+ *    页面主体需要 ``useSearchParams`` 读课程 id，而那会让整棵子树
+ *    变成客户端渲染。静态导出时，边界内的内容在首屏 HTML 里是空的
+ *    —— 返回键若放在里面，首屏就看不到「返回」这一条退路。
+ *
+ *    所以返回键在**边界之外**：它只依赖 URL query，且用「点击时才
+ *    求值」的方式读 query（见 ``BackButton`` 的 ``href`` 函数形式），
+ *    于是首屏 HTML 里就带着它，交互也完全一致。
+ */
 export default function LabPage() {
   return (
-    <Suspense fallback={<LabSkeleton />}>
-      <LabStage />
-    </Suspense>
+    <div
+      data-oe-lab-page-shell
+      className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)]"
+    >
+      {/* ── 顶部操作栏 · 返回课程目录（首屏即在）────────────── */}
+      <div className="shrink-0 px-5 pt-3">
+        <LabBackButton />
+      </div>
+
+      {/* ── 页面主体（需要 query，故在 Suspense 内）──────────── */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <Suspense fallback={<LabSkeleton />}>
+          <LabStage />
+        </Suspense>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 顶部操作栏里的返回键。
+ *
+ * ⛔ 独立成一个组件，是为了让它待在 ``Suspense`` **外面**——
+ *    这样静态导出时首屏 HTML 里就有它，用户永远看得到退路。
+ */
+function LabBackButton() {
+  const { locale } = useLocale();
+  const isEn = locale === "en";
+  const isTw = locale === "zh-TW";
+
+  /**
+   * ⛔ **点击时才读 query**——不在渲染期调 ``useSearchParams``，
+   *    否则这个组件也会被推进动态渲染边界，白折腾。
+   */
+  const resolveHref = (): string => {
+    if (typeof window === "undefined") return "/map";
+    const params = new URLSearchParams(window.location.search);
+    const subject = params.get("subject");
+    const band = params.get("band");
+    const next = new URLSearchParams();
+    next.set("subject", subject === "language" ? "language" : "math");
+    next.set(
+      "band",
+      band === "primary" || band === "middle" ? band : "high",
+    );
+    return `/map?${next.toString()}`;
+  };
+
+  return (
+    <div className="flex items-center gap-3">
+      <BackButton
+        href={resolveHref}
+        labelZh={BACK_LABELS.curriculum.zh}
+        labelTw={BACK_LABELS.curriculum.tw}
+        labelEn={BACK_LABELS.curriculum.en}
+      />
+    </div>
   );
 }
 
 function LabStage() {
   const searchParams = useSearchParams();
   const courseParam = searchParams.get("course") ?? "";
+  /**
+   * ⛔ **来源上下文**——课程目录点进来时会把当前的学科 / 学段
+   *    带在 URL 上。返回按钮据此**精确还原**刚才的目录视图。
+   */
+  const originSubject = searchParams.get("subject");
+  const originBand = searchParams.get("band");
   const { isEn, locale, pick, pickConcept } = useCourseLanguage();
+
+  /**
+   * 返回课程目录的目标地址。
+   *
+   * ⛔ **带上来源上下文**——从「语言即世界」点进一课，返回时
+   *    应该落回「语言即世界」那一栏，而不是默认的数学 + 高中。
+   *    非法值一律回落默认（数学 / 高中）。
+   */
+  const curriculumHref = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set(
+      "subject",
+      originSubject === "language" ? "language" : "math",
+    );
+    params.set(
+      "band",
+      originBand === "primary" || originBand === "middle" ? originBand : "high",
+    );
+    return `/map?${params.toString()}`;
+  }, [originSubject, originBand]);
 
   const [courses, setCourses] = useState<Course[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -273,7 +377,7 @@ function LabStage() {
             </Link>
           ))}
           <Link
-            href="/map"
+            href={curriculumHref}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
           >
             <ArrowLeft size={14} strokeWidth={2.2} />
@@ -304,13 +408,13 @@ function LabStage() {
     <div
       data-oe-lab-page
       data-oe-lab-orientation={isPortrait ? "portrait" : "landscape"}
-      className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] py-3 px-5"
+      className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] pb-3"
     >
       {/* 双栏容器 —— 竖屏紧凑聚焦(960px)，横屏铺开影院(1320px)。 */}
       <div
         data-oe-lab-grid
         className={cn(
-          "flex min-h-0 flex-1 flex-row items-stretch gap-6",
+          "flex min-h-0 flex-1 flex-row items-stretch gap-6 px-5",
           isPortrait
             ? // 竖屏：w-fit 让容器贴着内容宽度——零空隙。
               "mx-auto w-fit max-w-[960px] justify-center"
@@ -540,7 +644,7 @@ function LabStage() {
         {/* 底部：画廊 + 本课凭证 —— 贴底稳固对齐 */}
         <div className="flex shrink-0 gap-2 border-t border-[var(--border)] p-3">
           <Link
-            href="/map"
+            href={curriculumHref}
             className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
           >
             <ArrowLeft size={13} strokeWidth={2.1} />

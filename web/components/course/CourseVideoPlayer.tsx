@@ -171,9 +171,13 @@ export default function CourseVideoPlayer({
     const measure = () => {
       const viewportHeight =
         typeof window !== "undefined" ? window.innerHeight : 900;
-      // 一屏高度减去：页面留白(24) + 字幕带(52) + 控制栏(44)
-      //                ≈ 120px 的余量——多出来的全给画面。
-      const availHeight = viewportHeight - 155;
+      // 一屏高度减去：页面留白(24) + 顶部操作栏(44) + 字幕带(52)
+      //                + 控制栏(44) ≈ 165px 的余量——多出来的全给画面。
+      //
+      // ⛔ **顶部操作栏必须计入**——课程学习页顶部新增了「返回课程
+      //    目录」那一行（32px 按钮 + 上下间距 ≈ 44px）。不计的话，
+      //    竖屏视频会顶出视口下沿，底部控制栏被挤出屏幕。
+      const availHeight = viewportHeight - 200;
       if (availHeight <= 0) return;
 
       let width: number;

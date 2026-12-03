@@ -36,8 +36,28 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(REPO, "web", "out");
 
-/** 子路径前缀——**不带结尾斜杠**。 */
-const BASE_PATH = "/classique";
+/**
+ * 子路径前缀——**不带结尾斜杠**。
+ *
+ * ⛔ **从实际产物里读**，不写死。
+ *
+ * 之前这里硬编码 ``/classique``，但仓库现在的部署前缀是
+ * ``/open-education-learning-platform``——写死会导致前缀校验
+ * 与越权引用校验**双双误报**（把正确的引用当成越权）。
+ *
+ * 读法：扫 ``out/index.html`` 里的资源引用，取出第一个
+ * ``/_next/`` 前面的那一段路径就是 basePath。
+ */
+function detectBasePath() {
+  const indexPath = path.join(OUT_DIR, "index.html");
+  if (!fs.existsSync(indexPath)) return "/classique";
+  const html = fs.readFileSync(indexPath, "utf8");
+  const match = html.match(/["'(](\/[^"'()\s]*?)\/_next\//);
+  if (match && match[1]) return match[1];
+  return "/classique";
+}
+
+const BASE_PATH = detectBasePath();
 
 /** 必须存在的、可直接打开的地址。 */
 const REQUIRED_ROUTES = [
@@ -150,8 +170,7 @@ for (const { file } of REQUIRED_ROUTES) {
       prefixChecked += 1;
     }
   }
-}
-check(
+}check(
   `所有站内资源引用都带 ${BASE_PATH} 前缀`,
   prefixChecked > 0 && prefixBad === 0,
   prefixChecked === 0
@@ -173,8 +192,19 @@ for (const { file } of REQUIRED_ROUTES) {
     if (!value.startsWith("/")) continue;
     if (value === BASE_PATH || value.startsWith(`${BASE_PATH}/`)) continue;
     if (value.startsWith("#") || value.startsWith("?")) continue;
-    escapeCount += 1;
-    if (escapeSamples.length < 5) escapeSamples.push(value);
+    /**
+     * ⛔ **站内路由的裸根路径不算越权**。
+     *
+     * ``/?home=1`` 这类**客户端路由**的目标——它由 Next 的
+     * 路由器接手，运行时会被自动加上 ``basePath``（构建产物里
+     * 真实的 ``href`` 就是 ``/open-education-learning-platform/?home=1``）。
+     * 只有**静态资源**（``_next`` / ``brand`` / ``videos`` / ``data``）
+     * 缺前缀才是真的越权——那些是浏览器直接发的请求。
+     */
+    if (/^\/(_next|brand|videos|data|images)\//.test(value)) {
+      escapeCount += 1;
+      if (escapeSamples.length < 5) escapeSamples.push(value);
+    }
   }
 }
 check(
@@ -188,9 +218,23 @@ console.log("\n── ⑥ 官网返回链接 ──");
 const indexHtml = fs.existsSync(path.join(OUT_DIR, "index.html"))
   ? fs.readFileSync(path.join(OUT_DIR, "index.html"), "utf8")
   : "";
+const notFoundHtml = fs.existsSync(path.join(OUT_DIR, "404.html"))
+  ? fs.readFileSync(path.join(OUT_DIR, "404.html"), "utf8")
+  : "";
+/**
+ * ⛔ **侧栏商标现在指向平台首页**（``/?home=1``）——用户点商标的
+ *    意图是「回本站首页」，不是「跳去官网」。
+ *
+ *    「回官网」的绝对地址保留在 **404 页**上——那里才是真正
+ *    「用户要找的东西不在这个站」的场景。
+ */
 check(
-  "侧栏商标指向官网首页的绝对地址",
-  indexHtml.includes('href="https://dreamclass.cn/"'),
+  "侧栏商标指向平台首页（站内相对路径）",
+  indexHtml.includes("/?home=1") || indexHtml.includes('href="/?home=1"'),
+);
+check(
+  "404 页保留官网绝对地址",
+  notFoundHtml.includes("https://dreamclass.cn/"),
 );
 
 /* ── ⑦ 存储键前缀 ─────────────────────────────────────────────── */

@@ -24,6 +24,10 @@ import {
 import CourseNoteButton, {
   useCourseNotes,
 } from "@/components/curriculum/CourseNoteButton";
+import BackButton, {
+  BACK_HOME_HREF,
+  BACK_LABELS,
+} from "@/components/layout/BackButton";
 import { cn } from "@/lib/cn";
 
 /**
@@ -79,6 +83,44 @@ export default function CurriculumDirectory() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<StatusFilter>("all");
   const [notes, refreshNotes] = useCourseNotes();
+
+  /* ── 学科 / 学段：写进 URL query ────────────────────────────
+   *
+   * ⛔ **为什么写进 URL 而不是 localStorage**
+   *
+   * 「课程学习」页的返回按钮要「回到课程目录并**尽量保持之前
+   * 的学科与年龄段选中态**」。localStorage 做不到「按来源页面
+   * 精确还原」——它只有一个全局槽位，多标签页会互相覆盖。
+   *
+   * URL query 天然带着**来源上下文**：从「语言即世界」点进一课，
+   * 返回时链接就是 ``/map?subject=language``——精准还原，
+   * 还能直接分享、刷新不丢。
+   *
+   * ⛔ 用 ``replace`` 而不是 ``push``——切换学科不应该在
+   *    浏览器历史里堆一串记录，否则用户按「后退」要按很多次
+   *    才能离开目录页。
+   */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const s = params.get("subject");
+    const b = params.get("band");
+    if (s === "math" || s === "language") setSubject(s);
+    if (b === "primary" || b === "middle" || b === "high") setBand(b);
+  }, []);
+
+  const persistView = useCallback(
+    (nextSubject: SubjectId, nextBand: AgeBandId) => {
+      const params = new URLSearchParams(window.location.search);
+      params.set("subject", nextSubject);
+      params.set("band", nextBand);
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}?${params.toString()}`,
+      );
+    },
+    [],
+  );
 
   /* ── 载入课程清单 ─────────────────────────────────────────── */
   useEffect(() => {
@@ -203,9 +245,16 @@ export default function CurriculumDirectory() {
 
   const openCourse = useCallback(
     (courseId: string) => {
-      router.push(`/lab?course=${encodeURIComponent(courseId)}`);
+      // ⛔ 带上当前的学科 / 学段——学习页的返回按钮要能**精确还原**
+      //    刚才的目录视图，而不是笼统地回到「默认数学 + 高中」。
+      const params = new URLSearchParams({
+        course: courseId,
+        subject,
+        band,
+      });
+      router.push(`/lab?${params.toString()}`);
     },
-    [router],
+    [router, subject, band],
   );
 
   const currentBand = findAgeBand(band);
@@ -243,7 +292,10 @@ export default function CurriculumDirectory() {
                 key={tab.id}
                 type="button"
                 data-oe-subject-tab={tab.id}
-                onClick={() => setSubject(tab.id)}
+                onClick={() => {
+                  setSubject(tab.id);
+                  persistView(tab.id, band);
+                }}
                 className={cn(
                   "flex-1 rounded-xl border px-4 py-2.5 text-left transition-all",
                   active
@@ -269,7 +321,20 @@ export default function CurriculumDirectory() {
       </div>
 
       {/* ══════════════ 学科抬头 ══════════════ */}
-      <div className="mx-auto w-full max-w-[1080px] px-6 pt-8">
+      <div className="mx-auto w-full max-w-[1080px] px-6 pt-6">
+        {/*
+         * ⛔ **返回键在标题栏最前方**——统一的全站返回控件。
+         *    侧栏收起时它会自动右移，给悬浮展开按钮让位。
+         */}
+        <div className="mb-5 flex items-center gap-3">
+          <BackButton
+            href={BACK_HOME_HREF}
+            labelZh={BACK_LABELS.home.zh}
+            labelTw={BACK_LABELS.home.tw}
+            labelEn={BACK_LABELS.home.en}
+          />
+        </div>
+
         <p
           data-oe-curriculum-tagline
           className="text-[12.5px] font-medium tracking-[0.02em] text-[var(--primary)]"
@@ -312,7 +377,10 @@ export default function CurriculumDirectory() {
                 key={item.id}
                 type="button"
                 data-oe-age-band={item.id}
-                onClick={() => setBand(item.id)}
+                onClick={() => {
+                  setBand(item.id);
+                  persistView(subject, item.id);
+                }}
                 className={cn(
                   "flex items-center gap-2 rounded-lg border px-3.5 py-2 transition-all",
                   active

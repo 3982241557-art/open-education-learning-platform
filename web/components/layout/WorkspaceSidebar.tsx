@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Award, Compass, GraduationCap, Moon, Sun } from "lucide-react";
+import { Award, Compass, GraduationCap, House, Moon, Sun } from "lucide-react";
 import { LOCALES, useLocale } from "@/context/LocaleContext";
 import { useProfile } from "@/context/ProfileContext";
 import { UserAvatar } from "@/components/profile/UserAvatar";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { useTraditional } from "@/lib/use-bilingual";
 import { useAppearance } from "@/context/AppearanceContext";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
-import { OFFICIAL_SITE_URL } from "@/lib/official-site";
+import { HOME_HREF } from "@/lib/home-href";
 import { useSidebar } from "@/context/SidebarContext";
 import { SidebarCollapseButton } from "@/components/layout/SidebarToggle";
 
@@ -76,8 +76,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
         "transition-[width,transform,opacity] duration-300 ease-out",
       )}
       aria-hidden={collapsed ? "true" : undefined}
-    >
-      {/*
+    >      {/*
        * 顶部条 · 品牌区 + 收起按钮
        * ========================
        *
@@ -93,13 +92,22 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
        * - 右侧收起按钮 ``shrink-0``——永远不被压缩、不被覆盖。
        */}
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3.5">
+        {/*
+         * ⛔ **商标区是可点击的首页链接**——``cursor-pointer`` +
+         *    柔和 hover 反馈，点商标随时回品牌首页。
+         *
+         * ⛔ 用 ``/?home=1`` 而不是裸 ``/``——``SmartEntryRedirect``
+         *    会把「已经进过站」的老用户从裸 ``/`` 静默送到 ``/map``。
+         *    加 ``?home=1`` 是显式要求看首页，redirect 会尊重它。
+         */}
         <Link
-          href={OFFICIAL_SITE_URL}
-          className="min-w-0 flex-1"
-          aria-label="CLASSIQUE®"
+          href={HOME_HREF}
+          data-oe-sidebar-home-link
+          className="group min-w-0 flex-1 cursor-pointer rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+          aria-label={isEn ? "Home" : tw("首页")}
         >
           <ClassiqueLogo tone="on-dark" width={148} maxWidth="100%" />
-          <span className="mt-1.5 block font-[family-name:var(--font-display)] text-[8.5px] leading-none font-medium tracking-[0.26em] text-white/55 uppercase">
+          <span className="mt-1.5 block font-[family-name:var(--font-display)] text-[8.5px] leading-none font-medium tracking-[0.26em] text-white/55 uppercase transition-colors group-hover:text-white/80">
             Open Education
           </span>
         </Link>
@@ -114,11 +122,19 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
       </div>
       <nav className="shrink-0 px-3 py-3">
         {NAV_ITEMS.map((item) => {
-          const active = pathname.startsWith(item.href);
+          // ⛔ 首页条目带 ``?home=1``——显式要求看品牌首页，
+          //    不被「老用户直达课程」的静默重定向劫持。
+          const href = item.href === "/" ? HOME_HREF : item.href;
+          // ⛔ 根路径不能用 ``startsWith("/")`` 判高亮——它对
+          //    所有路径都为真。用精确匹配。
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}
-              href={item.href}
+              href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors",
@@ -260,12 +276,16 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
 }
 
 /**
- * 主导航三项。
+ * 主导航四项。
  *
  * ⛔ ``labelZh`` 是**简体**原文——繁体由 ``useTraditional`` 自动
  *    转换（``课程目录`` → ``課程目錄``），英文走 ``labelEn``。
+ *
+ * ⛔ **「首页」排在最前**——用户随时想回品牌首页时，
+ *    第一个菜单项就是它，不用去点商标。
  */
 const NAV_ITEMS = [
+  { href: "/", labelZh: "首页", labelEn: "Home", Icon: House },
   { href: "/map", labelZh: "课程目录", labelEn: "Curriculum", Icon: Compass },
   {
     href: "/lab",
