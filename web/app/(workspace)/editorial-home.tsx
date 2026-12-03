@@ -69,11 +69,27 @@ export default function EditorialHome() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
-      {/* ══════════════ 主舞台 · 极致居中 ══════════════ */}
+    <div className="flex h-screen min-h-0 flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
+      {/*
+       * ══════════════ 主舞台 · 严格居中 ══════════════
+       *
+       * ⛔ **绝对水平居中 + 绝对垂直居中**
+       *
+       * - 根容器 ``h-screen`` —— 严格贴合视口高度；
+       * - ``justify-between`` —— 顶部（主舞台）与底部（品牌展带）各占
+       *   一端，两者之间的**全部剩余空间**由主舞台独占；
+       * - 主舞台 ``flex-1 ... justify-center`` —— 主舞台内部再把内容
+       *   组**上下居中**。
+       *
+       * 两条 ``justify`` 叠起来，四件东西（商标 / 理念 / 描述 / 主按钮）
+       * 就落在「顶部边缘」与「底部 DreamClass 展带」之间的**正中**。
+       *
+       * ⛔ **删掉了** 原来的 ``py-12``、以及会造成视觉偏上的额外
+       *    间距——现在主舞台是 ``py-0``，没有任何偏移。
+       */}
       <main
         data-oe-home-hero
-        className="flex min-h-0 flex-1 flex-col items-center justify-center px-8 py-12 text-center"
+        className="flex min-h-0 flex-1 flex-col items-center justify-center px-8 py-0 text-center"
       >
         {/* ① 大号自适应商标 —— 带上锁死水滴大小的矢量 ® */}
         <h1 className="font-[family-name:var(--font-display)]">

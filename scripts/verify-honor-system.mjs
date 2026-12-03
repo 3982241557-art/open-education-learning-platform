@@ -171,7 +171,7 @@ check("达成后解锁正式签发", report.includes("confirmIssue"));
 check("受证人姓名确认弹窗", report.includes("issueOpen"));
 check("掌握度星图分组筛选", report.includes('"untouched"') && report.includes('"mastered"'));
 check("已满星课程可单课打印", report.includes("setPreview") && report.includes("printPreview"));
-check("学习链路拓扑被荣誉展厅引用", report.includes("LEARNING_NODES"));
+check("学习链路拓扑被荣誉展厅引用", report.includes("MILESTONE_GROUPS"));
 const reportCode = report
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/\/\/.*$/gm, "");
@@ -192,26 +192,51 @@ check("英文「Interactive Lab」", labPage.includes("Interactive Lab"));
 
 console.log("\n── ⑧ 学习链路零重叠");
 const pathCfg = read("web/lib/learning-path.ts") ?? "";
-const nodeBlock = pathCfg.match(
-  /export const LEARNING_NODES: LearningNode\[\] = \[([\s\S]*?)\n\];/,
-);
-if (!nodeBlock) {
-  check("可定位 LEARNING_NODES", false);
+/**
+ * ⛔ 2026-12 改版：学习链路从「``(col, row)`` 网格分列」重写为
+ *    **纯正树状思维导图**。
+ *
+ * 「零重叠」这条红线**没有**被削弱——反而更强了：
+ *
+ * - 旧版靠「人工指定的坐标互不相同」来保证；
+ * - 新版靠**递归子树高度算法**算坐标，物理上不可能重叠，
+ *   并且由 ``scripts/verify-learning-path.mjs`` 逐对核验。
+ *
+ * 这里只做**结构层**的核对；坐标层的重算交给上面那个脚本。
+ */
+const trunkBlock = pathCfg.match(/export const LEARNING_TRUNK: TreeNode = \{/);
+if (!trunkBlock) {
+  check("可定位 LEARNING_TRUNK 树形拓扑", false);
 } else {
-  const cells = new Map();
-  const re = /courseId:\s*"([^"]+)"[\s\S]*?col:\s*(\d+)\s*,\s*row:\s*(\d+)/g;
+  check("可定位 LEARNING_TRUNK 树形拓扑", true);
+  // 树里必须挂满全部课程 id。
+  const courseIdRe = /id:\s*"(course-\d{3})"/g;
+  const found = new Set();
   let match;
-  let count = 0;
-  while ((match = re.exec(nodeBlock[1])) !== null) {
-    count += 1;
-    const key = `${match[2]}:${match[3]}`;
-    if (cells.has(key)) {
-      check("节点坐标唯一", false, `${cells.get(key)} 与 ${match[1]} 抢 ${key}`);
-    }
-    cells.set(key, match[1]);
-  }
-  check("每个节点都有唯一坐标", count === courseIds.length, `${count} 个节点`);
-  check("学段划分为 4 段", (pathCfg.match(/order: \d+/g) ?? []).length === 4);
+  while ((match = courseIdRe.exec(pathCfg)) !== null) found.add(match[1]);
+  check(
+    "树形拓扑挂满全部课程",
+    courseIds.every((id) => found.has(id)),
+    `${found.size} / ${courseIds.length} 课`,
+  );
+  // 每个课程节点都必须有 kind: "course"。
+  const courseNodeCount = (pathCfg.match(/kind:\s*"course"/g) ?? []).length;
+  check(
+    "每个课程节点都标记为 course",
+    courseNodeCount === courseIds.length,
+    `${courseNodeCount} 个`,
+  );
+  // 主干分类。
+  const trunkCount = (pathCfg.match(/kind:\s*"trunk"/g) ?? []).length;
+  check("主干与分支分类齐备", trunkCount >= 4, `${trunkCount} 个`);
+  // 里程碑分组必须与树保持一致。
+  check("里程碑分组已定义", pathCfg.includes("MILESTONE_GROUPS"));
+  check(
+    "荣誉展厅引用里程碑分组",
+    (read("web/app/(workspace)/report/page.tsx") ?? "").includes(
+      "MILESTONE_GROUPS",
+    ),
+  );
 }
 
 console.log(`\n══ 结果：${passes} 项通过 · ${failures} 项失败 ══\n`);

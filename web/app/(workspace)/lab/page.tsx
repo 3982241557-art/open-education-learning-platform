@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Award, Beaker, Lightbulb, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  Award,
+  Beaker,
+  Lightbulb,
+  Sparkles,
+  StickyNote,
+} from "lucide-react";
 import CourseBlueprintPanel from "@/components/course/CourseBlueprintPanel";
 import { getInteractiveLab } from "@/components/interactives/registry";
 import CourseQuizPanel from "@/components/course/CourseQuizPanel";
@@ -16,6 +23,13 @@ import {
   markVideoCompleted,
   readCourseRecord,
 } from "@/lib/course-progress";
+import {
+  clearCourseNote,
+  readAllNotes,
+  subscribeNotes,
+  writeCourseNote,
+  type CourseNotes,
+} from "@/lib/course-notes";
 
 /**
  * 课程学习页（/lab?course=<id>）
@@ -89,6 +103,10 @@ function LabStage() {
   const [tick, setTick] = useState(0);
   /** 视频方向——竖屏时左栏锁死 350/380px，右栏吃掉剩余空间。 */
   const [isPortrait, setIsPortrait] = useState(true);
+  /** 全部课程备注——与思维导图共用同一份数据。 */
+  const [notes, setNotes] = useState<CourseNotes>({});
+  /** 本课备注的编辑草稿。 */
+  const [noteDraft, setNoteDraft] = useState("");
 
   useEffect(() => {
     let alive = true;
@@ -112,10 +130,24 @@ function LabStage() {
     };
   }, []);
 
+  /* ── 订阅备注变化 —— 与思维导图实时同步 ────────────────── */
+  useEffect(() => {
+    setNotes(readAllNotes());
+    return subscribeNotes(() => setNotes(readAllNotes()));
+  }, []);
+
   const course = useMemo(
     () => findCourse(courses, courseParam),
     [courses, courseParam],
   );
+
+  /* 切课时把草稿重置为该课已有的备注。 */
+  useEffect(() => {
+    if (!course) return;
+    setNoteDraft(notes[course.id] ?? "");
+    // 只在课程切换时重置——notes 变化时不覆盖用户正在输入的内容。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id]);
 
   useEffect(() => {
     setTab("concept");
@@ -195,6 +227,20 @@ function LabStage() {
         : tw
           ? "三道緊扣本課講解的題目"
           : "三道紧扣本课讲解的题目",
+      notesTitle: isEn ? "My Notes" : tw ? "我的備註" : "我的备注",
+      notesPlaceholder: isEn
+        ? "Write a thought, a question, a spark…"
+        : tw
+          ? "写下你的思考、疑问或灵感…"
+          : "写下你的思考、疑问或灵感…",
+      notesSave: isEn ? "Save" : tw ? "儲存" : "保存",
+      notesClear: isEn ? "Clear" : tw ? "清空" : "清空",
+      notesEmpty: isEn
+        ? "No note yet — write one here and it appears on the learning path map too."
+        : tw
+          ? "還沒有備註——在這裡寫一條，它也會出現在學習鏈路圖上。"
+          : "还没有备注——在这里写一条，它也会出现在学习链路图上。",
+      notesChars: isEn ? "characters" : tw ? "字" : "字",
     };
   }, [isEn, locale]);
 
@@ -395,6 +441,58 @@ function LabStage() {
                   <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
                     {`${labels.filmDone} ${record?.videoCompleted ? "✓" : "—"} · ${labels.quizDone} ${record?.quizPassed ? "✓" : "—"} · ${labels.correct} ${record?.quizScore ?? 0}/3`}
                   </p>
+                </div>
+              </div>
+
+              {/*
+               * ══ 我的备注 ══
+               *
+               * ⛔ 与思维导图的节点备注**共用同一份数据**
+               *    （``oe_course_notes``）——在这里写的内容会立刻出现在
+               *    思维导图的对应节点上，反之亦然。刷新不丢。
+               */}
+              <div
+                data-oe-course-notes
+                className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3"
+              >
+                <p className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
+                  <StickyNote size={12} strokeWidth={2.1} />
+                  {labels.notesTitle}
+                </p>
+
+                <textarea
+                  value={noteDraft}
+                  onChange={(event) => setNoteDraft(event.target.value)}
+                  placeholder={labels.notesPlaceholder}
+                  rows={4}
+                  className="mt-2 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/55 focus:border-[var(--primary)]"
+                />
+
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+                    {noteDraft.length} {labels.notesChars}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-oe-note-clear
+                      onClick={() => {
+                        setNoteDraft("");
+                        clearCourseNote(course.id);
+                      }}
+                      className="rounded-md border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+                    >
+                      {labels.notesClear}
+                    </button>
+                    <button
+                      type="button"
+                      data-oe-note-save
+                      onClick={() => writeCourseNote(course.id, noteDraft)}
+                      className="rounded-md bg-[var(--primary)] px-3 py-1 text-[11px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+                    >
+                      {labels.notesSave}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

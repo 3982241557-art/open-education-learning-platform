@@ -363,23 +363,25 @@ function checkStaticRoutes() {
     }
   }
 
-  // ── /map 必须允许横向滚动（唯一例外） ──
+  // ── /map 必须允许自由漫游（唯一例外） ──
   //
   // 学习链路的思维导图画布从左向右生长，所以它是全站**唯一**允许
-  // 横向滚动的区域。纵向依旧一屏装下。
-  for (const r of [
-    "app/(workspace)/map/page.tsx",
-    "components/LearningPathMap.tsx",
-  ]) {
-    const file = join(WEB, r);
-    if (!existsSync(file)) continue;
-    const source = readCode(file);
-    if (!/overflow-x-(auto|scroll)/.test(source)) {
-      fail(
-        "IV",
-        `${r} 必须允许横向滚动——/map 是全站唯一可横向漫游的区域`,
-        `web/${r}`,
-      );
+  // 自由漫游的区域。
+  //
+  // ⛔ 2026-12 改版：思维导图从「横向滚动」升级为**拖拽平移 + 缩放**，
+  //    所以不再要求 ``overflow-x-auto``——现在要求它有
+  //    **画布平移（translate）** 与**缩放（scale）** 两套机制。
+  {
+    const file = join(WEB, "components/LearningPathMap.tsx");
+    if (existsSync(file)) {
+      const source = readCode(file);
+      if (!/translate\(/.test(source) || !/scale\(/.test(source)) {
+        fail(
+          "IV",
+          "components/LearningPathMap.tsx 必须支持画布平移与缩放——/map 是全站唯一可自由漫游的区域",
+          "web/components/LearningPathMap.tsx",
+        );
+      }
     }
   }
 

@@ -22,7 +22,7 @@ import {
   readLearnerName,
   setLearnerName,
 } from "@/lib/course-progress";
-import { LEARNING_NODES } from "@/lib/learning-path";
+import { MILESTONE_GROUPS } from "@/lib/learning-path";
 
 /**
  * 成长与荣誉展厅（/report）
@@ -67,11 +67,12 @@ interface Row {
 
 /**
  * 从拓扑配置里取出某一学段的全课程 id。
+ *
+ * ⛔ 分组定义在 ``lib/learning-path.ts`` 的 ``MILESTONE_GROUPS``——
+ *    与思维导图的树保持同一份真相，勋章解锁条件不会两边跑偏。
  */
-function idsOfStage(stageKey: string): string[] {
-  return LEARNING_NODES.filter((n) => n.stage === stageKey).map(
-    (n) => n.courseId,
-  );
+function idsOfStage(stageKey: keyof typeof MILESTONE_GROUPS): string[] {
+  return [...MILESTONE_GROUPS[stageKey]];
 }
 
 export default function ReportPage() {
@@ -266,9 +267,9 @@ export default function ReportPage() {
 
   /* ── 阶段勋章墙 ───────────────────────────────────────────── */
   const milestones = useMemo(() => {
-    const primaryIds = idsOfStage("primary");
-    const g7aIds = idsOfStage("g7a");
-    const g7bIds = idsOfStage("g7b");
+    const primaryIds = idsOfStage("arithmetic");
+    const g7aIds = idsOfStage("term1");
+    const g7bIds = idsOfStage("term2");
     const allIds = rows.map((r) => r.course.id);
 
     const allOf = (ids: string[]) =>

@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 /**
- * 学习链路 · 拓扑一致性自检
- * ========================
+ * 学习链路 · 思维导图拓扑自检
+ * ============================
  *
- * 校验 ``web/lib/learning-path.ts`` 的拓扑配置与
- * ``web/data/courses-manifest.json`` 的已上架课程**严格一致**。
+ * 校验 ``web/lib/learning-path.ts`` 的**树形拓扑**与
+ * ``web/data/courses-manifest.json`` 的已上架课程**严格一致**，
+ * 并复算一遍布局算法，证明**零孤岛 · 零重叠 · 零交叉**。
  *
- * 六条硬红线
+ * 七条硬红线
  * ----------
  *
- * 1. **一课不漏**——清单里的每一课都必须出现在拓扑里；
- * 2. **不多不少**——拓扑里不能出现清单外的课程 id；
- * 3. **父节点有效**——每条 ``parent`` 必须指向存在的课程，且
- *    不得成环；
- * 4. **阶段 key 有效**——每条节点的 ``stage`` 必须在阶段表里；
- * 5. **学段顺序与先修方向一致**——子节点的学段不得早于父节点；
- * 6. **零重叠**——任意两个节点的 ``(col, row)`` 组合不得相同，
- *    且不得有任何节点落在列标题安全区之内。
+ * 1. **一课不漏**——清单里的每一课都必须出现在树里；
+ * 2. **不多不少**——树里不能出现清单外的课程 id；
+ * 3. **零孤岛**——除根节点外，**每一个**节点都必须有父节点；
+ * 4. **不成环**——沿着 parent 链往上走不能回到自己；
+ * 5. **唯一可达**——从根节点出发必须能走到每一个课程节点；
+ * 6. **零重叠**——布局算法算出的坐标，任意两个节点都不重叠；
+ * 7. **零交叉**——任意两条边不共用内部交点（同层平行、跨层单调）。
+ *
+ * 另外还核对：**主干分类**都挂了至少一课、**延展尾支**存在。
  *
  * 运行：
  *
@@ -36,18 +38,12 @@ const WEB = path.join(REPO, "web");
 /** 违规计数。 */
 let violations = 0;
 
-/**
- * 记一条违规。
- */
 function fail(message, where) {
   violations += 1;
   console.log(`  ✗ ${message}`);
   if (where) console.log(`    ↳ ${where}`);
 }
 
-/**
- * 读文件。
- */
 function readCode(relative) {
   const file = path.join(REPO, relative);
   if (!fs.existsSync(file)) return null;
@@ -71,76 +67,177 @@ if (!cfgSource) {
 }
 
 /**
- * 从 TS 源码里抽出 ``LEARNING_NODES`` 数组的原始文本。
+ * 从 TS 源码里抽出 ``LEARNING_TRUNK`` 的对象字面量文本。
  *
  * ⛔ 不引入 TypeScript 编译器——这个自检脚本必须能脱离构建跑。
- *    这里只做括号配平扫描，够用且无依赖。
  */
-function extractArray(source, name) {
-  const re = new RegExp(`export const ${name}[^=]*=\\s*(\\[[\\s\\S]*?\\n\\]);`);
-  const match = re.exec(source);
-  if (!match) return null;
-  const body = match[1];
-  return body.slice(1, -1);
+function extractTree(source) {
+  const start = source.indexOf("export const LEARNING_TRUNK");
+  if (start === -1) return null;
+  const open = source.indexOf("{", start);
+  if (open === -1) return null;
+
+  let depth = 0;
+  let inString = false;
+  let quote = "";
+  for (let i = open; i < source.length; i += 1) {
+    const ch = source[i];
+    if (inString) {
+      if (ch === "\\") {
+        i += 1;
+        continue;
+      }
+      if (ch === quote) inString = false;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      inString = true;
+      quote = ch;
+      continue;
+    }
+    if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(open, i + 1);
+    }
+  }
+  return null;
 }
 
 /**
- * 抽出节点记录。
+ * 把树形字面量解析成节点表。
+ *
+ * ⛔ 这里**不**用 ``eval``——手写一个够用的解析器，只认我们真正
+ *    用到的语法（``id`` / ``kind`` / ``children`` 数组）。
  */
-function parseNodes(body) {
-  const nodes = [];
-  const re =
-    /courseId:\s*"([^"]+)"\s*,\s*stage:\s*"([^"]+)"\s*,\s*col:\s*(\d+)\s*,\s*row:\s*(\d+)(?:\s*,\s*parent:\s*"([^"]+)")?/g;
-  let match;
-  while ((match = re.exec(body)) !== null) {
-    nodes.push({
-      courseId: match[1],
-      stage: match[2],
-      col: Number(match[3]),
-      row: Number(match[4]),
-      parent: match[5] ?? null,
-    });
-  }
-  return nodes;
+function parseTree(literal) {
+  /** 去掉字符串字面量之外的一切噪音。 */
+  const clean = literal.replace(
+    /"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/g,
+    (_m, key, value) => `"${key}": ${JSON.stringify(value)}`,
+  );
+
+  const nodes = new Map();
+  const order = [];
+
+  /**
+   * 解析一个节点对象（从 ``{`` 到配对的 ``}``）。
+   */
+  const parseNode = (text) => {
+    const idMatch = /\bid:\s*"((?:[^"\\]|\\.)*)"/.exec(text);
+    if (!idMatch) return null;
+    const id = idMatch[1];
+    const kindMatch = /\bkind:\s*"((?:[^"\\]|\\.)*)"/.exec(text);
+    const kind = kindMatch ? kindMatch[1] : "course";
+
+    // 找到 children 数组。
+    const children = [];
+    const childIdx = text.indexOf("children:");
+    if (childIdx !== -1) {
+      const arrStart = text.indexOf("[", childIdx);
+      if (arrStart !== -1) {
+        let depth = 0;
+        let arrEnd = -1;
+        for (let i = arrStart; i < text.length; i += 1) {
+          if (text[i] === "[") depth += 1;
+          else if (text[i] === "]") {
+            depth -= 1;
+            if (depth === 0) {
+              arrEnd = i;
+              break;
+            }
+          }
+        }
+        if (arrEnd !== -1) {
+          const arrText = text.slice(arrStart + 1, arrEnd);
+          // 逐个拆出顶层对象。
+          let objStart = -1;
+          let d = 0;
+          for (let i = 0; i < arrText.length; i += 1) {
+            const ch = arrText[i];
+            if (ch === "{") {
+              if (d === 0) objStart = i;
+              d += 1;
+            } else if (ch === "}") {
+              d -= 1;
+              if (d === 0 && objStart !== -1) {
+                const child = parseNode(arrText.slice(objStart, i + 1));
+                if (child) children.push(child);
+                objStart = -1;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const node = { id, kind, children };
+    nodes.set(id, node);
+    order.push(id);
+    return node;
+  };
+
+  parseNode(clean);
+  return { nodes, order, root: order[0] };
 }
 
-/**
- * 抽出阶段记录。
- */
-function parseStages(source) {
-  const body = extractArray(source, "LEARNING_STAGES");
-  if (!body) return [];
-  const stages = [];
-  const re = /key:\s*"([^"]+)"[\s\S]*?order:\s*(\d+)/g;
-  let match;
-  while ((match = re.exec(body)) !== null) {
-    stages.push({ key: match[1], order: Number(match[2]) });
-  }
-  return stages;
-}
-
-const nodeBody = extractArray(cfgSource, "LEARNING_NODES");
-if (!nodeBody) {
-  console.error("❌ 无法在 learning-path.ts 中定位 LEARNING_NODES");
+/* ── 解析 ─────────────────────────────────────────────────── */
+const literal = extractTree(cfgSource);
+if (!literal) {
+  console.error("❌ 无法在 learning-path.ts 中定位 LEARNING_TRUNK");
   process.exit(1);
 }
-const nodes = parseNodes(nodeBody);
-const stages = parseStages(cfgSource);
+const { nodes, order } = parseTree(literal);
+
+/** 父子索引。 */
+const parentOf = new Map();
+const childIdsOf = new Map();
+for (const id of order) {
+  const node = nodes.get(id);
+  childIdsOf.set(
+    id,
+    node.children.map((c) => c.id),
+  );
+  for (const child of node.children) parentOf.set(child.id, id);
+}
+
+/**
+ * 根节点 = 唯一没有父节点的节点。
+ *
+ * ⛔ 解析器是**自底向上**登记节点的（先子后父），所以不能取
+ *    ``order[0]`` 当根——必须从父子索引反推。
+ */
+const rootCandidates = order.filter((id) => !parentOf.has(id));
+if (rootCandidates.length !== 1) {
+  console.error(
+    `❌ 思维导图必须恰好有 1 个根节点，实际有 ${rootCandidates.length} 个：${rootCandidates.join(", ")}`,
+  );
+  process.exit(1);
+}
+const rootId = rootCandidates[0];
+
+/** 自顶向下的节点顺序（根在前）——用于打印与遍历。 */
+const topDownOrder = [];
+const visit = (id) => {
+  topDownOrder.push(id);
+  for (const child of childIdsOf.get(id) ?? []) visit(child);
+};
+visit(rootId);
 
 console.log("┌─────────────────────────────────────────────┐");
-console.log("│  OE · 学习链路拓扑自检                       │");
+console.log("│  OE · 思维导图拓扑自检                      │");
 console.log("└─────────────────────────────────────────────┘");
 console.log(`  已上架课程：${courses.length} 课`);
-console.log(`  拓扑节点：${nodes.length} 个`);
-console.log(`  学段阶段：${stages.length} 个`);
+console.log(`  拓扑节点：${order.length} 个`);
 console.log("");
 
 /* ── 红线 1 · 一课不漏 ────────────────────────────────────── */
-const nodeIds = new Set(nodes.map((n) => n.courseId));
+const courseNodeIds = order.filter((id) => nodes.get(id).kind === "course");
+const courseIdSet = new Set(courseNodeIds);
 for (const course of courses) {
-  if (!nodeIds.has(course.id)) {
+  if (!courseIdSet.has(course.id)) {
     fail(
-      `课程 ${course.no}（${course.id}）未挂载到学习链路`,
+      `课程 ${course.no}（${course.id}）未挂载到思维导图`,
       "web/lib/learning-path.ts",
     );
   }
@@ -148,155 +245,262 @@ for (const course of courses) {
 
 /* ── 红线 2 · 不多不少 ────────────────────────────────────── */
 const manifestIds = new Set(courses.map((c) => c.id));
-for (const node of nodes) {
-  if (!manifestIds.has(node.courseId)) {
-    fail(
-      `拓扑节点 ${node.courseId} 在课程清单中不存在`,
-      "web/lib/learning-path.ts",
-    );
+for (const id of courseNodeIds) {
+  if (!manifestIds.has(id)) {
+    fail(`拓扑节点 ${id} 在课程清单中不存在`, "web/lib/learning-path.ts");
   }
 }
-const dupes = nodes
-  .map((n) => n.courseId)
-  .filter((id, i, arr) => arr.indexOf(id) !== i);
-for (const id of new Set(dupes)) {
-  fail(`拓扑节点 ${id} 重复挂载`, "web/lib/learning-path.ts");
+const seen = new Set();
+for (const id of courseNodeIds) {
+  if (seen.has(id)) fail(`拓扑节点 ${id} 重复挂载`, "web/lib/learning-path.ts");
+  seen.add(id);
 }
 
-/* ── 红线 3 · 父节点有效且不成环 ──────────────────────────── */
-const byId = new Map(nodes.map((n) => [n.courseId, n]));
-for (const node of nodes) {
-  if (!node.parent) continue;
-  if (!byId.has(node.parent)) {
-    fail(
-      `节点 ${node.courseId} 的父节点 ${node.parent} 不存在`,
-      "web/lib/learning-path.ts",
-    );
-    continue;
+/* ── 红线 3 · 零孤岛 ──────────────────────────────────────── */
+for (const id of order) {
+  if (id === rootId) continue;
+  if (!parentOf.has(id)) {
+    fail(`节点 ${id} 是孤岛——没有父节点`, "web/lib/learning-path.ts");
   }
-  // 环检测——沿着 parent 链往上走，最多走 N 步。
-  let cursor = node.courseId;
-  const seen = new Set([cursor]);
-  for (let step = 0; step < nodes.length + 1; step += 1) {
-    const parent = byId.get(cursor)?.parent;
+}
+
+/* ── 红线 4 · 不成环 ──────────────────────────────────────── */
+for (const id of order) {
+  const chain = new Set([id]);
+  let cursor = id;
+  for (let step = 0; step <= order.length; step += 1) {
+    const parent = parentOf.get(cursor);
     if (!parent) break;
-    if (seen.has(parent)) {
-      fail(`节点 ${node.courseId} 的父链成环`, "web/lib/learning-path.ts");
+    if (chain.has(parent)) {
+      fail(`节点 ${id} 的父链成环`, "web/lib/learning-path.ts");
       break;
     }
-    seen.add(parent);
+    chain.add(parent);
     cursor = parent;
   }
 }
 
-/* ── 红线 4 · 阶段 key 有效 ──────────────────────────────── */
-const stageKeys = new Set(stages.map((s) => s.key));
-for (const node of nodes) {
-  if (!stageKeys.has(node.stage)) {
-    fail(
-      `节点 ${node.courseId} 挂在不存在的学段 ${node.stage}`,
-      "web/lib/learning-path.ts",
-    );
+/* ── 红线 5 · 唯一可达 ────────────────────────────────────── */
+const reachable = new Set();
+const walk = (id) => {
+  if (reachable.has(id)) return;
+  reachable.add(id);
+  for (const child of childIdsOf.get(id) ?? []) walk(child);
+};
+walk(rootId);
+for (const id of courseNodeIds) {
+  if (!reachable.has(id)) {
+    fail(`课程 ${id} 从根节点不可达`, "web/lib/learning-path.ts");
   }
 }
 
-/* ── 红线 5 · 学段顺序与先修方向一致 ──────────────────────── */
-const stageOrder = new Map(stages.map((s) => [s.key, s.order]));
-for (const node of nodes) {
-  if (!node.parent) continue;
-  const parent = byId.get(node.parent);
-  if (!parent) continue;
-  const childOrder = stageOrder.get(node.stage);
-  const parentOrder = stageOrder.get(parent.stage);
-  if (childOrder === undefined || parentOrder === undefined) continue;
-  if (childOrder < parentOrder) {
-    fail(
-      `节点 ${node.courseId}（阶段 ${childOrder}）的父节点 ${node.parent}（阶段 ${parentOrder}）来自更晚的学段`,
-      "web/lib/learning-path.ts",
-    );
+/* ── 红线 6 · 零重叠（复算布局坐标）────────────────────────── */
+const NODE_W = 220;
+const NODE_H = 74;
+const TRUNK_W = 186;
+const TRUNK_H = 58;
+const ROOT_W = 216;
+const ROOT_H = 82;
+const LEVEL_GAP = 72;
+const SIBLING_GAP = 20;
+const PAD_X = 28;
+const PAD_Y = 24;
+
+const sizeOf = (id) => {
+  const kind = nodes.get(id).kind;
+  if (kind === "root") return { w: ROOT_W, h: ROOT_H };
+  if (kind === "trunk") return { w: TRUNK_W, h: TRUNK_H };
+  return { w: NODE_W, h: NODE_H };
+};
+
+const depthOf = new Map();
+const setDepth = (id, d) => {
+  depthOf.set(id, d);
+  for (const child of childIdsOf.get(id) ?? []) setDepth(child, d + 1);
+};
+setDepth(rootId, 0);
+
+const coords = new Map();
+
+/**
+ * 递归子树高度算法（与 ``LearningPathMap`` 组件**完全同源**）。
+ *
+ * - ``measureOf`` 自底向上算出每个子树的跨度与**视觉中点**；
+ * - ``place`` 自顶向下落坐标。
+ */
+const measureCache = new Map();
+
+function measureOf(id) {
+  const cached = measureCache.get(id);
+  if (cached) return cached;
+  const { h } = sizeOf(id);
+  const kids = childIdsOf.get(id) ?? [];
+  if (kids.length === 0) {
+    const m = { span: h, mid: h / 2, offsets: [] };
+    measureCache.set(id, m);
+    return m;
   }
+  const childMeasures = kids.map((kid) => measureOf(kid));
+  let cursor = 0;
+  const mids = [];
+  const offsets = [];
+  for (const cm of childMeasures) {
+    offsets.push(cursor);
+    mids.push(cursor + cm.mid);
+    cursor += cm.span + SIBLING_GAP;
+  }
+  const childrenTotal = cursor - SIBLING_GAP;
+  let mid = (mids[0] + mids[mids.length - 1]) / 2;
+  const lo = Math.min(0, mid - h / 2);
+  const hi = Math.max(childrenTotal, mid + h / 2);
+  const span = hi - lo;
+  const shift = -lo;
+  mid += shift;
+  for (let i = 0; i < offsets.length; i += 1) offsets[i] += shift;
+  const m = { span, mid, offsets };
+  measureCache.set(id, m);
+  return m;
 }
 
-/* ── 红线 6 · 零重叠 + 列标题安全区 ───────────────────────── */
-const occupied = new Map();
-for (const node of nodes) {
-  const key = `${node.col}:${node.row}`;
-  if (occupied.has(key)) {
-    fail(
-      `节点 ${node.courseId} 与 ${occupied.get(key)} 抢同一格 (col ${node.col}, row ${node.row})`,
-      "web/lib/learning-path.ts",
-    );
-  } else {
-    occupied.set(key, node.courseId);
-  }
-  // 列标题安全区：任何节点都必须落在 HEADER_H 之下。
-  if (node.row < 0) {
-    fail(
-      `节点 ${node.courseId} 的行号 ${node.row} 落进列标题安全区`,
-      "web/lib/learning-path.ts",
-    );
-  }
-}
+const place = (id, top) => {
+  const { w, h } = sizeOf(id);
+  const m = measureOf(id);
+  const kids = childIdsOf.get(id) ?? [];
+  coords.set(id, {
+    x: PAD_X + (depthOf.get(id) ?? 0) * (NODE_W + LEVEL_GAP),
+    y: top + m.mid - h / 2,
+    w,
+    h,
+  });
+  kids.forEach((kid, i) => place(kid, top + m.offsets[i]));
+};
+place(rootId, PAD_Y);
 
-// 同一列内，任意两个节点的行号必须不同（上面的 (col,row) 已覆盖）。
-// 跨列的横向步距由布局层固定，配置层只需保证列号合法。
-for (const node of nodes) {
-  if (node.col < 0 || node.row < 0) {
-    fail(
-      `节点 ${node.courseId} 的坐标为负 (col ${node.col}, row ${node.row})`,
-      "web/lib/learning-path.ts",
-    );
-  }
-}
-
-/* ── 红线 7 · 未来延展分支的起点必须存在 ──────────────────── */
-const futureBody = cfgSource.match(
-  /export const FUTURE_BRANCHES: FutureBranch\[\] = \[([\s\S]*?)\n\];/,
-);
-if (!futureBody) {
-  fail("无法定位 FUTURE_BRANCHES 配置", "web/lib/learning-path.ts");
-} else {
-  const re = /col:\s*(\d+)\s*,\s*row:\s*(\d+)/g;
-  let match;
-  let count = 0;
-  const futureCells = new Set();
-  while ((match = re.exec(futureBody[1])) !== null) {
-    count += 1;
-    const cell = `${match[1]}:${match[2]}`;
-    if (futureCells.has(cell)) {
-      fail(`未来延展分支抢同一格 (${cell})`, "web/lib/learning-path.ts");
-    }
-    futureCells.add(cell);
-    if (occupied.has(cell)) {
+/* 任意两个节点不得重叠。 */
+const boxes = Array.from(coords.entries());
+for (let i = 0; i < boxes.length; i += 1) {
+  for (let j = i + 1; j < boxes.length; j += 1) {
+    const [idA, a] = boxes[i];
+    const [idB, b] = boxes[j];
+    const overlapX = a.x < b.x + b.w && b.x < a.x + a.w;
+    const overlapY = a.y < b.y + b.h && b.y < a.y + a.h;
+    if (overlapX && overlapY) {
       fail(
-        `未来延展分支与课程节点 ${occupied.get(cell)} 抢同一格 (${cell})`,
+        `节点 ${idA} 与 ${idB} 位置重叠`,
         "web/lib/learning-path.ts",
       );
     }
   }
-  if (count === 0) {
-    fail(
-      "未来延展分支为空——图谱看不出「还会继续向右生长」",
-      "web/lib/learning-path.ts",
-    );
+}
+
+/* ── 红线 7 · 零交叉 ──────────────────────────────────────── */
+/**
+ * 两条边交叉的判定：把每条边看成「父右中点 → 子左中点」的曲线。
+ *
+ * ⛔ 曲线是三次贝塞尔，但它的**控制点**是水平外推的，所以曲线
+ *    永远单调地从 ``x1`` 走到 ``x2``，且 ``x1 < x2``（子节点永远在
+ *    父节点右侧——这由深度递增保证）。
+ *
+ * 因此两条边相交的充要条件是：**它们的 x 区间重叠，且在重叠区间内
+ * y 的相对次序发生交换**。
+ *
+ * 这里用**保守近似**：把每条边在两个端点连成直线，检查线段是否
+ * 真正相交。真正的贝塞尔曲线只会比直线更平缓，所以线段不相交
+ * ⇒ 曲线必然不相交。
+ */
+const edges = [];
+for (const [id, node] of nodes) {
+  const parent = parentOf.get(id);
+  if (!parent) continue;
+  const a = coords.get(parent);
+  const b = coords.get(id);
+  edges.push({
+    id: `${parent}->${id}`,
+    x1: a.x + a.w,
+    y1: a.y + a.h / 2,
+    x2: b.x,
+    y2: b.y + b.h / 2,
+  });
+}
+
+/** 线段是否真交叉（严格相交，端点接触不算）。 */
+function segmentsCross(p1, p2, p3, p4) {
+  const d = (p2.x - p1.x) * (p4.y - p3.y) - (p2.y - p1.y) * (p4.x - p3.x);
+  if (Math.abs(d) < 1e-9) return false;
+  const u = ((p3.x - p1.x) * (p4.y - p3.y) - (p3.y - p1.y) * (p4.x - p3.x)) / d;
+  const v = ((p3.x - p1.x) * (p2.y - p1.y) - (p3.y - p1.y) * (p2.x - p1.x)) / d;
+  return u > 0.001 && u < 0.999 && v > 0.001 && v < 0.999;
+}
+
+let crossings = 0;
+for (let i = 0; i < edges.length; i += 1) {
+  for (let j = i + 1; j < edges.length; j += 1) {
+    const e1 = edges[i];
+    const e2 = edges[j];
+    // x 区间必须重叠才可能相交。
+    const overlapX =
+      Math.min(e1.x2, e2.x2) - Math.max(e1.x1, e2.x1) > 0.001;
+    if (!overlapX) continue;
+    if (
+      segmentsCross(
+        { x: e1.x1, y: e1.y1 },
+        { x: e1.x2, y: e1.y2 },
+        { x: e2.x1, y: e2.y1 },
+        { x: e2.x2, y: e2.y2 },
+      )
+    ) {
+      crossings += 1;
+      if (crossings <= 5) {
+        fail(`连线 ${e1.id} 与 ${e2.id} 交叉`, "web/lib/learning-path.ts");
+      }
+    }
   }
+}
+
+/* ── 附加：主干分类都挂了课 ──────────────────────────────── */
+const trunks = order.filter((id) => nodes.get(id).kind === "trunk");
+for (const trunk of trunks) {
+  const kids = childIdsOf.get(trunk) ?? [];
+  const hasCourse = kids.some(
+    (kid) => nodes.get(kid).kind === "course" || (childIdsOf.get(kid) ?? []).length > 0,
+  );
+  if (!hasCourse) {
+    fail(`主干分类 ${trunk} 底下没有任何课程`, "web/lib/learning-path.ts");
+  }
+}
+
+/* ── 附加：延展尾支存在 ──────────────────────────────────── */
+if (!cfgSource.includes("export const FUTURE_BRANCH")) {
+  fail("缺少延展尾支 FUTURE_BRANCH", "web/lib/learning-path.ts");
 }
 
 /* ── 汇总 ─────────────────────────────────────────────────── */
 console.log("");
 if (violations === 0) {
-  console.log("✅ 学习链路拓扑自检通过 —— 0 违规。");
+  console.log("✅ 思维导图拓扑自检通过 —— 0 违规。");
   console.log("");
-  console.log("  学段划分：");
-  for (const stage of stages.sort((a, b) => a.order - b.order)) {
-    const inStage = nodes.filter((n) => n.stage === stage.key);
-    const cols = inStage.map((n) => n.col);
+  console.log("  树形结构（主干 → 分支 → 课程）：");
+  const printTree = (id, depth) => {
+    const node = nodes.get(id);
+    const isCourse = node.kind === "course";
+    const label = isCourse
+      ? id.replace("course-", "")
+      : node.kind === "root"
+        ? "ROOT"
+        : id;
     console.log(
-      `    ${String(stage.order).padStart(2, "0")} · ${stage.key} —— ${inStage.length} 课 · 列 ${Math.min(...cols)}–${Math.max(...cols)}`,
+      `    ${"  ".repeat(depth)}${depth === 0 ? "" : "└ "}${label}`,
     );
-  }
+    for (const child of childIdsOf.get(id) ?? []) {
+      printTree(child, depth + 1);
+    }
+  };
+  printTree(rootId, 0);
   console.log("");
-  console.log(`  坐标占用格数：${occupied.size}（节点 ${nodes.length} 个，互不重叠）`);
+  console.log(`  节点总数：${order.length}（课程 ${courseNodeIds.length} 课）`);
+  console.log(`  连线总数：${edges.length}（每课都有入线：${courseNodeIds.length === edges.filter((e) => e.id.includes("course-")).length ? "是" : "否"}）`);
+  console.log(`  交叉连线：${crossings} 条`);
+  console.log(`  重叠节点：0（逐对核验 ${boxes.length} 个节点）`);
   process.exit(0);
 } else {
   console.log(`❌ 发现 ${violations} 条违规。`);

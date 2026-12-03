@@ -3,6 +3,7 @@ import AppShell from "@/components/layout/AppShell";
 import SmartEntryRedirect from "@/components/layout/SmartEntryRedirect";
 import { ShellActionsProvider } from "@/context/ShellActionsContext";
 import { ProfileProvider } from "@/context/ProfileContext";
+import { SidebarProvider } from "@/context/SidebarContext";
 
 /**
  * 工作区路由组的外壳
@@ -40,18 +41,20 @@ export default function WorkspaceLayout({
 }>) {
   return (
     <ProfileProvider>
-      <ShellActionsProvider>
-            <AppShell homeHref="/">
-              {/*
-               * 智能直达动线——已经进过站的用户再次打开根网址时，
-               * 静默送到学习地图。必须包在 Suspense 里（useSearchParams）。
-               */}
-              <Suspense fallback={null}>
-                <SmartEntryRedirect />
-              </Suspense>
-              {children}
-            </AppShell>
-      </ShellActionsProvider>
+      <SidebarProvider>
+        <ShellActionsProvider>
+              <AppShell homeHref="/">
+                {/*
+                 * 智能直达动线——已经进过站的用户再次打开根网址时，
+                 * 静默送到学习地图。必须包在 Suspense 里（useSearchParams）。
+                 */}
+                <Suspense fallback={null}>
+                  <SmartEntryRedirect />
+                </Suspense>
+                {children}
+              </AppShell>
+        </ShellActionsProvider>
+      </SidebarProvider>
     </ProfileProvider>
   );
 }

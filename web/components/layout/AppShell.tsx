@@ -2,6 +2,8 @@
 
 import { Suspense, type ReactNode } from "react";
 import WorkspaceSidebar from "@/components/layout/WorkspaceSidebar";
+import SidebarFloatingToggle from "@/components/layout/SidebarToggle";
+import { useSidebar } from "@/context/SidebarContext";
 
 /**
  * 应用框架
@@ -16,6 +18,16 @@ import WorkspaceSidebar from "@/components/layout/WorkspaceSidebar";
  *     │  #0B162C     │        overflow-hidden               │
  *     │              │                                      │
  *     └──────────────┴──────────────────────────────────────┘
+ *
+ * 可收起侧栏
+ * ----------
+ *
+ * 侧栏收起时，``WorkspaceSidebar`` 的宽度从 ``240px`` 变成 ``0``
+ * 并滑出隐藏；主内容区是 ``flex-1``，于是**自动**扩展为 100% 全屏
+ * 宽度——不需要额外的宽度计算，也不会有 1px 的缝隙。
+ *
+ * 收起后主内容区左上角会出现一枚**悬浮展开按钮**（
+ * ``SidebarFloatingToggle``），随时可以还原。
  *
  * 零滚动契约
  * ----------
@@ -42,11 +54,23 @@ export default function AppShell({
   children,
   maxWidth = "wide",
 }: AppShellProps) {
+  const { collapsed } = useSidebar();
+
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
       <WorkspaceSidebar />
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-hidden">
+      {/*
+       * 主内容区。
+       *
+       * ⛔ 侧栏收起时这里就是**100% 全屏**——``flex-1`` 吃掉了侧栏
+       *    归零后让出的全部空间。
+       */}
+      <main
+        data-oe-main-stage
+        data-oe-sidebar-collapsed={collapsed ? "true" : undefined}
+        className="relative min-h-0 min-w-0 flex-1 overflow-hidden"
+      >
         <Suspense
           fallback={
             <div
@@ -65,6 +89,9 @@ export default function AppShell({
             {children}
           </div>
         </Suspense>
+
+        {/* 侧栏收起后 · 左上角悬浮展开按钮 */}
+        <SidebarFloatingToggle />
       </main>
     </div>
   );

@@ -14,6 +14,8 @@ import { useTraditional } from "@/lib/use-bilingual";
 import { useAppearance } from "@/context/AppearanceContext";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
 import { OFFICIAL_SITE_URL } from "@/lib/official-site";
+import { useSidebar } from "@/context/SidebarContext";
+import { SidebarCollapseButton } from "@/components/layout/SidebarToggle";
 
 export interface WorkspaceSidebarProps {
   children?: ReactNode;
@@ -58,8 +60,31 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
   /** 外观（明 / 暗）——用于侧栏的切换开关。 */
   const { isDark, toggleAppearance } = useAppearance();
 
+  /** 侧栏是否已收起。 */
+  const { collapsed } = useSidebar();
+
   return (
-    <aside className="relative flex h-screen w-60 shrink-0 flex-col bg-[#0B162C] text-white">
+    <aside
+      data-oe-sidebar
+      data-oe-sidebar-collapsed={collapsed ? "true" : undefined}
+      className={cn(
+        "relative flex h-screen shrink-0 flex-col overflow-hidden bg-[#0B162C] text-white",
+        // 收起时宽度归零并滑出隐藏——主内容区无缝扩展为全屏。
+        collapsed
+          ? "pointer-events-none w-0 -translate-x-full opacity-0"
+          : "w-60 translate-x-0 opacity-100",
+        "transition-[width,transform,opacity] duration-300 ease-out",
+      )}
+      aria-hidden={collapsed ? "true" : undefined}
+    >
+      {/*
+       * 收起按钮 · 贴在侧栏右上角。
+       *
+       * ⛔ 侧栏收起后整个 ``aside`` 是 ``pointer-events-none`` 且宽度
+       *    为 0——所以这个按钮在收起时**跟着侧栏一起消失**，
+       *    由 ``SidebarFloatingToggle`` 接管展开。
+       */}
+      <SidebarCollapseButton />
       {/*
        * 品牌区 · 上下两行
        * ====================

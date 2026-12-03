@@ -263,25 +263,70 @@ if (report) {
 console.log("\n── ⑧b 学习链路思维导图");
 const pathMap = read("web/components/LearningPathMap.tsx");
 const pathCfg = read("web/lib/learning-path.ts");
+const notesLib = read("web/lib/course-notes.ts");
 check("LearningPathMap 存在", pathMap !== null);
 check("拓扑配置存在", pathCfg !== null);
 if (pathMap && pathCfg) {
+  /* ⛔ 2026-12 改版：学习链路从「网格分列」重写为**纯正树状思维导图**。
+   *    下列检查项随之更新——不再看 (col, row) 与学段胶囊，
+   *    改看**树形拓扑 + 递归布局 + 缩放平移 + 分支折叠 + 备注**。 */
   check("使用平滑贝塞尔曲线连线", pathMap.includes("C ${edge.x1 + dx}"));
-  check("支持横向滚动", pathMap.includes("overflow-x-auto"));
-  check("鼠标滚轮转横向", pathMap.includes("onWheel"));
-  check("按住拖拽漫游", pathMap.includes("onPointerDown"));
-  check("学段定位胶囊", pathMap.includes("scrollToStage"));
-  check("左右轻滑箭头", pathMap.includes("ChevronLeft") && pathMap.includes("ChevronRight"));
+  check("支持自由拖拽平移", pathMap.includes("onPointerDown") && pathMap.includes("translate("));
+  check("滚轮平移画布", pathMap.includes("onWheel"));
+  check("Ctrl/⌘ + 滚轮缩放", pathMap.includes("event.ctrlKey") && pathMap.includes("event.metaKey"));
+  check("缩放区间 40%–160%", pathMap.includes("MIN_SCALE = 0.4") && pathMap.includes("MAX_SCALE = 1.6"));
+  check("缩放工具条", pathMap.includes("data-oe-map-zoom"));
+  check("适应全图按钮", pathMap.includes("fitToScreen") && pathMap.includes("Maximize"));
+  check("缩放比例显示与复位", pathMap.includes("Math.round(scale * 100)"));
   check("进度计数", pathMap.includes("courses passed"));
   check("节点悬停浮卡", pathMap.includes("setHovered") && pathMap.includes("hoverCard"));
   check("浮卡自动避开屏幕边缘", pathMap.includes("window.innerWidth") && pathMap.includes("window.innerHeight"));
-  check("零重叠：显式 (col, row) 坐标", pathCfg.includes("col:") && pathCfg.includes("row:"));
+  /* 树形拓扑 */
+  check("树形拓扑配置", pathCfg.includes("export const LEARNING_TRUNK"));
+  check("根节点定义", pathCfg.includes("一切皆数学"));
+  check("四条主干分类", (pathCfg.match(/kind: "trunk"/g) ?? []).length >= 4);
+  check("递归子树高度算法", pathMap.includes("measureTree") && pathMap.includes("layoutTree"));
   check("节点显示 3 颗掌握星", pathMap.includes("bestStars") && pathMap.includes("<Star"));
   check("节点点击进入课程", pathMap.includes("/lab?course="));
-  check("未来延展占位分支", pathMap.includes("FUTURE_BRANCHES") && pathCfg.includes("FUTURE_BRANCHES"));
+  check("未来延展占位分支", pathMap.includes("FUTURE_BRANCH") && pathCfg.includes("FUTURE_BRANCH"));
   check("延展分支为虚线半透明", pathMap.includes("strokeDasharray"));
-  check("四个学段阶段", (pathCfg.match(/order: \d+/g) ?? []).length === 4);
-  check("拓扑覆盖全部课程", /LEARNING_NODES[\s\S]*course-020/.test(pathCfg));
+  check("拓扑覆盖全部课程", /LEARNING_TRUNK[\s\S]*course-020/.test(pathCfg));
+  /* 分支折叠 */
+  check("主干分支可折叠", pathMap.includes("data-oe-map-fold") && pathMap.includes("toggleCollapse"));
+  /* 备注 */
+  check("备注浮卡入口", pathMap.includes("data-oe-map-note"));
+  check("备注存储键 oe_course_notes", notesLib !== null && notesLib.includes("oe_course_notes"));
+  check("备注双向同步事件", notesLib !== null && notesLib.includes("classique:course-notes-updated"));
+}
+
+/* ── ⑧c 可隐藏侧栏 ─────────────────────────────────────────── */
+console.log("\n── ⑧c 可隐藏侧栏");
+const appShell = read("web/components/layout/AppShell.tsx");
+const sidebarCtx = read("web/context/SidebarContext.tsx");
+const sidebarToggle = read("web/components/layout/SidebarToggle.tsx");
+check("侧栏上下文存在", sidebarCtx !== null);
+check("收起按钮在侧栏内", sidebar !== null && sidebar.includes("SidebarCollapseButton"));
+check("侧栏可收起为零宽", sidebar !== null && sidebar.includes("w-0"));
+check("主内容区占满全宽", appShell !== null && appShell.includes("flex-1"));
+check("悬浮展开按钮", sidebarToggle !== null && sidebarToggle.includes("PanelLeftOpen"));
+check("收起状态持久化", sidebarCtx !== null && sidebarCtx.includes("localStorage"));
+check("三语提示", sidebarToggle !== null && sidebarToggle.includes("Show Sidebar") && sidebarToggle.includes("展开边栏"));
+
+/* ── ⑧d ® 字形与首页居中 ───────────────────────────────────── */
+console.log("\n── ⑧d ® 字形与首页居中");
+const logoFile = read("web/components/ClassiqueLogo.tsx");
+const homeFile = read("web/app/(workspace)/editorial-home.tsx");
+if (logoFile) {
+  check("® 使用精确 SVG 路径", logoFile.includes("M8.5 17.2 V6.8 H12.5 C15.4 6.8 15.4 12.2 12.5 12.2 H8.5 M12.2 12.2 L15.6 17.2"));
+  check("® 圆环半径 10.2", logoFile.includes('r="10.2"'));
+  check("® 含左竖起点", logoFile.includes("M8.5 17.2 V6.8"));
+  check("® 含斜腿", logoFile.includes("L15.6 17.2"));
+  check("® 深浅主题用 currentColor", logoFile.includes("currentColor"));
+}
+if (homeFile) {
+  check("首页根容器 h-screen", homeFile.includes("h-screen"));
+  check("首页主舞台 py-0 无偏移", homeFile.includes("px-8 py-0"));
+  check("首页严格居中", homeFile.includes("items-center justify-center"));
 }
 
 /* ── ⑨ 红线 ─────────────────────────────────────────────────── */
