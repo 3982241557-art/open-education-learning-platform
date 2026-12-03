@@ -66,8 +66,13 @@ export default function SidebarFloatingToggle() {
  * 侧栏内部 · 收起按钮
  * =====================
  *
- * 极简克制的小方块，贴在侧栏顶部**右上角**。深色底上用半透明白色，
- * 悬停才变亮——不抢品牌区的视觉重心。
+ * 极简克制的小方块，与品牌商标**同行**放在侧栏顶部右侧。
+ *
+ * ⛔ **不再绝对定位**——之前它 ``absolute top-3 right-2.5`` 浮在
+ *    商标上方，而商标总宽（``width × 1.045``）超出了 ``px-5`` 下的
+ *    可用宽度，导致 ``CLASSIQUE®`` 的 ``®`` 与这个按钮**重叠**。
+ *    现在它只是顶部条里的一个 ``shrink-0`` 兄弟节点，
+ *    商标在左侧容器内自行收缩，两者之间永远有清晰间距。
  */
 export function SidebarCollapseButton() {
   const { toggle } = useSidebar();
@@ -85,7 +90,7 @@ export function SidebarCollapseButton() {
       title={label}
       aria-label={label}
       className={cn(
-        "absolute top-3 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-md",
+        "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
         "text-white/45 transition-colors hover:bg-white/10 hover:text-white",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40",
       )}

@@ -153,17 +153,32 @@ check(
   missing.length ? `缺 ${missing.join(", ")}` : `${treeIds.size} / ${manifestIds.length} 课`,
 );
 
-check("递归子树高度算法", map.includes("measureTree") && map.includes("layoutTree"));
-check("视觉中点对齐（首尾子节点中点均值）", map.includes("mids[0] + mids[mids.length - 1]"));
+/* ⑨ 布局算法已抽到独立模块——组件与自检脚本共用同一份实现。 */
+const mindmap = read("web/lib/mindmap-layout.ts") ?? "";
+
+check(
+  "递归子树高度算法",
+  map.includes("layoutMindMap") &&
+    mindmap.includes("measureTree") &&
+    mindmap.includes("layoutSlots"),
+);
+check(
+  "视觉中点对齐（首尾子节点中点均值）",
+  mindmap.includes("mids[0] + mids[mids.length - 1]"),
+);
 check("三次贝塞尔连线", map.includes("C ${edge.x1 + dx}"));
-check("课程节点 220×74", map.includes("const NODE_W = 220") && map.includes("const NODE_H = 74"));
-check("水平层级间距 72", map.includes("const LEVEL_GAP = 72"));
-check("同级垂直间距 20", map.includes("const SIBLING_GAP = 20"));
+check(
+  "课程节点 220×74",
+  mindmap.includes("export const NODE_W = 220") &&
+    mindmap.includes("export const NODE_H = 74"),
+);
+check("水平层级间距 72", mindmap.includes("export const LEVEL_GAP = 72"));
+check("同级垂直间距 20", mindmap.includes("export const SIBLING_GAP = 20"));
 check("主干独立配色", cfg.includes("TRUNK_ACCENTS"));
 
 /* 缩放与平移。 */
-check("缩放下限 40%", map.includes("MIN_SCALE = 0.4"));
-check("缩放上限 160%", map.includes("MAX_SCALE = 1.6"));
+check("缩放下限 40%", mindmap.includes("export const MIN_SCALE = 0.4"));
+check("缩放上限 160%", mindmap.includes("export const MAX_SCALE = 1.6"));
 check("Ctrl / ⌘ + 滚轮缩放", map.includes("event.ctrlKey") && map.includes("event.metaKey"));
 check("鼠标拖拽平移", map.includes("onPointerDown") && map.includes("onPointerMove"));
 check("右下角缩放工具条", map.includes("data-oe-map-zoom"));

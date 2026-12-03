@@ -263,6 +263,11 @@ if (report) {
 console.log("\n── ⑧b 学习链路思维导图");
 const pathMap = read("web/components/LearningPathMap.tsx");
 const pathCfg = read("web/lib/learning-path.ts");
+/**
+ * ⛔ 布局算法已抽到独立模块——组件与自检脚本**共用同一份实现**，
+ *    这样「脚本验的」和「页面画的」永远是同一套逻辑。
+ */
+const pathLayout = read("web/lib/mindmap-layout.ts");
 const notesLib = read("web/lib/course-notes.ts");
 check("LearningPathMap 存在", pathMap !== null);
 check("拓扑配置存在", pathCfg !== null);
@@ -274,7 +279,11 @@ if (pathMap && pathCfg) {
   check("支持自由拖拽平移", pathMap.includes("onPointerDown") && pathMap.includes("translate("));
   check("滚轮平移画布", pathMap.includes("onWheel"));
   check("Ctrl/⌘ + 滚轮缩放", pathMap.includes("event.ctrlKey") && pathMap.includes("event.metaKey"));
-  check("缩放区间 40%–160%", pathMap.includes("MIN_SCALE = 0.4") && pathMap.includes("MAX_SCALE = 1.6"));
+  check(
+    "缩放区间 40%–160%",
+    pathMap.includes("MIN_ZOOM") && pathMap.includes("MAX_ZOOM") &&
+      pathLayout.includes("MIN_SCALE = 0.4") && pathLayout.includes("MAX_SCALE = 1.6"),
+  );
   check("缩放工具条", pathMap.includes("data-oe-map-zoom"));
   check("适应全图按钮", pathMap.includes("fitToScreen") && pathMap.includes("Maximize"));
   check("缩放比例显示与复位", pathMap.includes("Math.round(scale * 100)"));
@@ -285,7 +294,12 @@ if (pathMap && pathCfg) {
   check("树形拓扑配置", pathCfg.includes("export const LEARNING_TRUNK"));
   check("根节点定义", pathCfg.includes("一切皆数学"));
   check("四条主干分类", (pathCfg.match(/kind: "trunk"/g) ?? []).length >= 4);
-  check("递归子树高度算法", pathMap.includes("measureTree") && pathMap.includes("layoutTree"));
+  check(
+    "递归子树高度算法",
+    pathMap.includes("layoutMindMap") &&
+      pathLayout.includes("measureTree") &&
+      pathLayout.includes("layoutSlots"),
+  );
   check("节点显示 3 颗掌握星", pathMap.includes("bestStars") && pathMap.includes("<Star"));
   check("节点点击进入课程", pathMap.includes("/lab?course="));
   check("未来延展占位分支", pathMap.includes("FUTURE_BRANCH") && pathCfg.includes("FUTURE_BRANCH"));

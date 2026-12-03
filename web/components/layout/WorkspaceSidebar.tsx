@@ -78,33 +78,40 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
       aria-hidden={collapsed ? "true" : undefined}
     >
       {/*
-       * 收起按钮 · 贴在侧栏右上角。
+       * 顶部条 · 品牌区 + 收起按钮
+       * ========================
        *
-       * ⛔ 侧栏收起后整个 ``aside`` 是 ``pointer-events-none`` 且宽度
-       *    为 0——所以这个按钮在收起时**跟着侧栏一起消失**，
-       *    由 ``SidebarFloatingToggle`` 接管展开。
+       * ⛔ **改为同行 flex 布局**——之前收起按钮是 ``absolute``
+       *    定位在右上角，而 ``CLASSIQUE®`` 商标的总宽（含 ``®``
+       *    的间隙与直径，约 ``width × 1.045``）在 ``width=200`` 时
+       *    达到 209px，**超出了 ``px-5`` 内边距下的 200px 可用宽度**，
+       *    于是商标的 ``®`` 正好压在收起按钮上。
+       *
+       * 现在两件事在同一行里各自分配空间：
+       *
+       * - 左侧容器 ``min-w-0 flex-1``——商标可以安全收缩；
+       * - 右侧收起按钮 ``shrink-0``——永远不被压缩、不被覆盖。
        */}
-      <SidebarCollapseButton />
-      {/*
-       * 品牌区 · 上下两行
-       * ====================
-       *
-       * 第一行是纯白版 ``CLASSIQUE®`` 商标；第二行紧贴下方是
-       * ``OPEN EDUCATION`` 副标。
-       *
-       * ⛔ 副标**独占一行**。上一版把它和商标并排放在同一个
-       *    ``flex`` 容器里，``flex-1`` 的可用宽度不够，文字被
-       *    ``truncate`` 截成「OPEN ED…」——一行放不下就不该硬塞。
-       */}
-      <Link
-        href={OFFICIAL_SITE_URL}
-        className="block shrink-0 border-b border-white/10 px-5 py-4"
-      >
-        <ClassiqueLogo tone="on-dark" width={200} />
-        <span className="mt-1.5 block font-[family-name:var(--font-display)] text-[9px] leading-none font-medium tracking-[0.3em] text-white/55 uppercase">
-          Open Education
-        </span>
-      </Link>
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3.5">
+        <Link
+          href={OFFICIAL_SITE_URL}
+          className="min-w-0 flex-1"
+          aria-label="CLASSIQUE®"
+        >
+          <ClassiqueLogo tone="on-dark" width={148} maxWidth="100%" />
+          <span className="mt-1.5 block font-[family-name:var(--font-display)] text-[8.5px] leading-none font-medium tracking-[0.26em] text-white/55 uppercase">
+            Open Education
+          </span>
+        </Link>
+        {/*
+         * 收起按钮 · 同行靠右。
+         *
+         * ⛔ 侧栏收起后整个 ``aside`` 是 ``pointer-events-none`` 且宽度
+         *    为 0——所以这个按钮在收起时**跟着侧栏一起消失**，
+         *    由 ``SidebarFloatingToggle`` 接管展开。
+         */}
+        <SidebarCollapseButton />
+      </div>
       <nav className="shrink-0 px-3 py-3">
         {NAV_ITEMS.map((item) => {
           const active = pathname.startsWith(item.href);

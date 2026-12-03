@@ -26,10 +26,36 @@ import {
 import {
   FUTURE_BRANCH,
   LEARNING_TRUNK,
-  flattenTree,
-  type FlatNode,
   type TreeNode,
 } from "@/lib/learning-path";
+import {
+  layoutMindMap,
+  normalizeCourseNo,
+  MIN_SCALE as MIN_ZOOM,
+  MAX_SCALE as MAX_ZOOM,
+  NODE_W as MINDMAP_NODE_W,
+  NODE_H as MINDMAP_NODE_H,
+  ROOT_W as MINDMAP_ROOT_W,
+  ROOT_H as MINDMAP_ROOT_H,
+  PAD_X as MINDMAP_PAD_X,
+  PAD_Y as MINDMAP_PAD_Y,
+} from "@/lib/mindmap-layout";
+
+/** 尺寸常量——与自检脚本共用同一份实现。 */
+const MINDMAP_CONSTANTS = {
+  NODE_W: MINDMAP_NODE_W,
+  NODE_H: MINDMAP_NODE_H,
+  TRUNK_W: 186,
+  TRUNK_H: 58,
+  ROOT_W: MINDMAP_ROOT_W,
+  ROOT_H: MINDMAP_ROOT_H,
+  LEVEL_GAP: 72,
+  SIBLING_GAP: 20,
+  PAD_X: MINDMAP_PAD_X,
+  PAD_Y: MINDMAP_PAD_Y,
+  MIN_SCALE: MIN_ZOOM,
+  MAX_SCALE: MAX_ZOOM,
+};
 
 /**
  * 学习链路 · 思维导图
@@ -63,248 +89,28 @@ import {
  *   **实时同步**。
  */
 
-/* ── 尺寸常量 ───────────────────────────────────────────── */
+/* ── 尺寸常量（与自检脚本共用同一份实现）─────────────────── */
 
-/** 课程节点宽度。 */
-const NODE_W = 220;
-/** 课程节点高度。 */
-const NODE_H = 74;
-/** 主干节点宽度。 */
-const TRUNK_W = 186;
-/** 主干节点高度。 */
-const TRUNK_H = 58;
-/** 根节点宽度。 */
-const ROOT_W = 216;
-/** 根节点高度。 */
-const ROOT_H = 82;
-/** 水平层级间距。 */
-const LEVEL_GAP = 72;
-/** 同级垂直间距。 */
-const SIBLING_GAP = 20;
-/** 画布左侧留白。 */
-const PAD_X = 28;
-/** 画布顶部留白。 */
-const PAD_Y = 24;
-/** 缩放下限。 */
-const MIN_SCALE = 0.4;
-/** 缩放上限。 */
-const MAX_SCALE = 1.6;
+const {
+  NODE_W,
+  NODE_H,
+  TRUNK_W,
+  TRUNK_H,
+  ROOT_W,
+  ROOT_H,
+  LEVEL_GAP,
+  SIBLING_GAP,
+  PAD_X,
+  PAD_Y,
+  MIN_SCALE,
+  MAX_SCALE,
+} = MINDMAP_CONSTANTS;
 
 /** 一课的掌握星数（0–3）。 */
 function starsOf(status: CourseRecord | undefined): number {
   if (!status) return 0;
   return Math.max(0, Math.min(3, status.bestStars ?? 0));
 }
-
-/* ── 布局算法 ───────────────────────────────────────────── */
-
-/** 一个节点算完坐标后的样子。 */
-interface Laid {
-  id: string;
-  kind: FlatNode["kind"];
-  title?: FlatNode["title"];
-  caption?: FlatNode["caption"];
-  accent?: string;
-  depth: number;
-  parentId: string | null;
-  childIds: string[];
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-/** 一条连线的端点。 */
-interface Edge {
-  id: string;
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  accent: string;
-}
-
-/** 一个子树的度量结果。 */
-interface Measure {
-  /** 子树占多高。 */
-  span: number;
-  /** 节点自身的视觉中点在子树内的偏移。 */
-  mid: number;
-  /** 每个子节点子树顶部的偏移。 */
-  offsets: number[];
-}
-
-/**
- * 递归子树高度算法 —— 自底向上**度量**。
- *
- * ⛔ **为什么不能只看「高度」**
- *
- * 朴素的「父节点对齐子节点群的中点」算法有个坑：子节点群的**预留
- * 高度**和它们的**视觉中点**不是一回事。比如某个分支下面挂着
- * 「一个叶子 + 一条长链」，预留高度被长链撑得很高，但视觉重心
- * 偏在叶子那一侧。父节点若对齐预留高度，就会明显偏。
- *
- * 所以这里分两步：
- *
- * 1. ``measure(node)`` —— 自底向上算出每个子树的
- *    ``span``（占多高）、``mid``（节点自身视觉中点的偏移）与
- *    ``offsets``（各子节点子树的顶部偏移）。视觉中点取
- *    **第一个子节点中点 与 最后一个子节点中点 的平均值**——
- *    于是父节点必然落在整条子链的视觉重心上；
- * 2. ``place(node, top)`` —— 自顶向下把绝对坐标落下去。
- *
- * 关键不变量
- * ----------
- *
- * - 子树内所有内容都落在 ``[0, span]`` 区间里——所以相邻子树
- *   之间只要留 ``SIBLING_GAP`` 就**绝不会重叠**；
- * - 父节点的 ``y`` 是它视觉中点减去自身高度的一半——它**不会**
- *   跑出自己预留的区间，所以**永远不会压到兄弟节点**。
- */
-function measureTree(
-  id: string,
-  childIdsOf: Map<string, string[]>,
-  sizeOf: (id: string) => { w: number; h: number },
-): Measure {
-  const { h } = sizeOf(id);
-  const kids = childIdsOf.get(id) ?? [];
-  if (kids.length === 0) {
-    return { span: h, mid: h / 2, offsets: [] };
-  }
-
-  // 先量每个子树。
-  const childMeasures = kids.map((kid) =>
-    measureTree(kid, childIdsOf, sizeOf),
-  );
-
-  // 子节点依次排开，记录各自的中点与顶部偏移。
-  let cursor = 0;
-  const mids: number[] = [];
-  const offsets: number[] = [];
-  for (const cm of childMeasures) {
-    offsets.push(cursor);
-    mids.push(cursor + cm.mid);
-    cursor += cm.span + SIBLING_GAP;
-  }
-  const childrenTotal = cursor - SIBLING_GAP;
-
-  // 父节点的视觉中点 = 首尾子节点中点的平均值。
-  let mid = (mids[0] + mids[mids.length - 1]) / 2;
-
-  // 预留区间必须同时容纳「子节点群」与「父节点自己」。
-  const lo = Math.min(0, mid - h / 2);
-  const hi = Math.max(childrenTotal, mid + h / 2);
-  const span = hi - lo;
-  const shift = -lo;
-
-  mid += shift;
-  for (let i = 0; i < offsets.length; i += 1) offsets[i] += shift;
-
-  return { span, mid, offsets };
-}
-
-/**
- * 把整棵树排成坐标。
- *
- * ⛔ 返回值里含有**每一级子树的跨度**——延展尾支要挂在整棵树的
- *    最下方，所以需要根子树的 ``span``。
- */
-function layoutTree(
-  root: TreeNode,
-  collapsed: Set<string>,
-): {
-  nodes: Map<string, Laid>;
-  order: string[];
-  rootSpan: number;
-} {
-  const { nodes: flat, order } = flattenTree(root);
-
-  /** 节点是否被自身或任一祖先折叠。 */
-  const isHidden = (id: string): boolean => {
-    let cursor: string | null = id;
-    while (cursor) {
-      if (collapsed.has(cursor)) return true;
-      cursor = flat.get(cursor)?.parentId ?? null;
-    }
-    return false;
-  };
-
-  /** 可见子节点。 */
-  const visibleChildren = (id: string): string[] => {
-    const node = flat.get(id);
-    if (!node) return [];
-    if (collapsed.has(id)) return [];
-    return node.childIds.filter((child) => !isHidden(child));
-  };
-
-  /** 节点的显示尺寸。 */
-  const sizeOf = (id: string): { w: number; h: number } => {
-    const kind = flat.get(id)?.kind;
-    if (kind === "root") return { w: ROOT_W, h: ROOT_H };
-    if (kind === "trunk") return { w: TRUNK_W, h: TRUNK_H };
-    return { w: NODE_W, h: NODE_H };
-  };
-
-  /** 可见子节点索引。 */
-  const childIndex = new Map<string, string[]>();
-  const collect = (id: string) => {
-    const kids = visibleChildren(id);
-    childIndex.set(id, kids);
-    for (const kid of kids) collect(kid);
-  };
-  collect(root.id);
-
-  /** 自底向上度量。 */
-  const measures = new Map<string, Measure>();
-  const measure = (id: string): Measure => {
-    const cached = measures.get(id);
-    if (cached) return cached;
-    const m = measureTree(id, childIndex, sizeOf);
-    measures.set(id, m);
-    return m;
-  };
-  measure(root.id);
-
-  /** 自顶向下落坐标。 */
-  const laid = new Map<string, Laid>();
-  const place = (id: string, top: number): void => {
-    const node = flat.get(id);
-    const { w, h } = sizeOf(id);
-    const m = measures.get(id);
-    if (!m) return;
-    const kids = childIndex.get(id) ?? [];
-
-    laid.set(id, {
-      id,
-      kind: node?.kind ?? "course",
-      title: node?.title,
-      caption: node?.caption,
-      accent: node?.accent,
-      depth: node?.depth ?? 0,
-      parentId: node?.parentId ?? null,
-      childIds: node?.childIds ?? [],
-      x: PAD_X + (node?.depth ?? 0) * (NODE_W + LEVEL_GAP),
-      y: top + m.mid - h / 2,
-      w,
-      h,
-    });
-
-    kids.forEach((kid, i) => place(kid, top + (m.offsets[i] ?? 0)));
-  };
-  place(root.id, PAD_Y);
-
-  // 只保留**可见**的节点。
-  const visible = new Map<string, Laid>();
-  for (const [id, item] of laid) {
-    if (!isHidden(id)) visible.set(id, item);
-  }
-  return {
-    nodes: visible,
-    order,
-    rootSpan: measures.get(root.id)?.span ?? ROOT_H,
-  };
-}
-
 /* ── 主组件 ─────────────────────────────────────────────── */
 
 export default function LearningPathMap() {
@@ -374,54 +180,48 @@ export default function LearningPathMap() {
   }, []);
 
   /* ── 布局 ─────────────────────────────────────────────── */
+  /**
+   * ⛔ **必须等课程清单载入后再排版**。
+   *
+   * 树位与清单的匹配靠**归一化编号**——清单没到位时无法确定
+   * 哪些课程节点该存在。所以 ``courses`` 进了依赖数组。
+   */
   const layout = useMemo(
-    () => layoutTree(LEARNING_TRUNK, collapsed),
-    [collapsed],
+    () => layoutMindMap(LEARNING_TRUNK, courses, collapsed),
+    [courses, collapsed],
   );
 
-  /* ── 连线 ─────────────────────────────────────────────── */
-  const edges = useMemo(() => {
-    const out: Edge[] = [];
-    for (const node of layout.nodes.values()) {
-      if (!node.parentId) continue;
-      const from = layout.nodes.get(node.parentId);
-      if (!from) continue;
-      out.push({
-        id: `${node.parentId}->${node.id}`,
-        x1: from.x + from.w,
-        y1: from.y + from.h / 2,
-        x2: node.x,
-        y2: node.y + node.h / 2,
-        accent: from.accent ?? "#1D4ED8",
-      });
-    }
-    return out;
+  /** 节点 id → 节点——给高亮与浮卡定位用。 */
+  const layoutIndex = useMemo(() => {
+    const map = new Map<string, (typeof layout.nodes)[number]>();
+    for (const node of layout.nodes) map.set(node.id, node);
+    return map;
   }, [layout]);
+
+  /* ── 连线 ─────────────────────────────────────────────── */
+  const edges = layout.edges;
 
   /* ── 画布尺寸 ─────────────────────────────────────────── */
   const canvas = useMemo(() => {
-    let maxX = 0;
-    let maxY = 0;
-    for (const node of layout.nodes.values()) {
-      maxX = Math.max(maxX, node.x + node.w);
-      maxY = Math.max(maxY, node.y + node.h);
-    }
     // 延展尾支挂在**整棵树的下方**——独占一块空间，
     // 绝不与任何实课重叠。
-    const root = layout.nodes.get("root");
+    const root = layout.nodes.find((n) => n.kind === "root");
     const futureW = 230;
     const futureH = 74;
-    const futureX = PAD_X + (root ? root.depth + 1 : 1) * (NODE_W + LEVEL_GAP);
-    const futureY = PAD_Y + layout.rootSpan + 56;
+    const futureX =
+      MINDMAP_PAD_X + (root ? root.depth + 1 : 1) * (NODE_W + LEVEL_GAP);
+    const futureY = MINDMAP_PAD_Y + layout.rootSpan + 56;
 
     return {
-      width: maxX + 220,
-      height: Math.max(maxY + 60, futureY + futureH + 40),
+      width: layout.canvasWidth,
+      height: layout.canvasHeight,
       futureX,
       futureY,
       futureW,
       futureH,
-      rootMidY: root ? root.y + root.h / 2 : PAD_Y + ROOT_H / 2,
+      rootMidY: root
+        ? root.y + root.h / 2
+        : MINDMAP_PAD_Y + MINDMAP_ROOT_H / 2,
     };
   }, [layout]);
 
@@ -444,8 +244,17 @@ export default function LearningPathMap() {
   }, [canvas.width, canvas.height]);
 
   /* ── 进入页面自动触发一次舒适初始视图 ─────────────────── */
+  /**
+   * ⛔ **必须在课程清单载入之后才自动适应全图**。
+   *
+   * 清单是**运行时 fetch** 的静态 JSON——首帧时 ``courses`` 还是空的，
+   * 此刻算出的画布尺寸只有根节点，缩放比会大得离谱。
+   * 所以这里盯住 ``courses.length``：从 0 变成 19 的那一刻，
+   * 才真正执行一次「适应全图」。
+   */
   const fittedRef = useRef(false);
   useEffect(() => {
+    if (courses.length === 0) return;
     if (fittedRef.current) return;
     const stage = stageRef.current;
     if (!stage) return;
@@ -453,7 +262,7 @@ export default function LearningPathMap() {
     // 等一帧，确保画布尺寸已就绪。
     const raf = requestAnimationFrame(() => fitToScreen());
     return () => cancelAnimationFrame(raf);
-  }, [fitToScreen]);
+  }, [courses.length, fitToScreen]);
 
   /* ── 缩放操作 ─────────────────────────────────────────── */
   const zoomBy = useCallback((delta: number) => {
@@ -533,15 +342,15 @@ export default function LearningPathMap() {
     if (!hovered) return null;
     const up = new Set<string>();
     const down = new Set<string>();
-    const node = layout.nodes.get(hovered);
+    const node = layoutIndex.get(hovered);
     let cursor = node?.parentId ?? null;
     while (cursor) {
       up.add(cursor);
-      cursor = layout.nodes.get(cursor)?.parentId ?? null;
+      cursor = layoutIndex.get(cursor)?.parentId ?? null;
     }
     const walkDown = (id: string) => {
-      for (const child of layout.nodes.get(id)?.childIds ?? []) {
-        if (!layout.nodes.has(child)) continue;
+      for (const child of layoutIndex.get(id)?.childIds ?? []) {
+        if (!layoutIndex.has(child)) continue;
         down.add(child);
         walkDown(child);
       }
@@ -550,12 +359,12 @@ export default function LearningPathMap() {
     up.add(hovered);
     down.add(hovered);
     return { up, down };
-  }, [hovered, layout]);
+  }, [hovered, layoutIndex]);
 
   /* ── 悬停浮卡定位 ─────────────────────────────────────── */
   const placeHoverCard = useCallback(
     (courseId: string) => {
-      const pos = layout.nodes.get(courseId);
+      const pos = layoutIndex.get(courseId);
       const stage = stageRef.current;
       if (!pos || !stage) return;
       const rect = stage.getBoundingClientRect();
@@ -777,16 +586,12 @@ export default function LearningPathMap() {
               <p className="mt-1 text-[9.5px] text-[#1D4ED8]/70 dark:text-[#60A5FA]/70">
                 {isEn ? FUTURE_BRANCH.caption.en : tw(FUTURE_BRANCH.caption["zh-CN"])}
               </p>
-              <p className="mt-1.5 text-[9px] text-[var(--muted-foreground)]/70">
-                {isEn
-                  ? FUTURE_BRANCH.caption2.en
-                  : tw(FUTURE_BRANCH.caption2["zh-CN"])}
-              </p>
             </div>
 
             {/* ── 节点 ── */}
-            {Array.from(layout.nodes.values()).map((node) => {
-              const course = node.kind === "course" ? courseIndex.get(node.id) : null;
+            {layout.nodes.map((node) => {
+              const course =
+                node.kind === "course" ? courseIndex.get(node.id) : null;
               const status = node.id ? statuses[node.id] : undefined;
               const note = node.id ? notes[node.id] : undefined;
               const hasNote = Boolean(note && note.trim());

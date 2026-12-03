@@ -318,9 +318,9 @@ export const FUTURE_BRANCH: FutureBranch = {
     en: "Functions & inequalities · geometry proof · statistics",
   },
   caption2: {
-    "zh-CN": "虚线延展位——尚未开设",
-    "zh-TW": "虛線延展位——尚未開設",
-    en: "Dashed placeholder — not yet published",
+    "zh-CN": "八年级及后续脉络 · 持续生长中",
+    "zh-TW": "八年級及後續脈絡 · 持續生長中",
+    en: "Grade 8 and beyond · Still growing",
   },
 };
 
