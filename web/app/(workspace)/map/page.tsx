@@ -1,24 +1,30 @@
 "use client";
 
-import LearningPathMap from "@/components/LearningPathMap";
+import CurriculumDirectory from "@/components/curriculum/CurriculumDirectory";
 
 /**
- * 学习链路（/map）
- * ================
+ * 课程目录（/map）
+ * ==================
  *
- * 全站**唯一**允许横向滚动的页面。其余页面严格 100vh 一屏。
+ * 全站的课程入口——**双学科 × 分龄**。
  *
- * 这里不再是平铺的卡片网格——而是一张**从左向右生长的课程知识
- * 思维导图**。课程按国内现行中小学数学教材的真实年级顺序分成
- * 五个学段阶段，前置知识与后续分叉之间用平滑贝塞尔曲线相连。
+ * .. code-block:: text
  *
- * ⛔ 只有这张图的画布允许向右滑动（触控板 / 滚轮 / 拖拽都支持）。
- *    纵向依旧一屏装下，不制造多余的滚动条。
+ *   学科一 · 万物皆数学   6–10岁 / 10–14岁 / 14–18岁 · 高中（19 课）
+ *   学科二 · 语言即世界   筹备中
+ *
+ * ⛔ 这里曾是横向思维导图。现在思维导图**整体删除**——
+ *    课程目录采用**出版物式的目录排版**：编号 + 完整课程名 +
+ *    导语 + 年龄胶囊 + 掌握星 + 个人备注，横向扫读效率更高，
+ *    也更适合在移动端使用。
+ *
+ * ⛔ 路径仍保留 ``/map``——它已经是站内既有链接，
+ *    改路径会让旧书签全部失效。
  */
 export default function MapPage() {
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-x-auto overflow-y-hidden">
-      <LearningPathMap />
+    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+      <CurriculumDirectory />
     </div>
   );
 }

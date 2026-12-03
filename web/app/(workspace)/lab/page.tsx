@@ -182,7 +182,7 @@ function LabStage() {
         : tw
           ? "每一課都是真實錄製的講解影片，附英文字幕與三道隨堂測驗題。"
           : "每一课都是真实录制的讲解视频，附英文字幕与三道随堂测验题。",
-      back: isEn ? "Back to learning path" : tw ? "返回學習鏈路" : "返回学习链路",
+      back: isEn ? "← Curriculum" : tw ? "← 課程目錄" : "← 课程目录",
       blueprint: isEn
         ? "Interaction blueprint"
         : tw
@@ -204,7 +204,13 @@ function LabStage() {
         : tw
           ? "本課憑證已解鎖"
           : "本课凭证已解锁",
-      gallery: isEn ? "Learning Path" : tw ? "學習鏈路" : "学习链路",
+      gallery: isEn ? "Curriculum" : tw ? "課程目錄" : "课程目录",
+      /** 学科 + 学段标注。 */
+      subjectBadge: isEn
+        ? "Everything Is Mathematics · Ages 14–18"
+        : tw
+          ? "萬物皆數學 · 14–18歲"
+          : "万物皆数学 · 14–18岁",
       credential: isEn ? "Credential" : tw ? "本課憑證" : "本课凭证",
       topic: isEn ? "Math topic" : tw ? "數學主題" : "数学主题",
       rule: isEn ? "Core rule" : tw ? "核心規律" : "核心规律",
@@ -236,10 +242,10 @@ function LabStage() {
       notesSave: isEn ? "Save" : tw ? "儲存" : "保存",
       notesClear: isEn ? "Clear" : tw ? "清空" : "清空",
       notesEmpty: isEn
-        ? "No note yet — write one here and it appears on the learning path map too."
+        ? "No note yet — write one here and it appears in the curriculum directory too."
         : tw
-          ? "還沒有備註——在這裡寫一條，它也會出現在學習鏈路圖上。"
-          : "还没有备注——在这里写一条，它也会出现在学习链路图上。",
+          ? "還沒有備註——在這裡寫一條，它也會出現在課程目錄裡。"
+          : "还没有备注——在这里写一条，它也会出现在课程目录里。",
       notesChars: isEn ? "characters" : tw ? "字" : "字",
     };
   }, [isEn, locale]);
@@ -372,10 +378,17 @@ function LabStage() {
         <div className="min-h-0 flex-1 overflow-hidden">
           {tab === "concept" ? (
             <div className="h-full overflow-y-auto p-4">
-              {/* 编号 + 时长 */}
-              <div className="flex items-center gap-2">
+              {/* 编号 + 学科学段 + 时长 */}
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="flex h-6 w-8 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
                   {course.no}
+                </span>
+                {/* ⛔ 学科 + 学段标注 —— 让学习者始终知道自己在学哪门课的哪个年龄段。 */}
+                <span
+                  data-oe-lab-subject-badge
+                  className="rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-2 py-0.5 text-[10px] font-medium text-[var(--primary)]"
+                >
+                  {labels.subjectBadge}
                 </span>
                 <span className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]">
                   {formatDuration(course.duration)}

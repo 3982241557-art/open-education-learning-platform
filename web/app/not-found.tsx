@@ -59,7 +59,7 @@ export default function NotFound() {
           href="/map/"
           className="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 text-[12.5px] transition-colors hover:bg-[var(--muted)]"
         >
-          去学习链路
+          去课程目录
         </Link>
       </div>
     </main>

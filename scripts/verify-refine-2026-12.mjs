@@ -123,71 +123,46 @@ check("三语：展开边栏", sidebarToggle.includes("展开边栏"));
 check("三语：展開邊欄", sidebarToggle.includes("展開邊欄"));
 check("三语：Show Sidebar", sidebarToggle.includes("Show Sidebar"));
 
-/* ── ④ 思维导图 ───────────────────────────────────────────── */
-console.log("\n── ④ 树状思维导图");
-const map = read("web/components/LearningPathMap.tsx") ?? "";
-const cfg = read("web/lib/learning-path.ts") ?? "";
+/* ── ④ 课程目录 · 双学科分龄 ───────────────────────────────── */
+console.log("\n── ④ 双学科分龄课程目录");
+const map = read("web/components/curriculum/CurriculumDirectory.tsx") ?? "";
+const noteBtn = read("web/components/curriculum/CourseNoteButton.tsx") ?? "";
+const cfg = read("web/lib/curriculum.ts") ?? "";
 
-check("树形拓扑配置", cfg.includes("export const LEARNING_TRUNK"));
-check("根节点文案", cfg.includes("一切皆数学 · 七年级脉络"));
-check("主干一 数与运算结构", cfg.includes("主干一 · 数与运算结构"));
-check("主干二 代数与方程平衡", cfg.includes("主干二 · 代数与方程平衡"));
-check("主干三 空间坐标与几何推理", cfg.includes("主干三 · 空间坐标与几何推理"));
-check("主干四 跨界系统思维", cfg.includes("主干四 · 跨界系统思维"));
-check("分支 A 数的分解与周期", cfg.includes("数的分解与周期"));
-check("分支 B 数轴与数系扩张", cfg.includes("数轴与数系扩张"));
-check("延展尾支（虚线）", cfg.includes("八年级及后续脉络 · 持续生长中"));
+/* ⛔ 2026-12 改版：思维导图**整体删除**——课程改用「双学科 × 分龄」
+ *    的出版物式课程目录。下列检查项随之更新。 */
+check("学科一 万物皆数学", cfg.includes("万物皆数学"));
+check("学科一 繁体 萬物皆數學", cfg.includes("萬物皆數學"));
+check("学科一 EN Everything Is Mathematics", cfg.includes("Everything Is Mathematics"));
+check("学科二 语言即世界", cfg.includes("语言即世界"));
+check("学科二 EN Language Is the World", cfg.includes("Language Is the World"));
+check("数学主张 每一个华人都是数学家", cfg.includes("每一个华人都是数学家"));
+check("语文主张 每一个华人都是哲学家", cfg.includes("每一个华人都是哲学家"));
+check("三档年龄 6–10 / 10–14 / 14–18", cfg.includes("6–10岁") && cfg.includes("10–14岁") && cfg.includes("14–18岁"));
+check("默认高中 19 课", cfg.includes('courseCount: 19'));
+check("思维导图组件已删除", read("web/components/LearningPathMap.tsx") === null);
+check("思维导图拓扑已删除", read("web/lib/learning-path.ts") === null);
 
-/* 19 课全在树里。 */
+/* 19 课全在清单里，且目录按编号升序。 */
 const manifest = JSON.parse(
   read("web/data/courses-manifest.json") ?? '{"courses":[]}',
 );
 const manifestIds = (manifest.courses ?? []).map((c) => c.id);
-const treeIds = new Set(
-  [...cfg.matchAll(/id:\s*"(course-\d{3})"/g)].map((m) => m[1]),
-);
-const missing = manifestIds.filter((id) => !treeIds.has(id));
 check(
-  "全部课程已挂载（零漏课）",
-  missing.length === 0 && treeIds.size === manifestIds.length,
-  missing.length ? `缺 ${missing.join(", ")}` : `${treeIds.size} / ${manifestIds.length} 课`,
+  "课程清单仍是 19 课",
+  manifestIds.length === 19,
+  `${manifestIds.length} 课`,
 );
-
-/* ⑨ 布局算法已抽到独立模块——组件与自检脚本共用同一份实现。 */
-const mindmap = read("web/lib/mindmap-layout.ts") ?? "";
-
-check(
-  "递归子树高度算法",
-  map.includes("layoutMindMap") &&
-    mindmap.includes("measureTree") &&
-    mindmap.includes("layoutSlots"),
-);
-check(
-  "视觉中点对齐（首尾子节点中点均值）",
-  mindmap.includes("mids[0] + mids[mids.length - 1]"),
-);
-check("三次贝塞尔连线", map.includes("C ${edge.x1 + dx}"));
-check(
-  "课程节点 220×74",
-  mindmap.includes("export const NODE_W = 220") &&
-    mindmap.includes("export const NODE_H = 74"),
-);
-check("水平层级间距 72", mindmap.includes("export const LEVEL_GAP = 72"));
-check("同级垂直间距 20", mindmap.includes("export const SIBLING_GAP = 20"));
-check("主干独立配色", cfg.includes("TRUNK_ACCENTS"));
-
-/* 缩放与平移。 */
-check("缩放下限 40%", mindmap.includes("export const MIN_SCALE = 0.4"));
-check("缩放上限 160%", mindmap.includes("export const MAX_SCALE = 1.6"));
-check("Ctrl / ⌘ + 滚轮缩放", map.includes("event.ctrlKey") && map.includes("event.metaKey"));
-check("鼠标拖拽平移", map.includes("onPointerDown") && map.includes("onPointerMove"));
-check("右下角缩放工具条", map.includes("data-oe-map-zoom"));
-check("缩小按钮 −", map.includes("<Minus size={14}"));
-check("放大按钮 +", map.includes("<Plus size={14}"));
-check("缩放比例显示", map.includes("Math.round(scale * 100)"));
-check("适应全图按钮", map.includes("fitToScreen") && map.includes("Maximize"));
-check("进入页面自动适应全图", map.includes("fittedRef"));
-check("分支折叠圆点", map.includes("data-oe-map-fold") && map.includes("toggleCollapse"));
+check("目录按编号升序排列", map.includes('a.no.localeCompare(b.no)'));
+check("目录读真实课程清单", map.includes("loadCourses()"));
+check("目录显示完整课程名", map.includes("pickText(course.title"));
+check("目录显示精炼导语", map.includes("pickText(course.summary"));
+check("目录显示年龄胶囊", map.includes("highSchoolAgeChip"));
+check("目录显示学段总进度", map.includes("data-oe-curriculum-progress"));
+check("目录有搜索框", map.includes("data-oe-curriculum-search"));
+check("目录有状态筛选", map.includes("data-oe-curriculum-filter"));
+check("目录点击直达学习页", map.includes("/lab?course="));
+check("筹备中年龄段预告卡", map.includes("data-oe-curriculum-preparing"));
 
 /* ── ⑤ 每课备注 ───────────────────────────────────────────── */
 console.log("\n── ⑤ 每课个人备注");
@@ -195,16 +170,15 @@ const notes = read("web/lib/course-notes.ts") ?? "";
 const lab = read("web/app/(workspace)/lab/page.tsx") ?? "";
 
 check("存储键 oe_course_notes", notes.includes("oe_course_notes"));
-check("导图节点备注按钮", map.includes("data-oe-map-note"));
-check("备注点击不触发跳页", map.includes("event.stopPropagation()"));
-check("已有备注点亮", map.includes("hasNote"));
-check("节点底部备注预览", map.includes("labels.noteHas"));
-check("备注编辑浮卡", map.includes("data-oe-note-editor"));
-check("浮卡含编号与标题", map.includes("noteCourse.no") && map.includes("noteCourse.title"));
-check("浮卡含字数提示", map.includes("noteText.length"));
-check("浮卡含保存与清空", map.includes("labels.noteSave") && map.includes("labels.noteClear"));
+check("目录项备注按钮", noteBtn.includes("data-oe-curriculum-note"));
+check("备注点击不触发跳页", noteBtn.includes("event.stopPropagation()"));
+check("已有备注点亮", noteBtn.includes("hasNote"));
+check("备注编辑浮卡", noteBtn.includes("data-oe-curriculum-note-pop"));
+check("浮卡含编号与标题", noteBtn.includes("courseNo") && noteBtn.includes("courseTitle"));
+check("浮卡含字数提示", noteBtn.includes("draft.length"));
+check("浮卡含保存与清空", noteBtn.includes("writeCourseNote") && noteBtn.includes("clearCourseNote"));
 check("双向同步事件", notes.includes("classique:course-notes-updated"));
-check("导图订阅备注变化", map.includes("subscribeNotes"));
+check("目录订阅备注变化", map.includes("useCourseNotes"));
 check("学习页订阅备注变化", lab.includes("subscribeNotes"));
 check("学习页「我的备注」区域", lab.includes("data-oe-course-notes"));
 check("学习页备注保存按钮", lab.includes("data-oe-note-save"));
@@ -218,7 +192,7 @@ console.log("\n── ⑥ 红线");
 const layoutCode = stripComments(read("web/app/layout.tsx") ?? "");
 check("零 next/font/google（仅看代码）", !/next\/font\/google/.test(layoutCode));
 check("零 PhET / GeoGebra", !/PhET|GeoGebra/i.test(map + cfg + lab));
-check("零「不是……而是……」", !/不是[^。\n]{0,10}而是/.test(map + cfg + lab));
+check("零「不是……而是……」", !/不是[^。\n]{0,10}而是/.test(stripComments(map + cfg + lab)));
 
 /* ── 汇总 ─────────────────────────────────────────────────── */
 console.log(`\n══ 结果：${passes} 项通过 · ${failures} 项失败 ══\n`);

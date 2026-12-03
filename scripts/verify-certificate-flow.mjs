@@ -196,8 +196,8 @@ if (progressSource.includes("oe:viz-progress")) {
 ok("源码存储 key / 广播事件 / 函数签名与测试一致");
 
 /* ⑧ 前端订阅的事件名必须与账本广播的一致。 */
-const pathMapSource = fs.readFileSync(
-  path.join(REPO, "web", "components", "LearningPathMap.tsx"),
+const directorySource = fs.readFileSync(
+  path.join(REPO, "web", "components", "curriculum", "CurriculumDirectory.tsx"),
   "utf8",
 );
 const labSource = fs.readFileSync(
@@ -209,7 +209,7 @@ const reportSource = fs.readFileSync(
   "utf8",
 );
 for (const [name, source] of [
-  ["LearningPathMap", pathMapSource],
+  ["CurriculumDirectory", directorySource],
   ["lab/page", labSource],
   ["report/page", reportSource],
 ]) {
@@ -217,7 +217,7 @@ for (const [name, source] of [
     fail(`${name} 没有订阅进度更新事件——跨页进度会不同步`);
   }
 }
-ok("学习链路 / 课程页 / 证书页三处订阅同一进度事件");
+ok("课程目录 / 课程页 / 证书页三处订阅同一进度事件");
 
 /* ⑨ 播放器结构：三段垂直分区，字幕不压画面、不撞控制栏。 */
 const playerSource = fs.readFileSync(

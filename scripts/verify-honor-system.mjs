@@ -171,7 +171,7 @@ check("达成后解锁正式签发", report.includes("confirmIssue"));
 check("受证人姓名确认弹窗", report.includes("issueOpen"));
 check("掌握度星图分组筛选", report.includes('"untouched"') && report.includes('"mastered"'));
 check("已满星课程可单课打印", report.includes("setPreview") && report.includes("printPreview"));
-check("学习链路拓扑被荣誉展厅引用", report.includes("MILESTONE_GROUPS"));
+check("里程碑分组被荣誉展厅引用", report.includes("MILESTONE_GROUPS"));
 const reportCode = report
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/\/\/.*$/gm, "");
@@ -190,47 +190,32 @@ check("简体「互动实验」", labPage.includes("互动实验"));
 check("繁体「互動實驗」", labPage.includes("互動實驗"));
 check("英文「Interactive Lab」", labPage.includes("Interactive Lab"));
 
-console.log("\n── ⑧ 学习链路零重叠");
-const pathCfg = read("web/lib/learning-path.ts") ?? "";
+console.log("\n── ⑧ 里程碑分组与课程清单一致");
 /**
- * ⛔ 2026-12 改版：学习链路从「``(col, row)`` 网格分列」重写为
- *    **纯正树状思维导图**。
+ * ⛔ 2026-12 改版：思维导图**整体删除**，课程改用「双学科分龄
+ *    课程目录」。里程碑分组因此迁到 ``lib/milestones.ts``，
+ *    与课程目录共用同一份真相。
  *
- * 「零重叠」这条红线**没有**被削弱——反而更强了：
- *
- * - 旧版靠「人工指定的坐标互不相同」来保证；
- * - 新版靠**递归子树高度算法**算坐标，物理上不可能重叠，
- *   并且由 ``scripts/verify-learning-path.mjs`` 逐对核验。
- *
- * 这里只做**结构层**的核对；坐标层的重算交给上面那个脚本。
+ * 这里核对：分组里的每个课程 id 都**真实存在**于课程清单，
+ * 且没有重复——否则勋章的解锁条件会永远打不开。
  */
-const trunkBlock = pathCfg.match(/export const LEARNING_TRUNK: TreeNode = \{/);
-if (!trunkBlock) {
-  check("可定位 LEARNING_TRUNK 树形拓扑", false);
-} else {
-  check("可定位 LEARNING_TRUNK 树形拓扑", true);
-  // 树里必须挂满全部课程 id。
-  const courseIdRe = /id:\s*"(course-\d{3})"/g;
-  const found = new Set();
-  let match;
-  while ((match = courseIdRe.exec(pathCfg)) !== null) found.add(match[1]);
+const milestoneLib = read("web/lib/milestones.ts") ?? "";
+check("里程碑分组模块存在", milestoneLib !== "");
+if (milestoneLib) {
+  const groupIds = [
+    ...milestoneLib.matchAll(/"(course-\d{3})"/g),
+  ].map((m) => m[1]);
   check(
-    "树形拓扑挂满全部课程",
-    courseIds.every((id) => found.has(id)),
-    `${found.size} / ${courseIds.length} 课`,
+    "里程碑分组覆盖的课程都真实存在",
+    groupIds.every((id) => courseIds.includes(id)),
+    groupIds.filter((id) => !courseIds.includes(id)).join(", "),
   );
-  // 每个课程节点都必须有 kind: "course"。
-  const courseNodeCount = (pathCfg.match(/kind:\s*"course"/g) ?? []).length;
   check(
-    "每个课程节点都标记为 course",
-    courseNodeCount === courseIds.length,
-    `${courseNodeCount} 个`,
+    "里程碑分组无重复课程",
+    new Set(groupIds).size === groupIds.length,
+    `${groupIds.length} 条 / ${new Set(groupIds).size} 个唯一`,
   );
-  // 主干分类。
-  const trunkCount = (pathCfg.match(/kind:\s*"trunk"/g) ?? []).length;
-  check("主干与分支分类齐备", trunkCount >= 4, `${trunkCount} 个`);
-  // 里程碑分组必须与树保持一致。
-  check("里程碑分组已定义", pathCfg.includes("MILESTONE_GROUPS"));
+  check("里程碑分组已定义", milestoneLib.includes("MILESTONE_GROUPS"));
   check(
     "荣誉展厅引用里程碑分组",
     (read("web/app/(workspace)/report/page.tsx") ?? "").includes(

@@ -8,6 +8,7 @@ import ContactUsContent from "@/components/layout/ContactUsContent";
 import DreamClassModal from "@/components/layout/DreamClassModal";
 import WhoWeAreContent from "@/components/layout/WhoWeAreContent";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
+import BrandTagline from "@/components/layout/BrandTagline";
 import { useTraditional } from "@/lib/use-bilingual";
 
 /**
@@ -22,7 +23,7 @@ import { useTraditional } from "@/lib/use-bilingual";
  *   │                                                        │
  *   │                    OPEN EDUCATION                      │
  *   │                                                        │
- *   │              随时随地，让思考自然发生。                  │
+ *   │            天下华人皆一家——大家                        │
  *   │                                                        │
  *   │                    [ 开始学习 → ]                      │
  *   │                                                        │
@@ -54,7 +55,7 @@ export default function EditorialHome() {
   const tw = useTraditional();
 
   /**
-   * 「开始学习」——写入 ``oe_entered`` 后跳到**学习链路**。
+   * 「开始学习」——写入 ``oe_entered`` 后跳到**课程目录**。
    *
    * 这个标记让**再次**直接打开根网址的用户被静默送到 ``/map``，
    * 省掉一次点击。
@@ -116,12 +117,8 @@ export default function EditorialHome() {
           />
         </div>
 
-        {/* ③ 核心描述 */}
-        <p className="mt-8 max-w-[34rem] font-[family-name:var(--font-serif-sc)] text-[clamp(20px,2.4vw,31px)] leading-[1.42] text-[var(--foreground)]">
-          {isEn
-            ? "Where curiosity turns into clear thinking, anywhere."
-            : tw("随时随地，让思考自然发生。")}
-        </p>
+        {/* ③ 核心理念标语 —— 破折号后的重点词做克制视觉强调 */}
+        <BrandTagline className="mt-8" />
 
         {/* ④ 唯一主行动按钮 */}
         <button

@@ -152,9 +152,9 @@ check(
 );
 check("侧栏已删除版本号", !/v·\{|data-oe-build-version/.test(sidebar ?? ""));
 check(
-  "导航「课程画廊」已改名为「学习链路」",
-  /labelZh: "学习链路"/.test(sidebar ?? "") &&
-    /labelEn: "Learning Path"/.test(sidebar ?? ""),
+  "导航已改名为「课程目录 / Curriculum」",
+  /labelZh: "课程目录"/.test(sidebar ?? "") &&
+    /labelEn: "Curriculum"/.test(sidebar ?? ""),
 );
 
 /* ── ⑤ 站点标题 ─────────────────────────────────────────────── */
@@ -167,10 +167,10 @@ check(
 check("定义四层品牌常量", /BRAND_MAIN[\s\S]*?CLASSIQUE®/.test(branding ?? ""));
 check("定义 OPEN EDUCATION 理念", branding?.includes("OPEN EDUCATION"));
 check(
-  "三语核心描述齐备",
-  branding?.includes("随时随地，让思考自然发生。") &&
-    branding?.includes("隨時隨地，讓思考自然發生。") &&
-    branding?.includes("Where curiosity turns into clear thinking, anywhere."),
+  "三语核心理念标语齐备",
+  branding?.includes("天下华人皆一家——大家") &&
+    branding?.includes("天下華人皆一家——大家") &&
+    branding?.includes("Global Chinese is one mind. — Master mind"),
 );
 check(
   "三语发起团队齐备",
@@ -182,14 +182,22 @@ check(
 /* ── ⑥ 首页重构 ─────────────────────────────────────────────── */
 console.log("\n── ⑥ 首页极简重构");
 const home = read("web/app/(workspace)/editorial-home.tsx");
+const tagline = read("web/components/layout/BrandTagline.tsx");
 check("首页存在", home !== null);
 if (home) {
   check("超大号 auto 商标", /<ClassiqueLogo[\s\S]{0,200}?tone="auto"/.test(home));
   check("OPEN EDUCATION 理念标签", home.includes("Open Education"));
+  check("使用统一核心理念标语组件", home.includes("BrandTagline"));
   check(
-    "核心描述三语切换",
-    home.includes("随时随地，让思考自然发生。") &&
-      home.includes("Where curiosity turns into clear thinking, anywhere."),
+    "核心理念标语三语齐备",
+    (tagline ?? "").includes("天下华人皆一家——") &&
+      (tagline ?? "").includes("天下華人皆一家——") &&
+      (tagline ?? "").includes("Global Chinese is one mind. —"),
+  );
+  check(
+    "重点词有主色 + 字重强调",
+    (tagline ?? "").includes("font-semibold") &&
+      (tagline ?? "").includes("text-[#1D4ED8]"),
   );
   check("唯一主按钮「开始学习」", home.includes("开始学习"));
   check("保留 DreamClass 底栏", home.includes("DreamClass"));
@@ -259,56 +267,33 @@ if (report) {
   check("掌握度星图含四档筛选", report.includes("untouched") && report.includes("mastered"));
 }
 
-/* ── ⑧b 学习链路思维导图 ───────────────────────────────────── */
-console.log("\n── ⑧b 学习链路思维导图");
-const pathMap = read("web/components/LearningPathMap.tsx");
-const pathCfg = read("web/lib/learning-path.ts");
-/**
- * ⛔ 布局算法已抽到独立模块——组件与自检脚本**共用同一份实现**，
- *    这样「脚本验的」和「页面画的」永远是同一套逻辑。
- */
-const pathLayout = read("web/lib/mindmap-layout.ts");
+/* ── ⑧b 课程目录 · 双学科分龄 ───────────────────────────────── */
+console.log("\n── ⑧b 课程目录 · 双学科分龄");
+const directory = read("web/components/curriculum/CurriculumDirectory.tsx");
+const curriculumLib = read("web/lib/curriculum.ts");
 const notesLib = read("web/lib/course-notes.ts");
-check("LearningPathMap 存在", pathMap !== null);
-check("拓扑配置存在", pathCfg !== null);
-if (pathMap && pathCfg) {
-  /* ⛔ 2026-12 改版：学习链路从「网格分列」重写为**纯正树状思维导图**。
-   *    下列检查项随之更新——不再看 (col, row) 与学段胶囊，
-   *    改看**树形拓扑 + 递归布局 + 缩放平移 + 分支折叠 + 备注**。 */
-  check("使用平滑贝塞尔曲线连线", pathMap.includes("C ${edge.x1 + dx}"));
-  check("支持自由拖拽平移", pathMap.includes("onPointerDown") && pathMap.includes("translate("));
-  check("滚轮平移画布", pathMap.includes("onWheel"));
-  check("Ctrl/⌘ + 滚轮缩放", pathMap.includes("event.ctrlKey") && pathMap.includes("event.metaKey"));
-  check(
-    "缩放区间 40%–160%",
-    pathMap.includes("MIN_ZOOM") && pathMap.includes("MAX_ZOOM") &&
-      pathLayout.includes("MIN_SCALE = 0.4") && pathLayout.includes("MAX_SCALE = 1.6"),
-  );
-  check("缩放工具条", pathMap.includes("data-oe-map-zoom"));
-  check("适应全图按钮", pathMap.includes("fitToScreen") && pathMap.includes("Maximize"));
-  check("缩放比例显示与复位", pathMap.includes("Math.round(scale * 100)"));
-  check("进度计数", pathMap.includes("courses passed"));
-  check("节点悬停浮卡", pathMap.includes("setHovered") && pathMap.includes("hoverCard"));
-  check("浮卡自动避开屏幕边缘", pathMap.includes("window.innerWidth") && pathMap.includes("window.innerHeight"));
-  /* 树形拓扑 */
-  check("树形拓扑配置", pathCfg.includes("export const LEARNING_TRUNK"));
-  check("根节点定义", pathCfg.includes("一切皆数学"));
-  check("四条主干分类", (pathCfg.match(/kind: "trunk"/g) ?? []).length >= 4);
-  check(
-    "递归子树高度算法",
-    pathMap.includes("layoutMindMap") &&
-      pathLayout.includes("measureTree") &&
-      pathLayout.includes("layoutSlots"),
-  );
-  check("节点显示 3 颗掌握星", pathMap.includes("bestStars") && pathMap.includes("<Star"));
-  check("节点点击进入课程", pathMap.includes("/lab?course="));
-  check("未来延展占位分支", pathMap.includes("FUTURE_BRANCH") && pathCfg.includes("FUTURE_BRANCH"));
-  check("延展分支为虚线半透明", pathMap.includes("strokeDasharray"));
-  check("拓扑覆盖全部课程", /LEARNING_TRUNK[\s\S]*course-020/.test(pathCfg));
-  /* 分支折叠 */
-  check("主干分支可折叠", pathMap.includes("data-oe-map-fold") && pathMap.includes("toggleCollapse"));
-  /* 备注 */
-  check("备注浮卡入口", pathMap.includes("data-oe-map-note"));
+check("课程目录组件存在", directory !== null);
+check("课程目录配置存在", curriculumLib !== null);
+if (directory && curriculumLib) {
+  /* ⛔ 2026-12 改版：思维导图**整体删除**，改为双学科分龄目录。
+   *    下列检查项随之更新——不再看贝塞尔 / 缩放 / 折叠，
+   *    改看**学科切换 + 年龄分栏 + 19 课目录 + 备注**。 */
+  check("学科一切物皆数学", curriculumLib.includes("万物皆数学"));
+  check("学科二语言即世界", curriculumLib.includes("语言即世界"));
+  check("三档年龄分栏", curriculumLib.includes("6–10岁") && curriculumLib.includes("10–14岁") && curriculumLib.includes("14–18岁"));
+  check("默认高中学段", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "high"'));
+  check("学科切换栏", directory.includes("data-oe-subject-tab"));
+  check("年龄段分栏", directory.includes("data-oe-age-band"));
+  check("搜索框", directory.includes("data-oe-curriculum-search"));
+  check("状态筛选", directory.includes("data-oe-curriculum-filter"));
+  check("学段总进度", directory.includes("data-oe-curriculum-progress"));
+  check("目录项显示完整课程名", directory.includes("pickText(course.title"));
+  check("目录项显示导语", directory.includes("pickText(course.summary"));
+  check("目录项年龄胶囊", directory.includes("highSchoolAgeChip"));
+  check("节点显示 3 颗掌握星", directory.includes("bestStars") && directory.includes("<Star"));
+  check("节点点击进入课程", directory.includes("/lab?course="));
+  check("筹备中预告卡", directory.includes("data-oe-curriculum-preparing"));
+  check("备注浮卡入口", read("web/components/curriculum/CourseNoteButton.tsx")?.includes("data-oe-curriculum-note"));
   check("备注存储键 oe_course_notes", notesLib !== null && notesLib.includes("oe_course_notes"));
   check("备注双向同步事件", notesLib !== null && notesLib.includes("classique:course-notes-updated"));
 }

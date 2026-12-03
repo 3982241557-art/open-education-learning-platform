@@ -69,15 +69,33 @@ export const PLATFORM_DESCRIPTION =
   "汇聚全球顶尖高校的公开课，为海外华人提供流媒体式的自学闭环：视频、时间戳知识节点与 AI 助教伴读。";
 
 /**
+ * 核心理念标语（中文简体）。
+ *
+ * ⛔ **破折号后的「大家」是重点**——它承载「全球华人同为一个
+ *    脑袋」的「大咖 / 大师」气度。渲染层会把这一段单独抽出，
+ *    用主色 + 微增字重做克制强调。
+ */
+export const BRAND_TAGLINE_ZH_CN = "天下华人皆一家——大家";
+
+/** 核心理念标语（中文繁体）。 */
+export const BRAND_TAGLINE_ZH_TW = "天下華人皆一家——大家";
+
+/** 核心理念标语（英文）。 */
+export const BRAND_TAGLINE_EN = "Global Chinese is one mind. — Master mind";
+
+/**
  * 站点元信息（供 layout.tsx 使用）。
  *
  * ⛔ 标题固定为 ``CLASSIQUE® · Open Education``——主品牌在前，
  *    教育理念在后。所有语言下都一致：品牌名是注册商标，理念是
  *    英文大写标识。
+ *
+ * ⛔ 描述用**核心理念标语**——它是全站唯一的一句主张，
+ *    浏览器标签页与搜索结果里都应该看到它。
  */
 export const PLATFORM_METADATA = {
   title: "CLASSIQUE® · Open Education",
-  description: PLATFORM_DESCRIPTION,
+  description: BRAND_TAGLINE_ZH_CN,
 } as const;
 
 /**
@@ -93,16 +111,6 @@ export const BRAND_MAIN = "CLASSIQUE®";
 
 /** 教育理念。所有语言下保留英文大写标识。 */
 export const BRAND_PHILOSOPHY = "OPEN EDUCATION";
-
-/** 核心描述（中文简体）。 */
-export const BRAND_TAGLINE_ZH_CN = "随时随地，让思考自然发生。";
-
-/** 核心描述（中文繁体）。 */
-export const BRAND_TAGLINE_ZH_TW = "隨時隨地，讓思考自然發生。";
-
-/** 核心描述（英文）。 */
-export const BRAND_TAGLINE_EN =
-  "Where curiosity turns into clear thinking, anywhere.";
 
 /** 发起团队（中文简体）。 */
 export const BRAND_TEAM_ZH_CN = "DreamClass 梦想课堂";

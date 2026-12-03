@@ -13,7 +13,7 @@ import { AiPresenceProvider } from "@/context/AiPresenceContext";
 import WorkspaceNavigation from "@/components/workspaces/WorkspaceNavigation";
 import { PLATFORM_METADATA } from "@/lib/branding";
 import { LocaleProvider } from "@/context/LocaleContext";
-import { GradeProvider } from "@/context/GradeContext";
+import { AgeBandProvider } from "@/context/AgeBandContext";
 import {
   AppearanceProvider,
   APPEARANCE_STORAGE_KEY,
@@ -142,11 +142,11 @@ export default function RootLayout({
            */}
           <AppearanceProvider>
             {/*
-             * 年级上下文——课程大厅聚焦、诊断卡难度、AI 助教深浅
-             * 都读它。放在 LocaleProvider 里面（它需要语言来决定
+             * 学段上下文——记录学习者所处的年龄段。
+             * 放在 LocaleProvider 里面（它需要语言来决定
              * 引导卡里的文案）。
              */}
-            <GradeProvider>
+            <AgeBandProvider>
               {/*
                * GitHub Pages 的 404 回退。
                *
@@ -165,7 +165,7 @@ export default function RootLayout({
                   <ChatProvider>{children}</ChatProvider>
                 </AiPresenceProvider>
               </AppShellProvider>
-            </GradeProvider>
+            </AgeBandProvider>
           </AppearanceProvider>
         </LocaleProvider>
       </body>

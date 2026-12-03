@@ -22,7 +22,7 @@ import {
   readLearnerName,
   setLearnerName,
 } from "@/lib/course-progress";
-import { MILESTONE_GROUPS } from "@/lib/learning-path";
+import { MILESTONE_GROUPS } from "@/lib/milestones";
 
 /**
  * 成长与荣誉展厅（/report）
@@ -66,10 +66,10 @@ interface Row {
 }
 
 /**
- * 从拓扑配置里取出某一学段的全课程 id。
+ * 从里程碑分组里取出某一组课程的全部 id。
  *
- * ⛔ 分组定义在 ``lib/learning-path.ts`` 的 ``MILESTONE_GROUPS``——
- *    与思维导图的树保持同一份真相，勋章解锁条件不会两边跑偏。
+ * ⛔ 分组定义在 ``lib/milestones.ts`` 的 ``MILESTONE_GROUPS``——
+ *    与课程目录共用同一份真相，勋章解锁条件不会两边跑偏。
  */
 function idsOfStage(stageKey: keyof typeof MILESTONE_GROUPS): string[] {
   return [...MILESTONE_GROUPS[stageKey]];
@@ -139,16 +139,37 @@ export default function ReportPage() {
       masteredCount: isEn ? "Courses mastered" : tw ? "滿星精通" : "满星精通",
       milestones: isEn ? "Milestones" : tw ? "階段勳章" : "阶段勋章",
       certTitle: isEn
-        ? "Certificate of Completion · Everything is Mathematics"
+        ? "Certificate of Mastery · Everything Is Mathematics"
         : tw
-          ? "一切皆數學 · 修學結課證書"
-          : "一切皆数学 · 修学结课证书",
+          ? "萬物皆數學 · 修學榮譽證書"
+          : "万物皆数学 · 修学荣誉证书",
+      certSubtitle: isEn
+        ? "Ages 14–18 · High School | Every Chinese Mind Is a Mathematician"
+        : tw
+          ? "14–18歲 · 高中階段 ｜ 每一個華人都是數學家"
+          : "14–18岁 · 高中阶段 ｜ 每一个华人都是数学家",
       certifies: isEn ? "This certifies that" : tw ? "茲證明" : "兹证明",
       certBody: isEn
-        ? "has completed every course in the Open Education learning path, finishing each lesson and earning full mastery stars in every one."
+        ? "has completed every course in Everything Is Mathematics, finishing each lesson and earning full mastery stars in every one."
         : tw
-          ? "已完成開放教育學習鏈路中的全部課程，完整看完每一課並在每一課都斬獲滿星精通。"
-          : "已完成开放教育学习链路中的全部课程，完整看完每一课并在每一课都斩获满星精通。",
+          ? "已完成萬物皆數學中的全部課程，完整看完每一課並在每一課都斬獲滿星精通。"
+          : "已完成万物皆数学中的全部课程，完整看完每一课并在每一课都斩获满星精通。",
+      /* ── 语文荣誉证书 · 灰度预告 ── */
+      languageCertTitle: isEn
+        ? "Certificate of Mastery · Language Is the World"
+        : tw
+          ? "語言即世界 · 修學榮譽證書"
+          : "语言即世界 · 修学荣誉证书",
+      languageCertSubtitle: isEn
+        ? "Every Chinese Mind Is a Philosopher"
+        : tw
+          ? "每一個華人都是哲學家"
+          : "每一个华人都是哲学家",
+      languageCertPreparing: isEn
+        ? "Curriculum in preparation · Independently awarded once open"
+        : tw
+          ? "課程籌備中 · 開放後獨立頒證"
+          : "课程筹备中 · 开放后独立颁证",
       issueNow: isEn
         ? "Issue my official certificate"
         : tw
@@ -193,10 +214,10 @@ export default function ReportPage() {
       close: isEn ? "Close" : tw ? "關閉" : "关闭",
       print: isEn ? "Print / Export PDF" : tw ? "列印 / 匯出 PDF" : "打印 / 导出 PDF",
       starMap: isEn
-        ? "Mastery Map"
+        ? "Mastery Map · Everything Is Mathematics (Ages 14–18)"
         : tw
-          ? "掌握度星圖"
-          : "掌握度星图",
+          ? "掌握度星圖 · 萬物皆數學（14–18歲）"
+          : "掌握度星图 · 万物皆数学（14–18岁）",
       filters: {
         all: isEn ? "All" : tw ? "全部" : "全部",
         mastered: isEn ? "Mastered" : tw ? "已滿星" : "已满星",
@@ -268,8 +289,8 @@ export default function ReportPage() {
   /* ── 阶段勋章墙 ───────────────────────────────────────────── */
   const milestones = useMemo(() => {
     const primaryIds = idsOfStage("arithmetic");
-    const g7aIds = idsOfStage("term1");
-    const g7bIds = idsOfStage("term2");
+    const g7aIds = idsOfStage("equation");
+    const g7bIds = idsOfStage("geometry");
     const allIds = rows.map((r) => r.course.id);
 
     const allOf = (ids: string[]) =>
@@ -305,20 +326,20 @@ export default function ReportPage() {
         key: "equation",
         title: isEn ? "Equation Master" : tw ? "方程大師" : "方程大师",
         condition: isEn
-          ? "Master every Grade 7 Term 1 course"
+          ? "Master every equation and number-line course"
           : tw
-            ? "七年級上全部滿星"
-            : "七年级上全部满星",
+            ? "方程與數軸主幹全部滿星"
+            : "方程与数轴主干全部满星",
         reached: allOf(g7aIds),
       },
       {
         key: "geometry",
         title: isEn ? "Spatial Mind" : tw ? "空間幾何" : "空间几何",
         condition: isEn
-          ? "Master every Grade 7 Term 2 course"
+          ? "Master every geometry and coordinate course"
           : tw
-            ? "七年級下全部滿星"
-            : "七年级下全部满星",
+            ? "空間與幾何主幹全部滿星"
+            : "空间与几何主干全部满星",
         reached: allOf(g7bIds),
       },
       {
@@ -604,6 +625,11 @@ export default function ReportPage() {
                 <h2 className="mt-5 font-[family-name:var(--font-serif-sc)] text-[clamp(19px,3vw,28px)] leading-tight font-semibold tracking-tight text-[#0F172A]">
                   {L.certTitle}
                 </h2>
+
+                {/* 副行 —— 学段 + 学科专属主张 */}
+                <p className="mt-2.5 text-[11px] tracking-[0.08em] text-[#0F172A]/58">
+                  {L.certSubtitle}
+                </p>
               </header>
 
               {/* ── 主体 ── */}
@@ -730,7 +756,96 @@ export default function ReportPage() {
           </div>
         </section>
 
-        {/* ══════════════ 掌握度星图 ══════════════ */}
+        {/* ══════════════ 语文荣誉证书 · 灰度预告展卡 ══════════════ */}
+        {/*
+         * ⛔ **双学科独立颁证的完整格局**
+         *
+         * 数学证书已经可以正式签发，语文课程仍在筹备——但这**不应**
+         * 让语文在荣誉体系里彻底缺席。这张克制典雅的灰度预告展卡
+         * 说明：语文有**自己的**独立证书，开放后独立颁证，
+         * 与数学互不影响。
+         *
+         * ⛔ 绝不出现廉价自填姓名框——未开放就是未开放。
+         */}
+        <section data-oe-language-certificate className="w-full">
+          <div
+            className="relative overflow-hidden rounded-[3px] px-9 py-10 sm:px-14 sm:py-12"
+            style={{
+              backgroundColor: PAPER,
+              color: "#0F172A",
+              // ⛔ 整张卡片呈**高定灰度**——与未达成的数学证书同源语言。
+              filter: "grayscale(0.78) contrast(0.94)",
+            }}
+          >
+            {/* 多层叠纸厚度 */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 translate-y-[3px] rounded-[3px]"
+              style={{ backgroundColor: "rgba(15,23,42,0.08)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-20 translate-y-[6px] rounded-[3px]"
+              style={{ backgroundColor: "rgba(15,23,42,0.05)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[14px] border"
+              style={{ borderColor: "rgba(15,23,42,0.14)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[19px] border"
+              style={{ borderColor: "rgba(197,155,56,0.26)" }}
+            />
+
+            <div className="relative text-center">
+              {/* 抬头 */}
+              <ClassiqueLogo tone="on-light" width={400} />
+              <p className="mt-2 font-[family-name:var(--font-display)] text-[9.5px] leading-none font-medium tracking-[0.34em] text-[#0F172A]/55 uppercase">
+                Open Education
+              </p>
+
+              <div className="mx-auto mt-6 flex h-px w-24 items-center">
+                <span className="h-px flex-1 bg-[#0F172A]/25" />
+                <span className="ml-1 h-px w-6 bg-[#C59B38]" />
+              </div>
+
+              <h2 className="mt-4 font-[family-name:var(--font-serif-sc)] text-[clamp(17px,2.5vw,23px)] leading-tight font-semibold tracking-tight text-[#0F172A]">
+                {L.languageCertTitle}
+              </h2>
+              <p className="mt-2 text-[11px] tracking-[0.08em] text-[#0F172A]/55">
+                {L.languageCertSubtitle}
+              </p>
+
+              {/* 预告徽印 */}
+              <div className="mt-7 flex flex-col items-center">
+                <span
+                  className="inline-flex items-center gap-2 rounded-full px-5 py-2"
+                  style={{
+                    backgroundColor: "rgba(15,23,42,0.05)",
+                    border: "1px solid rgba(15,23,42,0.14)",
+                  }}
+                >
+                  <span className="block h-1.5 w-1.5 rounded-full bg-[#0F172A]/35" />
+                  <span className="text-[12px] font-medium tracking-[0.1em] text-[#0F172A]/55">
+                    {L.languageCertPreparing}
+                  </span>
+                </span>
+              </div>
+
+              {/* 落款 */}
+              <footer className="mt-8 border-t border-[#0F172A]/10 pt-5">
+                <p className="font-[family-name:var(--font-serif-sc)] text-[13px] font-semibold tracking-tight text-[#0F172A]">
+                  {L.brand}
+                </p>
+                <p className="mt-1 font-[family-name:var(--font-display)] text-[8.5px] tracking-[0.3em] text-[#0F172A]/45 uppercase">
+                  Open Education
+                </p>
+              </footer>
+            </div>
+          </div>
+        </section>
         <section className="w-full" data-oe-star-map>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-[family-name:var(--font-serif-sc)] text-[17px] font-semibold text-[var(--foreground)]">

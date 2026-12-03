@@ -247,7 +247,7 @@ const EN_MAP: Record<string, string> = {
   引用: "Quote",
   掌握度: "Mastery",
   技能树: "Skill Tree",
-  学习阶梯: "Learning Path",
+  课程目录: "Curriculum",
   随堂检测: "Quick Check",
   自测: "Self-test",
   达标: "Passed",

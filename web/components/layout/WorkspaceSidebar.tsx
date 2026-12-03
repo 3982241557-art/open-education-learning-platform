@@ -250,7 +250,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
               className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[var(--muted)]"
             >
               <Compass size={13} strokeWidth={2.2} className="text-[#1D4ED8]" />
-              {isEn ? "Learning Path" : tw("学习链路")}
+              {isEn ? "Curriculum" : tw("课程目录")}
             </Link>
           </div>
         </div>
@@ -263,10 +263,10 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
  * 主导航三项。
  *
  * ⛔ ``labelZh`` 是**简体**原文——繁体由 ``useTraditional`` 自动
- *    转换（``学习链路`` → ``學習鏈路``），英文走 ``labelEn``。
+ *    转换（``课程目录`` → ``課程目錄``），英文走 ``labelEn``。
  */
 const NAV_ITEMS = [
-  { href: "/map", labelZh: "学习链路", labelEn: "Learning Path", Icon: Compass },
+  { href: "/map", labelZh: "课程目录", labelEn: "Curriculum", Icon: Compass },
   {
     href: "/lab",
     labelZh: "课程学习",
