@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "prebuild": "npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin",
+    "prebuild": "npm run sync:data && npm run build:cert-index && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin",
     "sync:data": "node ../scripts/sync-static-data.mjs",
     "build:k12": "node ../scripts/build-k12-static.mjs",
     "build:content": "node ../scripts/build-k12-content.mjs",
@@ -15,7 +15,7 @@
     "verify:cert": "node ../scripts/verify-certificate-flow.mjs",
     "harvest:k12": "node ../scripts/harvest-k12.mjs --apply",
     "build": "NEXT_DIST_DIR=.next-build node ../scripts/next-build-with-version.mjs",
-    "prebuild:static": "npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin",
+    "prebuild:static": "npm run sync:data && npm run build:cert-index && npm run sync:data && npm run build:k12 && npm run build:content && npm run build:authentic && npm run build:hanzi && npm run build:pinyin",
     "build:static": "NEXT_DIST_DIR=.next-build NEXT_PUBLIC_STATIC_EXPORT=true node ../scripts/next-build-with-version.mjs && node ../scripts/patch-gh-pages-404.mjs",
     "build:cloudbase": "node ../scripts/build-cloudbase-export.mjs",
     "verify:cloudbase": "node ../scripts/verify-cloudbase-export.mjs",
@@ -26,7 +26,8 @@
     "typecheck": "tsc --noEmit",
     "build:hanzi": "node ../scripts/build-hanzi-data.mjs",
     "build:pinyin": "node ../scripts/build-hanzi-pinyin.mjs",
-    "sync:videos": "node ../scripts/sync-course-videos.mjs"
+    "sync:videos": "node ../scripts/sync-course-videos.mjs",
+    "build:cert-index": "node ../scripts/build-certificate-index.mjs"
   },
   "dependencies": {
     "@types/mdast": "^4.0.4",

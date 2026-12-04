@@ -51,7 +51,7 @@ export const BRAND = {
   /** 极简徽标字母。 */
   monogram: "OE",
   /** 品牌宣言（衬线体呈现）。 */
-  slogan: "随时随地，让思考自然发生。",
+  slogan: "天下华人皆一家——大家",
   /** 固定副标题。 */
   subtitle: "为全球华人家庭构筑无边界学习空间。",
 } as const;

@@ -1,0 +1,268 @@
+[
+  {
+    "id": "course-001",
+    "no": "001",
+    "title": {
+      "zh-CN": "正负数：努力为何常常感觉在退步",
+      "zh-TW": "正負數：努力為何常常感覺在退步",
+      "en": "Positive and Negative Numbers: Why Effort Often Feels Like Losing Ground"
+    },
+    "topic": {
+      "zh-CN": "正负数",
+      "zh-TW": "正負數",
+      "en": "Signed Numbers"
+    }
+  },
+  {
+    "id": "course-002",
+    "no": "002",
+    "title": {
+      "zh-CN": "绝对值：真实世界从不看方向口号",
+      "zh-TW": "絕對值：真實世界從不看方向口號",
+      "en": "Absolute Value: The Real World Never Reads Directional Slogans"
+    },
+    "topic": {
+      "zh-CN": "绝对值",
+      "zh-TW": "絕對值",
+      "en": "Absolute Value"
+    }
+  },
+  {
+    "id": "course-003",
+    "no": "003",
+    "title": {
+      "zh-CN": "数轴与时间：一次只采一个刻度",
+      "zh-TW": "數軸與時間：一次只採一個刻度",
+      "en": "The Number Line and Time: One Notch at a Time"
+    },
+    "topic": {
+      "zh-CN": "数轴与时间",
+      "zh-TW": "數軸與時間",
+      "en": "Number Line"
+    }
+  },
+  {
+    "id": "course-004",
+    "no": "004",
+    "title": {
+      "zh-CN": "分数与分工：重新定义「单位一」",
+      "zh-TW": "分數與分工：重新定義「單位一」",
+      "en": "Fractions and Division of Labour: Redefining the Unit One"
+    },
+    "topic": {
+      "zh-CN": "分数与分工",
+      "zh-TW": "分數與分工",
+      "en": "Fractions"
+    }
+  },
+  {
+    "id": "course-005",
+    "no": "005",
+    "title": {
+      "zh-CN": "根号：给不可避免的毛刺一个确定的名字",
+      "zh-TW": "根號：給不可避免的毛刺一個確定的名字",
+      "en": "Square Roots: Giving an Unavoidable Rough Edge a Definite Name"
+    },
+    "topic": {
+      "zh-CN": "根号",
+      "zh-TW": "根號",
+      "en": "Square Roots"
+    }
+  },
+  {
+    "id": "course-006",
+    "no": "006",
+    "title": {
+      "zh-CN": "科学计数法：把庞大基数压成一个小指数",
+      "zh-TW": "科學計數法：把龐大基數壓成一個小指數",
+      "en": "Scientific Notation: Compressing a Huge Base into a Small Exponent"
+    },
+    "topic": {
+      "zh-CN": "科学计数法",
+      "zh-TW": "科學計數法",
+      "en": "Scientific Notation"
+    }
+  },
+  {
+    "id": "course-007",
+    "no": "007",
+    "title": {
+      "zh-CN": "质因数分解：把大山拆回不可分的碎片",
+      "zh-TW": "質因數分解：把大山拆回不可分的碎片",
+      "en": "Prime Factorisation: Taking the Mountain Back to Its Pieces"
+    },
+    "topic": {
+      "zh-CN": "质因数分解",
+      "zh-TW": "質因數分解",
+      "en": "Prime Factorization"
+    }
+  },
+  {
+    "id": "course-009",
+    "no": "009",
+    "title": {
+      "zh-CN": "最小公倍数：不同频率的系统如何自发同步",
+      "zh-TW": "最小公倍數：不同頻率的系統如何自發同步",
+      "en": "Least Common Multiple: How Systems of Different Rates Synchronise on Their Own"
+    },
+    "topic": {
+      "zh-CN": "最小公倍数",
+      "zh-TW": "最小公倍數",
+      "en": "Least Common Multiple"
+    }
+  },
+  {
+    "id": "course-010",
+    "no": "010",
+    "title": {
+      "zh-CN": "纳什均衡：人际冷战的底层逻辑",
+      "zh-TW": "納什均衡：人際冷戰的底層邏輯",
+      "en": "Nash Equilibrium: The Underlying Logic of a Human Cold War"
+    },
+    "topic": {
+      "zh-CN": "纳什均衡",
+      "zh-TW": "納什均衡",
+      "en": "Nash Equilibrium"
+    }
+  },
+  {
+    "id": "course-011",
+    "no": "011",
+    "title": {
+      "zh-CN": "等式：一架天平如何衡量你与现实的平衡",
+      "zh-TW": "等式：一架天平如何衡量你與現實的平衡",
+      "en": "Equations: How a Balance Scale Weighs You Against Reality"
+    },
+    "topic": {
+      "zh-CN": "等式",
+      "zh-TW": "等式",
+      "en": "Equations"
+    }
+  },
+  {
+    "id": "course-012",
+    "no": "012",
+    "title": {
+      "zh-CN": "配方法：给散乱的碎片补上一块刚好吻合的角",
+      "zh-TW": "配方法：給散亂的碎片補上一塊剛好吻合的角",
+      "en": "Completing the Square: Adding the One Piece That Fits"
+    },
+    "topic": {
+      "zh-CN": "配方法",
+      "zh-TW": "配方法",
+      "en": "Completing the Square"
+    }
+  },
+  {
+    "id": "course-013",
+    "no": "013",
+    "title": {
+      "zh-CN": "有理数乘方：二选一、四次判断，锁定十六个选项",
+      "zh-TW": "有理數乘方：二選一、四次判斷，鎖定十六個選項",
+      "en": "Powers of Rational Numbers: Two at a Time, Four Judgments, Sixteen Options"
+    },
+    "topic": {
+      "zh-CN": "有理数乘方",
+      "zh-TW": "有理數乘方",
+      "en": "Exponents"
+    }
+  },
+  {
+    "id": "course-014",
+    "no": "014",
+    "title": {
+      "zh-CN": "移项变号：跨过等号时必须付出的真实代价",
+      "zh-TW": "移項變號：跨過等號時必須付出的真實代價",
+      "en": "Moving Terms Across the Equal Sign: The Real Cost of Crossing"
+    },
+    "topic": {
+      "zh-CN": "移项变号",
+      "zh-TW": "移項變號",
+      "en": "Transposition"
+    }
+  },
+  {
+    "id": "course-015",
+    "no": "015",
+    "title": {
+      "zh-CN": "系数化为一：剥掉伪装后的真实消耗",
+      "zh-TW": "係數化為一：剝掉偽裝後的真實消耗",
+      "en": "Normalising to One: Stripping Away the Disguise of a Large Base"
+    },
+    "topic": {
+      "zh-CN": "系数化为一",
+      "zh-TW": "係數化為一",
+      "en": "Unit Coefficient"
+    }
+  },
+  {
+    "id": "course-016",
+    "no": "016",
+    "title": {
+      "zh-CN": "消元法：用一次等量代换解开纠缠的未知数",
+      "zh-TW": "消元法：用一次等量代換解開糾纏的未知數",
+      "en": "Elimination: One Equal Substitution Untangles the Unknowns"
+    },
+    "topic": {
+      "zh-CN": "消元法",
+      "zh-TW": "消元法",
+      "en": "Elimination"
+    }
+  },
+  {
+    "id": "course-017",
+    "no": "017",
+    "title": {
+      "zh-CN": "平面直角坐标系：两条垂直线如何给平面定下坐标",
+      "zh-TW": "平面直角坐標系：兩條垂直線如何給平面定下坐標",
+      "en": "The Cartesian Plane: How Two Perpendicular Lines Fix Every Position"
+    },
+    "topic": {
+      "zh-CN": "平面直角坐标系",
+      "zh-TW": "平面直角座標系",
+      "en": "Cartesian Coordinates"
+    }
+  },
+  {
+    "id": "course-018",
+    "no": "018",
+    "title": {
+      "zh-CN": "对顶角：后视镜边那块看不见的盲区",
+      "zh-TW": "對頂角：後視鏡邊那塊看不見的盲區",
+      "en": "Vertical Angles: The Blind Spot Beside Your Rear-view Mirror"
+    },
+    "topic": {
+      "zh-CN": "对顶角",
+      "zh-TW": "對頂角",
+      "en": "Vertical Angles"
+    }
+  },
+  {
+    "id": "course-019",
+    "no": "019",
+    "title": {
+      "zh-CN": "平行线的性质：两千年前用一根木杆量出的地球周长",
+      "zh-TW": "平行線的性質：兩千年前用一根木杆量出的地球周長",
+      "en": "Properties of Parallel Lines: The Earth's Circumference Measured with a Stick"
+    },
+    "topic": {
+      "zh-CN": "平行线的性质",
+      "zh-TW": "平行線的性質",
+      "en": "Parallel Lines"
+    }
+  },
+  {
+    "id": "course-020",
+    "no": "020",
+    "title": {
+      "zh-CN": "三角形内角和：纸上的 180 度与球上的 270 度",
+      "zh-TW": "三角形內角和：紙上的 180 度與球上的 270 度",
+      "en": "The Angles of a Triangle: 180 Degrees on Paper, 270 on a Sphere"
+    },
+    "topic": {
+      "zh-CN": "三角形内角和",
+      "zh-TW": "三角形內角和",
+      "en": "Triangle Angle Sum"
+    }
+  }
+]

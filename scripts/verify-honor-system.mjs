@@ -160,17 +160,30 @@ check("实验使用共享交互原语", primitives.length > 500);
 
 console.log("\n── ⑥ 荣誉展厅结构");
 const report = read("web/app/(workspace)/report/page.tsx") ?? "";
+const certSheet = read("web/components/certificate/CertificateSheet.tsx") ?? "";
+const certLayout = read("web/lib/certificate-layout.ts") ?? "";
 check("顶部总览带存在", report.includes("data-oe-achievement-band"));
 check("展示总星数进度", report.includes("data-oe-total-stars"));
 check("展示满星精通课数", report.includes("data-oe-mastered-count"));
 check("阶段性成就勋章墙", report.includes("milestones.map"));
 check("勋章墙含 5 个里程碑", (report.match(/key: "(first|arithmetic|equation|geometry|scholar)"/g) ?? []).length === 5);
-check("厚纸证书恒为浅纸底 #FDFCF9", report.includes("#FDFCF9"));
-check("未达成时灰度陈列", report.includes("grayscale("));
+
+/*
+ * ⛔ **证书恒为纯白香槟金 · 永不灰化**——
+ *
+ * 灰化会让第一眼观感变成「残次品」。进度不够只是**少印几门课**，
+ * 纸面永远是高定成品。
+ */
+check("证书纸面恒为纯白 #FDFCF9", certLayout.includes("#FDFCF9"));
+check("证书外框为香槟金 #C5A059", certLayout.includes("#C5A059"));
+check("⛔ 证书零 grayscale 灰化", !report.includes("grayscale"));
+check("⛔ 证书组件零 grayscale 灰化", !certSheet.includes("grayscale"));
+
 check("达成后解锁正式签发", report.includes("confirmIssue"));
 check("受证人姓名确认弹窗", report.includes("issueOpen"));
 check("掌握度星图分组筛选", report.includes('"untouched"') && report.includes('"mastered"'));
-check("已满星课程可单课打印", report.includes("setPreview") && report.includes("printPreview"));
+check("已满星课程可展开单课凭证", report.includes("setPreview"));
+check("单课凭证可一键下载高清 PNG", report.includes("downloadCourseCredentialPng"));
 check("里程碑分组被荣誉展厅引用", report.includes("MILESTONE_GROUPS"));
 const reportCode = report
   .replace(/\/\*[\s\S]*?\*\//g, "")

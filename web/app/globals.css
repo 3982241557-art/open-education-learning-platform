@@ -1123,6 +1123,33 @@ body {
     box-shadow: none !important;
   }
 
+  /*
+   * 荣誉展厅打印 · A4 竖版单页
+   * ==========================
+   *
+   * ⛔ **打印只保留证书本身**——控制台、星图、勋章、弹窗全部隐藏，
+   *    证书独占一页 A4 竖版，纸面永远是纯白 + 香槟金。
+   */
+  [data-oe-honour-console],
+  [data-oe-star-map],
+  [data-oe-course-credential] {
+    display: none !important;
+  }
+
+  /* 证书纸面铺满 A4 页宽。 */
+  [data-oe-certificate-sheet] {
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 双栏在打印时塌成单栏——证书独占整页。 */
+  main > div {
+    display: block !important;
+  }
+
   /* 隐藏勋章展架区域（打印时只留证书）。 */
   [data-oe-medals] {
     display: none !important;

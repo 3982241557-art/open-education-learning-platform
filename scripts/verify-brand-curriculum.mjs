@@ -110,7 +110,13 @@ function collectSourceFiles(dir, acc = []) {
   return acc;
 }
 
-const SOURCE_ROOTS = ["web/app", "web/components", "web/lib", "web/context"];
+const SOURCE_ROOTS = [
+  "web/app",
+  "web/components",
+  "web/lib",
+  "web/context",
+  "web/data",
+];
 const sourceFiles = SOURCE_ROOTS.flatMap((root) =>
   collectSourceFiles(path.join(REPO, root)),
 );
@@ -260,19 +266,165 @@ check("学习页备注仍写入 oe_course_notes", lab.includes("writeCourseNote"
 console.log("\n── ⑥ 成长与荣誉展厅 ──");
 
 const report = read("web/app/(workspace)/report/page.tsx");
-check("数学证书抬头「万物皆数学 · 修学荣誉证书」", report.includes("万物皆数学 · 修学荣誉证书"));
-check("数学证书抬头繁体「萬物皆數學 · 修學榮譽證書」", report.includes("萬物皆數學 · 修學榮譽證書"));
-check("数学证书抬头英文「Certificate of Mastery · Everything Is Mathematics」", report.includes("Certificate of Mastery · Everything Is Mathematics"));
-check("证书副行含学段 + 学科主张", report.includes("14–18岁 · 高中阶段 ｜ 每一个华人都是数学家"));
-check("证书副行繁体", report.includes("14–18歲 · 高中階段 ｜ 每一個華人都是數學家"));
-check("证书副行英文", report.includes("Ages 14–18 · High School | Every Chinese Mind Is a Mathematician"));
-check("语文证书灰度预告展卡存在", report.includes("data-oe-language-certificate"));
-check("语文证书抬头「语言即世界 · 修学荣誉证书」", report.includes("语言即世界 · 修学荣誉证书"));
+const certSheet = read("web/components/certificate/CertificateSheet.tsx");
+const certBuilder = read("web/lib/certificate-builder.ts");
+const certLayout = read("web/lib/certificate-layout.ts");
+const certExporter = read("web/lib/certificateExporter.ts");
+const certTopics = read("web/lib/certificate-topics.ts");
+const credentialCard = read("web/components/certificate/CourseCredentialCard.tsx");
+
+/* ── 纯白香槟金竖版双语证书 ── */
+check(
+  "证书主标题英文「CERTIFICATE OF COMPLETION」",
+  certBuilder.includes("CERTIFICATE OF COMPLETION"),
+);
+check("证书中文副标简体「万物皆数学认证」", certBuilder.includes("万物皆数学认证"));
+check("证书中文副标繁体「萬物皆數學認證」", certBuilder.includes("萬物皆數學認證"));
+check(
+  "证书英文引导句「This is to proudly certify that」",
+  certBuilder.includes("This is to proudly certify that"),
+);
+check(
+  "证书课程清单引导句",
+  certBuilder.includes("for successfully completing the rigorous requirements of"),
+);
+check(
+  "证书项目总名「Everything Is Mathematics」",
+  certBuilder.includes("Everything Is Mathematics"),
+);
+check("证书项目总名简体「万物皆数学」", certBuilder.includes("万物皆数学"));
+check("证书项目总名繁体「萬物皆數學」", certBuilder.includes("萬物皆數學"));
+check(
+  "证书称谓「数学思维探索者 · 14–18岁」",
+  certBuilder.includes("数学思维探索者 · 14–18岁"),
+);
+check("证书落款「DreamClass 梦想课堂」", certBuilder.includes("DreamClass 梦想课堂"));
+check("证书样张标注「示例样张」", certBuilder.includes("示例样张"));
+
+/* ── A4 竖版比例 ── */
+check(
+  "证书画幅为 A4 竖版 210:297",
+  certLayout.includes("210 / 297") && certLayout.includes("CERT_HEIGHT = 2339"),
+);
+check("证书画布宽度 1654", certLayout.includes("CERT_WIDTH = 1654"));
+
+/* ── 纯白香槟金配色 · 零深蓝重框 ── */
+check("证书纸底纯白 #FDFCF9", certLayout.includes("#FDFCF9"));
+check("外框香槟金 #C5A059", certLayout.includes("#C5A059"));
+check("内框香槟金 #D8BC7E", certLayout.includes("#D8BC7E"));
+check("⛔ 证书配色中不含深午夜蓝重框 #0B1936", !certLayout.includes("#0B1936"));
+
+/* ── 四角 ◎ 角饰 ── */
+check("证书四角同心圆环角饰", certBuilder.includes("ornamentRadius"));
+check("角饰为金色双环", certSheet.includes("GOLD_FRAME_INNER"));
+
+/* ── 零灰化 ── */
+check(
+  "⛔ 证书页不含 grayscale 灰化",
+  !report.includes("grayscale") && !certSheet.includes("grayscale"),
+);
+check(
+  "⛔ 证书页不含灰蒙遮罩",
+  !report.includes("grayscale(") && !certSheet.includes("filter: grayscale"),
+);
+
+/* ── 左右黄金双栏 ── */
+check("报告页采用 lg:grid-cols-12 双栏", report.includes("lg:grid-cols-12"));
+check("证书占左栏 7 列", report.includes("lg:col-span-7"));
+check("荣誉控制台占右栏 5 列", report.includes("lg:col-span-5"));
+check("荣誉控制台存在", report.includes("data-oe-honour-console"));
+
+/* ── 一键下载 ── */
+check(
+  "主按钮「正式签发并一键下载高清证书」",
+  report.includes("正式签发并一键下载高清证书"),
+);
+check("下载按钮「一键下载高清证书（PNG）」", report.includes("一键下载高清证书（PNG）"));
+check("样张下载按钮存在", report.includes("data-oe-download-sample"));
+check("高清下载按钮存在", report.includes("data-oe-download-hd"));
+check("打印按钮保留", report.includes("window.print()"));
+check("未满星时弹出进度提示", report.includes("data-oe-issue-and-download"));
+
+/* ── Canvas 导出器 ── */
+check(
+  "⛔ 证书链路不使用 html2canvas",
+  !certExporter.includes("html2canvas") &&
+    !report.includes("html2canvas") &&
+    !certSheet.includes("html2canvas"),
+);
+check(
+  "导出器输出 1654 × 2339 高清画布",
+  certExporter.includes("CERT_WIDTH") && certExporter.includes("CERT_HEIGHT"),
+);
+check(
+  "导出器用 Canvas 2D API",
+  certExporter.includes('getContext("2d")') || certExporter.includes("getContext('2d')"),
+);
+check(
+  "导出器走 toBlob 直下 PNG",
+  certExporter.includes("toBlob") && certExporter.includes("image/png"),
+);
+check("导出器拼 basePath", certLayout.includes("NEXT_PUBLIC_BASE_PATH"));
+check(
+  "下载文件名格式 CLASSIQUE-Certificate-<姓名>-<日期>",
+  report.includes("CLASSIQUE-Certificate-") &&
+    report.includes("CLASSIQUE-Credential-"),
+);
+check(
+  "单课凭证复用同一 Canvas 引擎",
+  certExporter.includes("renderCourseCredential") &&
+    certExporter.includes("downloadCourseCredentialPng"),
+);
+check("单课凭证卡片存在", credentialCard.includes("data-oe-course-credential"));
+check("单课凭证印 3 星精通标", credentialCard.includes("★ {stars} ★"));
+
+/* ── 19 课双语名映射 ── */
+for (const [no, zh, en] of [
+  ["001", "正负数", "Signed Numbers"],
+  ["002", "绝对值", "Absolute Value"],
+  ["003", "数轴与时间", "Number Line"],
+  ["004", "分数与分工", "Fractions"],
+  ["005", "根号", "Square Roots"],
+  ["006", "科学计数法", "Scientific Notation"],
+  ["007", "质因数分解", "Prime Factorization"],
+  ["009", "最小公倍数", "Least Common Multiple"],
+  ["010", "纳什均衡", "Nash Equilibrium"],
+  ["011", "等式", "Equations"],
+  ["012", "配方法", "Completing the Square"],
+  ["013", "有理数乘方", "Exponents"],
+  ["014", "移项变号", "Transposition"],
+  ["015", "系数化为一", "Unit Coefficient"],
+  ["016", "消元法", "Elimination"],
+  ["017", "平面直角坐标系", "Cartesian Coordinates"],
+  ["018", "对顶角", "Vertical Angles"],
+  ["019", "平行线的性质", "Parallel Lines"],
+  ["020", "三角形内角和", "Triangle Angle Sum"],
+]) {
+  check(
+    `课程 ${no} 映射「${zh} · ${en}」`,
+    certTopics.includes(`"${no}"`) &&
+      certTopics.includes(`zh: "${zh}"`) &&
+      certTopics.includes(`en: "${en}"`),
+  );
+}
+
+/* ── 双列排版 + 样张规则 ── */
+check("课程清单支持双列排版", certBuilder.includes("SINGLE_COLUMN_LIMIT"));
+check("0 课时展示核心样张", certBuilder.includes("SAMPLE_COURSES"));
+check(
+  "样张含 Signed Numbers / Equations / Cartesian Coordinates",
+  certBuilder.includes("Signed Numbers") &&
+    certBuilder.includes("Equations") &&
+    certBuilder.includes("Cartesian Coordinates"),
+);
+
+/* ── 语文预告卡 ── */
+check("语文认证预告卡存在", report.includes("data-oe-language-certificate"));
+check("语文证书抬头「语言即世界 · 荣誉证书」", report.includes("语言即世界 · 荣誉证书"));
 check("语文证书副行「每一个华人都是哲学家」", report.includes("每一个华人都是哲学家"));
 check("语文证书标注筹备中 · 开放后独立颁证", report.includes("课程筹备中 · 开放后独立颁证"));
 check("星图标题含学科与年龄段", report.includes("掌握度星图 · 万物皆数学（14–18岁）"));
-check("锁定态保持灰度（不放自填姓名框）", report.includes("grayscale(0.72)"));
-check("满星后解锁正式签发按钮", report.includes("正式签发我的官方证书"));
+check("满星后解锁正式签发按钮", report.includes("正式签发并一键下载高清证书"));
 
 /* ══ ⑦ 核心资产未被破坏 ══════════════════════════════════ */
 console.log("\n── ⑦ 核心课程资产保护 ──");
@@ -395,6 +547,86 @@ check(
   "零「不是……而是……」句式",
   contrastHits.length === 0,
   contrastHits.slice(0, 3).join(", "),
+);
+
+/* ══ ⑨ 零「修·学 / 休·学」残留 ═══════════════════════════════ */
+console.log("\n── ⑨ 全站零「修·学」字样 ──");
+
+/*
+ * ⛔ **黑名单用 Unicode 转义写**——
+ *
+ *    如果直接把这四个字写进本文件，那本文件自己就成了「残留」。
+ *    用 ``\u`` 转义既能在运行时精确匹配，又让源码里的
+ *    字面出现次数严格为 0。
+ */
+const forbiddenTerms = [
+  "\u4fee\u5b66",
+  "\u4fee\u5b78",
+  "\u4f11\u5b66",
+  "\u4f11\u5b78",
+];
+const forbiddenHits = [];
+for (const file of sourceFiles) {
+  const text = fs.readFileSync(file, "utf8");
+  for (const term of forbiddenTerms) {
+    if (text.includes(term)) {
+      forbiddenHits.push(`${path.relative(REPO, file)} → ${term}`);
+    }
+  }
+}
+check(
+  "全站 0 处「修·学 / 修·學 / 休·学 / 休·學」",
+  forbiddenHits.length === 0,
+  forbiddenHits.slice(0, 5).join(" | "),
+);
+
+// 证书抬头必须用「认证 / 荣誉 / 结课」这类端庄表述。
+check(
+  "证书抬头使用「认证证书 / 荣誉证书」表述",
+  certBuilder.includes("万物皆数学认证") &&
+    report.includes("语言即世界 · 荣誉证书"),
+);
+check(
+  "证书英文主标题为 CERTIFICATE OF COMPLETION",
+  certBuilder.includes("CERTIFICATE OF COMPLETION"),
+);
+
+/* ══ ⑩ 证书必须在首屏 HTML 里真实存在 ═════════════════════ */
+console.log("\n── ⑩ 静态导出产物含真实证书 ──");
+
+/*
+ * ⛔ **这一条是「/report 线上还是旧版」的根本防线**——
+ *
+ * 之前 ``/report`` 整页都是客户端渲染，静态导出产物
+ * ``web/out/report/index.html`` 里只有一张加载骨架，
+ * 一个证书字都没有。改动看似提交了，线上却毫无变化。
+ *
+ * 现在课程清单来自**构建期静态索引**，首屏就能渲染完整证书。
+ */
+const certIndex = read("web/lib/certificate-index.ts");
+const indexJson = JSON.parse(
+  read("web/data/certificate-index.json") || "[]",
+);
+check("证书课程索引模块存在", certIndex.includes("CERTIFICATE_INDEX"));
+check(
+  "证书课程索引含全部 19 课",
+  Array.isArray(indexJson) && indexJson.length === 19,
+  `实际 ${indexJson.length}`,
+);
+check(
+  "索引含知识点中英双语",
+  indexJson.length > 0 &&
+    indexJson[0].topic?.en &&
+    indexJson[0].topic?.["zh-CN"] &&
+    indexJson[0].topic?.["zh-TW"],
+);
+check(
+  "构建脚本已接入构建流水线",
+  read("web/package.json").includes("build:cert-index"),
+);
+check(
+  "⛔ 报告页不再有加载骨架早退",
+  !/if \(!loaded\)[\s\S]{0,120}?return \(/.test(report),
 );
 
 // 版本号 / 开发机制说明。

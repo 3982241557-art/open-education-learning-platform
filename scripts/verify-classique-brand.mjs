@@ -229,25 +229,48 @@ check("DreamClass 展带显著放大", /py-8/.test(home ?? "") && /px-6/.test(ho
 /* ── ⑧ 证书页品牌 ───────────────────────────────────────────── */
 console.log("\n── ⑧ 证书页品牌");
 const report = read("web/app/(workspace)/report/page.tsx");
+const certSheet = read("web/components/certificate/CertificateSheet.tsx");
+const certLayout = read("web/lib/certificate-layout.ts");
+const certBuilder = read("web/lib/certificate-builder.ts");
+const certExporter = read("web/lib/certificateExporter.ts");
 check("证书页存在", report !== null);
 if (report) {
-  check("抬头用 on-light 商标", /ClassiqueLogo[\s\S]{0,200}?tone="on-light"/.test(report));
-  check("抬头有 OPEN EDUCATION 副标", report.includes("Open Education"));
+  check(
+    "抬头用 on-light 商标",
+    /ClassiqueLogo[\s\S]{0,200}?tone="on-light"/.test(
+      report + (certSheet ?? ""),
+    ),
+  );
+  check(
+    "抬头有 OPEN EDUCATION 副标",
+    (report ?? "").includes("Open Education") ||
+      (certBuilder ?? "").includes("OPEN EDUCATION"),
+  );
   check(
     "落款 DreamClass 三语",
-    report.includes("DreamClass 梦想课堂") &&
-      report.includes("DreamClass 夢想課堂") &&
-      report.includes('"DreamClass"'),
+    (certBuilder ?? "").includes("DreamClass 梦想课堂") &&
+      (certBuilder ?? "").includes("DreamClass 夢想課堂") &&
+      (report ?? "").includes('"DreamClass"'),
   );
   /*
    * ⛔ 荣誉展厅硬红线：
    *    - 纸面**永远浅色**（深色模式下也保持浅纸底）；
+   *    - **绝不灰化**——进度不够只是少印几门课；
    *    - 不出现「凭证机制说明」这类内部机制文案；
    *    - 不铺开未学课程大清单。
    */
-  check("证书纸面恒为浅纸底 #FDFCF9", report.includes("#FDFCF9"));
+  check(
+    "证书纸面恒为纯白 #FDFCF9",
+    (certLayout ?? "").includes("#FDFCF9"),
+  );
+  check("证书外框为香槟金 #C5A059", (certLayout ?? "").includes("#C5A059"));
+  check("⛔ 证书页零 grayscale 灰化", !(report ?? "").includes("grayscale"));
+  check(
+    "⛔ 证书组件零 grayscale 灰化",
+    !(certSheet ?? "").includes("grayscale"),
+  );
   // ⛔ 剥掉注释再扫——文档说明里提到「删掉了什么」不算违规。
-  const reportCode = report
+  const reportCode = (report ?? "")
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/\/\/.*$/gm, "");
   check(
@@ -258,13 +281,63 @@ if (report) {
   );
   check("零未学课程大清单", !reportCode.includes("stillNeed") && !reportCode.includes("尚待完成"));
   check("掌握度星图只陈列已通关课程", report.includes("row.mastered"));
-  check("单课凭证弹窗可单独打印", report.includes("setPreview") && report.includes("printPreview"));
+  check(
+    "单课凭证弹窗可一键下载高清 PNG",
+    report.includes("setPreview") &&
+      report.includes("downloadCourseCredentialPng"),
+  );
   /* ⛔ 荣誉展厅硬红线：顶部必须是成就与星级总览带。 */
   check("顶部有总星数与满星课数总览", report.includes("data-oe-total-stars") && report.includes("data-oe-mastered-count"));
   check("有阶段性成就勋章墙", report.includes("milestones.map"));
-  check("未达成时证书呈灰度锁定态", report.includes("grayscale("));
   check("达成后解锁正式签发按钮", report.includes("正式签发") && report.includes("confirmIssue"));
   check("掌握度星图含四档筛选", report.includes("untouched") && report.includes("mastered"));
+
+  /* ── A4 竖版 · 纯白香槟金 · 一键下载 ── */
+  check(
+    "证书为 A4 竖版 210:297",
+    (certLayout ?? "").includes("210 / 297"),
+  );
+  check(
+    "证书输出 1654 × 2339 高清画布",
+    (certLayout ?? "").includes("CERT_WIDTH = 1654") &&
+      (certLayout ?? "").includes("CERT_HEIGHT = 2339"),
+  );
+  check(
+    "⛔ 证书链路不使用 DOM 截图库",
+    !(certExporter ?? "").includes("html2canvas") &&
+      !(report ?? "").includes("html2canvas"),
+  );
+  check(
+    "导出器用原生 Canvas 2D + toBlob",
+    (certExporter ?? "").includes('getContext("2d")') &&
+      (certExporter ?? "").includes("toBlob"),
+  );
+  check(
+    "导出器拼 basePath",
+    (certLayout ?? "").includes("NEXT_PUBLIC_BASE_PATH"),
+  );
+  check(
+    "主按钮「正式签发并一键下载高清证书」",
+    report.includes("正式签发并一键下载高清证书"),
+  );
+  check(
+    "下载按钮「一键下载高清证书（PNG）」",
+    report.includes("一键下载高清证书（PNG）"),
+  );
+  check(
+    "报告页采用左右黄金双栏",
+    report.includes("lg:grid-cols-12") &&
+      report.includes("lg:col-span-7") &&
+      report.includes("lg:col-span-5"),
+  );
+  check(
+    "证书主标题为 CERTIFICATE OF COMPLETION",
+    (certBuilder ?? "").includes("CERTIFICATE OF COMPLETION"),
+  );
+  check(
+    "证书中文副标「万物皆数学认证」",
+    (certBuilder ?? "").includes("万物皆数学认证"),
+  );
 }
 
 /* ── ⑧b 课程目录 · 双学科分龄 ───────────────────────────────── */
