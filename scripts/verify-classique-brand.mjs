@@ -229,27 +229,34 @@ check("DreamClass 展带显著放大", /py-8/.test(home ?? "") && /px-6/.test(ho
 /* ── ⑧ 证书页品牌 ───────────────────────────────────────────── */
 console.log("\n── ⑧ 证书页品牌");
 const report = read("web/app/(workspace)/report/page.tsx");
-const certSheet = read("web/components/certificate/CertificateSheet.tsx");
-const certLayout = read("web/lib/certificate-layout.ts");
+const certCanvas = read("web/components/certificate/CertificateCanvas.tsx");
+const certSpec = read("web/lib/certificateSpec.ts");
 const certBuilder = read("web/lib/certificate-builder.ts");
 const certExporter = read("web/lib/certificateExporter.ts");
+const certTopics = read("web/lib/certificate-topics.ts");
 check("证书页存在", report !== null);
 if (report) {
+  // ⛔ 剥掉注释再扫——文档里提到「不用它」不算违规。
+  const certCode = [certCanvas ?? "", certExporter ?? ""]
+    .map((t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""))
+    .join("\n");
   check(
-    "抬头用 on-light 商标",
-    /ClassiqueLogo[\s\S]{0,200}?tone="on-light"/.test(
-      report + (certSheet ?? ""),
-    ),
+    "⛔ 证书链路不用 <ClassiqueLogo />（避免 ®® 重影）",
+    !certCode.includes("ClassiqueLogo"),
+  );
+  check(
+    "商标以 PNG 载入 Canvas",
+    (certExporter ?? "").includes("classique-dark.png"),
   );
   check(
     "抬头有 OPEN EDUCATION 副标",
     (report ?? "").includes("Open Education") ||
-      (certBuilder ?? "").includes("OPEN EDUCATION"),
+      (certSpec ?? "").includes("OPEN EDUCATION"),
   );
   check(
     "落款 DreamClass 三语",
-    (certBuilder ?? "").includes("DreamClass 梦想课堂") &&
-      (certBuilder ?? "").includes("DreamClass 夢想課堂") &&
+    (certSpec ?? "").includes("DreamClass 梦想课堂") &&
+      (certSpec ?? "").includes("DreamClass 夢想課堂") &&
       (report ?? "").includes('"DreamClass"'),
   );
   /*
@@ -260,14 +267,15 @@ if (report) {
    *    - 不铺开未学课程大清单。
    */
   check(
-    "证书纸面恒为纯白 #FDFCF9",
-    (certLayout ?? "").includes("#FDFCF9"),
+    "证书纸面恒为纯白 #FFFFFF",
+    (certSpec ?? "").includes("#FFFFFF"),
   );
-  check("证书外框为香槟金 #C5A059", (certLayout ?? "").includes("#C5A059"));
+  check("证书外框为香槟金 #B89242", (certSpec ?? "").includes("#B89242"));
   check("⛔ 证书页零 grayscale 灰化", !(report ?? "").includes("grayscale"));
   check(
     "⛔ 证书组件零 grayscale 灰化",
-    !(certSheet ?? "").includes("grayscale"),
+    !(certCanvas ?? "").includes("grayscale") &&
+      !(certExporter ?? "").includes("grayscale"),
   );
   // ⛔ 剥掉注释再扫——文档说明里提到「删掉了什么」不算违规。
   const reportCode = (report ?? "")
@@ -295,12 +303,22 @@ if (report) {
   /* ── A4 竖版 · 纯白香槟金 · 一键下载 ── */
   check(
     "证书为 A4 竖版 210:297",
-    (certLayout ?? "").includes("210 / 297"),
+    (certSpec ?? "").includes("210 / 297"),
   );
   check(
     "证书输出 1654 × 2339 高清画布",
-    (certLayout ?? "").includes("CERT_WIDTH = 1654") &&
-      (certLayout ?? "").includes("CERT_HEIGHT = 2339"),
+    (certSpec ?? "").includes("width: 1654") &&
+      (certSpec ?? "").includes("height: 2339"),
+  );
+  check(
+    "⛔ 网页预览与 PNG 导出共用同一渲染入口",
+    (certCanvas ?? "").includes("renderCertificateToCanvas") &&
+      (certExporter ?? "").includes("renderCertificateToCanvas"),
+  );
+  check(
+    "⛔ 唯一 ® —— 证书链路只画一次注册标",
+    (certExporter ?? "").includes("drawRegister") &&
+      !certCode.includes("®®"),
   );
   check(
     "⛔ 证书链路不使用 DOM 截图库",
@@ -314,7 +332,7 @@ if (report) {
   );
   check(
     "导出器拼 basePath",
-    (certLayout ?? "").includes("NEXT_PUBLIC_BASE_PATH"),
+    (certSpec ?? "").includes("NEXT_PUBLIC_BASE_PATH"),
   );
   check(
     "主按钮「正式签发并一键下载高清证书」",
@@ -332,11 +350,11 @@ if (report) {
   );
   check(
     "证书主标题为 CERTIFICATE OF COMPLETION",
-    (certBuilder ?? "").includes("CERTIFICATE OF COMPLETION"),
+    (certSpec ?? "").includes("CERTIFICATE OF COMPLETION"),
   );
   check(
     "证书中文副标「万物皆数学认证」",
-    (certBuilder ?? "").includes("万物皆数学认证"),
+    (certSpec ?? "").includes("万物皆数学认证"),
   );
 }
 

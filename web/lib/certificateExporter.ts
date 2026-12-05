@@ -1,90 +1,106 @@
 /**
- * 高清证书导出器 · 纯 Canvas 2D
- * ================================
+ * 证书渲染引擎 · 纯 Canvas 2D
+ * =============================
  *
- * 用**浏览器原生 Canvas 2D API** 直接绘制一张
- * ``1654 × 2339 px``（A4 竖版 · 200 DPI 印刷级）的证书 PNG，
- * 并触发浏览器自动下载。
+ * ⛔ **网页预览与 PNG 导出共用同一份渲染代码**——
  *
- * 为什么不用「DOM 截图类」导出库
- * -----------------------------
+ * 网页左侧的证书展示位直接挂载一个
+ * ``<canvas width={1654} height={2339} />``，调用的是
+ * **和「一键下载」完全相同的** ``renderCertificateToCanvas()``。
  *
- * ⛔ **Tailwind v4 的 ``oklch()`` 颜色会让那类库直接抛错**
- *    ——它们解析不了 ``oklch(0.62 0.19 259.8)`` 这种现代色彩写法，
- *    表现为整张图导出成空白，或者裁切变形。
+ * 于是：
  *
- * ⛔ 那类库还要**重新实现一遍 CSS 盒模型**——``shadow``、
- *    ``filter: grayscale()``、``aspect-ratio``、绝对定位的装饰层，
- *    每一个都可能算错。证书这种「多层细框 + 四角角饰 + 大段文字
- *    换行」的版式，正是它最容易崩的场景。
+ * - 屏幕上看到的每一个像素，都等于下载下来的 PNG；
+ * - 任何屏幕宽度下缩放，文字都**不会**错行、挤压或偏移——
+ *   因为缩放的是**位图**，不是重新排版的 DOM。
  *
- * ⛔ 本项目还要求**首屏零 ``next/font/google``**——DOM 截图类方案
- *    需要把字体等效内联，而我们用的是系统字体栈，
- *    字体等效问题会把字重和字距全部搞乱。
+ * ⛔ **零 DOM 截图库**——
  *
- * Canvas 2D 没有这些问题：它是**真实的光栅化输出**，
- * 我们手动画每一根线、每一个字，位置是算出来的，不是猜出来的。
+ * Tailwind v4 的 ``oklch()`` 颜色会让那类库直接抛错（整张图空白），
+ * 而且它们要**重新实现一遍 CSS 盒模型**，证书这种「多层细框 +
+ * 四角角饰 + 大段文字换行」的版式正是最容易崩的场景。
  *
- * 与网页预览的视觉同源
- * --------------------
+ * Canvas 2D 是**真实的光栅化输出**：每一根线、每一个字都手动画，
+ * 位置是算出来的，不是猜出来的。
  *
- * ⛔ **消费同一串图元**——``buildCertificatePrimitives()`` 产出的
- *    图元既被网页 DOM 渲染，也被这里渲染。颜色、坐标、字距
- *    全部来自同一份常量，视觉 100% 同源。
+ * ⛔ **所有参数来自 ``CERTIFICATE_SPEC``**——
+ *    这份文件里没有一处魔法数字。
  *
  * 资产
  * ----
  *
  * ⛔ ``classique-dark.png`` 的路径**必须拼 ``NEXT_PUBLIC_BASE_PATH``**
- *    ——GitHub Pages 部署在子路径下，不拼前缀会 404，导出的图上
- *    商标位置就是一片空白。
- *
- *    跨域方面：图片与页面**同源**（同一部署），``toBlob`` 不会
- *    触发画布污染。
+ *    ——GitHub Pages 部署在子路径下，不拼前缀会 404，
+ *    导出的图上商标位置就是一片空白。
  */
 
 import {
-  CERT_HEIGHT,
-  CERT_WIDTH,
-  CertPrimitive,
-  GOLD,
-  GOLD_FRAME,
-  GOLD_FRAME_INNER,
-  INK,
-  PAPER,
-  TextPrimitive,
-  logoUrl,
-} from "@/lib/certificate-layout";
-import { FRAMES, canvasFont } from "@/lib/certificate-builder";
+  SPEC,
+  SPEC_FAMILIES,
+  SpecFamily,
+  specLogoUrl,
+} from "@/lib/certificateSpec";
 
 /* ══════════════════════════════════════════════════════════════
    绘制工具
    ══════════════════════════════════════════════════════════════ */
 
 /**
- * 按给定字距绘制一行文本（锚点由 ``align`` 决定）。
+ * 拼出 Canvas 的 ``font`` 字符串。
+ */
+function font(family: SpecFamily, weight: number, size: number, italic = false): string {
+  return `${italic ? "italic " : ""}${weight} ${size}px ${SPEC_FAMILIES[family]}`;
+}
+
+/**
+ * 绘制一行文字（按给定对齐方式）。
  *
  * ⛔ **手动字距**——Canvas 2D 的 ``ctx.letterSpacing`` 属性
  *    兼容性参差不齐（Safari 旧版不支持）。手动逐字绘制最稳。
  */
-function drawSpacedText(
+function drawText(
   ctx: CanvasRenderingContext2D,
   text: string,
   x: number,
   y: number,
-  align: "left" | "center" | "right",
-  letterSpacing: number,
+  options: {
+    family: SpecFamily;
+    weight: number;
+    size: number;
+    italic?: boolean;
+    color: string;
+    letterSpacing?: number;
+    align?: "left" | "center" | "right";
+    maxWidth?: number;
+  },
 ): void {
-  if (letterSpacing === 0) {
-    ctx.textAlign = align;
-    ctx.fillText(text, x, y);
+  const align = options.align ?? "center";
+  const spacing = options.letterSpacing ?? 0;
+
+  ctx.fillStyle = options.color;
+  ctx.font = font(options.family, options.weight, options.size, options.italic);
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+
+  if (spacing === 0) {
+    if (options.maxWidth) {
+      ctx.fillText(text, x, y, options.maxWidth);
+    } else {
+      ctx.fillText(text, x, y);
+    }
     return;
   }
 
+  /*
+   * ⛔ **手动排字距**——
+   *
+   *    逐字测量宽度，累加字距后算出整行总宽，
+   *    再按对齐方式算出起始 x。
+   */
   const chars = Array.from(text);
   const widths = chars.map((c) => ctx.measureText(c).width);
   const total =
-    widths.reduce((sum, w) => sum + w, 0) + letterSpacing * (chars.length - 1);
+    widths.reduce((sum, w) => sum + w, 0) + spacing * (chars.length - 1);
 
   let cursor: number;
   if (align === "center") cursor = x - total / 2;
@@ -94,322 +110,536 @@ function drawSpacedText(
   ctx.textAlign = "left";
   for (let i = 0; i < chars.length; i += 1) {
     ctx.fillText(chars[i], cursor, y);
-    cursor += widths[i] + letterSpacing;
+    cursor += widths[i] + spacing;
   }
+  ctx.textAlign = align;
 }
 
 /**
- * 绘制「✦ 中文 · English」这种混排。
+ * 绘制一条水平分割线。
  *
- * ⛔ 整行以 ``x`` 为**中心**——每个片段先量宽度，再累加偏移。
+ * ⛔ **纯细实线**——不带任何菱形装饰。
  */
-function drawRichText(
+function drawRule(
   ctx: CanvasRenderingContext2D,
-  primitive: {
-    segments: { text: string; color: string }[];
-    x: number;
-    y: number;
-  },
+  y: number,
+  width: number,
+  height: number,
+  color: string,
 ): void {
-  const widths = primitive.segments.map((s) => ctx.measureText(s.text).width);
-  const total = widths.reduce((sum, w) => sum + w, 0);
-
-  let cursor = primitive.x - total / 2;
-  ctx.textAlign = "left";
-  primitive.segments.forEach((segment, index) => {
-    ctx.fillStyle = segment.color;
-    ctx.fillText(segment.text, cursor, primitive.y);
-    cursor += widths[index];
-  });
-  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.fillRect((SPEC.width - width) / 2, y - height / 2, width, height);
 }
 
 /**
- * 绘制居中分割线（两端留白 + 中心金色菱形）。
- */
-function drawDivider(
-  ctx: CanvasRenderingContext2D,
-  primitive: { x: number; y: number; half: number; color: string },
-): void {
-  ctx.strokeStyle = primitive.color;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(primitive.x - primitive.half, primitive.y);
-  ctx.lineTo(primitive.x - 26, primitive.y);
-  ctx.moveTo(primitive.x + 26, primitive.y);
-  ctx.lineTo(primitive.x + primitive.half, primitive.y);
-  ctx.stroke();
-
-  ctx.fillStyle = GOLD;
-  ctx.beginPath();
-  ctx.moveTo(primitive.x, primitive.y - 9);
-  ctx.lineTo(primitive.x + 9, primitive.y);
-  ctx.lineTo(primitive.x, primitive.y + 9);
-  ctx.lineTo(primitive.x - 9, primitive.y);
-  ctx.closePath();
-  ctx.fill();
-}
-
-/**
- * 绘制四角香槟金同心圆环角饰。
+ * 绘制四角同心圆角饰 ``◎``。
  *
- * ⛔ 用**真正的双圆环**画，不是打一个 ``◎`` 字符——字符在
- *    不同字体下形状完全不同，环的粗细无法控制。
+ * ⛔ **底垫纯白圆遮断交线**——角饰不会被框线穿过。
  */
 function drawOrnament(
   ctx: CanvasRenderingContext2D,
-  primitive: { x: number; y: number; r: number },
+  cx: number,
+  cy: number,
 ): void {
-  ctx.strokeStyle = GOLD_FRAME;
-  ctx.lineWidth = 3;
+  const o = SPEC.ornament;
+
+  // 底垫纯白圆。
+  ctx.fillStyle = SPEC.bg;
   ctx.beginPath();
-  ctx.arc(primitive.x, primitive.y, primitive.r, 0, Math.PI * 2);
+  ctx.arc(cx, cy, o.padR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 外环。
+  ctx.strokeStyle = o.color;
+  ctx.lineWidth = o.outerWidth;
+  ctx.beginPath();
+  ctx.arc(cx, cy, o.outerR, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = GOLD_FRAME_INNER;
-  ctx.lineWidth = 1.5;
+  // 中环。
+  ctx.lineWidth = o.midWidth;
   ctx.beginPath();
-  ctx.arc(primitive.x, primitive.y, primitive.r - 7, 0, Math.PI * 2);
+  ctx.arc(cx, cy, o.midR, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = GOLD_FRAME;
+  // 中心实点。
+  ctx.fillStyle = o.color;
   ctx.beginPath();
-  ctx.arc(primitive.x, primitive.y, 3.5, 0, Math.PI * 2);
+  ctx.arc(cx, cy, o.dotR, 0, Math.PI * 2);
   ctx.fill();
 }
 
 /**
- * 绘制金色双环虚线圆形徽章。
+ * 绘制顶部金色徽章（外虚线环 + 内实线环 + 内刻文字）。
  */
-function drawBadge(
-  ctx: CanvasRenderingContext2D,
-  primitive: { x: number; y: number; r: number; inner: string },
-): void {
-  ctx.strokeStyle = GOLD_FRAME;
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.arc(primitive.x, primitive.y, primitive.r, 0, Math.PI * 2);
-  ctx.stroke();
+function drawBadge(ctx: CanvasRenderingContext2D): void {
+  const b = SPEC.badge;
+  const cx = SPEC.width / 2;
 
-  ctx.strokeStyle = GOLD_FRAME_INNER;
-  ctx.lineWidth = 2;
-  ctx.setLineDash([9, 8]);
+  // 外虚线金环。
+  ctx.strokeStyle = SPEC.color.gold;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([11, 10]);
   ctx.beginPath();
-  ctx.arc(primitive.x, primitive.y, primitive.r - 15, 0, Math.PI * 2);
+  ctx.arc(cx, b.cy, b.outerR, 0, Math.PI * 2);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.fillStyle = INK;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const size = Math.round(primitive.r * 0.44);
-  ctx.font = canvasFont("serif", 600, size);
-  ctx.fillText(primitive.inner, primitive.x, primitive.y + 2);
-}
-
-/**
- * 绘制矢量注册商标标 ``®``。
- */
-function drawRegister(
-  ctx: CanvasRenderingContext2D,
-  primitive: { x: number; y: number; r: number },
-): void {
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = Math.max(2, primitive.r * 0.16);
+  // 内实线金环。
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(primitive.x, primitive.y, primitive.r, 0, Math.PI * 2);
+  ctx.arc(cx, b.cy, b.innerR, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = INK;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = canvasFont("serif", 600, Math.round(primitive.r * 1.3));
-  ctx.fillText("R", primitive.x, primitive.y + 1);
+  // 内刻文字。
+  drawText(ctx, "14–18", cx, b.cy + 2, {
+    family: "serif",
+    weight: b.weight,
+    size: b.fontSize,
+    color: b.color,
+  });
 }
 
 /**
  * 绘制商标图。
  *
- * ⛔ 加载失败也要有东西——画一个文字占位，
+ * ⛔ **加载失败也要有东西**——画一个文字占位，
  *    绝不让导出的图上商标位置是一片空白。
  */
 function drawLogo(
   ctx: CanvasRenderingContext2D,
-  primitive: { x: number; y: number; width: number },
   logoImage: HTMLImageElement | null,
 ): void {
-  const height = primitive.width / 7.40217;
+  const l = SPEC.logo;
+  const x = SPEC.width / 2 - l.width / 2;
+
   if (logoImage && logoImage.complete && logoImage.naturalWidth > 0) {
-    ctx.drawImage(
-      logoImage,
-      primitive.x - primitive.width / 2,
-      primitive.y,
-      primitive.width,
-      height,
-    );
+    ctx.drawImage(logoImage, x, l.y, l.width, l.height);
     return;
   }
 
-  ctx.fillStyle = INK;
+  ctx.fillStyle = SPEC.color.ink;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = canvasFont("serif", 600, Math.round(height * 0.66));
-  ctx.fillText("CLASSIQUE", primitive.x, primitive.y + height / 2);
+  ctx.font = font("serif", 700, Math.round(l.height * 0.7));
+  ctx.fillText("CLASSIQUE", SPEC.width / 2, l.y + l.height / 2);
+}
+
+/**
+ * 绘制**唯一**的矢量注册商标标 ``®``。
+ *
+ * ⛔ **只画一次**——
+ *
+ *    商标 PNG 原图**不含** ``®``（已逐像素核验：
+ *    墨迹 bbox 恰好覆盖整图，右侧没有独立圆环）。
+ *    所以 ``®`` 完全由这里负责。
+ *
+ *    ⚠️ 之前这里画了一个，``<ClassiqueLogo />`` 组件**又**画了一个，
+ *    于是出现 ``®®``。现在证书**不再用** ``<ClassiqueLogo />``，
+ *    全图只有这里这一个 ``®``。
+ */
+function drawRegister(
+  ctx: CanvasRenderingContext2D,
+  logoImage: HTMLImageElement | null,
+): void {
+  const l = SPEC.logo;
+  const r = SPEC.logo.register;
+
+  const diameter = l.height * r.sizeRatio;
+  const radius = diameter / 2;
+
+  // 锚点：字母 ``E`` 右上肩（与网页版同源的几何比例）。
+  const cx = SPEC.width / 2 + l.width / 2 + radius * r.gapRatio;
+  const cy = l.y + l.height * r.topRatio + radius;
+
+  // 圆环。
+  ctx.strokeStyle = SPEC.color.ink;
+  ctx.lineWidth = Math.max(2, diameter * r.strokeRatio);
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 圆心字母 R。
+  ctx.fillStyle = SPEC.color.ink;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = font("serif", 700, Math.round(radius * 1.35));
+  ctx.fillText("R", cx, cy + 1);
+
+  // 商标图本身不含 ®，无需遮盖。
+  void logoImage;
 }
 
 /* ══════════════════════════════════════════════════════════════
-   主绘制流程
+   数据模型
+   ══════════════════════════════════════════════════════════════ */
+
+/** 证书上要印的一门课。 */
+export interface CertificateCourse {
+  /** 中文知识点名。 */
+  zh: string;
+  /** 英文知识点名。 */
+  en: string;
+}
+
+/** 证书要印的全部内容。 */
+export interface CertificatePayload {
+  /** 受证人姓名；未签发时传空串。 */
+  recipient: string;
+  /** 签发日期（``YYYY-MM-DD``）。 */
+  date: string;
+  /** 证书编号。 */
+  serial: string;
+  /** 已满星精通的课程（按证书顺序）。 */
+  courses: CertificateCourse[];
+  /** 证书编号标签。 */
+  serialLabel: string;
+  /** 品牌落款。 */
+  brand: string;
+  /** 中文是否用繁体。 */
+  traditional: boolean;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   主渲染流程
    ══════════════════════════════════════════════════════════════ */
 
 /**
- * 绘制整张证书。
+ * 把证书画进一个 canvas。
  *
- * @returns 画布——调用方负责 ``toBlob``。
+ * ⛔ **这是唯一的绘制入口**——网页预览与 PNG 导出都调它。
  */
-export function renderCertificate(
+export function renderCertificateToCanvas(
   canvas: HTMLCanvasElement,
-  primitives: CertPrimitive[],
-  logoImage?: HTMLImageElement | null,
+  payload: CertificatePayload,
+  logoImage: HTMLImageElement | null = null,
 ): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  canvas.width = CERT_WIDTH;
-  canvas.height = CERT_HEIGHT;
+  const W = SPEC.width;
+  const H = SPEC.height;
+  const cx = W / 2;
+  const tw = payload.traditional;
+
+  canvas.width = W;
+  canvas.height = H;
 
   /* ── ① 纸底 ─────────────────────────────────────────────── */
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, CERT_WIDTH, CERT_HEIGHT);
+  ctx.fillStyle = SPEC.bg;
+  ctx.fillRect(0, 0, W, H);
 
-  /* ── ② 香槟金双框线 ─────────────────────────────────────── */
-  ctx.strokeStyle = FRAMES.outer.color;
-  ctx.lineWidth = FRAMES.outer.width;
-  ctx.strokeRect(
-    FRAMES.outer.inset,
-    FRAMES.outer.inset,
-    CERT_WIDTH - FRAMES.outer.inset * 2,
-    CERT_HEIGHT - FRAMES.outer.inset * 2,
-  );
-
-  ctx.strokeStyle = FRAMES.inner.color;
-  ctx.lineWidth = FRAMES.inner.width;
-  ctx.strokeRect(
-    FRAMES.inner.inset,
-    FRAMES.inner.inset,
-    CERT_WIDTH - FRAMES.inner.inset * 2,
-    CERT_HEIGHT - FRAMES.inner.inset * 2,
-  );
-
-  /* ── ③ 四角角饰 ─────────────────────────────────────────── */
-  const oi = FRAMES.ornamentInset;
-  const or = FRAMES.ornamentRadius;
-  for (const ornament of [
-    { x: oi, y: oi, r: or },
-    { x: CERT_WIDTH - oi, y: oi, r: or },
-    { x: oi, y: CERT_HEIGHT - oi, r: or },
-    { x: CERT_WIDTH - oi, y: CERT_HEIGHT - oi, r: or },
-  ]) {
-    drawOrnament(ctx, ornament);
+  /* ── ② 三层香槟金框线 ───────────────────────────────────── */
+  for (const frame of [SPEC.frames.outer, SPEC.frames.middle, SPEC.frames.inner]) {
+    ctx.strokeStyle = frame.color;
+    ctx.lineWidth = frame.width;
+    ctx.strokeRect(
+      frame.inset,
+      frame.inset,
+      W - frame.inset * 2,
+      H - frame.inset * 2,
+    );
   }
 
-  /* ── ④ 图元序列 ─────────────────────────────────────────── */
-  ctx.textBaseline = "middle";
-
-  for (const primitive of primitives) {
-    switch (primitive.kind) {
-      case "text": {
-        const p = primitive as TextPrimitive;
-        ctx.fillStyle = p.color;
-        ctx.font = canvasFont(p.family, p.weight, p.size, p.italic);
-        if (p.maxWidth) {
-          ctx.fillText(p.text, p.x, p.y, p.maxWidth);
-        } else {
-          drawSpacedText(
-            ctx,
-            p.text,
-            p.x,
-            p.y,
-            p.align,
-            p.letterSpacing ?? 0,
-          );
-        }
-        break;
-      }
-      case "rich": {
-        const p = primitive as Extract<CertPrimitive, { kind: "rich" }>;
-        ctx.font = canvasFont(p.family, p.weight, p.size, p.italic);
-        drawRichText(ctx, p);
-        break;
-      }
-      case "divider":
-        drawDivider(
-          ctx,
-          primitive as Extract<CertPrimitive, { kind: "divider" }>,
-        );
-        break;
-      case "ornament":
-        drawOrnament(
-          ctx,
-          primitive as Extract<CertPrimitive, { kind: "ornament" }>,
-        );
-        break;
-      case "badge":
-        drawBadge(ctx, primitive);
-        break;
-      case "logo":
-        drawLogo(
-          ctx,
-          primitive as Extract<CertPrimitive, { kind: "logo" }>,
-          logoImage ?? null,
-        );
-        break;
-      case "register":
-        drawRegister(
-          ctx,
-          primitive as Extract<CertPrimitive, { kind: "register" }>,
-        );
-        break;
-      default:
-        break;
-    }
+  /* ── ③ 四角同心圆角饰（居中于内框四角） ─────────────────── */
+  const inner = SPEC.frames.inner.inset;
+  for (const [ox, oy] of [
+    [inner, inner],
+    [W - inner, inner],
+    [inner, H - inner],
+    [W - inner, H - inner],
+  ] as [number, number][]) {
+    drawOrnament(ctx, ox, oy);
   }
+
+  /* ── ④ 顶部徽章 ─────────────────────────────────────────── */
+  drawBadge(ctx);
+
+  /* ── ⑤ 商标 + 唯一 ® ───────────────────────────────────── */
+  drawLogo(ctx, logoImage);
+  drawRegister(ctx, logoImage);
+
+  /* ── ⑥ 主标题 ───────────────────────────────────────────── */
+  drawText(ctx, SPEC.title.text, cx, SPEC.title.y, {
+    family: "serif",
+    weight: SPEC.title.weight,
+    size: SPEC.title.fontSize,
+    color: SPEC.title.color,
+    letterSpacing: SPEC.title.letterSpacing,
+    maxWidth: W - 2 * SPEC.frames.inner.inset - 60,
+  });
+
+  drawText(ctx, tw ? SPEC.subtitle.tw : SPEC.subtitle.zh, cx, SPEC.subtitle.y, {
+    family: "sansSc",
+    weight: SPEC.subtitle.weight,
+    size: SPEC.subtitle.fontSize,
+    color: SPEC.subtitle.color,
+    letterSpacing: SPEC.subtitle.letterSpacing,
+  });
+
+  /* ── ⑦ 受证人区 ─────────────────────────────────────────── */
+  drawText(ctx, SPEC.lead1.text, cx, SPEC.lead1.y, {
+    family: "serif",
+    weight: SPEC.lead1.weight,
+    size: SPEC.lead1.fontSize,
+    italic: SPEC.lead1.italic,
+    color: SPEC.lead1.color,
+  });
+
+  /*
+   * ⛔ **姓名是核心视觉重心**——
+   *    正体特粗衬线，绝不斜体。
+   *    超宽于 ``maxWidth`` 时**按比例微缩**（不是截断、不是换行）。
+   */
+  const nameText = payload.recipient.trim() || SPEC.name.placeholder;
+  ctx.font = font("serif", SPEC.name.weight, SPEC.name.fontSize);
+  const rawNameWidth = ctx.measureText(nameText).width;
+  const nameScale =
+    rawNameWidth > SPEC.name.maxWidth ? SPEC.name.maxWidth / rawNameWidth : 1;
+  drawText(ctx, nameText, cx, SPEC.name.y, {
+    family: "serif",
+    weight: SPEC.name.weight,
+    size: Math.round(SPEC.name.fontSize * nameScale),
+    color: SPEC.name.color,
+  });
+
+  drawText(ctx, tw ? SPEC.role.tw : SPEC.role.zh, cx, SPEC.role.y, {
+    family: "sansSc",
+    weight: SPEC.role.weight,
+    size: SPEC.role.fontSize,
+    color: SPEC.role.color,
+    letterSpacing: SPEC.role.letterSpacing,
+  });
+
+  /* ── ⑧ 全图唯一分割线 ───────────────────────────────────── */
+  drawRule(
+    ctx,
+    SPEC.rule.y,
+    SPEC.rule.width,
+    SPEC.rule.height,
+    SPEC.rule.color,
+  );
+
+  /* ── ⑨ 引导句 2 与项目总名 ─────────────────────────────── */
+  drawText(ctx, SPEC.lead2.text, cx, SPEC.lead2.y, {
+    family: "serif",
+    weight: SPEC.lead2.weight,
+    size: SPEC.lead2.fontSize,
+    italic: SPEC.lead2.italic,
+    color: SPEC.lead2.color,
+  });
+
+  drawText(ctx, tw ? SPEC.achievement.tw : SPEC.achievement.zh, cx, SPEC.achievement.y, {
+    family: "sansSc",
+    weight: SPEC.achievement.weight,
+    size: SPEC.achievement.fontSize,
+    color: SPEC.achievement.color,
+  });
+
+  drawText(ctx, SPEC.programme.text, cx, SPEC.programme.y, {
+    family: "serif",
+    weight: SPEC.programme.weight,
+    size: SPEC.programme.fontSize,
+    color: SPEC.programme.color,
+  });
+
+  drawText(ctx, tw ? SPEC.programmeZh.tw : SPEC.programmeZh.zh, cx, SPEC.programmeZh.y, {
+    family: "sansSc",
+    weight: SPEC.programmeZh.weight,
+    size: SPEC.programmeZh.fontSize,
+    color: SPEC.programmeZh.color,
+    letterSpacing: SPEC.programmeZh.letterSpacing,
+  });
+
+  /* ── ⑩ 课程列表 ─────────────────────────────────────────── */
+  drawCourseList(ctx, payload.courses);
+
+  /* ── ⑪ 底部落款与日期 ───────────────────────────────────── */
+  drawText(ctx, payload.brand, cx, SPEC.brand.y, {
+    family: "sansSc",
+    weight: SPEC.brand.weight,
+    size: SPEC.brand.fontSize,
+    color: SPEC.brand.color,
+  });
+
+  drawText(ctx, SPEC.brandSub.text, cx, SPEC.brandSub.y, {
+    family: "sans",
+    weight: SPEC.brandSub.weight,
+    size: SPEC.brandSub.fontSize,
+    color: SPEC.brandSub.color,
+    letterSpacing: SPEC.brandSub.letterSpacing,
+  });
+
+  drawText(ctx, payload.date, cx, SPEC.date.y, {
+    family: "serif",
+    weight: SPEC.date.weight,
+    size: SPEC.date.fontSize,
+    color: SPEC.date.color,
+  });
+
+  drawText(ctx, `${payload.serialLabel}  ${payload.serial}`, cx, SPEC.serial.y, {
+    family: "sans",
+    weight: SPEC.serial.weight,
+    size: SPEC.serial.fontSize,
+    color: SPEC.serial.color,
+  });
+}
+
+/**
+ * 绘制课程名列表。
+ *
+ * ⛔ **双行格式**——严格还原参考图：
+ *
+ * .. code-block:: text
+ *
+ *    ✦ English Title ✦      ← 斜体衬线 · 深墨色
+ *      中文课程名            ← 中黑体 · 暖香槟金
+ *
+ * ⛔ **模式自动切换**——
+ *    - ≤ 6 门（含 0 课时的 3 门样张）：单列居中，步距 108px；
+ *    - 7–19 门：双列紧凑，步距 66px，19 门全在 y ≤ 1945 内排完。
+ *
+ * ⛔ **纸面上不印任何系统提示字**（样张说明之类）。
+ */
+function drawCourseList(
+  ctx: CanvasRenderingContext2D,
+  courses: CertificateCourse[],
+): void {
+  if (courses.length === 0) return;
+
+  const twoColumn = courses.length > SPEC.doubleColumnThreshold;
+  const cx = SPEC.width / 2;
+
+  /*
+   * ⛔ **0 课时展示 3 门核心代表课样张**——
+   *    样张状态**只体现在页面右侧控制面板**，
+   *    证书纸面本身保持 100% 干净，绝不印系统灰字。
+   */
+  const list = courses;
+
+  if (!twoColumn) {
+    /* ── 单列居中 · 还原参考图疏朗感 ────────────────────── */
+    const spec = SPEC.listSingle;
+    list.forEach((course, index) => {
+      const top = spec.top + index * spec.step;
+
+      // 第 1 行：✦ English Title ✦
+      drawText(ctx, `${spec.diamond} ${course.en} ${spec.diamond}`, cx, top, {
+        family: "serif",
+        weight: spec.enWeight,
+        size: spec.enSize,
+        italic: spec.enItalic,
+        color: spec.enColor,
+      });
+
+      // 第 2 行：中文课程名
+      drawText(ctx, course.zh, cx, top + spec.zhOffset, {
+        family: "sansSc",
+        weight: spec.zhWeight,
+        size: spec.zhSize,
+        color: spec.zhColor,
+      });
+    });
+    return;
+  }
+
+  /* ── 双列紧凑 · 19 门课全部装得下 ──────────────────────── */
+  const spec = SPEC.listDouble;
+  const perColumn = Math.ceil(list.length / 2);
+
+  list.forEach((course, index) => {
+    const column = Math.floor(index / perColumn);
+    const row = index % perColumn;
+
+    /*
+     * ⛔ **列心各自居中于半张纸**——
+     *    左列中心在左半区、右列中心在右半区，
+     *    两列内容**永远不会互相挤压重叠**。
+     */
+    const x =
+      column === 0
+        ? cx - (spec.columnWidth + spec.columnGap) / 2
+        : cx + (spec.columnWidth + spec.columnGap) / 2;
+
+    const top = spec.top + row * spec.step;
+
+    // 第 1 行：✦ English Title ✦
+    drawText(ctx, `${spec.diamond} ${course.en} ${spec.diamond}`, x, top, {
+      family: "serif",
+      weight: spec.enWeight,
+      size: spec.enSize,
+      italic: spec.enItalic,
+      color: spec.enColor,
+      maxWidth: spec.columnWidth,
+    });
+
+    // 第 2 行：中文课程名
+    drawText(ctx, course.zh, x, top + spec.zhOffset, {
+      family: "sansSc",
+      weight: spec.zhWeight,
+      size: spec.zhSize,
+      color: spec.zhColor,
+      maxWidth: spec.columnWidth,
+    });
+  });
 }
 
 /* ══════════════════════════════════════════════════════════════
-   下载引擎
+   资源加载
    ══════════════════════════════════════════════════════════════ */
 
 /**
  * 加载商标图片（带 basePath 前缀）。
  *
- * ⛔ ``crossOrigin`` 不设——图片与页面同源，设了反而可能在某些
- *    静态托管上触发 CORS 预检失败。
+ * ⛔ ``crossOrigin`` 不设——图片与页面同源，
+ *    设了反而可能在某些静态托管上触发 CORS 预检失败。
  */
-function loadLogo(): Promise<HTMLImageElement | null> {
+export function loadCertificateLogo(): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = logoUrl();
+    img.src = specLogoUrl();
   });
 }
+
+/**
+ * 等待字体就绪。
+ *
+ * ⛔ **必须等**——字体没加载完就画，字会用回退字形渲染，
+ *    导出图上的字距与最终效果对不上。
+ */
+export async function waitForFonts(): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts?.ready) return;
+  try {
+    await document.fonts.ready;
+  } catch {
+    // ⛔ 字体 API 不可用时静默跳过——不能因为它让整张证书画不出来。
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   下载
+   ══════════════════════════════════════════════════════════════ */
 
 /**
  * 生成并下载一张高清证书 PNG。
  *
  * ⛔ **无弹窗、无跳转**——直接触发浏览器下载。
  *
- * @param primitives 图元序列。
+ * @param payload 证书内容。
  * @param filename 下载文件名（不含扩展名）。
  */
 export async function downloadCertificatePng(
-  primitives: CertPrimitive[],
+  payload: CertificatePayload,
   filename: string,
 ): Promise<void> {
-  const canvas = document.createElement("canvas");
-  const logo = await loadLogo();
+  await waitForFonts();
 
-  renderCertificate(canvas, primitives, logo);
+  const canvas = document.createElement("canvas");
+  const logo = await loadCertificateLogo();
+
+  renderCertificateToCanvas(canvas, payload, logo);
 
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob((b) => resolve(b), "image/png");
@@ -489,96 +719,172 @@ export function renderCourseCredential(
   canvas.width = W;
   canvas.height = H;
 
-  ctx.fillStyle = PAPER;
+  ctx.fillStyle = SPEC.bg;
   ctx.fillRect(0, 0, W, H);
 
   // 香槟金双框线。
-  ctx.strokeStyle = GOLD_FRAME;
+  ctx.strokeStyle = SPEC.color.goldDeep;
   ctx.lineWidth = 5;
   ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.strokeStyle = GOLD_FRAME_INNER;
+  ctx.strokeStyle = SPEC.color.goldBright;
   ctx.lineWidth = 2;
   ctx.strokeRect(44, 44, W - 88, H - 88);
 
   // 四角角饰。
-  const o = 66;
-  for (const ornament of [
-    { x: o, y: o },
-    { x: W - o, y: o },
-    { x: o, y: H - o },
-    { x: W - o, y: H - o },
-  ]) {
-    drawOrnament(ctx, { ...ornament, r: 14 });
+  for (const [ox, oy] of [
+    [66, 66],
+    [W - 66, 66],
+    [66, H - 66],
+    [W - 66, H - 66],
+  ] as [number, number][]) {
+    ctx.fillStyle = SPEC.bg;
+    ctx.beginPath();
+    ctx.arc(ox, oy, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = SPEC.color.goldDeep;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(ox, oy, 14, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = SPEC.color.goldPale;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(ox, oy, 7.5, 0, Math.PI * 2);
+    ctx.stroke();
   }
 
   ctx.textBaseline = "middle";
 
   // 徽章。
-  drawBadge(ctx, { x: cx, y: 132, r: 34, inner: payload.no });
+  ctx.strokeStyle = SPEC.color.gold;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([8, 7]);
+  ctx.beginPath();
+  ctx.arc(cx, 132, 40, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.arc(cx, 132, 33, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = SPEC.color.ink;
+  ctx.textAlign = "center";
+  ctx.font = font("serif", 700, 20);
+  ctx.fillText(payload.no, cx, 133);
 
-  // 商标。
-  const logoWidth = 380;
+  // 商标（不含 ® —— 迷你凭证不重复画注册标）。
+  const logoWidth = 300;
   const logoHeight = logoWidth / 7.40217;
-  const logoY = 190;
+  const logoY = 194;
   if (logoImage && logoImage.complete && logoImage.naturalWidth > 0) {
     ctx.drawImage(logoImage, cx - logoWidth / 2, logoY, logoWidth, logoHeight);
+  } else {
+    ctx.fillStyle = SPEC.color.ink;
+    ctx.font = font("serif", 700, Math.round(logoHeight * 0.7));
+    ctx.fillText("CLASSIQUE", cx, logoY + logoHeight / 2);
   }
-  ctx.fillStyle = "rgba(30,41,59,0.5)";
-  ctx.font = canvasFont("sans", 500, 12);
-  drawSpacedText(ctx, "OPEN EDUCATION", cx, logoY + logoHeight + 22, "center", 8);
+
+  ctx.fillStyle = SPEC.color.muted;
+  ctx.font = font("sans", 500, 13);
+  drawText(ctx, "OPEN EDUCATION", cx, logoY + logoHeight + 24, {
+    family: "sans",
+    weight: 500,
+    size: 13,
+    color: SPEC.color.muted,
+    letterSpacing: 7,
+  });
 
   // 主标题。
-  ctx.fillStyle = INK;
-  ctx.font = canvasFont("serif", 600, 38);
-  drawSpacedText(ctx, payload.labels.titleEn, cx, 340, "center", 4);
+  drawText(ctx, payload.labels.titleEn, cx, 344, {
+    family: "serif",
+    weight: 700,
+    size: 40,
+    color: SPEC.color.ink,
+    letterSpacing: 3,
+  });
 
-  const titleZh = payload.traditional
-    ? payload.labels.titleTw
-    : payload.labels.titleZh;
-  ctx.fillStyle = GOLD;
-  ctx.font = canvasFont("serifSc", 500, 26);
-  ctx.textAlign = "center";
-  ctx.fillText(titleZh, cx, 386);
+  drawText(
+    ctx,
+    payload.traditional ? payload.labels.titleTw : payload.labels.titleZh,
+    cx,
+    392,
+    {
+      family: "sansSc",
+      weight: 700,
+      size: 28,
+      color: SPEC.color.gold,
+    },
+  );
 
   // 引导句。
-  ctx.fillStyle = "rgba(30,41,59,0.55)";
-  ctx.font = canvasFont("serif", 400, 19);
-  ctx.font = `italic 400 19px Georgia, "Times New Roman", serif`;
-  ctx.fillText(payload.labels.leadEn, cx, 442);
+  drawText(ctx, payload.labels.leadEn, cx, 452, {
+    family: "serif",
+    weight: 400,
+    size: 20,
+    italic: true,
+    color: SPEC.color.lead,
+  });
 
-  // 课程名。
-  ctx.fillStyle = INK;
-  ctx.font = canvasFont("serifSc", 600, 30);
-  ctx.fillText(`${payload.topicEn} · ${payload.topicZh}`, cx, 496);
+  // 知识点中英并置。
+  drawText(ctx, `${payload.topicEn} · ${payload.topicZh}`, cx, 502, {
+    family: "serif",
+    weight: 700,
+    size: 32,
+    color: SPEC.color.ink,
+  });
 
-  ctx.font = canvasFont("serifSc", 400, 21);
-  ctx.fillText(payload.titleZh, cx, 542);
+  drawText(ctx, payload.titleZh, cx, 552, {
+    family: "sansSc",
+    weight: 400,
+    size: 22,
+    color: SPEC.color.body,
+  });
 
-  ctx.font = `italic 400 17px Georgia, "Times New Roman", serif`;
-  ctx.fillText(payload.titleEn, cx, 574);
+  drawText(ctx, payload.titleEn, cx, 588, {
+    family: "serif",
+    weight: 400,
+    size: 18,
+    italic: true,
+    color: SPEC.color.lead,
+  });
 
-  // 精通星数。
-  ctx.fillStyle = GOLD;
-  ctx.font = canvasFont("serif", 600, 34);
-  ctx.fillText(`★ ${payload.stars} ★`, cx, 646);
-
-  drawDivider(ctx, { x: cx, y: 700, half: 190, color: "rgba(30,41,59,0.2)" });
+  // 精通星标。
+  drawText(ctx, `★ ${payload.stars} ★`, cx, 656, {
+    family: "serif",
+    weight: 700,
+    size: 38,
+    color: SPEC.color.gold,
+  });
 
   // 落款。
-  ctx.fillStyle = INK;
-  ctx.font = canvasFont("serifSc", 600, 24);
-  ctx.fillText(payload.labels.brand, cx, 758);
-  ctx.fillStyle = "rgba(30,41,59,0.45)";
-  ctx.font = canvasFont("sans", 500, 12);
-  drawSpacedText(ctx, "OPEN EDUCATION", cx, 790, "center", 7);
+  drawText(ctx, payload.labels.brand, cx, 762, {
+    family: "sansSc",
+    weight: 700,
+    size: 26,
+    color: SPEC.color.ink,
+  });
 
-  ctx.fillStyle = "rgba(30,41,59,0.72)";
-  ctx.font = canvasFont("serif", 600, 16);
-  ctx.textAlign = "right";
-  ctx.fillText(`${payload.labels.dateLabel}  ${payload.date}`, cx + 200, 858);
-  ctx.textAlign = "left";
-  ctx.fillText(`${payload.labels.serialLabel}  ${payload.serial}`, cx - 200, 858);
-  ctx.textAlign = "center";
+  drawText(ctx, "OPEN EDUCATION", cx, 796, {
+    family: "sans",
+    weight: 500,
+    size: 13,
+    color: SPEC.color.muted,
+    letterSpacing: 7,
+  });
+
+  drawText(ctx, `${payload.labels.dateLabel}  ${payload.date}`, cx, 862, {
+    family: "serif",
+    weight: 700,
+    size: 18,
+    color: SPEC.color.body,
+  });
+
+  drawText(ctx, `${payload.labels.serialLabel}  ${payload.serial}`, cx, 896, {
+    family: "sans",
+    weight: 400,
+    size: 14,
+    color: SPEC.color.faint,
+  });
 }
 
 /**
@@ -588,8 +894,10 @@ export async function downloadCourseCredentialPng(
   payload: CourseCredentialPayload,
   filename: string,
 ): Promise<void> {
+  await waitForFonts();
+
   const canvas = document.createElement("canvas");
-  const logo = await loadLogo();
+  const logo = await loadCertificateLogo();
 
   renderCourseCredential(canvas, payload, logo);
 

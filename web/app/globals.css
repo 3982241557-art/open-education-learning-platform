@@ -1145,6 +1145,24 @@ body {
     page-break-inside: avoid;
   }
 
+  /*
+   * ⛔ **证书画布打印**——
+   *
+   *   证书现在是**一张高分辨率位图**（``<canvas>``），
+   *   所以打印就是打印这张图——
+   *   与屏幕上看到的、下载下来的 PNG **完全一致**。
+   *
+   *   铺满 A4 页宽、去阴影、不跨页断裂。
+   */
+  [data-oe-certificate-canvas] {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   /* 双栏在打印时塌成单栏——证书独占整页。 */
   main > div {
     display: block !important;

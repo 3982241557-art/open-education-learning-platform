@@ -19,7 +19,7 @@ import BackButton, {
   BACK_HOME_HREF,
   BACK_LABELS,
 } from "@/components/layout/BackButton";
-import CertificateSheet from "@/components/certificate/CertificateSheet";
+import CertificateCanvas from "@/components/certificate/CertificateCanvas";
 import CourseCredentialCard from "@/components/certificate/CourseCredentialCard";
 import { cn } from "@/lib/cn";
 import { useCourseLanguage } from "@/lib/course-i18n";
@@ -33,16 +33,15 @@ import {
 } from "@/lib/course-progress";
 import { MILESTONE_GROUPS } from "@/lib/milestones";
 import { CERTIFICATE_INDEX } from "@/lib/certificate-index";
-import {
-  buildCertificatePrimitives,
-  certTextFor,
-  type CertCourse,
-  type CertText,
-} from "@/lib/certificate-builder";
+import { certTextFor, type CertText } from "@/lib/certificate-builder";
+import { SAMPLE_CERT_COURSES } from "@/lib/certificate-topics";
 import { certTopicOf } from "@/lib/certificate-topics";
 import {
   downloadCertificatePng,
   downloadCourseCredentialPng,
+  type CertificateCourse,
+  type CertificatePayload,
+  type CourseCredentialPayload,
 } from "@/lib/certificateExporter";
 
 /**
@@ -467,34 +466,60 @@ export default function ReportPage() {
   );
 
   /* ── 证书上的课程清单（只印已满星的） ─────────────────────── */
-  const certCourses = useMemo<CertCourse[]>(
+  const certCourses = useMemo<CertificateCourse[]>(
     () =>
       rows
         .filter((r) => r.mastered)
         .map((r) => {
           const topic = certTopicOf(r.course);
           return {
-            no: topic.no,
-            topicZh: tw ? topic.tw : topic.zh,
-            topicEn: topic.en,
-            mastered: true,
+            zh: tw ? topic.tw : topic.zh,
+            en: topic.en,
           };
         }),
     [rows, tw],
   );
 
-  const primitives = useMemo(
-    () =>
-      buildCertificatePrimitives({
-        recipient: issued ? name : "",
-        serial: certId,
-        date: issueDate,
-        masteredCourses: certCourses,
-        issued,
-        traditional: tw,
-        text: certText,
-      }),
-    [issued, name, certId, issueDate, certCourses, tw, certText],
+  /*
+   * ⛔ **0 课时展示 3 门核心代表课样张**——
+   *
+   *    样张状态**只体现在右侧控制面板**（见下），
+   *    证书纸面本身保持 100% 干净——不印任何系统灰字。
+   */
+  const isSample = certCourses.length === 0;
+
+  /*
+   * ⛔ **网页预览与 PNG 导出共用同一份 payload**——
+   *
+   *    这一个对象既喂给屏幕上的 ``<canvas>``，
+   *    也喂给「一键下载」时新建的 canvas。
+   *    所以两者**必然**像素级一致。
+   */
+  const certPayload = useMemo<CertificatePayload>(
+    () => ({
+      recipient: issued ? name : "",
+      date: issueDate,
+      serial: certId,
+      courses: isSample
+        ? SAMPLE_CERT_COURSES.map((sample) => ({
+            zh: tw ? sample.tw : sample.zh,
+            en: sample.en,
+          }))
+        : certCourses,
+      serialLabel: certText.serialLabel,
+      brand: certText.brand,
+      traditional: tw,
+    }),
+    [
+      issued,
+      name,
+      issueDate,
+      certId,
+      isSample,
+      certCourses,
+      certText,
+      tw,
+    ],
   );
 
   /* ── 操作 ─────────────────────────────────────────────────── */
@@ -528,7 +553,7 @@ export default function ReportPage() {
     try {
       const who = issued && name.trim() ? name.trim() : "Preview";
       await downloadCertificatePng(
-        primitives,
+        certPayload,
         `CLASSIQUE-Certificate-${who}-${issueDate}`,
       );
       setExportState("done");
@@ -536,7 +561,7 @@ export default function ReportPage() {
     } catch {
       setExportState("idle");
     }
-  }, [exportState, issued, name, primitives, issueDate]);
+  }, [exportState, issued, name, certPayload, issueDate]);
 
   /** 星图筛选。 */
   const filteredRows = useMemo(() => {
@@ -602,9 +627,18 @@ export default function ReportPage() {
             {/*
              * ⛔ **纯白香槟金 · 全彩 · 绝不灰化**——
              *    进度不够只是「少印几门课」，纸面永远是高定成品。
+             *
+             * ⛔ **直接挂载高分辨率 `<canvas>`**——
+             *    与「一键下载高清证书」调用**同一个**
+             *    ``renderCertificateToCanvas()``，
+             *    所以屏幕所见 = 下载所得，像素级一致。
+             *    任何屏幕宽度下缩放，文字都不会错行或挤压。
              */}
-            <div className="flex justify-center lg:h-[min(74vh,880px)]">
-              <CertificateSheet primitives={primitives} className="w-full lg:w-auto lg:h-full" />
+            <div className="flex justify-center">
+              <CertificateCanvas
+                payload={certPayload}
+                className="w-full max-w-[720px] shadow-2xl"
+              />
             </div>
           </section>
 
@@ -688,6 +722,24 @@ export default function ReportPage() {
                 <p className="mt-2 font-[family-name:var(--font-serif-sc)] text-[13px] leading-[1.85] text-[var(--foreground)]">
                   {L.consoleSubtitle}
                 </p>
+
+                {/*
+                 * ⛔ **样张状态提示放在这里，不放在证书纸面上**——
+                 *    证书必须 100% 干净（像参考图那样）。
+                 *    「当前展示的是样张」这类系统提示归控制台管。
+                 */}
+                {isSample ? (
+                  <p
+                    data-oe-certificate-sample-hint
+                    className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[11px] leading-relaxed text-[var(--muted-foreground)]"
+                  >
+                    {isEn
+                      ? "The certificate currently shows a 3-course sample. Your completed courses are written in as soon as each one reaches full mastery."
+                      : tw
+                        ? "證書目前展示 3 門核心課樣張。每門課達到滿星精通後，即時寫入所學課程。"
+                        : "证书目前展示 3 门核心课样张。每门课达到满星精通后，即时写入所学课程。"}
+                  </p>
+                ) : null}
 
                 <div className="mt-4 flex flex-col gap-2.5">
                   {/* 主按钮 */}
@@ -1110,18 +1162,28 @@ export default function ReportPage() {
                 brand: L.brand,
               };
 
+              /*
+               * ⛔ **预览与下载共用同一份 payload**——
+               *    屏幕上的 canvas 与导出的 PNG 必然一致。
+               */
+              const credentialPayload: CourseCredentialPayload = {
+                no: preview.no,
+                titleZh: pick(preview.title),
+                titleEn: preview.title.en,
+                topicZh: tw ? topic.tw : topic.zh,
+                topicEn: topic.en,
+                stars: 3,
+                serial,
+                date,
+                traditional: tw,
+                labels: credentialLabels,
+              };
+
               return (
                 <>
                   <CourseCredentialCard
-                    course={preview}
-                    titleZh={pick(preview.title)}
-                    topicZh={tw ? topic.tw : topic.zh}
-                    topicEn={topic.en}
-                    stars={3}
-                    serial={serial}
-                    date={date}
-                    traditional={tw}
-                    labels={credentialLabels}
+                    payload={credentialPayload}
+                    className="w-full shadow-2xl"
                   />
 
                   {/* 弹窗操作 */}
@@ -1138,18 +1200,7 @@ export default function ReportPage() {
                       type="button"
                       onClick={async () => {
                         await downloadCourseCredentialPng(
-                          {
-                            no: preview.no,
-                            titleZh: pick(preview.title),
-                            titleEn: preview.title.en,
-                            topicZh: tw ? topic.tw : topic.zh,
-                            topicEn: topic.en,
-                            stars: 3,
-                            serial,
-                            date,
-                            traditional: tw,
-                            labels: credentialLabels,
-                          },
+                          credentialPayload,
                           `CLASSIQUE-Credential-${preview.no}-${date}`,
                         );
                       }}

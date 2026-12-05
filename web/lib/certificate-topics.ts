@@ -96,3 +96,15 @@ export function certTopicOf(course: Course): CertTopic {
 export function allCertTopics(courses: Course[]): CertTopic[] {
   return courses.map(certTopicOf);
 }
+
+/**
+ * 0 课时时的 3 门核心代表课样张。
+ *
+ * ⛔ **样张状态只体现在右侧控制面板**——
+ *    证书纸面本身保持 100% 干净，绝不印系统灰字。
+ */
+export const SAMPLE_CERT_COURSES = [
+  { zh: "正负数", tw: "正負數", en: "Signed Numbers" },
+  { zh: "等式", tw: "等式", en: "Equations" },
+  { zh: "平面直角坐标系", tw: "平面直角座標系", en: "Cartesian Coordinates" },
+] as const;

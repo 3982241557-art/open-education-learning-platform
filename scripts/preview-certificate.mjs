@@ -3,17 +3,14 @@
  * 证书渲染预览 · 离线出图
  * ==========================
  *
- * 用 ``node-canvas`` 在**本地**跑一遍 ``certificateExporter`` 的
- * 绘制逻辑，把证书导成 PNG，肉眼确认版式。
+ * 用 ``node-canvas`` 在本地跑一遍证书绘制逻辑，导成 PNG 目视检查版式。
  *
- * ⛔ **这不是产品功能**——它只是开发期的目视检查工具。
+ * ⛔ **这不是产品功能**——只是开发期的目视检查工具。
  *    正式导出发生在浏览器里（``web/lib/certificateExporter.ts``）。
  *
- * 用法：
+ * ⛔ **参数直接从 ``certificateSpec.ts`` 读**——预览图与线上 PNG 同源。
  *
- * .. code-block:: bash
- *
- *    node scripts/preview-certificate.mjs [输出路径]
+ * 用法：``node scripts/preview-certificate.mjs [输出路径]``
  */
 
 import fs from "node:fs";
@@ -27,32 +24,318 @@ const REPO = path.resolve(HERE, "..");
 const require = createRequire(path.join(REPO, "web", "package.json"));
 const { createCanvas, loadImage } = require("canvas");
 
-const OUT = process.argv[2] || path.join(REPO, "web", "out", "certificate-preview.png");
+const OUT =
+  process.argv[2] || path.join(REPO, "web", "out", "certificate-preview.png");
 
-/* ── 复用产品的绘图逻辑 ─────────────────────────────────────── */
+/* ── 把规格文件转成可 import 的纯 JS（保持同源） ─────────────── */
 
-const W = 1654;
-const H = 2339;
+async function loadSpec() {
+  const file = path.join(REPO, "web", "lib", "certificateSpec.ts");
+  let src = fs.readFileSync(file, "utf8");
+  src = src
+    .replace(/export type [\s\S]*?;\n/g, "")
+    .replace(/export interface [\s\S]*?\n}\n/g, "")
+    .replace(/export function specLogoUrl[\s\S]*?\n}\n/g, "")
+    .replace(/export const/g, "const")
+    .replace(/\bas const\b/g, "")
+    .replace(/\bas number\b/g, "")
+    .replace(/:\s*string/g, "");
+  const tmp = path.join(REPO, "web", ".cert-spec-preview.mjs");
+  fs.writeFileSync(tmp, `${src}\nexport { SPEC, SPEC_FAMILIES };\n`, "utf8");
+  return import(`file://${tmp}`).finally(() => fs.unlinkSync(tmp));
+}
 
-const NAVY_INK = "#1E293B";
-const GOLD_FRAME = "#C5A059";
-const GOLD_FRAME_INNER = "#D8BC7E";
-const GOLD = "#B89242";
-const INK_SOFT = "#64748B";
-const MUTED = "#AAB2BE";
-const PAPER = "#FDFCF9";
+const { SPEC, SPEC_FAMILIES } = await loadSpec();
+const W = SPEC.width;
+const H = SPEC.height;
+const C = SPEC.color;
 
-const FAMILIES = {
-  serif: 'Georgia, "Times New Roman", "Songti SC", serif',
-  serifSc: '"Songti SC", "STSong", "SimSun", Georgia, serif',
-  sans: '"Helvetica Neue", Arial, "PingFang SC", sans-serif',
-};
+/* ── 绘制工具 ───────────────────────────────────────────────── */
 
-/**
- * 手工镜像 ``certificate-builder`` + ``certificateExporter`` 的
- * 关键坐标——目的是**目视检查版式**，不是精确复制实现。
- */
-const CX = W / 2;
+function font(family, weight, size, italic = false) {
+  return `${italic ? "italic " : ""}${weight} ${size}px ${SPEC_FAMILIES[family]}`;
+}
+
+function drawText(ctx, text, x, y, o) {
+  const align = o.align ?? "center";
+  const spacing = o.letterSpacing ?? 0;
+  ctx.fillStyle = o.color;
+  ctx.font = font(o.family, o.weight, o.size, o.italic);
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  if (spacing === 0) {
+    ctx.fillText(text, x, y, o.maxWidth ?? undefined);
+    return;
+  }
+  const chars = Array.from(text);
+  const widths = chars.map((c) => ctx.measureText(c).width);
+  const total =
+    widths.reduce((s, w) => s + w, 0) + spacing * (chars.length - 1);
+  let cursor =
+    align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+  ctx.textAlign = "left";
+  for (let i = 0; i < chars.length; i += 1) {
+    ctx.fillText(chars[i], cursor, y);
+    cursor += widths[i] + spacing;
+  }
+  ctx.textAlign = align;
+}
+
+/* ── 主绘制 ─────────────────────────────────────────────────── */
+
+async function render({ recipient, courses, traditional = false }) {
+  const canvas = createCanvas(W, H);
+  const ctx = canvas.getContext("2d");
+  const cx = W / 2;
+
+  ctx.fillStyle = SPEC.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  for (const f of [SPEC.frames.outer, SPEC.frames.middle, SPEC.frames.inner]) {
+    ctx.strokeStyle = f.color;
+    ctx.lineWidth = f.width;
+    ctx.strokeRect(f.inset, f.inset, W - f.inset * 2, H - f.inset * 2);
+  }
+
+  const o = SPEC.ornament;
+  const ii = SPEC.frames.inner.inset;
+  for (const [ox, oy] of [
+    [ii, ii],
+    [W - ii, ii],
+    [ii, H - ii],
+    [W - ii, H - ii],
+  ]) {
+    ctx.fillStyle = SPEC.bg;
+    ctx.beginPath();
+    ctx.arc(ox, oy, o.padR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = o.color;
+    ctx.lineWidth = o.outerWidth;
+    ctx.beginPath();
+    ctx.arc(ox, oy, o.outerR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.lineWidth = o.midWidth;
+    ctx.beginPath();
+    ctx.arc(ox, oy, o.midR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = o.color;
+    ctx.beginPath();
+    ctx.arc(ox, oy, o.dotR, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const b = SPEC.badge;
+  ctx.strokeStyle = C.gold;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([11, 10]);
+  ctx.beginPath();
+  ctx.arc(cx, b.cy, b.outerR, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.arc(cx, b.cy, b.innerR, 0, Math.PI * 2);
+  ctx.stroke();
+  drawText(ctx, "14–18", cx, b.cy + 2, {
+    family: "serif",
+    weight: b.weight,
+    size: b.fontSize,
+    color: b.color,
+  });
+
+  const l = SPEC.logo;
+  const logoImage = await loadImage(
+    path.join(REPO, "web", "public", "brand", "classique-dark.png"),
+  );
+  ctx.drawImage(logoImage, cx - l.width / 2, l.y, l.width, l.height);
+
+  const r = l.register;
+  const diameter = l.height * r.sizeRatio;
+  const radius = diameter / 2;
+  const rcx = cx + l.width / 2 + radius * r.gapRatio;
+  const rcy = l.y + l.height * r.topRatio + radius;
+  ctx.strokeStyle = C.ink;
+  ctx.lineWidth = Math.max(2, diameter * r.strokeRatio);
+  ctx.beginPath();
+  ctx.arc(rcx, rcy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = C.ink;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = font("serif", 700, Math.round(radius * 1.35));
+  ctx.fillText("R", rcx, rcy + 1);
+
+  const t = SPEC.title;
+  drawText(ctx, t.text, cx, t.y, {
+    family: "serif",
+    weight: t.weight,
+    size: t.fontSize,
+    color: t.color,
+    letterSpacing: t.letterSpacing,
+    maxWidth: W - 2 * ii - 60,
+  });
+
+  const sub = SPEC.subtitle;
+  drawText(ctx, traditional ? sub.tw : sub.zh, cx, sub.y, {
+    family: "sansSc",
+    weight: sub.weight,
+    size: sub.fontSize,
+    color: sub.color,
+    letterSpacing: sub.letterSpacing,
+  });
+
+  const l1 = SPEC.lead1;
+  drawText(ctx, l1.text, cx, l1.y, {
+    family: "serif",
+    weight: l1.weight,
+    size: l1.fontSize,
+    italic: l1.italic,
+    color: l1.color,
+  });
+
+  const n = SPEC.name;
+  const nameText = recipient || n.placeholder;
+  ctx.font = font("serif", n.weight, n.fontSize);
+  const rawW = ctx.measureText(nameText).width;
+  const scale = rawW > n.maxWidth ? n.maxWidth / rawW : 1;
+  drawText(ctx, nameText, cx, n.y, {
+    family: "serif",
+    weight: n.weight,
+    size: Math.round(n.fontSize * scale),
+    color: n.color,
+  });
+
+  const role = SPEC.role;
+  drawText(ctx, traditional ? role.tw : role.zh, cx, role.y, {
+    family: "sansSc",
+    weight: role.weight,
+    size: role.fontSize,
+    color: role.color,
+    letterSpacing: role.letterSpacing,
+  });
+
+  const rl = SPEC.rule;
+  ctx.fillStyle = rl.color;
+  ctx.fillRect((W - rl.width) / 2, rl.y - rl.height / 2, rl.width, rl.height);
+
+  const l2 = SPEC.lead2;
+  drawText(ctx, l2.text, cx, l2.y, {
+    family: "serif",
+    weight: l2.weight,
+    size: l2.fontSize,
+    italic: l2.italic,
+    color: l2.color,
+  });
+
+  const ach = SPEC.achievement;
+  drawText(ctx, traditional ? ach.tw : ach.zh, cx, ach.y, {
+    family: "sansSc",
+    weight: ach.weight,
+    size: ach.fontSize,
+    color: ach.color,
+  });
+
+  const pg = SPEC.programme;
+  drawText(ctx, pg.text, cx, pg.y, {
+    family: "serif",
+    weight: pg.weight,
+    size: pg.fontSize,
+    color: pg.color,
+  });
+
+  const pz = SPEC.programmeZh;
+  drawText(ctx, traditional ? pz.tw : pz.zh, cx, pz.y, {
+    family: "sansSc",
+    weight: pz.weight,
+    size: pz.fontSize,
+    color: pz.color,
+    letterSpacing: pz.letterSpacing,
+  });
+
+  const twoColumn = courses.length > SPEC.doubleColumnThreshold;
+  if (!twoColumn) {
+    const s = SPEC.listSingle;
+    courses.forEach(([en, zh], i) => {
+      const top = s.top + i * s.step;
+      drawText(ctx, `${s.diamond} ${en} ${s.diamond}`, cx, top, {
+        family: "serif",
+        weight: s.enWeight,
+        size: s.enSize,
+        italic: s.enItalic,
+        color: s.enColor,
+      });
+      drawText(ctx, zh, cx, top + s.zhOffset, {
+        family: "sansSc",
+        weight: s.zhWeight,
+        size: s.zhSize,
+        color: s.zhColor,
+      });
+    });
+  } else {
+    const s = SPEC.listDouble;
+    const perColumn = Math.ceil(courses.length / 2);
+    courses.forEach(([en, zh], i) => {
+      const column = Math.floor(i / perColumn);
+      const row = i % perColumn;
+      const x =
+        column === 0
+          ? cx - (s.columnWidth + s.columnGap) / 2
+          : cx + (s.columnWidth + s.columnGap) / 2;
+      const top = s.top + row * s.step;
+      drawText(ctx, `${s.diamond} ${en} ${s.diamond}`, x, top, {
+        family: "serif",
+        weight: s.enWeight,
+        size: s.enSize,
+        italic: s.enItalic,
+        color: s.enColor,
+        maxWidth: s.columnWidth,
+      });
+      drawText(ctx, zh, x, top + s.zhOffset, {
+        family: "sansSc",
+        weight: s.zhWeight,
+        size: s.zhSize,
+        color: s.zhColor,
+        maxWidth: s.columnWidth,
+      });
+    });
+  }
+
+  const br = SPEC.brand;
+  drawText(ctx, traditional ? br.tw : br.zh, cx, br.y, {
+    family: "sansSc",
+    weight: br.weight,
+    size: br.fontSize,
+    color: br.color,
+  });
+
+  const bs = SPEC.brandSub;
+  drawText(ctx, bs.text, cx, bs.y, {
+    family: "sans",
+    weight: bs.weight,
+    size: bs.fontSize,
+    color: bs.color,
+    letterSpacing: bs.letterSpacing,
+  });
+
+  const dt = SPEC.date;
+  drawText(ctx, "2026-12-04", cx, dt.y, {
+    family: "serif",
+    weight: dt.weight,
+    size: dt.fontSize,
+    color: dt.color,
+  });
+
+  const sn = SPEC.serial;
+  drawText(ctx, "证书编号  OE-46334-F570DD8B", cx, sn.y, {
+    family: "sans",
+    weight: sn.weight,
+    size: sn.fontSize,
+    color: sn.color,
+  });
+
+  return canvas;
+}
+
+/* ── 输出 ───────────────────────────────────────────────────── */
 
 const SAMPLE = [
   ["Signed Numbers", "正负数"],
@@ -82,218 +365,11 @@ const FULL = [
   ["Triangle Angle Sum", "三角形内角和"],
 ];
 
-function draw(canvas, { recipient, courses, issued }) {
-  const ctx = canvas.getContext("2d");
+const a = await render({ recipient: "", courses: SAMPLE });
+fs.writeFileSync(OUT, a.toBuffer("image/png"));
+console.log(`✓ 样张预览：${OUT}`);
 
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, W, H);
-
-  // 香槟金双框线。
-  ctx.strokeStyle = GOLD_FRAME;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(54, 54, W - 108, H - 108);
-  ctx.strokeStyle = GOLD_FRAME_INNER;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(78, 78, W - 156, H - 156);
-
-  // 四角角饰。
-  const ornament = (x, y) => {
-    ctx.strokeStyle = GOLD_FRAME;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(x, y, 22, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.strokeStyle = GOLD_FRAME_INNER;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(x, y, 15, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = GOLD_FRAME;
-    ctx.beginPath();
-    ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-  };
-  ornament(122, 122);
-  ornament(W - 122, 122);
-  ornament(122, H - 122);
-  ornament(W - 122, H - 122);
-
-  const centered = (text, x, y, spacing = 0) => {
-    if (spacing === 0) {
-      ctx.textAlign = "center";
-      ctx.fillText(text, x, y);
-      return;
-    }
-    const chars = Array.from(text);
-    const widths = chars.map((c) => ctx.measureText(c).width);
-    const total = widths.reduce((s, w) => s + w, 0) + spacing * (chars.length - 1);
-    let cursor = x - total / 2;
-    ctx.textAlign = "left";
-    for (let i = 0; i < chars.length; i += 1) {
-      ctx.fillText(chars[i], cursor, y);
-      cursor += widths[i] + spacing;
-    }
-    ctx.textAlign = "center";
-  };
-
-  const divider = (y, half, color) => {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(CX - half, y);
-    ctx.lineTo(CX - 26, y);
-    ctx.moveTo(CX + 26, y);
-    ctx.lineTo(CX + half, y);
-    ctx.stroke();
-    ctx.fillStyle = GOLD;
-    ctx.beginPath();
-    ctx.moveTo(CX, y - 9);
-    ctx.lineTo(CX + 9, y);
-    ctx.lineTo(CX, y + 9);
-    ctx.lineTo(CX - 9, y);
-    ctx.closePath();
-    ctx.fill();
-  };
-
-  // 徽章。
-  ctx.strokeStyle = GOLD_FRAME;
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.arc(CX, 208, 58, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = GOLD_FRAME_INNER;
-  ctx.lineWidth = 2;
-  ctx.setLineDash([9, 8]);
-  ctx.beginPath();
-  ctx.arc(CX, 208, 43, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = NAVY_INK;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = `600 26px ${FAMILIES.serif}`;
-  ctx.fillText("14–18", CX, 210);
-
-  // 商标。
-  const logoWidth = 700;
-  const logoHeight = logoWidth / 7.40217;
-  ctx.fillStyle = NAVY_INK;
-  ctx.font = `600 ${Math.round(logoHeight * 0.62)}px ${FAMILIES.serif}`;
-  ctx.fillText("CLASSIQUE®", CX, 292 + logoHeight / 2);
-
-  ctx.fillStyle = "rgba(30,41,59,0.55)";
-  ctx.font = `500 20px ${FAMILIES.sans}`;
-  centered("OPEN EDUCATION", CX, 292 + logoHeight + 34, 11);
-
-  // 主标题。
-  ctx.fillStyle = NAVY_INK;
-  ctx.font = `600 60px ${FAMILIES.serif}`;
-  centered("CERTIFICATE OF COMPLETION", CX, 512, 6);
-
-  ctx.fillStyle = GOLD;
-  ctx.font = `500 40px ${FAMILIES.serifSc}`;
-  centered("万物皆数学认证", CX, 578);
-
-  // 受证人区。
-  ctx.fillStyle = INK_SOFT;
-  ctx.font = `italic 400 30px ${FAMILIES.serif}`;
-  centered("This is to proudly certify that", CX, 664);
-
-  ctx.fillStyle = NAVY_INK;
-  ctx.font = recipient
-    ? `700 74px ${FAMILIES.serif}`
-    : `italic 400 62px ${FAMILIES.serif}`;
-  centered(recipient || "Master Mind", CX, 742);
-
-  ctx.fillStyle = "rgba(30,41,59,0.72)";
-  ctx.font = `400 29px ${FAMILIES.serifSc}`;
-  centered("数学思维探索者 · 14–18岁", CX, 802);
-  divider(840, 250, "rgba(184,146,66,0.4)");
-
-  // 课程清单引导。
-  ctx.fillStyle = INK_SOFT;
-  ctx.font = `italic 400 26px ${FAMILIES.serif}`;
-  centered(
-    "for successfully completing the rigorous requirements of",
-    CX,
-    906,
-  );
-
-  ctx.fillStyle = GOLD;
-  ctx.font = `400 26px ${FAMILIES.serifSc}`;
-  centered("成功掌握以下核心课程与跨学科思维", CX, 950);
-
-  ctx.fillStyle = NAVY_INK;
-  ctx.font = `700 36px ${FAMILIES.serif}`;
-  centered("Everything Is Mathematics", CX, 998);
-  ctx.font = `600 32px ${FAMILIES.serifSc}`;
-  centered("万物皆数学", CX, 1042);
-  divider(1078, 210, "rgba(184,146,66,0.45)");
-
-  // 课程名清单。
-  const twoColumn = courses.length > 6;
-  const perColumn = twoColumn ? Math.ceil(courses.length / 2) : courses.length;
-  const rowHeight = 62;
-  courses.forEach(([en, zh], index) => {
-    const column = twoColumn ? Math.floor(index / perColumn) : 0;
-    const row = twoColumn ? index % perColumn : index;
-    const x = twoColumn ? (column === 0 ? CX - 380 : CX + 380) : CX;
-    const y = 1132 + row * rowHeight;
-
-    ctx.font = `600 25px ${FAMILIES.serifSc}`;
-    ctx.textAlign = "center";
-    const label = `✦ ${en} · ${zh}`;
-    const width = ctx.measureText(label).width;
-    let cursor = x - width / 2;
-    ctx.textAlign = "left";
-    ctx.fillStyle = issued ? NAVY_INK : GOLD;
-    ctx.fillText("✦ ", cursor, y);
-    cursor += ctx.measureText("✦ ").width;
-    ctx.fillStyle = issued ? NAVY_INK : NAVY_INK;
-    ctx.fillText(en, cursor, y);
-    cursor += ctx.measureText(en).width;
-    ctx.fillStyle = "rgba(30,41,59,0.5)";
-    ctx.fillText(" · ", cursor, y);
-    cursor += ctx.measureText(" · ").width;
-    ctx.fillStyle = issued ? NAVY_INK : NAVY_INK;
-    ctx.fillText(zh, cursor, y);
-  });
-
-  if (courses.length <= 3) {
-    ctx.fillStyle = "rgba(30,41,59,0.42)";
-    ctx.font = `400 17px ${FAMILIES.serifSc}`;
-    centered(
-      "示例样张 · 随满星进度实时写入所学课程",
-      CX,
-      1132 + courses.length * rowHeight + 22,
-    );
-  }
-
-  // 落款。
-  divider(H - 316, 300, "rgba(30,41,59,0.18)");
-  ctx.fillStyle = NAVY_INK;
-  ctx.font = `600 34px ${FAMILIES.serifSc}`;
-  centered("DreamClass 梦想课堂", CX, H - 252);
-  ctx.fillStyle = "rgba(30,41,59,0.45)";
-  ctx.font = `500 17px ${FAMILIES.sans}`;
-  centered("OPEN EDUCATION", CX, H - 208, 10);
-
-  ctx.fillStyle = "rgba(30,41,59,0.72)";
-  ctx.font = `600 23px ${FAMILIES.serif}`;
-  ctx.textAlign = "right";
-  ctx.fillText("颁发日期  2026-12-04", CX + 290, H - 158);
-  ctx.textAlign = "left";
-  ctx.fillText("证书编号  OE-46334-F570DD8B", CX - 290, H - 158);
-  ctx.textAlign = "center";
-}
-
-const canvas = createCanvas(W, H);
-draw(canvas, { recipient: "", courses: SAMPLE, issued: false });
-fs.writeFileSync(OUT, canvas.toBuffer("image/png"));
-console.log(`✓ 样张预览已输出：${OUT}`);
-
-const canvas2 = createCanvas(W, H);
-draw(canvas2, { recipient: "林知微", courses: FULL, issued: true });
+const b = await render({ recipient: "林知微", courses: FULL });
 const OUT2 = OUT.replace(/\.png$/, "-issued.png");
-fs.writeFileSync(OUT2, canvas2.toBuffer("image/png"));
-console.log(`✓ 正式版预览已输出：${OUT2}`);
+fs.writeFileSync(OUT2, b.toBuffer("image/png"));
+console.log(`✓ 正式版预览：${OUT2}`);

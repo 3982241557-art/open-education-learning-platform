@@ -266,9 +266,9 @@ check("学习页备注仍写入 oe_course_notes", lab.includes("writeCourseNote"
 console.log("\n── ⑥ 成长与荣誉展厅 ──");
 
 const report = read("web/app/(workspace)/report/page.tsx");
-const certSheet = read("web/components/certificate/CertificateSheet.tsx");
+const certCanvas = read("web/components/certificate/CertificateCanvas.tsx");
 const certBuilder = read("web/lib/certificate-builder.ts");
-const certLayout = read("web/lib/certificate-layout.ts");
+const certSpec = read("web/lib/certificateSpec.ts");
 const certExporter = read("web/lib/certificateExporter.ts");
 const certTopics = read("web/lib/certificate-topics.ts");
 const credentialCard = read("web/components/certificate/CourseCredentialCard.tsx");
@@ -276,56 +276,65 @@ const credentialCard = read("web/components/certificate/CourseCredentialCard.tsx
 /* ── 纯白香槟金竖版双语证书 ── */
 check(
   "证书主标题英文「CERTIFICATE OF COMPLETION」",
-  certBuilder.includes("CERTIFICATE OF COMPLETION"),
+  certSpec.includes("CERTIFICATE OF COMPLETION"),
 );
-check("证书中文副标简体「万物皆数学认证」", certBuilder.includes("万物皆数学认证"));
-check("证书中文副标繁体「萬物皆數學認證」", certBuilder.includes("萬物皆數學認證"));
+check("证书中文副标简体「万物皆数学认证」", certSpec.includes("万物皆数学认证"));
+check("证书中文副标繁体「萬物皆數學認證」", certSpec.includes("萬物皆數學認證"));
 check(
   "证书英文引导句「This is to proudly certify that」",
-  certBuilder.includes("This is to proudly certify that"),
+  certSpec.includes("This is to proudly certify that"),
 );
 check(
   "证书课程清单引导句",
-  certBuilder.includes("for successfully completing the rigorous requirements of"),
+  certSpec.includes("for successfully completing the rigorous requirements of"),
 );
 check(
   "证书项目总名「Everything Is Mathematics」",
-  certBuilder.includes("Everything Is Mathematics"),
+  certSpec.includes("Everything Is Mathematics"),
 );
-check("证书项目总名简体「万物皆数学」", certBuilder.includes("万物皆数学"));
-check("证书项目总名繁体「萬物皆數學」", certBuilder.includes("萬物皆數學"));
+check("证书项目总名简体「万物皆数学」", certSpec.includes("万物皆数学"));
+check("证书项目总名繁体「萬物皆數學」", certSpec.includes("萬物皆數學"));
 check(
-  "证书称谓「数学思维探索者 · 14–18岁」",
-  certBuilder.includes("数学思维探索者 · 14–18岁"),
+  "证书称谓「数学思维探索者」（繁体同步）",
+  certSpec.includes("数学思维探索者") && certSpec.includes("數學思維探索者"),
 );
-check("证书落款「DreamClass 梦想课堂」", certBuilder.includes("DreamClass 梦想课堂"));
-check("证书样张标注「示例样张」", certBuilder.includes("示例样张"));
+check("证书落款「DreamClass 梦想课堂」", certSpec.includes("DreamClass 梦想课堂"));
+check(
+  "⛔ 纸面不印样张提示字（提示归右侧控制面板）",
+  !certSpec.includes("示例样张") && !certExporter.includes("示例样张"),
+);
+check(
+  "样张提示只在右侧控制面板",
+  report.includes("data-oe-certificate-sample-hint"),
+);
 
 /* ── A4 竖版比例 ── */
 check(
   "证书画幅为 A4 竖版 210:297",
-  certLayout.includes("210 / 297") && certLayout.includes("CERT_HEIGHT = 2339"),
+  certSpec.includes("210 / 297") && certSpec.includes("height: 2339"),
 );
-check("证书画布宽度 1654", certLayout.includes("CERT_WIDTH = 1654"));
+check("证书画布宽度 1654", certSpec.includes("width: 1654"));
 
 /* ── 纯白香槟金配色 · 零深蓝重框 ── */
-check("证书纸底纯白 #FDFCF9", certLayout.includes("#FDFCF9"));
-check("外框香槟金 #C5A059", certLayout.includes("#C5A059"));
-check("内框香槟金 #D8BC7E", certLayout.includes("#D8BC7E"));
-check("⛔ 证书配色中不含深午夜蓝重框 #0B1936", !certLayout.includes("#0B1936"));
+check("证书纸底纯白 #FFFFFF", certSpec.includes("#FFFFFF"));
+check("外框香槟金 #B89242", certSpec.includes("#B89242"));
+check("内框香槟金 #D4B46A", certSpec.includes("#D4B46A"));
+check("⛔ 证书配色中不含深午夜蓝重框 #0B1936", !certSpec.includes("#0B1936"));
 
 /* ── 四角 ◎ 角饰 ── */
-check("证书四角同心圆环角饰", certBuilder.includes("ornamentRadius"));
-check("角饰为金色双环", certSheet.includes("GOLD_FRAME_INNER"));
+check("证书四角同心圆环角饰", certSpec.includes("outerR") && certSpec.includes("midR"));
+check("角饰为金色双环", certSpec.includes('gold: "#B58E3E"'));
 
 /* ── 零灰化 ── */
 check(
   "⛔ 证书页不含 grayscale 灰化",
-  !report.includes("grayscale") && !certSheet.includes("grayscale"),
+  !report.includes("grayscale") &&
+    !certCanvas.includes("grayscale") &&
+    !certExporter.includes("grayscale"),
 );
 check(
   "⛔ 证书页不含灰蒙遮罩",
-  !report.includes("grayscale(") && !certSheet.includes("filter: grayscale"),
+  !report.includes("grayscale(") && !certExporter.includes("filter: grayscale"),
 );
 
 /* ── 左右黄金双栏 ── */
@@ -350,11 +359,11 @@ check(
   "⛔ 证书链路不使用 html2canvas",
   !certExporter.includes("html2canvas") &&
     !report.includes("html2canvas") &&
-    !certSheet.includes("html2canvas"),
+    !certCanvas.includes("html2canvas") && !certExporter.includes("html2canvas"),
 );
 check(
   "导出器输出 1654 × 2339 高清画布",
-  certExporter.includes("CERT_WIDTH") && certExporter.includes("CERT_HEIGHT"),
+  certSpec.includes("width: 1654") && certSpec.includes("height: 2339"),
 );
 check(
   "导出器用 Canvas 2D API",
@@ -364,7 +373,7 @@ check(
   "导出器走 toBlob 直下 PNG",
   certExporter.includes("toBlob") && certExporter.includes("image/png"),
 );
-check("导出器拼 basePath", certLayout.includes("NEXT_PUBLIC_BASE_PATH"));
+check("导出器拼 basePath", certSpec.includes("NEXT_PUBLIC_BASE_PATH"));
 check(
   "下载文件名格式 CLASSIQUE-Certificate-<姓名>-<日期>",
   report.includes("CLASSIQUE-Certificate-") &&
@@ -376,7 +385,7 @@ check(
     certExporter.includes("downloadCourseCredentialPng"),
 );
 check("单课凭证卡片存在", credentialCard.includes("data-oe-course-credential"));
-check("单课凭证印 3 星精通标", credentialCard.includes("★ {stars} ★"));
+check("单课凭证印 3 星精通标", certExporter.includes("★ ${payload.stars} ★"));
 
 /* ── 19 课双语名映射 ── */
 for (const [no, zh, en] of [
@@ -409,13 +418,13 @@ for (const [no, zh, en] of [
 }
 
 /* ── 双列排版 + 样张规则 ── */
-check("课程清单支持双列排版", certBuilder.includes("SINGLE_COLUMN_LIMIT"));
-check("0 课时展示核心样张", certBuilder.includes("SAMPLE_COURSES"));
+check("课程清单支持双列排版", certSpec.includes("listDouble") && certSpec.includes("columnWidth"));
+check("0 课时展示核心样张", certTopics.includes("SAMPLE_CERT_COURSES"));
 check(
   "样张含 Signed Numbers / Equations / Cartesian Coordinates",
-  certBuilder.includes("Signed Numbers") &&
-    certBuilder.includes("Equations") &&
-    certBuilder.includes("Cartesian Coordinates"),
+  certTopics.includes("Signed Numbers") &&
+    certTopics.includes("Equations") &&
+    certTopics.includes("Cartesian Coordinates"),
 );
 
 /* ── 语文预告卡 ── */
@@ -583,12 +592,12 @@ check(
 // 证书抬头必须用「认证 / 荣誉 / 结课」这类端庄表述。
 check(
   "证书抬头使用「认证证书 / 荣誉证书」表述",
-  certBuilder.includes("万物皆数学认证") &&
+  certSpec.includes("万物皆数学认证") &&
     report.includes("语言即世界 · 荣誉证书"),
 );
 check(
   "证书英文主标题为 CERTIFICATE OF COMPLETION",
-  certBuilder.includes("CERTIFICATE OF COMPLETION"),
+  certSpec.includes("CERTIFICATE OF COMPLETION"),
 );
 
 /* ══ ⑩ 证书必须在首屏 HTML 里真实存在 ═════════════════════ */
