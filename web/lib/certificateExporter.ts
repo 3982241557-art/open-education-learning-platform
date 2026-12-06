@@ -192,7 +192,7 @@ function drawBadge(ctx: CanvasRenderingContext2D): void {
   ctx.stroke();
 
   // 内刻文字。
-  drawText(ctx, "14–18", cx, b.cy + 2, {
+  drawText(ctx, SPEC.badge.bandText, cx, b.cy + 2, {
     family: "serif",
     weight: b.weight,
     size: b.fontSize,

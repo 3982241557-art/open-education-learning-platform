@@ -10,7 +10,7 @@ import CurriculumDirectory from "@/components/curriculum/CurriculumDirectory";
  *
  * .. code-block:: text
  *
- *   学科一 · 万物皆数学   6–10岁 / 10–14岁 / 14–18岁 · 高中（19 课）
+ *   学科一 · 万物皆数学   6–10岁 / 10–14岁 · 初中（19 课） / 14–18岁 · 高中
  *   学科二 · 语言即世界   筹备中
  *
  * ⛔ 这里曾是横向思维导图。现在思维导图**整体删除**——

@@ -74,7 +74,8 @@ if (spec) {
   // 徽章。
   check("徽章圆心 y=215", /badge:\s*\{[\s\S]{0,120}?cy:\s*215/.test(spec));
   check("徽章外环 r=74 / 内环 r=62", spec.includes("outerR: 74") && spec.includes("innerR: 62"));
-  check("徽章文字 14–18 为 36px / 700", spec.includes("fontSize: 36") && spec.includes("weight: 700"));
+  check("徽章文字 10–14 为 36px / 700", spec.includes('bandText: "10–14"') && spec.includes("fontSize: 36") && spec.includes("weight: 700"));
+  check("⛔ 徽章不再是 14–18", !spec.includes('bandText: "14–18"'));
 
   // 商标。
   check("商标 y=328 / 高 52px", /logo:\s*\{[\s\S]{0,200}?y:\s*328/.test(spec) && spec.includes("height: 52"));
@@ -213,8 +214,8 @@ check(
   !sampleWords.some((w) => paperBlob.includes(w)),
 );
 check(
-  "样张提示只在右侧控制面板（UI 层）",
-  (read("web/app/(workspace)/report/page.tsx") ?? "").includes(
+  "⛔ 样张提示框已删（授勋台只留 1 段介绍 + 2 个按钮）",
+  !(read("web/app/(workspace)/report/page.tsx") ?? "").includes(
     "data-oe-certificate-sample-hint",
   ),
 );

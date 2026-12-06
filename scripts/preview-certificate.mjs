@@ -135,7 +135,7 @@ async function render({ recipient, courses, traditional = false }) {
   ctx.beginPath();
   ctx.arc(cx, b.cy, b.innerR, 0, Math.PI * 2);
   ctx.stroke();
-  drawText(ctx, "14–18", cx, b.cy + 2, {
+  drawText(ctx, SPEC.badge.bandText, cx, b.cy + 2, {
     family: "serif",
     weight: b.weight,
     size: b.fontSize,

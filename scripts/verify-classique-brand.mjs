@@ -297,7 +297,14 @@ if (report) {
   /* ⛔ 荣誉展厅硬红线：顶部必须是成就与星级总览带。 */
   check("顶部有总星数与满星课数总览", report.includes("data-oe-total-stars") && report.includes("data-oe-mastered-count"));
   check("有阶段性成就勋章墙", report.includes("milestones.map"));
-  check("达成后解锁正式签发按钮", report.includes("正式签发") && report.includes("confirmIssue"));
+  check(
+    "满勤后方可申请证书",
+    report.includes("data-oe-apply-certificate") && report.includes("if (!allMastered)"),
+  );
+  check(
+    "申请后方可下载证书",
+    report.includes("data-oe-download-certificate") && report.includes("if (!hasApplied)"),
+  );
   check("掌握度星图含四档筛选", report.includes("untouched") && report.includes("mastered"));
 
   /* ── A4 竖版 · 纯白香槟金 · 一键下载 ── */
@@ -335,12 +342,12 @@ if (report) {
     (certSpec ?? "").includes("NEXT_PUBLIC_BASE_PATH"),
   );
   check(
-    "主按钮「正式签发并一键下载高清证书」",
-    report.includes("正式签发并一键下载高清证书"),
+    "主按钮「向 Sherry 申请证书」",
+    report.includes("data-oe-apply-certificate"),
   );
   check(
-    "下载按钮「一键下载高清证书（PNG）」",
-    report.includes("一键下载高清证书（PNG）"),
+    "下载按钮「下载证书」",
+    report.includes("data-oe-download-certificate"),
   );
   check(
     "报告页采用左右黄金双栏",
@@ -372,7 +379,7 @@ if (directory && curriculumLib) {
   check("学科一切物皆数学", curriculumLib.includes("万物皆数学"));
   check("学科二语言即世界", curriculumLib.includes("语言即世界"));
   check("三档年龄分栏", curriculumLib.includes("6–10岁") && curriculumLib.includes("10–14岁") && curriculumLib.includes("14–18岁"));
-  check("默认高中学段", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "high"'));
+  check("默认初中学段", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "middle"'));
   check("学科切换栏", directory.includes("data-oe-subject-tab"));
   check("年龄段分栏", directory.includes("data-oe-age-band"));
   check("搜索框", directory.includes("data-oe-curriculum-search"));
@@ -380,7 +387,7 @@ if (directory && curriculumLib) {
   check("学段总进度", directory.includes("data-oe-curriculum-progress"));
   check("目录项显示完整课程名", directory.includes("pickText(course.title"));
   check("目录项显示导语", directory.includes("pickText(course.summary"));
-  check("目录项年龄胶囊", directory.includes("highSchoolAgeChip"));
+  check("目录项年龄胶囊", directory.includes("mathAgeChip"));
   check("节点显示 3 颗掌握星", directory.includes("bestStars") && directory.includes("<Star"));
   check("节点点击进入课程", directory.includes("/lab?") && directory.includes("course: courseId"));
   check("筹备中预告卡", directory.includes("data-oe-curriculum-preparing"));

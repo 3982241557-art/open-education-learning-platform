@@ -24,9 +24,13 @@
  * 学段                  范围                     状态
  * ==================== ======================= ==============
  * ``primary``          6–10岁                  筹备中
- * ``middle``           10–14岁                 筹备中
- * ``high``             14–18岁 · 高中          已开设（19 课）
+ * ``middle``           10–14岁                 已开设（19 课）
+ * ``high``             14–18岁 · 高中          筹备中
  * ==================== ======================= ==============
+ *
+ * ⛔ **19 门数学课全部归属「10–14岁 初中」**——
+ *    「万物皆数学」现有的全部课程（001–020）都在初中段开设，
+ *    高中段暂时是空档。
  */
 
 /** 学科 id。 */
@@ -115,7 +119,7 @@ export const AGE_BANDS: AgeBand[] = [
     ageZh: "10–14岁",
     ageTw: "10–14歲",
     ageEn: "Ages 10–14",
-    courseCount: 0,
+    courseCount: 19,
   },
   {
     id: "high",
@@ -125,12 +129,12 @@ export const AGE_BANDS: AgeBand[] = [
     ageZh: "14–18岁",
     ageTw: "14–18歲",
     ageEn: "Ages 14–18",
-    courseCount: 19,
+    courseCount: 0,
   },
 ];
 
-/** 默认学段——高中（已开设 19 课）。 */
-export const DEFAULT_AGE_BAND: AgeBandId = "high";
+/** 默认学段——初中（已开设 19 课）。 */
+export const DEFAULT_AGE_BAND: AgeBandId = "middle";
 
 /** 默认学科——数学。 */
 export const DEFAULT_SUBJECT: SubjectId = "math";
@@ -193,13 +197,25 @@ export function pickAgeBandAge(
 }
 
 /**
- * 高中数学的年龄胶囊文案。
+ * 数学课程的年龄胶囊文案。
  *
  * ⛔ 目录项右侧统一显示这个胶囊——与学段切换条里的年龄段一致，
  *    避免同一页面出现两套年龄说法。
+ *
+ * ⛔ **它跟着「已开设的学段」走**——现在 19 门数学课都在
+ *    「10–14岁 初中」，所以胶囊显示 ``10–14岁``；
+ *    将来高中段开课时，这里会跟着切过去。
  */
-export function highSchoolAgeChip(locale: PageLocale): string {
-  if (locale === "en") return "Ages 14–18";
-  if (locale === "zh-TW") return "14–18歲";
-  return "14–18岁";
+export function mathAgeChip(locale: PageLocale): string {
+  if (locale === "en") return "Ages 10–14";
+  if (locale === "zh-TW") return "10–14歲";
+  return "10–14岁";
 }
+
+/**
+ * 已开设学段的 id。
+ *
+ * ⛔ **全站唯一的「数学课在哪个学段」真相源**——
+ *    目录 Tab、课程年龄胶囊、证书徽章、申请文案都用它。
+ */
+export const OPEN_MATH_BAND: AgeBandId = "middle";

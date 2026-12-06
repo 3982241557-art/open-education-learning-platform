@@ -6,11 +6,10 @@ import {
   Award,
   Check,
   Compass,
-  Download,
+  Copy,
   ImageDown,
   Loader2,
   Medal,
-  Printer,
   Sparkles,
   Star,
   X,
@@ -36,6 +35,12 @@ import { CERTIFICATE_INDEX } from "@/lib/certificate-index";
 import { certTextFor, type CertText } from "@/lib/certificate-builder";
 import { SAMPLE_CERT_COURSES } from "@/lib/certificate-topics";
 import { certTopicOf } from "@/lib/certificate-topics";
+import {
+  markCertificateApplied,
+  readCertificateApplication,
+} from "@/lib/certificate-application";
+import { buildApplicationText } from "@/lib/certificate-application-text";
+import { mathAgeChip, pickAgeBandAge, findAgeBand, OPEN_MATH_BAND } from "@/lib/curriculum";
 import {
   downloadCertificatePng,
   downloadCourseCredentialPng,
@@ -117,8 +122,6 @@ export default function ReportPage() {
   const [preview, setPreview] = useState<Course | null>(null);
   /** 正式签发的姓名确认弹窗。 */
   const [issueOpen, setIssueOpen] = useState(false);
-  /** 未满星时点击主按钮弹出的进度提示。 */
-  const [progressOpen, setProgressOpen] = useState(false);
   /** 正式签发弹窗里的临时姓名。 */
   const [issueName, setIssueName] = useState("");
   /** 已正式签发。 */
@@ -127,6 +130,22 @@ export default function ReportPage() {
   const [filter, setFilter] = useState<FilterKey>("all");
   /** 高清下载的微反馈。 */
   const [exportState, setExportState] = useState<ExportState>("idle");
+  /**
+   * ⛔ **已向 Sherry 申请过证书**——
+   *
+   *    「下载证书」的前置条件。没有它，下载被拦截。
+   */
+  const [hasApplied, setHasApplied] = useState(false);
+  /** 「向 Sherry 申请证书」弹窗。 */
+  const [applyOpen, setApplyOpen] = useState(false);
+  /** 申请弹窗里的临时姓名。 */
+  const [applyName, setApplyName] = useState("");
+  /** 申请信息是否已复制到剪贴板。 */
+  const [copied, setCopied] = useState(false);
+  /** 全勤未达标时的拦截提示。 */
+  const [attendanceBlocked, setAttendanceBlocked] = useState(false);
+  /** 未申请就点下载时的拦截提示。 */
+  const [applyBlocked, setApplyBlocked] = useState(false);
 
   /*
    * ⛔ **首屏课程清单来自构建期索引**——不依赖任何网络请求。
@@ -199,6 +218,15 @@ export default function ReportPage() {
     setName(readLearnerName());
   }, []);
 
+  useEffect(() => {
+    /*
+     * ⛔ **读回「已申请」状态**——
+     *
+     *    只在客户端读（localStorage SSR 阶段不存在）。
+     */
+    setHasApplied(readCertificateApplication().hasApplied);
+  }, []);
+
   /* ── 三语文案 ─────────────────────────────────────────────── */
   const L = useMemo(
     () => ({
@@ -217,62 +245,112 @@ export default function ReportPage() {
           ? "前往課程目錄"
           : "前往课程目录",
 
-      /* ── 荣誉控制台 ── */
+      /* ── 荣誉授勋台 ── */
       consoleTitle: isEn
         ? "Honour Console"
         : tw
           ? "榮譽控制台"
           : "荣誉控制台",
+      applyTitle: isEn
+        ? "Certificate Request"
+        : tw
+          ? "證書申領"
+          : "证书申领",
       consoleSubtitle: isEn
-        ? "Issue your official certificate and download it in print resolution."
+        ? "Complete every course to earn your certificate. Full attendance in all courses is required — once complete, apply to Sherry for the official CLASSIQUE® certificate."
         : tw
-          ? "正式簽發官方證書，並以印刷級解析度下載。"
-          : "正式签发官方证书，并以印刷级解析度下载。",
-      issueAndDownload: isEn
-        ? "Issue & Download HD Certificate"
+          ? "學完全部課程後簽發證書。需滿足全部課程全勤要求，完成後可直接向主講人 Sherry 申請簽發官方認證證書。"
+          : "学完全部课程后签发证书。需满足全部课程全勤要求，完成后可直接向主讲人 Sherry 申请签发官方认证证书。",
+      applyNow: isEn
+        ? "Apply for Certificate"
         : tw
-          ? "正式簽發並一鍵下載高清證書"
-          : "正式签发并一键下载高清证书",
-      downloadPreview: isEn
-        ? "Download Sample Preview (PNG)"
+          ? "向 Sherry 申請證書"
+          : "向 Sherry 申请证书",
+      applied: isEn
+        ? "Application submitted"
         : tw
-          ? "下載樣張預覽（PNG）"
-          : "下载样张预览（PNG）",
+          ? "已提交申請"
+          : "已提交申请",
+      appliedHint: isEn
+        ? "Your application is recorded on this device. You can now download the certificate."
+        : tw
+          ? "申請已記錄於本機。現在可以下載證書。"
+          : "申请已记录于本机。现在可以下载证书。",
       downloadOfficial: isEn
-        ? "Download HD Certificate (PNG)"
+        ? "Download Certificate"
         : tw
-          ? "一鍵下載高清證書（PNG）"
-          : "一键下载高清证书（PNG）",
+          ? "下載證書"
+          : "下载证书",
       downloading: isEn ? "Rendering…" : tw ? "生成中…" : "生成中…",
       downloaded: isEn ? "Saved" : tw ? "已下載" : "已下载",
-      print: isEn ? "Print / Save as PDF" : tw ? "列印 / 存為 PDF" : "打印 / 存为 PDF",
 
       /* ── 进度提示弹窗 ── */
-      progressTitle: isEn
-        ? "Certificate in progress"
-        : tw
-          ? "證書進行中"
-          : "证书进行中",
-      progressHint: isEn
-        ? `Mastered ${"${X}"} / ${"${N}"} courses with full stars. Reach full mastery in every course to enter your name and issue the certificate.`
-        : tw
-          ? "已完成 ${X} / ${N} 課滿 3 星，達成全部滿星即可輸入姓名正式簽發。"
-          : "已完成 ${X} / ${N} 课满 3 星，达成全部满星即可输入姓名正式签发。",
       progressOk: isEn ? "Go to Curriculum" : tw ? "前往課程目錄" : "前往课程目录",
 
-      /* ── 姓名确认弹窗 ── */
-      nameLabel: isEn ? "Your name" : tw ? "受證人姓名" : "受证人姓名",
+      /* ── 全勤拦截提示 ── */
+      attendanceBlockedTitle: isEn
+        ? "Full attendance required"
+        : tw
+          ? "需滿足全部課程全勤要求"
+          : "需满足全部课程全勤要求",
+      attendanceBlockedHint: isEn
+        ? "You must meet the full attendance requirement in every course before applying to Sherry for a certificate. Current progress: ${X} / ${N} courses."
+        : tw
+          ? "需滿足全部課程全勤要求後方可向 Sherry 申請證書（當前進度：${X} / ${N} 課）。"
+          : "需满足全部课程全勤要求后方可向 Sherry 申请证书（当前进度：${X} / ${N} 课）。",
+
+      /* ── 未申请就下载的拦截提示 ── */
+      applyBlockedTitle: isEn
+        ? "Apply first"
+        : tw
+          ? "請先申請證書"
+          : "请先申请证书",
+      applyBlockedHint: isEn
+        ? "Please apply to Sherry for the certificate first. The download unlocks once your application is submitted."
+        : tw
+          ? "請先向 Sherry 申請證書，申請完成後才能下載。"
+          : "请先向 Sherry 申请证书，申请完成后才能下载。",
+
+      /* ── 申请弹窗 ── */
+      applyDialogTitle: isEn
+        ? "Apply to Sherry"
+        : tw
+          ? "向 Sherry 申請證書"
+          : "向 Sherry 申请证书",
+      applyDialogHint: isEn
+        ? "Full attendance confirmed — ${X} / ${N} courses completed. Copy the message below and send it to Sherry. Your name will be engraved on the certificate once it is issued."
+        : tw
+          ? "全勤已達成 —— ${X} / ${N} 課完成。複製下方訊息發送給 Sherry，簽發後您的姓名將正式印上證書。"
+          : "全勤已达成 —— ${X} / ${N} 课完成。复制下方消息发送给 Sherry，签发后您的姓名将正式印上证书。",
+      applyNameLabel: isEn
+        ? "Your name"
+        : tw
+          ? "學員姓名"
+          : "学员姓名",
+      applyTextLabel: isEn ? "Application message" : tw ? "申請訊息" : "申请消息",
+      copyApplication: isEn
+        ? "Copy message"
+        : tw
+          ? "複製訊息"
+          : "复制消息",
+      copied: isEn ? "Copied" : tw ? "已複製" : "已复制",
+      submitApplication: isEn
+        ? "Submit application"
+        : tw
+          ? "提交申請"
+          : "提交申请",
+      applicationSubmitted: isEn
+        ? "Application submitted — you can now download the certificate."
+        : tw
+          ? "申請已提交 —— 現在可以下載證書。"
+          : "申请已提交 —— 现在可以下载证书。",
+
+      /* ── 姓名输入 ── */
       namePlaceholder: isEn
         ? "Enter your full name"
         : tw
           ? "請輸入您的姓名"
           : "请输入您的姓名",
-      confirmIssue: isEn ? "Confirm and issue" : tw ? "確認並簽發" : "确认并签发",
-      confirmHint: isEn
-        ? "Your name will be engraved on the official certificate."
-        : tw
-          ? "您的姓名將正式印上官方證書。"
-          : "您的姓名将正式印上官方证书。",
       close: isEn ? "Close" : tw ? "關閉" : "关闭",
 
       /* ── 里程碑 ── */
@@ -281,10 +359,10 @@ export default function ReportPage() {
 
       /* ── 星图 ── */
       starMap: isEn
-        ? "Mastery Map · Everything Is Mathematics (Ages 14–18)"
+        ? "Mastery Map · Everything Is Mathematics (Ages 10–14)"
         : tw
-          ? "掌握度星圖 · 萬物皆數學（14–18歲）"
-          : "掌握度星图 · 万物皆数学（14–18岁）",
+          ? "掌握度星圖 · 萬物皆數學（10–14歲）"
+          : "掌握度星图 · 万物皆数学（10–14岁）",
       filters: {
         all: isEn ? "All" : tw ? "全部" : "全部",
         mastered: isEn ? "Mastered" : tw ? "已滿星" : "已满星",
@@ -371,7 +449,6 @@ export default function ReportPage() {
     [rows],
   );
   const allMastered = rows.length > 0 && masteredCount === rows.length;
-  const remaining = rows.length - masteredCount;
 
   /* ── 阶段勋章墙 ───────────────────────────────────────────── */
   const milestones = useMemo(() => {
@@ -523,35 +600,96 @@ export default function ReportPage() {
   );
 
   /* ── 操作 ─────────────────────────────────────────────────── */
-  const confirmIssue = useCallback(() => {
-    const trimmed = issueName.trim();
+
+  /*
+   * ⛔ **学段信息**——
+   *
+   *    19 门数学课现在都在「10–14岁 初中」。
+   *    申请信息里的学段串、以及证书的年龄徽章都由它派生。
+   */
+  const openBand = findAgeBand(OPEN_MATH_BAND);
+  const bandAge = pickAgeBandAge(openBand, isEn ? "en" : tw ? "zh-TW" : "zh-CN");
+  const bandName = isEn
+    ? openBand.nameEn
+    : tw
+      ? openBand.nameTw
+      : openBand.nameZh;
+
+  /** 申请信息正文——弹窗里显示的和复制走的是同一段。 */
+  const applicationText = useMemo(
+    () =>
+      buildApplicationText({
+        name: applyName.trim() || name || readLearnerName(),
+        completed: masteredCount,
+        total: rows.length,
+        locale: isEn ? "en" : tw ? "zh-TW" : "zh-CN",
+        bandAge,
+        bandName,
+      }),
+    [applyName, name, masteredCount, rows.length, isEn, tw, bandAge, bandName],
+  );
+
+  /**
+   * 「申请证书」——
+   *
+   * ⛔ **先校验全勤**——
+   *    没满全勤就**拦住**，并告诉学员还差几课。
+   */
+  const handleApply = useCallback(() => {
+    if (!allMastered) {
+      setAttendanceBlocked(true);
+      return;
+    }
+    setApplyName(name || readLearnerName());
+    setCopied(false);
+    setApplyOpen(true);
+  }, [allMastered, name]);
+
+  /** 复制申请信息到剪贴板。 */
+  const handleCopy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(applicationText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      // ⛔ 剪贴板不可用（无 HTTPS / 用户拒绝）——不报错，静默失败。
+      setCopied(false);
+    }
+  }, [applicationText]);
+
+  /**
+   * 提交申请——
+   *
+   * ⛔ **标记本地状态为「已申请」**——
+   *    这一步之后「下载证书」才放行。
+   */
+  const submitApplication = useCallback(() => {
+    const trimmed = applyName.trim();
     if (!trimmed) return;
     setLearnerName(trimmed);
     setName(trimmed);
+    markCertificateApplied();
+    setHasApplied(true);
     setIssued(true);
-    setIssueOpen(false);
-  }, [issueName]);
+    setApplyOpen(false);
+  }, [applyName]);
 
-  const openIssue = useCallback(() => {
-    setIssueName(name || readLearnerName());
-    setIssueOpen(true);
-  }, [name]);
-
-  /** 主按钮——按当前状态分派。 */
-  const handlePrimaryAction = useCallback(() => {
-    if (!allMastered) {
-      setProgressOpen(true);
+  /**
+   * 「下载证书」——
+   *
+   * ⛔ **必须先申请**——
+   *    没申请过就**拦截**，并提示先去申请。
+   *    申请过就把申请时填的姓名写进证书。
+   */
+  const handleDownload = useCallback(async () => {
+    if (!hasApplied) {
+      setApplyBlocked(true);
       return;
     }
-    openIssue();
-  }, [allMastered, openIssue]);
-
-  /** 一键下载高清证书。 */
-  const handleDownload = useCallback(async () => {
     if (exportState === "working") return;
     setExportState("working");
     try {
-      const who = issued && name.trim() ? name.trim() : "Preview";
+      const who = name.trim() ? name.trim() : "Preview";
       await downloadCertificatePng(
         certPayload,
         `CLASSIQUE-Certificate-${who}-${issueDate}`,
@@ -561,7 +699,7 @@ export default function ReportPage() {
     } catch {
       setExportState("idle");
     }
-  }, [exportState, issued, name, certPayload, issueDate]);
+  }, [exportState, hasApplied, name, certPayload, issueDate]);
 
   /** 星图筛选。 */
   const filteredRows = useMemo(() => {
@@ -714,91 +852,83 @@ export default function ReportPage() {
                 />
               </div>
 
-              {/* 颁证与下载区 */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 py-5">
+              {/*
+               * ══════════════ 荣誉授勋台 ══════════════
+               *
+               * ⛔ **一张干净克制的卡片**——
+               *    去掉原先杂乱的样张提示框与三个重复的下载/打印按钮，
+               *    只保留 **1 段介绍 + 2 个核心按钮**。
+               *
+               * 流程：
+               *
+               * .. code-block:: text
+               *
+               *    申请证书 → 全勤校验 → 生成申请信息（可复制）→ hasApplied = true
+               *    下载证书 → 校验 hasApplied → 导出高清 PNG（写入申请时的姓名）
+               */}
+              <div
+                data-oe-honour-console-card
+                className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 py-5"
+              >
                 <p className="text-[10px] tracking-[0.2em] text-[var(--muted-foreground)] uppercase">
                   {L.consoleTitle}
                 </p>
-                <p className="mt-2 font-[family-name:var(--font-serif-sc)] text-[13px] leading-[1.85] text-[var(--foreground)]">
+                <h2 className="mt-2 font-[family-name:var(--font-serif-sc)] text-[17px] leading-tight font-semibold text-[var(--foreground)]">
+                  {L.applyTitle}
+                </h2>
+                <p className="mt-2.5 font-[family-name:var(--font-serif-sc)] text-[13px] leading-[1.85] text-[var(--foreground)]">
                   {L.consoleSubtitle}
                 </p>
 
-                {/*
-                 * ⛔ **样张状态提示放在这里，不放在证书纸面上**——
-                 *    证书必须 100% 干净（像参考图那样）。
-                 *    「当前展示的是样张」这类系统提示归控制台管。
-                 */}
-                {isSample ? (
-                  <p
-                    data-oe-certificate-sample-hint
-                    className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[11px] leading-relaxed text-[var(--muted-foreground)]"
-                  >
-                    {isEn
-                      ? "The certificate currently shows a 3-course sample. Your completed courses are written in as soon as each one reaches full mastery."
-                      : tw
-                        ? "證書目前展示 3 門核心課樣張。每門課達到滿星精通後，即時寫入所學課程。"
-                        : "证书目前展示 3 门核心课样张。每门课达到满星精通后，即时写入所学课程。"}
-                  </p>
-                ) : null}
-
-                <div className="mt-4 flex flex-col gap-2.5">
-                  {/* 主按钮 */}
+                <div className="mt-5 flex flex-col gap-2.5">
+                  {/* 主按钮 · 申请证书 */}
                   <button
                     type="button"
-                    data-oe-issue-and-download
-                    onClick={handlePrimaryAction}
+                    data-oe-apply-certificate
+                    onClick={handleApply}
                     className={cn(
                       "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-[13px] font-medium transition-all",
-                      allMastered
-                        ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_12px_28px_-14px_rgba(29,78,216,0.7)] hover:opacity-92"
-                        : "border border-[var(--primary)]/45 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/16",
+                      hasApplied
+                        ? "border border-[var(--primary)]/45 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/16"
+                        : "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_12px_28px_-14px_rgba(29,78,216,0.7)] hover:opacity-92",
                     )}
                   >
                     <Award size={15} strokeWidth={2.2} />
-                    {L.issueAndDownload}
+                    {hasApplied ? L.applied : L.applyNow}
                   </button>
 
-                  {/* 下载区 */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      data-oe-download-hd
-                      onClick={handleDownload}
-                      disabled={exportState === "working"}
-                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-all hover:opacity-92 disabled:cursor-wait disabled:opacity-60"
-                    >
-                      {exportState === "working" ? (
-                        <Loader2 size={14} strokeWidth={2.4} className="animate-spin" />
-                      ) : exportState === "done" ? (
-                        <Check size={14} strokeWidth={2.8} />
-                      ) : (
-                        <ImageDown size={14} strokeWidth={2.2} />
-                      )}
-                      {exportState === "working"
-                        ? L.downloading
-                        : exportState === "done"
-                          ? L.downloaded
-                          : L.downloadOfficial}
-                    </button>
-                    <button
-                      type="button"
-                      data-oe-download-sample
-                      onClick={handleDownload}
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)]/45 hover:text-[var(--foreground)]"
-                    >
-                      <Download size={13} strokeWidth={2.2} />
-                      {L.downloadPreview}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => window.print()}
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)]/45 hover:text-[var(--foreground)]"
-                    >
-                      <Printer size={13} strokeWidth={2.2} />
-                      {L.print}
-                    </button>
-                  </div>
+                  {/* 次级按钮 · 下载证书 */}
+                  <button
+                    type="button"
+                    data-oe-download-certificate
+                    onClick={handleDownload}
+                    disabled={exportState === "working"}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)]/45 hover:text-[var(--foreground)] disabled:cursor-wait disabled:opacity-60"
+                  >
+                    {exportState === "working" ? (
+                      <Loader2 size={14} strokeWidth={2.4} className="animate-spin" />
+                    ) : exportState === "done" ? (
+                      <Check size={14} strokeWidth={2.8} />
+                    ) : (
+                      <ImageDown size={14} strokeWidth={2.2} />
+                    )}
+                    {exportState === "working"
+                      ? L.downloading
+                      : exportState === "done"
+                        ? L.downloaded
+                        : L.downloadOfficial}
+                  </button>
                 </div>
+
+                {/* 已申请状态 · 极克制的一行 */}
+                {hasApplied ? (
+                  <p
+                    data-oe-applied-badge
+                    className="mt-3 text-[11px] text-[var(--muted-foreground)]"
+                  >
+                    {L.appliedHint}
+                  </p>
+                ) : null}
               </div>
 
               {/* 阶段性成就勋章区 */}
@@ -995,11 +1125,11 @@ export default function ReportPage() {
         </section>
       </main>
 
-      {/* ══════════════ 进度提示弹窗 · 未满星时点主按钮 ══════════════ */}
-      {progressOpen ? (
+      {/* ══════════════ 全勤拦截 · 未满全勤就点「申请证书」 ══════════════ */}
+      {attendanceBlocked ? (
         <div
           className="no-print fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(7,13,25,0.72)] p-6"
-          onClick={() => setProgressOpen(false)}
+          onClick={() => setAttendanceBlocked(false)}
           role="dialog"
           aria-modal="true"
         >
@@ -1013,12 +1143,12 @@ export default function ReportPage() {
                   {L.consoleTitle}
                 </p>
                 <h3 className="mt-1.5 font-[family-name:var(--font-serif-sc)] text-[19px] leading-tight font-semibold">
-                  {L.progressTitle}
+                  {L.attendanceBlockedTitle}
                 </h3>
               </div>
               <button
                 type="button"
-                onClick={() => setProgressOpen(false)}
+                onClick={() => setAttendanceBlocked(false)}
                 aria-label={L.close}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F] dark:hover:text-white"
               >
@@ -1027,7 +1157,7 @@ export default function ReportPage() {
             </div>
 
             <p className="mt-4 text-[12.5px] leading-[1.85] text-slate-600 dark:text-[#A8B7CE]">
-              {L.progressHint
+              {L.attendanceBlockedHint
                 .replace("${X}", String(masteredCount))
                 .replace("${N}", String(rows.length))}
             </p>
@@ -1038,21 +1168,18 @@ export default function ReportPage() {
                 style={{ width: `${starPct}%` }}
               />
             </div>
-            <p className="mt-3 text-[12px] text-slate-500 dark:text-[#A8B7CE]">
-              {L.filters.pending} {remaining} {isEn ? "courses" : tw ? "課" : "课"}
-            </p>
 
             <div className="mt-6 flex items-center justify-end gap-2.5">
               <button
                 type="button"
-                onClick={() => setProgressOpen(false)}
+                onClick={() => setAttendanceBlocked(false)}
                 className="inline-flex h-10 items-center rounded-xl border border-slate-200/90 px-4 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F]"
               >
                 {L.close}
               </button>
               <Link
                 href="/map"
-                onClick={() => setProgressOpen(false)}
+                onClick={() => setAttendanceBlocked(false)}
                 className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 text-[12.5px] font-medium text-white transition-opacity hover:opacity-92"
               >
                 <Compass size={14} strokeWidth={2.2} />
@@ -1063,30 +1190,30 @@ export default function ReportPage() {
         </div>
       ) : null}
 
-      {/* ══════════════ 正式签发 · 姓名确认弹窗 ══════════════ */}
-      {issueOpen ? (
+      {/* ══════════════ 未申请就下载的拦截 ══════════════ */}
+      {applyBlocked ? (
         <div
           className="no-print fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(7,13,25,0.72)] p-6"
-          onClick={() => setIssueOpen(false)}
+          onClick={() => setApplyBlocked(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="w-full max-w-[460px] rounded-2xl border border-slate-200/90 bg-white px-7 py-7 text-slate-900 shadow-2xl dark:border-[#2B3E63] dark:bg-[#0F172A] dark:text-slate-100"
+            className="w-full max-w-[440px] rounded-2xl border border-slate-200/90 bg-white px-7 py-7 text-slate-900 shadow-2xl dark:border-[#2B3E63] dark:bg-[#0F172A] dark:text-slate-100"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-5">
               <div className="min-w-0">
                 <p className="text-[10px] tracking-[0.22em] text-[#1D4ED8] uppercase dark:text-[var(--gold)]">
-                  {isEn ? "Official Issue" : tw ? "正式簽發" : "正式签发"}
+                  {L.consoleTitle}
                 </p>
                 <h3 className="mt-1.5 font-[family-name:var(--font-serif-sc)] text-[19px] leading-tight font-semibold">
-                  {L.nameLabel}
+                  {L.applyBlockedTitle}
                 </h3>
               </div>
               <button
                 type="button"
-                onClick={() => setIssueOpen(false)}
+                onClick={() => setApplyBlocked(false)}
                 aria-label={L.close}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F] dark:hover:text-white"
               >
@@ -1095,36 +1222,132 @@ export default function ReportPage() {
             </div>
 
             <p className="mt-4 text-[12.5px] leading-[1.85] text-slate-600 dark:text-[#A8B7CE]">
-              {L.confirmHint}
+              {L.applyBlockedHint}
             </p>
-
-            <input
-              value={issueName}
-              onChange={(event) => setIssueName(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") confirmIssue();
-              }}
-              placeholder={L.namePlaceholder}
-              autoFocus
-              className="mt-4 w-full rounded-xl border border-slate-200/90 bg-slate-50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition-colors focus:border-[#1D4ED8] dark:border-[#2B3E63] dark:bg-[#0B1220] dark:text-slate-100"
-            />
 
             <div className="mt-6 flex items-center justify-end gap-2.5">
               <button
                 type="button"
-                onClick={() => setIssueOpen(false)}
+                onClick={() => setApplyBlocked(false)}
                 className="inline-flex h-10 items-center rounded-xl border border-slate-200/90 px-4 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F]"
               >
                 {L.close}
               </button>
               <button
                 type="button"
-                onClick={confirmIssue}
-                disabled={!issueName.trim()}
+                onClick={() => {
+                  setApplyBlocked(false);
+                  handleApply();
+                }}
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 text-[12.5px] font-medium text-white transition-opacity hover:opacity-92"
+              >
+                <Award size={14} strokeWidth={2.2} />
+                {L.applyNow}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* ══════════════ 向 Sherry 申请证书 ══════════════ */}
+      {applyOpen ? (
+        <div
+          className="no-print fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(7,13,25,0.72)] p-6"
+          onClick={() => setApplyOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-[560px] rounded-2xl border border-slate-200/90 bg-white px-7 py-7 text-slate-900 shadow-2xl dark:border-[#2B3E63] dark:bg-[#0F172A] dark:text-slate-100"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-5">
+              <div className="min-w-0">
+                <p className="text-[10px] tracking-[0.22em] text-[#1D4ED8] uppercase dark:text-[var(--gold)]">
+                  {L.consoleTitle}
+                </p>
+                <h3 className="mt-1.5 font-[family-name:var(--font-serif-sc)] text-[19px] leading-tight font-semibold">
+                  {L.applyDialogTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setApplyOpen(false)}
+                aria-label={L.close}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F] dark:hover:text-white"
+              >
+                <X size={15} strokeWidth={2.2} />
+              </button>
+            </div>
+
+            <p className="mt-4 text-[12.5px] leading-[1.85] text-slate-600 dark:text-[#A8B7CE]">
+              {L.applyDialogHint
+                .replace("${X}", String(masteredCount))
+                .replace("${N}", String(rows.length))}
+            </p>
+
+            {/* 学员姓名 */}
+            <label className="mt-5 block">
+              <span className="text-[11px] tracking-[0.14em] text-slate-500 uppercase dark:text-[#8FA3C0]">
+                {L.applyNameLabel}
+              </span>
+              <input
+                value={applyName}
+                onChange={(event) => setApplyName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") submitApplication();
+                }}
+                placeholder={L.namePlaceholder}
+                autoFocus
+                className="mt-2 w-full rounded-xl border border-slate-200/90 bg-slate-50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition-colors focus:border-[#1D4ED8] dark:border-[#2B3E63] dark:bg-[#0B1220] dark:text-slate-100"
+              />
+            </label>
+
+            {/* 申请信息正文 —— 与复制到剪贴板的是同一段 */}
+            <div className="mt-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-[11px] tracking-[0.14em] text-slate-500 uppercase dark:text-[#8FA3C0]">
+                  {L.applyTextLabel}
+                </span>
+                <button
+                  type="button"
+                  data-oe-copy-application
+                  onClick={handleCopy}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-slate-200/90 px-2.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-[#1D4ED8]/45 hover:text-[#1D4ED8] dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:text-white"
+                >
+                  {copied ? (
+                    <Check size={12} strokeWidth={2.8} />
+                  ) : (
+                    <Copy size={12} strokeWidth={2.2} />
+                  )}
+                  {copied ? L.copied : L.copyApplication}
+                </button>
+              </div>
+              <pre
+                data-oe-application-text
+                className="mt-2 max-h-[240px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200/90 bg-slate-50 px-4 py-3.5 font-sans text-[12.5px] leading-[1.9] text-slate-700 dark:border-[#2B3E63] dark:bg-[#0B1220] dark:text-[#C4D2E8]"
+              >
+                {applicationText}
+              </pre>
+            </div>
+
+            <div className="mt-6 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setApplyOpen(false)}
+                className="inline-flex h-10 items-center rounded-xl border border-slate-200/90 px-4 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-[#2B3E63] dark:text-[#9FB0CC] dark:hover:bg-[#16243F]"
+              >
+                {L.close}
+              </button>
+              <button
+                type="button"
+                data-oe-submit-application
+                onClick={submitApplication}
+                disabled={!applyName.trim()}
                 className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 text-[12.5px] font-medium text-white transition-opacity hover:opacity-92 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Award size={14} strokeWidth={2.2} />
-                {L.confirmIssue}
+                {L.submitApplication}
               </button>
             </div>
           </div>

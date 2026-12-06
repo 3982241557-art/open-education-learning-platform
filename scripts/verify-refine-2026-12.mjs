@@ -139,7 +139,8 @@ check("学科二 EN Language Is the World", cfg.includes("Language Is the World"
 check("数学主张 每一个华人都是数学家", cfg.includes("每一个华人都是数学家"));
 check("语文主张 每一个华人都是哲学家", cfg.includes("每一个华人都是哲学家"));
 check("三档年龄 6–10 / 10–14 / 14–18", cfg.includes("6–10岁") && cfg.includes("10–14岁") && cfg.includes("14–18岁"));
-check("默认高中 19 课", cfg.includes('courseCount: 19'));
+check("默认初中 19 课", /id:\s*"middle"[\s\S]{0,220}?courseCount:\s*19/.test(cfg));
+check("高中段改为筹备中", /id:\s*"high"[\s\S]{0,220}?courseCount:\s*0/.test(cfg));
 check("思维导图组件已删除", read("web/components/LearningPathMap.tsx") === null);
 check("思维导图拓扑已删除", read("web/lib/learning-path.ts") === null);
 
@@ -157,7 +158,7 @@ check("目录按编号升序排列", map.includes('a.no.localeCompare(b.no)'));
 check("目录读真实课程清单", map.includes("loadCourses()"));
 check("目录显示完整课程名", map.includes("pickText(course.title"));
 check("目录显示精炼导语", map.includes("pickText(course.summary"));
-check("目录显示年龄胶囊", map.includes("highSchoolAgeChip"));
+check("目录显示年龄胶囊", map.includes("mathAgeChip"));
 check("目录显示学段总进度", map.includes("data-oe-curriculum-progress"));
 check("目录有搜索框", map.includes("data-oe-curriculum-search"));
 check("目录有状态筛选", map.includes("data-oe-curriculum-filter"));

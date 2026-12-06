@@ -179,7 +179,10 @@ check("证书外框为香槟金 #B89242", certSpec.includes("#B89242"));
 check("⛔ 证书零 grayscale 灰化", !report.includes("grayscale"));
 check("⛔ 证书组件零 grayscale 灰化", !certCanvas.includes("grayscale"));
 
-check("达成后解锁正式签发", report.includes("confirmIssue"));
+check(
+  "满勤校验 → 申请 → 下载 两道关卡都在",
+  report.includes("if (!allMastered)") && report.includes("if (!hasApplied)"),
+);
 check("受证人姓名确认弹窗", report.includes("issueOpen"));
 check("掌握度星图分组筛选", report.includes('"untouched"') && report.includes('"mastered"'));
 check("已满星课程可展开单课凭证", report.includes("setPreview"));

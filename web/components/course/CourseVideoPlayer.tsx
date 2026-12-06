@@ -28,7 +28,7 @@ import { assetUrl, type Course } from "@/lib/course-manifest";
  * 画幅
  * ----
  *
- * 卡片宽度由**外层栏**锁死（竖屏 ``w-[350px] xl:w-[380px] shrink-0``），
+ * 卡片宽度由**外层栏**锁死（``w-[400px] shrink-0``），
  * 画面区用 ``w-full`` + ``height: auto`` —— 浏览器按源片固有宽高比
  * 自然计算高度，**不裁切、不拉伸、不留黑边**。``max-h-[calc(100vh-250px)]``
  * 兜底，防止超出一屏。
@@ -190,6 +190,19 @@ export default function CourseVideoPlayer({
         // 但宽度上限 480px——9:16 竖屏不该无限横向扩张。
         if (width > 480) {
           width = 480;
+          height = width / ratio;
+        }
+        /*
+         * ⛔ **再按左栏实际宽度收一道**——
+         *
+         *    左栏现在只有 400px，视频若按高度算出 480px 宽，
+         *    就会横向溢出左栏、顶到右边的学习卡片上。
+         *
+         *    所以宽度**绝不越过左栏**——超了就按宽度回缩高度。
+         */
+        const shellWidth = shell.clientWidth;
+        if (shellWidth > 0 && width > shellWidth) {
+          width = shellWidth;
           height = width / ratio;
         }
       } else {

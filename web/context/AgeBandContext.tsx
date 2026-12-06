@@ -25,6 +25,8 @@ import {
  *
  * ⛔ 与 ``lib/curriculum.ts`` 的 ``AGE_BANDS`` 共用同一份定义——
  *    课程目录的年龄段切换条与这里永远一致。
+ *
+ * ⛔ **默认落在「10–14岁 初中」**——19 门数学课现在都在初中段。
  */
 
 /** 存储键。 */
@@ -41,7 +43,7 @@ interface AgeBandValue {
   markOnboarded: () => void;
   /** 当前学段的元信息。 */
   option: (typeof AGE_BANDS)[number] | null;
-  /** 「14–18岁 · 高中」这样的展示串。 */
+  /** 「10–14岁 · 初中」这样的展示串。 */
   label: string;
 }
 

@@ -233,8 +233,11 @@ check("语文副标题英文「Every Chinese Mind Is a Philosopher」", curricul
 
 check("年龄档 6–10岁", curriculumLib.includes("6–10岁"));
 check("年龄档 10–14岁", curriculumLib.includes("10–14岁"));
-check("年龄档 14–18岁（默认高中）", curriculumLib.includes("14–18岁"));
-check("默认学段 = 高中", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "high"'));
+check("年龄档 10–14岁（默认初中）", curriculumLib.includes("10–14岁"));
+check("默认学段是初中 middle", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "middle"'));
+check("初中段已开设 19 课", /id:\s*"middle"[\s\S]{0,220}?courseCount:\s*19/.test(curriculumLib));
+check("高中段改为筹备中（0 课）", /id:\s*"high"[\s\S]{0,220}?courseCount:\s*0/.test(curriculumLib));
+check("默认学段 = 初中", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "middle"'));
 check("默认学科 = 数学", curriculumLib.includes('DEFAULT_SUBJECT: SubjectId = "math"'));
 
 check("目录页有学科切换栏", directory.includes("data-oe-subject-tab"));
@@ -245,7 +248,7 @@ check("目录页有学段总进度", directory.includes("data-oe-curriculum-prog
 check("目录项显示等宽编号", directory.includes("font-mono") && directory.includes("course.no"));
 check("目录项显示完整课程名", directory.includes("pickText(course.title"));
 check("目录项显示精炼导语", directory.includes("pickText(course.summary"));
-check("目录项有年龄胶囊", directory.includes("highSchoolAgeChip"));
+check("目录项有年龄胶囊", directory.includes("mathAgeChip"));
 check("目录项有 3 颗掌握星", directory.includes("<Star"));
 check("目录项有备注按钮", directory.includes("CourseNoteButton"));
 check("目录项有箭头", directory.includes("ArrowRight"));
@@ -258,7 +261,7 @@ console.log("\n── ⑤ 课程学习页 ──");
 
 const lab = read("web/app/(workspace)/lab/page.tsx");
 check("学习页标注学科 + 年龄段", lab.includes("data-oe-lab-subject-badge"));
-check("学习页标注「万物皆数学 · 14–18岁」", lab.includes("万物皆数学 · 14–18岁"));
+check("学习页标注「万物皆数学 · 10–14岁」", lab.includes("万物皆数学 · 10–14岁"));
 check("学习页返回按钮是「← 课程目录」", lab.includes("← 课程目录"));
 check("学习页备注仍写入 oe_course_notes", lab.includes("writeCourseNote"));
 
@@ -304,8 +307,8 @@ check(
   !certSpec.includes("示例样张") && !certExporter.includes("示例样张"),
 );
 check(
-  "样张提示只在右侧控制面板",
-  report.includes("data-oe-certificate-sample-hint"),
+  "⛔ 样张提示框已删（授勋台只留 1 段介绍 + 2 个按钮）",
+  !report.includes("data-oe-certificate-sample-hint"),
 );
 
 /* ── A4 竖版比例 ── */
@@ -345,14 +348,29 @@ check("荣誉控制台存在", report.includes("data-oe-honour-console"));
 
 /* ── 一键下载 ── */
 check(
-  "主按钮「正式签发并一键下载高清证书」",
-  report.includes("正式签发并一键下载高清证书"),
+  "主按钮「向 Sherry 申请证书」",
+  report.includes("data-oe-apply-certificate") && report.includes("向 Sherry 申请证书"),
 );
-check("下载按钮「一键下载高清证书（PNG）」", report.includes("一键下载高清证书（PNG）"));
-check("样张下载按钮存在", report.includes("data-oe-download-sample"));
-check("高清下载按钮存在", report.includes("data-oe-download-hd"));
-check("打印按钮保留", report.includes("window.print()"));
-check("未满星时弹出进度提示", report.includes("data-oe-issue-and-download"));
+check(
+  "⛔ 旧「正式签发并一键下载」按钮已删",
+  !report.includes("正式签发并一键下载高清证书"),
+);
+check(
+  "下载按钮「下载证书」（次级描边）",
+  report.includes("data-oe-download-certificate") && report.includes("下载证书"),
+);
+/*
+ * ⛔ **旧按钮整块删除**——
+ *
+ *    授勋台现在只有「申请证书」+「下载证书」两个按钮，
+ *    样张下载 / 高清下载 / 打印 / 正式签发全部消失。
+ */
+check("⛔ 样张下载按钮已删", !report.includes("data-oe-download-sample"));
+check("⛔ 旧高清下载按钮已删", !report.includes("data-oe-download-hd"));
+check("⛔ 打印按钮已删", !report.includes("window.print()"));
+check("⛔ 正式签发按钮已删", !report.includes("data-oe-issue-and-download"));
+check("「申请证书」按钮存在", report.includes("data-oe-apply-certificate"));
+check("「下载证书」按钮存在", report.includes("data-oe-download-certificate"));
 
 /* ── Canvas 导出器 ── */
 check(
@@ -432,8 +450,9 @@ check("语文认证预告卡存在", report.includes("data-oe-language-certifica
 check("语文证书抬头「语言即世界 · 荣誉证书」", report.includes("语言即世界 · 荣誉证书"));
 check("语文证书副行「每一个华人都是哲学家」", report.includes("每一个华人都是哲学家"));
 check("语文证书标注筹备中 · 开放后独立颁证", report.includes("课程筹备中 · 开放后独立颁证"));
-check("星图标题含学科与年龄段", report.includes("掌握度星图 · 万物皆数学（14–18岁）"));
-check("满星后解锁正式签发按钮", report.includes("正式签发并一键下载高清证书"));
+check("星图标题含学科与年龄段", report.includes("掌握度星图 · 万物皆数学（10–14岁）"));
+check("满勤后方可申请证书", report.includes("if (!allMastered)") && report.includes("setAttendanceBlocked(true)"));
+check("申请后方可下载证书", report.includes("if (!hasApplied)") && report.includes("setApplyBlocked(true)"));
 
 /* ══ ⑦ 核心资产未被破坏 ══════════════════════════════════ */
 console.log("\n── ⑦ 核心课程资产保护 ──");

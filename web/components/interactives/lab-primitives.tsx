@@ -86,10 +86,10 @@ export function LabShell({
   return (
     <div
       data-oe-lab-shell
-      className="flex h-full flex-col overflow-y-auto bg-[var(--card)] px-5 py-4"
+      className="flex h-full min-w-0 flex-col overflow-y-auto overflow-x-hidden bg-[var(--card)] px-5 py-4"
     >
       {/* 说明 */}
-      <p className="text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="text-[12px] leading-relaxed break-words text-[var(--muted-foreground)]">
         {t(intro)}
       </p>
 
@@ -101,7 +101,7 @@ export function LabShell({
         <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
           {t({ "zh-CN": "当前读数", "zh-TW": "當前讀數", en: "Live readout" })}
         </p>
-        <p className="mt-1 text-[12.5px] leading-relaxed font-medium text-[var(--foreground)]">
+        <p className="mt-1 text-[12.5px] leading-relaxed break-words font-medium text-[var(--foreground)]">
           {t(readout)}
         </p>
       </div>

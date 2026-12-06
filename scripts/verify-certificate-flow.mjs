@@ -265,21 +265,33 @@ if (!/videoWidth\s*\/\s*videoHeight|videoWidth \/ videoHeight/.test(playerSource
 if (!/videoHeight\s*>\s*(el\.)?videoWidth/.test(playerSource)) {
   fail("播放器没有判断视频方向——竖屏无法收紧布局");
 }
-// ⛔ 主次比例：右栏必须锁死紧凑宽度，绝不让它 flex-1 撑满大半个屏幕。
-if (!/w-\[340px\][\s\S]{0,120}?shrink-0/.test(labSource)) {
-  fail("右侧栏没有锁死 w-[340px] shrink-0——右栏会撑满大半个屏幕");
+/*
+ * ⛔ **主次比例（新规范）**——
+ *
+ *    左栏：锁死 400px 的竖屏视频舞台（固定比例，绝不拉伸）；
+ *    右栏：``flex: 1`` 吃掉全部剩余宽度。
+ *
+ *    ⛔ 之前是反过来的（右栏锁死 340px、双栏容器居中限宽），
+ *    于是在宽屏上左右留大片死白，右栏被挤成窄条、
+ *    Tab 文字被截断。现在彻底反过来。
+ */
+if (!/data-oe-lab-stage[\s\S]{0,240}?w-\[400px\][\s\S]{0,120}?shrink-0/.test(labSource)) {
+  fail("左侧视频主舞台没有锁死 w-[400px] shrink-0——竖屏视频比例失控");
 }
-if (/data-oe-lab-concept[\s\S]{0,300}?flex-1/.test(labSource)) {
-  fail("右侧栏还是 flex-1——主次颠倒，右大左小");
+if (!/data-oe-lab-concept[\s\S]{0,240}?flex-1/.test(labSource)) {
+  fail("右侧学习卡片不是 flex-1——剩余宽度没被吃掉，右栏仍是窄条");
 }
-// 左栏必须是 flex-1（视频是主角）。
-if (!/data-oe-lab-stage[\s\S]{0,300}?flex-1/.test(labSource)) {
-  fail("左侧视频主舞台不是 flex-1——视频不再是视觉主角");
+// ⛔ 双栏容器必须自然平铺——不再居中限宽。
+if (/data-oe-lab-grid[\s\S]{0,240}?mx-auto/.test(labSource)) {
+  fail("双栏容器还在 mx-auto 居中——左右留大片无效空边");
 }
-// 双栏容器必须居中限宽——竖屏 960 / 横屏 1320。
+// ⛔ 剥掉注释再扫——文档里说明「之前是 max-w-[960px]」不算违规。
+const labCodeOnly = labSource
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\/\/.*$/gm, "");
 for (const marker of ["max-w-[960px]", "max-w-[1320px]"]) {
-  if (!labSource.includes(marker)) {
-    fail(`双栏容器缺少 ${marker} 居中限宽`);
+  if (labCodeOnly.includes(marker)) {
+    fail(`双栏容器仍带 ${marker} 居中限宽——内容没有铺满`);
   }
 }
 // ⛔ 视频下方不得再有重复的切换按钮。
@@ -297,9 +309,14 @@ if (!/height = availHeight[\s\S]{0,120}?width = height \* ratio/.test(playerSour
 if (!/width > 480[\s\S]{0,80}?width = 480/.test(playerSource)) {
   fail("竖屏视频宽度没有封顶 480px——9:16 会横向无限扩张");
 }
-// 竖屏左栏必须贴着视频卡片（w-fit），绝不留大片空隙。
-if (!/data-oe-lab-stage[\s\S]{0,400}?w-fit shrink-0/.test(labSource)) {
-  fail("竖屏左栏没有 w-fit shrink-0——视频旁边会留大片空心白底");
+/*
+ * ⛔ 竖屏视频宽度绝不能越过左栏——
+ *
+ *    播放器按高度反推宽度，最多 480px；若左栏只有 400px，
+ *    视频会横向溢出、顶到右边的学习卡片上。
+ */
+if (!/shellWidth[\s\S]{0,200}?shell\.clientWidth/.test(playerSource)) {
+  fail("竖屏视频宽度没有按左栏实际宽度回缩——会横向溢出压到右栏");
 }
 // 字幕带与控制栏必须收紧。
 if (!playerSource.includes("h-[52px]")) {
@@ -339,7 +356,7 @@ if (sidebarSource.includes("NEXT_PUBLIC_BUILD_VERSION")) {
 ok("侧栏版本号已彻底删除 · 无任何开发部署痕迹");
 ok("播放器三段分区齐备 · 原生字幕 hidden 化 · 画幅读源片真实宽高比");
 ok("外层零黑边 · 控制栏分两小行不截断 · 字幕带收紧到 52px");
-ok("主次比例正确：左 flex-1 视频主角 · 右 w-[340px] 紧凑伴学栏");
+ok("主次比例正确：左 w-[400px] 视频舞台 · 右 flex-1 学习卡片铺满剩余宽度");
 ok("双栏居中限宽（竖屏 960 / 横屏 1320）· 视频下方无重复按钮");
 ok("右侧主区三板块切换就绪 · 概念卡已移除重复封面图");
 

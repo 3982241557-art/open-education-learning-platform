@@ -12,7 +12,7 @@ import {
   DEFAULT_SUBJECT,
   findAgeBand,
   findSubject,
-  highSchoolAgeChip,
+  mathAgeChip,
   pickAgeBandAge,
   pickAgeBandName,
   pickSubjectName,
@@ -47,7 +47,7 @@ import { cn } from "@/lib/cn";
  *   ├──────────────────────────────────────────────────────┤
  *   │  [搜索框]              [全部][已满星][未满星]        │
  *   ├──────────────────────────────────────────────────────┤
- *   │  001  正负数：努力为何常常感觉在退步      14–18岁 ★★★│
+ *   │  001  正负数：努力为何常常感觉在退步      10–14岁 ★★★│
  *   │       一行精炼导语                          [便签] → │
  *   │  002  绝对值：距离为什么不能是负的        ...        │
  *   └──────────────────────────────────────────────────────┘
@@ -261,7 +261,7 @@ export default function CurriculumDirectory() {
   const bandName = pickAgeBandName(currentBand, pageLocale);
   const bandAge = pickAgeBandAge(currentBand, pageLocale);
   const bandPrepared = currentBand.courseCount === 0;
-  const ageChip = highSchoolAgeChip(pageLocale);
+  const ageChip = mathAgeChip(pageLocale);
 
   /* ── 学科切换栏 ───────────────────────────────────────────── */
   const subjectTabs: { id: SubjectId; label: string; tagline: string }[] = [

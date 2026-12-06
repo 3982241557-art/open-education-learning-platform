@@ -11,7 +11,6 @@ import {
   Sparkles,
   StickyNote,
 } from "lucide-react";
-import CourseBlueprintPanel from "@/components/course/CourseBlueprintPanel";
 import { getInteractiveLab } from "@/components/interactives/registry";
 import CourseQuizPanel from "@/components/course/CourseQuizPanel";
 import CourseVideoPlayer from "@/components/course/CourseVideoPlayer";
@@ -63,8 +62,12 @@ import BackButton, { BACK_LABELS } from "@/components/layout/BackButton";
  * 右侧主区
  * --------
  *
- * ``关键概念卡`` / ``交互设计构思`` / ``随堂能力测验`` 三者在右侧
- * 宽敞区域**原地切换**——测验题与设计稿不会被挤进狭窄左栏。
+ * ``关键概念卡`` / ``互动实验`` / ``随堂能力测验`` 三者在右侧
+ * 宽敞区域**原地切换**——测验题与实验控件不会被挤进狭窄左栏。
+ *
+ * ⛔ **右栏吃掉全部剩余宽度**——
+ *    左栏是 400px 的竖屏视频舞台，右栏 ``flex: 1``，
+ *    所以 Tab 永远放得下，正文永远换得开。
  *
  * 零滚动契约
  * ----------
@@ -73,7 +76,7 @@ import BackButton, { BACK_LABELS } from "@/components/layout/BackButton";
  */
 
 /** 右侧主区当前展示的板块。 */
-type PanelTab = "concept" | "blueprint" | "interact" | "quiz";
+type PanelTab = "concept" | "interact" | "quiz";
 
 function LabSkeleton() {
   return (
@@ -151,9 +154,16 @@ function LabBackButton() {
     const band = params.get("band");
     const next = new URLSearchParams();
     next.set("subject", subject === "language" ? "language" : "math");
+    /*
+     * ⛔ **默认学段是「10–14岁 初中」**——
+     *
+     *    19 门数学课现在都在初中段，所以直接打开某课
+     *    （URL 里没有 band）时，返回按钮要回到初中段，
+     *    而不是已经空置的「14–18岁 高中」。
+     */
     next.set(
       "band",
-      band === "primary" || band === "middle" ? band : "high",
+      band === "primary" || band === "high" ? band : "middle",
     );
     return `/map?${next.toString()}`;
   };
@@ -185,8 +195,8 @@ function LabStage() {
    * 返回课程目录的目标地址。
    *
    * ⛔ **带上来源上下文**——从「语言即世界」点进一课，返回时
-   *    应该落回「语言即世界」那一栏，而不是默认的数学 + 高中。
-   *    非法值一律回落默认（数学 / 高中）。
+   *    应该落回「语言即世界」那一栏，而不是默认的数学。
+   *    非法值一律回落默认（数学 / 10–14岁 初中）。
    */
   const curriculumHref = useMemo(() => {
     const params = new URLSearchParams();
@@ -194,9 +204,13 @@ function LabStage() {
       "subject",
       originSubject === "language" ? "language" : "math",
     );
+    /*
+     * ⛔ **默认学段是「10–14岁 初中」**——
+     *    19 门数学课都在初中段，直接打开某课也回到初中段。
+     */
     params.set(
       "band",
-      originBand === "primary" || originBand === "middle" ? originBand : "high",
+      originBand === "primary" || originBand === "high" ? originBand : "middle",
     );
     return `/map?${params.toString()}`;
   }, [originSubject, originBand]);
@@ -287,11 +301,6 @@ function LabStage() {
           ? "每一課都是真實錄製的講解影片，附英文字幕與三道隨堂測驗題。"
           : "每一课都是真实录制的讲解视频，附英文字幕与三道随堂测验题。",
       back: isEn ? "← Curriculum" : tw ? "← 課程目錄" : "← 课程目录",
-      blueprint: isEn
-        ? "Interaction blueprint"
-        : tw
-          ? "互動設計構思"
-          : "交互设计构思",
       interact: isEn ? "Interactive Lab" : tw ? "互動實驗" : "互动实验",
       quiz: isEn
         ? "In-class assessment"
@@ -311,10 +320,10 @@ function LabStage() {
       gallery: isEn ? "Curriculum" : tw ? "課程目錄" : "课程目录",
       /** 学科 + 学段标注。 */
       subjectBadge: isEn
-        ? "Everything Is Mathematics · Ages 14–18"
+        ? "Everything Is Mathematics · Ages 10–14"
         : tw
-          ? "萬物皆數學 · 14–18歲"
-          : "万物皆数学 · 14–18岁",
+          ? "萬物皆數學 · 10–14歲"
+          : "万物皆数学 · 10–14岁",
       credential: isEn ? "Credential" : tw ? "本課憑證" : "本课凭证",
       topic: isEn ? "Math topic" : tw ? "數學主題" : "数学主题",
       rule: isEn ? "Core rule" : tw ? "核心規律" : "核心规律",
@@ -393,6 +402,16 @@ function LabStage() {
   // ⛔ 只有真正存在互动实验的课程才显示「互动实验室」标签。
   const InteractiveLab = getInteractiveLab(course.id);
 
+  /*
+   * ⛔ **三个 Tab，其余全砍**——
+   *
+   *    「关键概念卡」/「互动实验」/「随堂测验」。
+   *
+   *    ⛔ **「交互设计构思」整块删除**——
+   *    它是给开发看的内部设计稿，学员看不到也用不上，
+   *    却把 Tab 栏挤到放不下「随堂测验」（半截字），
+   *    把正文挤成窄条。删掉它，右栏才真正有空间。
+   */
   const tabs: { key: PanelTab; label: string; Icon: typeof Lightbulb }[] = [
     { key: "concept", label: labels.concept, Icon: Lightbulb },
     ...(InteractiveLab
@@ -400,7 +419,6 @@ function LabStage() {
           { key: "interact", label: labels.interact, Icon: Beaker },
         ] as { key: PanelTab; label: string; Icon: typeof Lightbulb }[])
       : []),
-    { key: "blueprint", label: labels.blueprint, Icon: Lightbulb },
     { key: "quiz", label: labels.quiz, Icon: Sparkles },
   ];
 
@@ -410,29 +428,27 @@ function LabStage() {
       data-oe-lab-orientation={isPortrait ? "portrait" : "landscape"}
       className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] pb-3"
     >
-      {/* 双栏容器 —— 竖屏紧凑聚焦(960px)，横屏铺开影院(1320px)。 */}
+      {/*
+       * ══ 双栏容器 ══
+       *
+       * ⛔ **铺满，不居中收窄**——
+       *    之前这里是 ``mx-auto max-w-[960px]``（竖屏）/
+       *    ``mx-auto max-w-[1320px]``（横屏）+ ``justify-center``，
+       *    于是在宽屏上左右各留一大片死白，右侧伴学栏被挤成
+       *    340px 的窄条，Tab 文字被截断、正文被挤变形。
+       *
+       * ⛔ 现在：**自然平铺**，左右内边距 28px，**不限最大宽度**——
+       *    右侧学习卡片 ``flex: 1`` 吃掉全部剩余宽度，
+       *    左���视频舞台保持舒适的竖屏比例（约 38%）。
+       */}
       <div
         data-oe-lab-grid
-        className={cn(
-          "flex min-h-0 flex-1 flex-row items-stretch gap-6 px-5",
-          isPortrait
-            ? // 竖屏：w-fit 让容器贴着内容宽度——零空隙。
-              "mx-auto w-fit max-w-[960px] justify-center"
-            : // 横屏：铺开成宽屏影院。
-              "mx-auto w-full max-w-[1320px] justify-center",
-        )}
+        className="flex min-h-0 flex-1 flex-row items-stretch gap-7 px-7"
       >
-      {/* ══ 左栏 · 视频主舞台（绝对主角） ══ */}
+      {/* ══ 左栏 · 视频主舞台 ══ */}
       <section
         data-oe-lab-stage
-        className={cn(
-          "flex min-h-0 flex-col",
-          isPortrait
-            ? // 竖屏：贴着视频卡片宽度——视频撑满近乎整屏高度。
-              "w-fit shrink-0"
-            : // 横屏：铺开成宽屏影院主角。
-              "flex-1 min-w-[600px]",
-        )}
+        className="flex min-h-0 w-[400px] shrink-0 flex-col max-[1180px]:w-[340px]"
       >
         {/* 播放器卡片 */}
         <div data-oe-lab-player className="flex min-h-0 flex-1 flex-col">
@@ -446,15 +462,25 @@ function LabStage() {
         </div>
       </section>
 
-      {/* ══ 右栏 · 紧凑伴学栏（概念卡 / 蓝图 / 测验） ══ */}
+      {/* ══ 右栏 · 学习卡片（概念卡 / 互动实验 / 随堂测验）══ */}
       <aside
         data-oe-lab-concept
-        className="flex min-h-0 w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm xl:w-[370px]"
+        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm"
       >
         {/* 板块切换条 */}
+        {/*
+         * ⛔ **Tab 栏永不截断**——
+         *
+         *    之前右栏只有 340px，三个 Tab 加起来放不下，
+         *    「随堂测验」被容器裁成半截字。
+         *
+         *    现在右栏是 ``flex: 1``，宽度充裕；这里再加两道保险：
+         *    - ``flex-wrap`` —— 极端窄屏时换行，**绝不裁切**；
+         *    - ``min-w-0`` + 不设 ``overflow-hidden`` —— 不裁字。
+         */}
         <div
           data-oe-lab-tabs
-          className="flex shrink-0 items-center gap-1 border-b border-[var(--border)] px-2.5 py-2"
+          className="flex shrink-0 flex-wrap items-center gap-1 border-b border-[var(--border)] px-3 py-2"
         >
           {tabs.map((item) => {
             const active = tab === item.key;
@@ -465,7 +491,7 @@ function LabStage() {
                 onClick={() => setTab(item.key)}
                 aria-pressed={active}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
+                  "inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
                   active
                     ? "bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]"
                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]",
@@ -481,7 +507,10 @@ function LabStage() {
         {/* 内容区 */}
         <div className="min-h-0 flex-1 overflow-hidden">
           {tab === "concept" ? (
-            <div className="h-full overflow-y-auto p-4">
+            <div
+              data-oe-concept-body
+              className="h-full overflow-y-auto overflow-x-hidden p-5"
+            >
               {/* 编号 + 学科学段 + 时长 */}
               <div className="flex flex-wrap items-center gap-2">
                 <span className="flex h-6 w-8 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
@@ -500,10 +529,10 @@ function LabStage() {
               </div>
 
               {/* 标题与导语 */}
-              <h1 className="mt-2.5 font-serif text-[16px] leading-snug font-semibold text-[var(--foreground)]">
+              <h1 className="mt-2.5 font-serif text-[17px] leading-snug font-semibold break-words text-[var(--foreground)]">
                 {pick(course.title)}
               </h1>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="mt-1.5 text-[12px] leading-relaxed break-words text-[var(--muted-foreground)]">
                 {pick(course.summary)}
               </p>
 
@@ -525,7 +554,7 @@ function LabStage() {
               <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                 {labels.topic}
               </p>
-              <p className="mt-1.5 text-[13px] leading-relaxed font-semibold text-[var(--foreground)]">
+              <p className="mt-1.5 text-[13.5px] leading-relaxed font-semibold break-words text-[var(--foreground)]">
                 {pickConcept(course.concept, "topic")}
               </p>
 
@@ -535,7 +564,7 @@ function LabStage() {
               <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                 {labels.rule}
               </p>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="mt-1.5 text-[13px] leading-relaxed break-words text-[var(--muted-foreground)]">
                 {pickConcept(course.concept, "rule")}
               </p>
 
@@ -545,7 +574,7 @@ function LabStage() {
               <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                 {labels.insight}
               </p>
-              <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[var(--foreground)]">
+              <p className="mt-1.5 font-serif text-[14.5px] leading-relaxed break-words text-[var(--foreground)]">
                 {pickConcept(course.concept, "insight")}
               </p>
 
@@ -582,7 +611,7 @@ function LabStage() {
                   onChange={(event) => setNoteDraft(event.target.value)}
                   placeholder={labels.notesPlaceholder}
                   rows={4}
-                  className="mt-2 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/55 focus:border-[var(--primary)]"
+                  className="mt-2 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12.5px] leading-relaxed break-words text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/55 focus:border-[var(--primary)]"
                 />
 
                 <div className="mt-2 flex items-center justify-between gap-2">
@@ -619,17 +648,13 @@ function LabStage() {
             <InteractiveLab />
           ) : null}
 
-          {tab === "blueprint" ? (
-            <CourseBlueprintPanel course={course} />
-          ) : null}
-
           {tab === "quiz" ? (
             <div className="flex h-full flex-col">
               <div className="shrink-0 border-b border-[var(--border)] px-5 py-3">
                 <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
                   {labels.quizTitle}
                 </p>
-                <p className="mt-0.5 text-[13px] font-semibold text-[var(--foreground)]">
+                <p className="mt-0.5 text-[13.5px] leading-snug font-semibold break-words text-[var(--foreground)]">
                   {labels.quizSubtitle}
                 </p>
               </div>

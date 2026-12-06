@@ -298,7 +298,7 @@ export default function CourseQuizPanel({
                         }))
                       }
                       className={cn(
-                        "flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[12px] transition-colors",
+                        "flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[12px] break-words transition-colors",
                         right
                           ? "border-[var(--primary)] bg-[var(--primary)]/8 text-[var(--foreground)]"
                           : wrong
@@ -329,7 +329,7 @@ export default function CourseQuizPanel({
                           <Check size={9} strokeWidth={3.5} />
                         ) : null}
                       </span>
-                      <span className="min-w-0 flex-1">{option}</span>
+                      <span className="min-w-0 flex-1 break-words">{option}</span>
                     </button>
                   );
                 })}
@@ -341,7 +341,7 @@ export default function CourseQuizPanel({
                     <Lightbulb size={10} strokeWidth={2.4} />
                     {labels.explanation}
                   </p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+                  <p className="mt-1 text-[12px] leading-relaxed break-words text-[var(--muted-foreground)]">
                     {explain}
                   </p>
                   <p

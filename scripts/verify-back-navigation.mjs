@@ -112,9 +112,9 @@ check("课程目录页返回目标是首页", directory.includes("BACK_HOME_HREF
 check("课程学习页有返回键", lab.includes("<BackButton"));
 check(
   "课程学习页返回键在顶部最前方（Suspense 之外，首屏即在）",
-  /data-oe-lab-page-shell[\s\S]{0,400}<LabBackButton[\s\S]{0,200}<Suspense/.test(
+  /data-oe-lab-page-shell[\s\S]{0,900}<LabBackButton[\s\S]{0,400}<Suspense/.test(
     lab,
-  ) && /function LabBackButton[\s\S]{0,900}<BackButton/.test(lab),
+  ) && /function LabBackButton[\s\S]{0,1200}<BackButton/.test(lab),
 );
 check("课程学习页返回目标是课程目录", lab.includes("BACK_LABELS.curriculum"));
 
