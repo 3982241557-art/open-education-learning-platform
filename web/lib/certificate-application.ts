@@ -3,7 +3,7 @@
  * ============
  *
  * ⛔ **「已申请」是本地状态**——
- *    学员向 Sherry 申请证书这件事发生在站外（微信 / 邮件），
+ *    学员提交证书申请这件事发生在站外（微信 / 邮件），
  *    本站不替她提交，只负责：
  *
  *    1. 校验「全部课程全勤」；
@@ -22,7 +22,7 @@
 
 /** 申请状态。 */
 export interface CertificateApplication {
-  /** 是否已向 Sherry 提出申请。 */
+  /** 是否已提交申请。 */
   hasApplied: boolean;
   /** 申请时间戳（毫秒）。 */
   appliedAt: number;
@@ -92,7 +92,7 @@ export function writeCertificateApplication(
 }
 
 /**
- * 标记「已向 Sherry 申请」。
+ * 标记「已提交申请」。
  */
 export function markCertificateApplied(): CertificateApplication {
   const next: CertificateApplication = {

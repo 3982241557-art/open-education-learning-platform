@@ -3,7 +3,7 @@
  * =======================
  *
  * ⛔ **申请信息在这里生成一次**——
- *    网页预览弹窗里显示的、复制到剪贴板的、发给 Sherry 的，
+ *    网页预览弹窗里显示的、复制到剪贴板的、提交出去的，
  *    **是同一段文字**。
  *
  * ⛔ **三语**——
@@ -32,7 +32,7 @@ export function buildApplicationText(input: ApplicationTextInput): string {
 
   if (locale === "en") {
     return [
-      `Dear Sherry,`,
+      `Certificate Application,`,
       ``,
       `I would like to apply for the official CLASSIQUE® certificate of completion.`,
       ``,
@@ -49,7 +49,7 @@ export function buildApplicationText(input: ApplicationTextInput): string {
 
   if (locale === "zh-TW") {
     return [
-      `Sherry 老師您好：`,
+      `證書申請：`,
       ``,
       `我想申請 CLASSIQUE® 官方認證證書，特此說明如下：`,
       ``,
@@ -59,13 +59,13 @@ export function buildApplicationText(input: ApplicationTextInput): string {
       ``,
       `如需補充任何資料，請隨時告知。`,
       ``,
-      `謹祝 教安`,
+      `謹此申請`,
       `${name}`,
     ].join("\n");
   }
 
   return [
-    `Sherry 老师您好：`,
+    `证书申请：`,
     ``,
     `我想申请 CLASSIQUE® 官方认证证书，特此说明如下：`,
     ``,
@@ -75,7 +75,7 @@ export function buildApplicationText(input: ApplicationTextInput): string {
     ``,
     `如需补充任何资料，请随时告知。`,
     ``,
-    `谨祝 教安`,
+    `谨此申请`,
     `${name}`,
   ].join("\n");
 }

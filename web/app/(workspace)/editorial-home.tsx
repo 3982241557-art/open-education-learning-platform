@@ -142,7 +142,7 @@ export default function EditorialHome() {
         className="shrink-0 border-t border-[var(--border)] bg-[var(--card)] px-6 py-8 sm:px-10 lg:px-16"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-          {/* 左：发起团队 */}
+          {/* 左：品牌与理念 */}
           <div className="min-w-0">
             <p className="font-[family-name:var(--font-serif-sc)] text-[22px] leading-none font-semibold tracking-tight text-[var(--foreground)] sm:text-[26px]">
               {isEn ? (
@@ -155,9 +155,7 @@ export default function EditorialHome() {
               )}
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-              {isEn
-                ? "Founding Team of Borderless Education"
-                : tw("无边界创新教育发起团队")}
+              {isEn ? "Borderless Innovation Education" : tw("無邊界創新教育")}
             </p>
           </div>
 

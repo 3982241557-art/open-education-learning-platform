@@ -348,8 +348,8 @@ check("荣誉控制台存在", report.includes("data-oe-honour-console"));
 
 /* ── 一键下载 ── */
 check(
-  "主按钮「向 Sherry 申请证书」",
-  report.includes("data-oe-apply-certificate") && report.includes("向 Sherry 申请证书"),
+  "主按钮「申请证书」",
+  report.includes("data-oe-apply-certificate") && report.includes("申请证书"),
 );
 check(
   "⛔ 旧「正式签发并一键下载」按钮已删",

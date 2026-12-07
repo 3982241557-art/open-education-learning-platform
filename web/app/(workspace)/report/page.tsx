@@ -131,12 +131,12 @@ export default function ReportPage() {
   /** 高清下载的微反馈。 */
   const [exportState, setExportState] = useState<ExportState>("idle");
   /**
-   * ⛔ **已向 Sherry 申请过证书**——
+   * ⛔ **已提交过证书申请**——
    *
    *    「下载证书」的前置条件。没有它，下载被拦截。
    */
   const [hasApplied, setHasApplied] = useState(false);
-  /** 「向 Sherry 申请证书」弹窗。 */
+  /** 「申请证书」弹窗。 */
   const [applyOpen, setApplyOpen] = useState(false);
   /** 申请弹窗里的临时姓名。 */
   const [applyName, setApplyName] = useState("");
@@ -257,15 +257,15 @@ export default function ReportPage() {
           ? "證書申領"
           : "证书申领",
       consoleSubtitle: isEn
-        ? "Complete every course to earn your certificate. Full attendance in all courses is required — once complete, apply to Sherry for the official CLASSIQUE® certificate."
+        ? "Complete every course to earn your certificate. Full attendance in all courses is required — once complete, apply for the official CLASSIQUE® certificate."
         : tw
-          ? "學完全部課程後簽發證書。需滿足全部課程全勤要求，完成後可直接向主講人 Sherry 申請簽發官方認證證書。"
-          : "学完全部课程后签发证书。需满足全部课程全勤要求，完成后可直接向主讲人 Sherry 申请签发官方认证证书。",
+          ? "學完全部課程後簽發證書。需滿足全部課程全勤要求，完成後即可申請簽發官方認證證書。"
+          : "学完全部课程后签发证书。需满足全部课程全勤要求，完成后即可申请签发官方认证证书。",
       applyNow: isEn
         ? "Apply for Certificate"
         : tw
-          ? "向 Sherry 申請證書"
-          : "向 Sherry 申请证书",
+          ? "申請證書"
+          : "申请证书",
       applied: isEn
         ? "Application submitted"
         : tw
@@ -294,10 +294,10 @@ export default function ReportPage() {
           ? "需滿足全部課程全勤要求"
           : "需满足全部课程全勤要求",
       attendanceBlockedHint: isEn
-        ? "You must meet the full attendance requirement in every course before applying to Sherry for a certificate. Current progress: ${X} / ${N} courses."
+        ? "You must meet the full attendance requirement in every course before applying for a certificate. Current progress: ${X} / ${N} courses."
         : tw
-          ? "需滿足全部課程全勤要求後方可向 Sherry 申請證書（當前進度：${X} / ${N} 課）。"
-          : "需满足全部课程全勤要求后方可向 Sherry 申请证书（当前进度：${X} / ${N} 课）。",
+          ? "需滿足全部課程全勤要求後方可申請證書（當前進度：${X} / ${N} 課）。"
+          : "需满足全部课程全勤要求后方可申请证书（当前进度：${X} / ${N} 课）。",
 
       /* ── 未申请就下载的拦截提示 ── */
       applyBlockedTitle: isEn
@@ -306,22 +306,22 @@ export default function ReportPage() {
           ? "請先申請證書"
           : "请先申请证书",
       applyBlockedHint: isEn
-        ? "Please apply to Sherry for the certificate first. The download unlocks once your application is submitted."
+        ? "Please apply for the certificate first. The download unlocks once your application is submitted."
         : tw
-          ? "請先向 Sherry 申請證書，申請完成後才能下載。"
-          : "请先向 Sherry 申请证书，申请完成后才能下载。",
+          ? "請先申請證書，申請完成後才能下載。"
+          : "请先申请证书，申请完成后才能下载。",
 
       /* ── 申请弹窗 ── */
       applyDialogTitle: isEn
-        ? "Apply to Sherry"
+        ? "Apply for Certificate"
         : tw
-          ? "向 Sherry 申請證書"
-          : "向 Sherry 申请证书",
+          ? "申請證書"
+          : "申请证书",
       applyDialogHint: isEn
-        ? "Full attendance confirmed — ${X} / ${N} courses completed. Copy the message below and send it to Sherry. Your name will be engraved on the certificate once it is issued."
+        ? "Full attendance confirmed — ${X} / ${N} courses completed. Copy the message below and submit it. Your name will be engraved on the certificate once it is issued."
         : tw
-          ? "全勤已達成 —— ${X} / ${N} 課完成。複製下方訊息發送給 Sherry，簽發後您的姓名將正式印上證書。"
-          : "全勤已达成 —— ${X} / ${N} 课完成。复制下方消息发送给 Sherry，签发后您的姓名将正式印上证书。",
+          ? "全勤已達成 —— ${X} / ${N} 課完成。複製下方訊息提交即可，簽發後您的姓名將正式印上證書。"
+          : "全勤已达成 —— ${X} / ${N} 课完成。复制下方消息提交即可，签发后您的姓名将正式印上证书。",
       applyNameLabel: isEn
         ? "Your name"
         : tw
@@ -1249,7 +1249,7 @@ export default function ReportPage() {
         </div>
       ) : null}
 
-      {/* ══════════════ 向 Sherry 申请证书 ══════════════ */}
+      {/* ══════════════ 申请证书 ══════════════ */}
       {applyOpen ? (
         <div
           className="no-print fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(7,13,25,0.72)] p-6"

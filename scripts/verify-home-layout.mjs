@@ -165,13 +165,21 @@ if (!/py-8/.test(home)) {
   fail("底部 DreamClass 展带未显著加高到 py-8");
 }
 // 副标三语齐备。
+// ⛔ **不出现「发起团队」字样**——只留品牌与教育理念。
+// ⛔ 繁体由 ``tw()`` 在运行时转换，源码里只有简体原文。
 if (
-  !home.includes("无边界创新教育发起团队") ||
-  !home.includes("Founding Team of Borderless Education")
+  !home.includes("無邊界創新教育") ||
+  !home.includes("Borderless Innovation Education")
 ) {
   fail("底部 DreamClass 副标三语不齐备");
+} else if (
+  home.includes("发起团队") ||
+  home.includes("發起團隊") ||
+  home.includes("Founding Team")
+) {
+  fail("底部 DreamClass 副标仍带「发起团队」字样");
 } else {
-  ok("底部 DreamClass 品牌条已放大 · 字号与按钮均醒目");
+  ok("底部 DreamClass 品牌条已放大 · 字号与按钮均醒目 · 无「发起团队」字样");
 }
 
 /* ── ⑦ 双弹窗 ─────────────────────────────────────────────── */

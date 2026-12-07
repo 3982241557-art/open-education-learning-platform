@@ -342,7 +342,7 @@ if (report) {
     (certSpec ?? "").includes("NEXT_PUBLIC_BASE_PATH"),
   );
   check(
-    "主按钮「向 Sherry 申请证书」",
+    "主按钮「申请证书」",
     report.includes("data-oe-apply-certificate"),
   );
   check(

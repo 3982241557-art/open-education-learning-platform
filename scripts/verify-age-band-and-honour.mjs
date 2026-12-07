@@ -146,7 +146,7 @@ if (report) {
     "全勤提示含进度 X / N",
     report.includes("attendanceBlockedHint") && report.includes('${X}') && report.includes('${N}'),
   );
-  check("全勤提示文案提到 Sherry", report.includes("需滿足全部課程全勤要求後方可向 Sherry 申請證書"));
+  check("全勤提示文案提到申请证书", report.includes("需滿足全部課程全勤要求後方可申請證書"));
 
   // 申请流程。
   check("已申请状态存在", report.includes("hasApplied"));
@@ -160,8 +160,8 @@ if (report) {
   check("未申请时拦截下载", report.includes("setApplyBlocked(true)"));
   check(
     "下载拦截提示文案正确",
-    report.includes("請先向 Sherry 申請證書，申請完成後才能下載。") &&
-      report.includes("请先向 Sherry 申请证书，申请完成后才能下载。"),
+    report.includes("請先申請證書，申請完成後才能下載。") &&
+      report.includes("请先申请证书，申请完成后才能下载。"),
   );
   check("申请后姓名写入证书", report.includes("setLearnerName(trimmed)") && report.includes("setName(trimmed)"));
 
@@ -171,7 +171,8 @@ if (report) {
     report.includes("attendanceBlockedHint") && report.includes("applyBlockedHint") &&
     report.includes("applyDialogTitle"));
   check("英文文案存在", report.includes("Apply for Certificate") && report.includes("Download Certificate"));
-  check("繁体文案存在", report.includes("向 Sherry 申請證書") && report.includes("下載證書"));
+  check("繁体文案存在", report.includes("申請證書") && report.includes("下載證書"));
+  check("⛔ 授勋台不出现任何人名", !report.includes("Sherry") && !report.includes("主講人"));
 }
 
 const applyLib = read("web/lib/certificate-application.ts");

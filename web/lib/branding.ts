@@ -102,7 +102,7 @@ export const PLATFORM_METADATA = {
  * 品牌层级
  * =========
  *
- * 四层品牌架构——主品牌、教育理念、核心描述、发起团队。
+ * 四层品牌架构——主品牌、教育理念、核心描述、发起团队（品牌署名）。
  * 页面各处都从这里取值，改一处即可全局生效。
  */
 
@@ -112,11 +112,11 @@ export const BRAND_MAIN = "CLASSIQUE®";
 /** 教育理念。所有语言下保留英文大写标识。 */
 export const BRAND_PHILOSOPHY = "OPEN EDUCATION";
 
-/** 发起团队（中文简体）。 */
+/** 发起团队 · 品牌署名（中文简体）。 */
 export const BRAND_TEAM_ZH_CN = "DreamClass 梦想课堂";
 
-/** 发起团队（中文繁体）。 */
+/** 发起团队 · 品牌署名（中文繁体）。 */
 export const BRAND_TEAM_ZH_TW = "DreamClass 夢想課堂";
 
-/** 发起团队（英文）。 */
+/** 发起团队 · 品牌署名（英文）。 */
 export const BRAND_TEAM_EN = "DreamClass";
