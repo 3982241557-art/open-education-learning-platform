@@ -1,13 +1,13 @@
 {
   "hub": {
     "id": "global_resource_hub",
-    "revision": 91,
+    "revision": 92,
     "title": "国内 K12 语文 · 数学年级同步体系",
     "description": "覆盖 1–12 年级的语文与数学教材同步精讲系列，按学段 × 年级 × 年龄组织。",
     "language": "zh-CN",
     "depth": "k12",
     "status": "active",
-    "updated_at": "2026-12-05T07:50:29.144Z",
+    "updated_at": "2026-12-07T00:58:40.464Z",
     "metadata": {
       "pillar": "k12",
       "author": "Open Education Learning Platform",

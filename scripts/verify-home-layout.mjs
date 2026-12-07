@@ -166,12 +166,14 @@ if (!/py-8/.test(home)) {
 }
 // 副标三语齐备。
 // ⛔ **不出现「发起团队」字样**——只留品牌与教育理念。
-// ⛔ 繁体由 ``tw()`` 在运行时转换，源码里只有简体原文。
+// ⛔ **中文写简体原文**——繁体由 ``tw()`` 运行时转换。
 if (
-  !home.includes("無邊界創新教育") ||
+  !home.includes('tw("无边界创新教育")') ||
   !home.includes("Borderless Innovation Education")
 ) {
   fail("底部 DreamClass 副标三语不齐备");
+} else if (home.includes('tw("無邊界創新教育")')) {
+  fail("底部 DreamClass 副标写的是繁体原文——简体模式下会显示繁体");
 } else if (
   home.includes("发起团队") ||
   home.includes("發起團隊") ||

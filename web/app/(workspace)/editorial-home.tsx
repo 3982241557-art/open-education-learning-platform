@@ -155,7 +155,7 @@ export default function EditorialHome() {
               )}
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-              {isEn ? "Borderless Innovation Education" : tw("無邊界創新教育")}
+              {isEn ? "Borderless Innovation Education" : tw("无边界创新教育")}
             </p>
           </div>
 
