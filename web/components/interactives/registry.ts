@@ -28,6 +28,16 @@ import {
   ParallelLinesLab,
   TriangleAngleSumLab,
 } from "@/components/interactives/labs-d";
+import {
+  ExteriorAngleSumLab,
+  ExteriorAngleShortcutLab,
+  CongruentRiverLab,
+  AngleBisectorLab,
+  PerpendicularBisectorLab,
+  SetOperationsLab,
+  EmptySetLab,
+  GeometryExplorationLab,
+} from "@/components/interactives/labs-e";
 
 /**
  * 互动实验注册表
@@ -58,6 +68,20 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-018": VerticalAnglesLab,
   "course-019": ParallelLinesLab,
   "course-020": TriangleAngleSumLab,
+  "course-M021": ExteriorAngleSumLab,
+  "course-M022": ExteriorAngleShortcutLab,
+  "course-M023": CongruentRiverLab,
+  "course-M024": GeometryExplorationLab,
+  "course-M025": AngleBisectorLab,
+  "course-M026": PerpendicularBisectorLab,
+  "course-M027": GeometryExplorationLab,
+  "course-M028": GeometryExplorationLab,
+  "course-M029": GeometryExplorationLab,
+  "course-M030": GeometryExplorationLab,
+  "course-M031": GeometryExplorationLab,
+  "course-M032": GeometryExplorationLab,
+  "course-H001": SetOperationsLab,
+  "course-H002": EmptySetLab,
 };
 
 /** 拿到某一课的实验组件。 */

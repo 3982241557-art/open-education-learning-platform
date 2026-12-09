@@ -120,6 +120,21 @@ export interface Course {
   hasEnglishSubtitle: boolean;
   /** 听写节选（中文）。 */
   transcriptExcerpt: string[];
+  /**
+   * ⛔ **学段归属**——目录页据此分栏。
+   *
+   * 初中是 ``"middle"``（``10–14岁``），高中是 ``"high"``（``14–18岁``）。
+   *
+   * ⛔ **旧课程没有这个字段**——它们一律属于初中，
+   *    所以读的时候按「缺省即初中」处理。
+   */
+  band?: "middle" | "high";
+  /** 学段年龄标签——``10–14`` / ``14–18``。 */
+  bandAge?: string;
+  /** 桌面源文件编号——供后续增量去重比对。 */
+  sourceNo?: string;
+  /** 桌面源文件课题名。 */
+  rawTitle?: string;
 }
 
 /** 课程清单文件。 */

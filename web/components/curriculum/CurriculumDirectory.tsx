@@ -220,15 +220,21 @@ export default function CurriculumDirectory() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courses, progressTick]);
 
+  const bandCourses = useMemo(
+    () => courses.filter((course) => (course.band ?? "middle") === band),
+    [band, courses],
+  );
   const masteredCount = useMemo(
-    () => courses.filter((c) => (starsByCourse.get(c.id) ?? 0) >= 3).length,
-    [courses, starsByCourse],
+    () => bandCourses.filter((c) => (starsByCourse.get(c.id) ?? 0) >= 3).length,
+    [bandCourses, starsByCourse],
   );
 
   /* ── 筛选 ─────────────────────────────────────────────────── */
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return courses.filter((course) => {
+      const courseBand = course.band ?? "middle";
+      if (courseBand !== band) return false;
       const stars = starsByCourse.get(course.id) ?? 0;
       if (filter === "mastered" && stars < 3) return false;
       if (filter === "pending" && stars >= 3) return false;
@@ -241,7 +247,7 @@ export default function CurriculumDirectory() {
         course.no.includes(q)
       );
     });
-  }, [courses, filter, query, starsByCourse, pageLocale]);
+  }, [band, courses, filter, query, starsByCourse, pageLocale]);
 
   const openCourse = useCallback(
     (courseId: string) => {
@@ -261,7 +267,7 @@ export default function CurriculumDirectory() {
   const bandName = pickAgeBandName(currentBand, pageLocale);
   const bandAge = pickAgeBandAge(currentBand, pageLocale);
   const bandPrepared = currentBand.courseCount === 0;
-  const ageChip = mathAgeChip(pageLocale);
+  const ageChip = bandAge;
 
   /* ── 学科切换栏 ───────────────────────────────────────────── */
   const subjectTabs: { id: SubjectId; label: string; tagline: string }[] = [
@@ -356,7 +362,7 @@ export default function CurriculumDirectory() {
               </span>
               <span className="mx-1 text-[var(--muted-foreground)]/60">/</span>
               <span className="font-mono text-[15px] font-semibold text-[var(--foreground)]">
-                {courses.length}
+                {bandCourses.length}
               </span>
               <span className="ml-1.5">{L.starsLabel}</span>
             </p>

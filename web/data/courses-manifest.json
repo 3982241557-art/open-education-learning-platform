@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T00:37:38.299Z",
+  "generatedAt": "2026-12-08T23:37:00.811Z",
   "trimTailSeconds": 3,
-  "totalCourses": 19,
+  "totalCourses": 33,
   "courses": [
     {
       "id": "course-001",
@@ -195,6 +195,197 @@
       ]
     },
     {
+      "id": "course-H001",
+      "no": "H001",
+      "order": 1,
+      "band": "high",
+      "bandAge": "14–18",
+      "sourceNo": "001",
+      "rawTitle": "集合交并补：你的世界坐标系",
+      "title": {
+        "zh-CN": "集合的交并补：你的世界坐标系",
+        "zh-TW": "集合的交並補：你的世界座標系",
+        "en": "Intersections, Unions and Complements: The Coordinate System of Your World"
+      },
+      "summary": {
+        "zh-CN": "集合的运算不仅是数学必修点，更是你在现实底层做取舍时一直在用的那套坐标系。",
+        "zh-TW": "集合的運算不僅是數學必修點，更是你在現實底層做取捨時一直在用的那套座標系。",
+        "en": "Set operations are not only a mathematical requirement; they are the coordinate system you use every time you trade one thing away for another."
+      },
+      "tags": [
+        {
+          "zh-CN": "集合运算",
+          "zh-TW": "集合運算",
+          "en": "Set operations"
+        },
+        {
+          "zh-CN": "交并补",
+          "zh-TW": "交並補",
+          "en": "Union and complement"
+        },
+        {
+          "zh-CN": "思维模型",
+          "zh-TW": "思維模型",
+          "en": "Mental model"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "集合的交、并、补——描述两个范围重叠与取舍关系的运算体系。",
+          "zh-TW": "集合的交、並、補——描述兩個範圍重疊與取捨關係的運算體系。",
+          "en": "Intersection, union and complement — the operations describing how two ranges overlap and trade against each other."
+        },
+        "rule": {
+          "zh-CN": "交取公共部分，并合并全部，补取全集里没被选中的剩余部分——三者互为对照。",
+          "zh-TW": "交取公共部分，並合併全部，補取全集裡沒被選中的剩餘部分——三者互為對照。",
+          "en": "The intersection keeps the shared part, the union merges everything, and the complement keeps what the universe left out."
+        },
+        "insight": {
+          "zh-CN": "遇到困境时直觉总让人做加法，而把选项摆成集合图，边界与代价就同时显形。",
+          "zh-TW": "遇到困境時直覺總讓人做加法，而把選項擺成集合圖，邊界與代價就同時顯形。",
+          "en": "Under pressure intuition keeps adding; laying the options out as sets makes both the boundary and the cost visible at once."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两个集合各自的元素范围、它们的重叠区域，以及全集的大小。",
+          "zh-TW": "兩個集合各自的元素範圍、他們的重疊區域，以及全集的大小。",
+          "en": "The element range of each set, the overlap between them, and the size of the universe."
+        },
+        "action": {
+          "zh-CN": "拖动圆心改变两个集合的位置与半径，实时读出交集、并集与补集的面积。",
+          "zh-TW": "拖動圓心改變兩個集合的位置與半徑，實時讀出交集、並集與補集的面積。",
+          "en": "Drag the centres to move and resize the two sets, reading the area of the intersection, union and complement live."
+        },
+        "feedback": {
+          "zh-CN": "两个圆一旦分离，交集归零、补集暴涨——重叠与取舍是同一件事的两面。",
+          "zh-TW": "兩個圓一旦分離，交集歸零、補集暴漲——重疊與取捨是同一件事的兩面。",
+          "en": "Separate the two circles and the intersection vanishes while the complement swells; overlap and trade are two faces of one thing."
+        },
+        "epiphany": {
+          "zh-CN": "交集是「同时属于」，并集是「至少属于」，补集是「明确不属于」——先分清是哪一种，困境就不再模糊。",
+          "zh-TW": "交集是「同時屬於」，並集是「至少屬於」，補集是「明確不屬於」——先分清是哪一種，困境就不再模糊。",
+          "en": "Intersection means belonging to both, union means belonging to at least one, complement means explicitly not belonging; name the kind first and the dilemma sharpens."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "H001-q1",
+          "stem": {
+            "zh-CN": "关于集合运算，交集表示同时属于两个集合说明什么？",
+            "zh-TW": "關於集合運算，交集表示同时属于两个集合說明什麼？",
+            "en": "What does 交集表示同时属于两个集合 show about set operations?"
+          },
+          "options": {
+            "zh-CN": [
+              "它描述集合之间的范围关系",
+              "它只适用于数字集合",
+              "它与元素无关",
+              "它等同于集合大小相加"
+            ],
+            "zh-TW": [
+              "它描述集合之間的範圍關係",
+              "它只適用於數字集合",
+              "它與元素無關",
+              "它等同於集合大小相加"
+            ],
+            "en": [
+              "It describes relations between the ranges of sets",
+              "It applies only to numeric sets",
+              "It has nothing to do with elements",
+              "It equals adding set sizes"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
+            "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
+            "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          }
+        },
+        {
+          "id": "H001-q2",
+          "stem": {
+            "zh-CN": "关于集合运算，并集表示至少属于一个集合说明什么？",
+            "zh-TW": "關於集合運算，并集表示至少属于一个集合說明什麼？",
+            "en": "What does 并集表示至少属于一个集合 show about set operations?"
+          },
+          "options": {
+            "zh-CN": [
+              "它描述集合之间的范围关系",
+              "它只适用于数字集合",
+              "它与元素无关",
+              "它等同于集合大小相加"
+            ],
+            "zh-TW": [
+              "它描述集合之間的範圍關係",
+              "它只適用於數字集合",
+              "它與元素無關",
+              "它等同於集合大小相加"
+            ],
+            "en": [
+              "It describes relations between the ranges of sets",
+              "It applies only to numeric sets",
+              "It has nothing to do with elements",
+              "It equals adding set sizes"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
+            "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
+            "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          }
+        },
+        {
+          "id": "H001-q3",
+          "stem": {
+            "zh-CN": "关于集合运算，补集取全集中未被选中的元素说明什么？",
+            "zh-TW": "關於集合運算，补集取全集中未被选中的元素說明什麼？",
+            "en": "What does 补集取全集中未被选中的元素 show about set operations?"
+          },
+          "options": {
+            "zh-CN": [
+              "它描述集合之间的范围关系",
+              "它只适用于数字集合",
+              "它与元素无关",
+              "它等同于集合大小相加"
+            ],
+            "zh-TW": [
+              "它描述集合之間的範圍關係",
+              "它只適用於數字集合",
+              "它與元素無關",
+              "它等同於集合大小相加"
+            ],
+            "en": [
+              "It describes relations between the ranges of sets",
+              "It applies only to numeric sets",
+              "It has nothing to do with elements",
+              "It equals adding set sizes"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
+            "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
+            "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          }
+        }
+      ],
+      "duration": 70.12,
+      "sourceDuration": 73.12,
+      "videoPath": "/videos/H001.mp4",
+      "posterPath": "/videos/posters/H001.jpg",
+      "enSubtitlePath": "/videos/subtitles/H001.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
       "id": "course-002",
       "no": "002",
       "order": 2,
@@ -384,6 +575,197 @@
         "朝东边蒙跑50米",
         "数学寄作正50"
       ]
+    },
+    {
+      "id": "course-H002",
+      "no": "H002",
+      "order": 2,
+      "band": "high",
+      "bandAge": "14–18",
+      "sourceNo": "002",
+      "rawTitle": "为什么空集能包容万物",
+      "title": {
+        "zh-CN": "为什么空集能包容万物",
+        "zh-TW": "為什麼空集能包容萬物",
+        "en": "Why the Empty Set Can Contain Everything"
+      },
+      "summary": {
+        "zh-CN": "空集里什么都没有，却能容纳一切——这个看似矛盾的设定，正是理解集合运算的最好入口。",
+        "zh-TW": "空集裡什麼都沒有，卻能容納一切——這個看似矛盾的設定，正是理解集合運算的最好入口。",
+        "en": "The empty set holds nothing yet admits everything; this apparent paradox is the finest doorway into set operations."
+      },
+      "tags": [
+        {
+          "zh-CN": "空集",
+          "zh-TW": "空集",
+          "en": "Empty set"
+        },
+        {
+          "zh-CN": "集合运算",
+          "zh-TW": "集合運算",
+          "en": "Set operations"
+        },
+        {
+          "zh-CN": "逻辑基础",
+          "zh-TW": "邏輯基礎",
+          "en": "Logical foundation"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "空集——不含任何元素的集合，记作 ∅；它与任何集合的交集都是空集。",
+          "zh-TW": "空集——不含任何元素的集合，記作 ∅；它與任何集合的交集都是空集。",
+          "en": "The empty set — the collection with no elements at all, written ∅; its intersection with any set is empty."
+        },
+        "rule": {
+          "zh-CN": "空集与任何集合的并集等于那个集合本身，交集等于空集；空集是运算的单位元。",
+          "zh-TW": "空集與任何集合的並集等於那個集合本身，交集等於空集；空集是運算的單位元。",
+          "en": "The union of the empty set with any set is that set, and the intersection is the empty set; the empty set is the identity of the operations."
+        },
+        "insight": {
+          "zh-CN": "能包容一切的集合，往往正是那些没有预设边界的集合——约束与容量常常是同一件事的两面。",
+          "zh-TW": "能包容一切的集合，往往正是那些沒有預設邊界的集合——約束與容量常常是同一件事的兩面。",
+          "en": "A set that admits everything is often one with no preset boundary; constraint and capacity are two faces of the same thing."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "空集的大小、与之运算的那个集合的大小，以及二者是否有交集。",
+          "zh-TW": "空集的大小、與之運算的那個集合的大小，以及二者是否有交集。",
+          "en": "The size of the empty set, the size of the set it is combined with, and whether the two intersect."
+        },
+        "action": {
+          "zh-CN": "在空集与任意集合之间切换交、并运算，看结果如何退化成单位元或全集。",
+          "zh-TW": "在空集與任意集合之間切換交、並運算，看結果如何退化成單位元或全集。",
+          "en": "Switch between the intersection and the union of the empty set with any set, watching the result collapse to an identity or a whole."
+        },
+        "feedback": {
+          "zh-CN": "空集一旦参与运算，要么什么都不剩，要么原样通过——它的存在感全在这种「消失」里。",
+          "zh-TW": "空集一旦參與運算，要麼什麼都不剩，要麼原樣通過——它的存在感全在這種「消失」裡。",
+          "en": "Once the empty set joins an operation it either erases everything or passes it through untouched; its presence lives entirely in that vanishing."
+        },
+        "epiphany": {
+          "zh-CN": "空集并非空无，它把「什么都没有」也收进了集合的版图——能容纳「没有」，才能谈论「有什么」。",
+          "zh-TW": "空集並非空無，它把「什麼都沒有」也收進了集合的版圖——能容納「沒有」，才能談論「有什麼」。",
+          "en": "The empty set is not void: it folds \"having nothing\" into the map of sets; only by admitting the \"none\" can you speak of the \"some\"."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "H002-q1",
+          "stem": {
+            "zh-CN": "关于空集，空集记作∅说明什么？",
+            "zh-TW": "關於空集，空集记作∅說明什麼？",
+            "en": "What does 空集记作∅ show about the empty set?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现空集的定义或运算性质",
+              "它说明空集包含所有元素",
+              "它说明空集等于全集",
+              "它只适用于几何图形"
+            ],
+            "zh-TW": [
+              "它體現空集的定義或運算性質",
+              "它說明空集包含所有元素",
+              "它說明空集等於全集",
+              "它只適用於幾何圖形"
+            ],
+            "en": [
+              "It reflects a definition or operation property of the empty set",
+              "It says the empty set contains every element",
+              "It says the empty set equals the universe",
+              "It applies only to geometric figures"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "空集的关键是没有元素，但它仍有明确的并、交和子集性质。",
+            "zh-TW": "空集的關鍵是沒有元素，但它仍有明確的並、交和子集性質。",
+            "en": "The key is that the empty set has no elements while still having precise union, intersection and subset properties."
+          }
+        },
+        {
+          "id": "H002-q2",
+          "stem": {
+            "zh-CN": "关于空集，空集不含任何元素说明什么？",
+            "zh-TW": "關於空集，空集不含任何元素說明什麼？",
+            "en": "What does 空集不含任何元素 show about the empty set?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现空集的定义或运算性质",
+              "它说明空集包含所有元素",
+              "它说明空集等于全集",
+              "它只适用于几何图形"
+            ],
+            "zh-TW": [
+              "它體現空集的定義或運算性質",
+              "它說明空集包含所有元素",
+              "它說明空集等於全集",
+              "它只適用於幾何圖形"
+            ],
+            "en": [
+              "It reflects a definition or operation property of the empty set",
+              "It says the empty set contains every element",
+              "It says the empty set equals the universe",
+              "It applies only to geometric figures"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "空集的关键是没有元素，但它仍有明确的并、交和子集性质。",
+            "zh-TW": "空集的關鍵是沒有元素，但它仍有明確的並、交和子集性質。",
+            "en": "The key is that the empty set has no elements while still having precise union, intersection and subset properties."
+          }
+        },
+        {
+          "id": "H002-q3",
+          "stem": {
+            "zh-CN": "关于空集，空集与集合A的并集是A说明什么？",
+            "zh-TW": "關於空集，空集与集合A的并集是A說明什麼？",
+            "en": "What does 空集与集合A的并集是A show about the empty set?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现空集的定义或运算性质",
+              "它说明空集包含所有元素",
+              "它说明空集等于全集",
+              "它只适用于几何图形"
+            ],
+            "zh-TW": [
+              "它體現空集的定義或運算性質",
+              "它說明空集包含所有元素",
+              "它說明空集等於全集",
+              "它只適用於幾何圖形"
+            ],
+            "en": [
+              "It reflects a definition or operation property of the empty set",
+              "It says the empty set contains every element",
+              "It says the empty set equals the universe",
+              "It applies only to geometric figures"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "空集的关键是没有元素，但它仍有明确的并、交和子集性质。",
+            "zh-TW": "空集的關鍵是沒有元素，但它仍有明確的並、交和子集性質。",
+            "en": "The key is that the empty set has no elements while still having precise union, intersection and subset properties."
+          }
+        }
+      ],
+      "duration": 62.086,
+      "sourceDuration": 65.086,
+      "videoPath": "/videos/H002.mp4",
+      "posterPath": "/videos/posters/H002.jpg",
+      "enSubtitlePath": "/videos/subtitles/H002.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
     },
     {
       "id": "course-003",
@@ -3631,6 +4013,2298 @@
         "三角形内角核 丝丝锁在180度",
         "刚好能严丝合缝 拼成一条纸线"
       ]
+    },
+    {
+      "id": "course-M021",
+      "no": "M021",
+      "order": 21,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "021",
+      "rawTitle": "凸多边形外角和",
+      "title": {
+        "zh-CN": "凸多边形外角和：360 度这把横定标尺",
+        "zh-TW": "凸多邊形外角和：360 度這把橫定標尺",
+        "en": "Exterior Angles of a Convex Polygon: 360 Degrees as a Fixed Ruler"
+      },
+      "summary": {
+        "zh-CN": "正多边形内角方程极容易算错，而外角和永远锁定 360 度——顺着向外看，秒杀结径就出来了。",
+        "zh-TW": "正多邊形內角方程極容易算錯，而外角和永遠鎖定 360 度——順著向外看，秒殺結徑就出來了。",
+        "en": "The interior-angle equation is easy to botch, yet the exterior angles always lock to 360 degrees; look outward and the shortcut appears."
+      },
+      "tags": [
+        {
+          "zh-CN": "外角和定理",
+          "zh-TW": "外角和定理",
+          "en": "Exterior angle sum"
+        },
+        {
+          "zh-CN": "正多边形",
+          "zh-TW": "正多邊形",
+          "en": "Regular polygon"
+        },
+        {
+          "zh-CN": "快速解题",
+          "zh-TW": "快速解題",
+          "en": "Shortcut method"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "凸多边形外角和定理——任意凸多边形的所有外角相加恒等于 360 度。",
+          "zh-TW": "凸多邊形外角和定理——任意凸多邊形的所有外角相加恆等於 360 度。",
+          "en": "The exterior angle sum of a convex polygon — every exterior angle of any convex polygon adds to exactly 360 degrees."
+        },
+        "rule": {
+          "zh-CN": "图形必须向外凸、顺着同一方向、每个顶点只取一个外角；只要同向外角相加，永远严丝合缝拼成一个 360 度的圆环。",
+          "zh-TW": "圖形必須向外凸、順著同一方向、每個頂點只取一個外角；只要同向外角相加，永遠嚴絲合縫拼成一個 360 度的圓環。",
+          "en": "The figure must be convex, wound in one direction, and contribute one exterior angle per vertex; same-direction exterior angles always close into a 360-degree ring."
+        },
+        "insight": {
+          "zh-CN": "一圈外角相加只要偏离 360 度，测量源就能立刻抓出一分误差——360 度是横量任何多边形的标尺。",
+          "zh-TW": "一圈外角相加只要偏離 360 度，測量源就能立刻抓出一分誤差——360 度是橫量任何多邊形的標尺。",
+          "en": "Whenever a ring of exterior angles strays from 360 degrees the measuring source catches the error at once; 360 degrees is the ruler for any polygon."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "正多边形的边数、外角的大小、以及内角与外角的互补关系。",
+          "zh-TW": "正多邊形的邊數、外角的大小、以及內角與外角的互補關係。",
+          "en": "The number of sides of a regular polygon, the size of one exterior angle, and the supplementary relation between interior and exterior angles."
+        },
+        "action": {
+          "zh-CN": "拖动边数看外角如何自动缩到 360/n，切换内外角视角读出同一条边上的两个角。",
+          "zh-TW": "拖動邊數看外角如何自動縮到 360/n，切換內外角視角讀出同一條邊上的兩個角。",
+          "en": "Drag the side count to watch the exterior angle shrink to 360/n, and switch between the interior and exterior views of one side."
+        },
+        "feedback": {
+          "zh-CN": "边数一变，外角立刻重算，而外角总和纹丝不动地停在 360 度。",
+          "zh-TW": "邊數一變，外角立刻重算，而外角總和紋絲不動地停在 360 度。",
+          "en": "Change the side count and the exterior angle recomputes at once, while the total stays immovably at 360 degrees."
+        },
+        "epiphany": {
+          "zh-CN": "把握 360 度这把横定标尺，在凑会里一圈外角相加，偏离 360 度就能立刻抓出一分误差。",
+          "zh-TW": "把握 360 度這把橫定標尺，在湊會裡一圈外角相加，偏離 360 度就能立刻抓出一分誤差。",
+          "en": "Grasp 360 degrees as the fixed ruler: sum the ring of exterior angles, and any deviation from 360 exposes the error at once."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M021-q1",
+          "stem": {
+            "zh-CN": "任意凸多边形的所有外角相加，结果是多少？",
+            "zh-TW": "任意凸多邊形的所有外角相加，結果是多少？",
+            "en": "What do all the exterior angles of any convex polygon add up to?"
+          },
+          "options": {
+            "zh-CN": [
+              "180 度",
+              "360 度",
+              "540 度",
+              "720 度"
+            ],
+            "zh-TW": [
+              "180 度",
+              "360 度",
+              "540 度",
+              "720 度"
+            ],
+            "en": [
+              "180 degrees",
+              "360 degrees",
+              "540 degrees",
+              "720 degrees"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "视频说所有外角一旦向外延长汇聚，永远能严丝合缝地拼成一个 360 度的圆环，这个总和与边数无关。",
+            "zh-TW": "影片說所有外角一旦向外延長匯聚，永遠能嚴絲合縫地拼成一個 360 度的圓環，這個總和與邊數無關。",
+            "en": "The video shows that all exterior angles, extended outward, always close into a 360-degree ring; the total does not depend on the side count."
+          }
+        },
+        {
+          "id": "M021-q2",
+          "stem": {
+            "zh-CN": "正多边形的内角是 144 度，它的一个外角是多少度？",
+            "zh-TW": "正多邊形的內角是 144 度，它的一個外角是多少度？",
+            "en": "A regular polygon has an interior angle of 144 degrees. What is one of its exterior angles?"
+          },
+          "options": {
+            "zh-CN": [
+              "16 度",
+              "24 度",
+              "36 度",
+              "45 度"
+            ],
+            "zh-TW": [
+              "16 度",
+              "24 度",
+              "36 度",
+              "45 度"
+            ],
+            "en": [
+              "16 degrees",
+              "24 degrees",
+              "36 degrees",
+              "45 degrees"
+            ]
+          },
+          "answer": 2,
+          "explain": {
+            "zh-CN": "内角与外角互补，所以 180 - 144 = 36 度。视频正是用这个 36 度直接去数 360 能除几遍。",
+            "zh-TW": "內角與外角互補，所以 180 - 144 = 36 度。影片正是用這個 36 度直接去數 360 能除幾遍。",
+            "en": "Interior and exterior angles are supplementary, so 180 - 144 leaves 36 degrees, and the video divides 360 by that number directly."
+          }
+        },
+        {
+          "id": "M021-q3",
+          "stem": {
+            "zh-CN": "视频指出外角和定理生效有个铁律，其中不包括下列哪一项？",
+            "zh-TW": "影片指出外角和定理生效有個鐵律，其中不包括下列哪一項？",
+            "en": "The video lists a strict condition for the exterior angle sum theorem. Which one is NOT among them?"
+          },
+          "options": {
+            "zh-CN": [
+              "图形必须向外凸",
+              "顺着同一个方向",
+              "每个顶点只取一个外角",
+              "多边形的边数必须是偶数"
+            ],
+            "zh-TW": [
+              "圖形必須向外凸",
+              "順著同一個方向",
+              "每個頂點只取一個外角",
+              "多邊形的邊數必須是偶數"
+            ],
+            "en": [
+              "The figure must be convex",
+              "The winding must follow one direction",
+              "Each vertex contributes one exterior angle",
+              "The polygon must have an even number of sides"
+            ]
+          },
+          "answer": 3,
+          "explain": {
+            "zh-CN": "视频列的铁律是图形必须向外凸、并且顺着同一个方向、每个顶点只取一个外角，边数的奇偶不在其中。",
+            "zh-TW": "影片列的鐵律是圖形必須向外凸、並且順著同一個方向、每個頂點只取一個外角，邊數的奇偶不在其中。",
+            "en": "The video names convexity, a single winding direction, and one exterior angle per vertex; the parity of the side count is not among them."
+          }
+        }
+      ],
+      "duration": 55.491,
+      "sourceDuration": 58.491,
+      "videoPath": "/videos/M021.mp4",
+      "posterPath": "/videos/posters/M021.jpg",
+      "enSubtitlePath": "/videos/subtitles/M021.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M022",
+      "no": "M022",
+      "order": 22,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "021",
+      "rawTitle": "补充外角和秒杀技巧",
+      "title": {
+        "zh-CN": "外角和秒杀技巧：跳出内部，向外看",
+        "zh-TW": "外角和秒殺技巧：跳出內部，向外看",
+        "en": "The Exterior-Angle Shortcut: Step Outside the Figure and Look Outward"
+      },
+      "summary": {
+        "zh-CN": "陷入分式方程的泥沼时，换个视角——所有外角汇聚成一个 360 度的圆环，难题瞬间迎刃而解。",
+        "zh-TW": "陷入分式方程的泥沼時，換個視角——所有外角匯聚成一個 360 度的圓環，難題瞬間迎刃而解。",
+        "en": "When the rational equation drags you down, change the viewpoint: all exterior angles gather into a 360-degree ring and the hard problem dissolves."
+      },
+      "tags": [
+        {
+          "zh-CN": "解题视角",
+          "zh-TW": "解題視角",
+          "en": "Problem-solving viewpoint"
+        },
+        {
+          "zh-CN": "外角和",
+          "zh-TW": "外角和",
+          "en": "Exterior angle sum"
+        },
+        {
+          "zh-CN": "正多边形",
+          "zh-TW": "正多邊形",
+          "en": "Regular polygon"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "正多边形边数的快捷求法——先求外角，再用 360 度除以它。",
+          "zh-TW": "正多邊形邊數的快捷求法——先求外角，再用 360 度除以它。",
+          "en": "A shortcut for the side count of a regular polygon — find the exterior angle, then divide 360 by it."
+        },
+        "rule": {
+          "zh-CN": "内角是 165 度，外角自然就是 15 度；总外角和恒定是 360 度，所以边数直接是 360 除以 15。",
+          "zh-TW": "內角是 165 度，外角自然就是 15 度；總外角和恆定是 360 度，所以邊數直接是 360 除以 15。",
+          "en": "An interior angle of 165 degrees gives an exterior angle of 15; since the total exterior angle is fixed at 360, the side count is 360 divided by 15."
+        },
+        "insight": {
+          "zh-CN": "面对陷入瓶颈的死局，跳出内部的局限向外看，往往就是最快的破局捷径。",
+          "zh-TW": "面對陷入瓶頸的死局，跳出內部的局限向外看，往往就是最快的破局捷徑。",
+          "en": "When a problem stalls, stepping outside its interior and looking outward is often the fastest way through."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "正多边形的内角、外角、以及由它们导出的边数。",
+          "zh-TW": "正多邊形的內角、外角、以及由它們導出的邊數。",
+          "en": "The interior angle, the exterior angle, and the side count derived from them."
+        },
+        "action": {
+          "zh-CN": "拖动内角读出实时外角，再看 360 除以这个外角给出多少条边。",
+          "zh-TW": "拖動內角讀出實時外角，再看 360 除以這個外角給出多少條邊。",
+          "en": "Drag the interior angle to read the exterior angle, then see how many sides 360 divided by that exterior angle yields."
+        },
+        "feedback": {
+          "zh-CN": "内角每变一度，外角就反向变一度，而算出的边数始终是整数。",
+          "zh-TW": "內角每變一度，外角就反向變一度，而算出的邊數始終是整數。",
+          "en": "Every degree the interior angle moves, the exterior angle moves the other way, while the resulting side count stays a whole number."
+        },
+        "epiphany": {
+          "zh-CN": "跳出内部的局限向外看，往往就是最快的破局捷径。",
+          "zh-TW": "跳出內部的局限向外看，往往就是最快的破局捷徑。",
+          "en": "Stepping outside the interior and looking outward is often the fastest way through a stalled problem."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M022-q1",
+          "stem": {
+            "zh-CN": "已知一个正多边形的单个内角是 165 度，它有多少条边？",
+            "zh-TW": "已知一個正多邊形的單個內角是 165 度，它有多少條邊？",
+            "en": "A regular polygon has an interior angle of 165 degrees. How many sides does it have?"
+          },
+          "options": {
+            "zh-CN": [
+              "12 条",
+              "18 条",
+              "24 条",
+              "36 条"
+            ],
+            "zh-TW": [
+              "12 條",
+              "18 條",
+              "24 條",
+              "36 條"
+            ],
+            "en": [
+              "12 sides",
+              "18 sides",
+              "24 sides",
+              "36 sides"
+            ]
+          },
+          "answer": 2,
+          "explain": {
+            "zh-CN": "外角是 180 - 165 = 15 度，边数 360 ÷ 15 = 24。视频说这样毫无计算负担，两步就解出来。",
+            "zh-TW": "外角是 180 - 165 = 15 度，邊數 360 ÷ 15 = 24。影片說這樣毫無計算負擔，兩步就解出來。",
+            "en": "The exterior angle is 180 - 165 = 15 degrees and the side count is 360 ÷ 15 = 24, which the video calls free of computational burden."
+          }
+        },
+        {
+          "id": "M022-q2",
+          "stem": {
+            "zh-CN": "顺着内角去解边数时，庞大的分式方程会带来什么后果？",
+            "zh-TW": "順著內角去解邊數時，龐大的分式方程會帶來什麼後果？",
+            "en": "What happens when you set up the bulky rational equation along the interior angle?"
+          },
+          "options": {
+            "zh-CN": [
+              "计算更简洁，答案更可靠",
+              "容易把人困在计算的泥沼里，并且在考场上特别容易算错",
+              "可以直接得到图形的样子",
+              "能同时求出外角"
+            ],
+            "zh-TW": [
+              "計算更簡潔，答案更可靠",
+              "容易把人困在計算的泥沼裡，並且在考場上特別容易算錯",
+              "可以直接得到圖形的樣子",
+              "能同時求出外角"
+            ],
+            "en": [
+              "The computation gets simpler and the answer more reliable",
+              "It traps you in a swamp of algebra and is especially easy to slip up on during an exam",
+              "It directly reveals the shape of the figure",
+              "It yields the exterior angle at the same time"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "视频说顺着内角去解边数，庞大的分式方程瞬间就能把你困在计算的泥沼里，所以要换个视角。",
+            "zh-TW": "影片說順著內角去解邊數，龐大的分式方程瞬間就能把你困在計算的泥沼裡，所以要換個視角。",
+            "en": "The video warns that the rational equation instantly traps you in a swamp of computation, which is why the viewpoint has to change."
+          }
+        },
+        {
+          "id": "M022-q3",
+          "stem": {
+            "zh-CN": "根据多边形外角定理，所有外角一旦向外延长汇聚会形成什么？",
+            "zh-TW": "根據多邊形外角定理，所有外角一旦向外延長匯聚會形成什麼？",
+            "en": "By the exterior angle theorem, what do all the exterior angles form when extended outward?"
+          },
+          "options": {
+            "zh-CN": [
+              "一条直线",
+              "一个 360 度的圆环",
+              "一个三角形",
+              "一个 180 度的半圆"
+            ],
+            "zh-TW": [
+              "一條直線",
+              "一個 360 度的圓環",
+              "一個三角形",
+              "一個 180 度的半圓"
+            ],
+            "en": [
+              "A straight line",
+              "A 360-degree ring",
+              "A triangle",
+              "A 180-degree semicircle"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "视频形容它们永远能严丝合缝地拼成一个 360 度的金色圆环，这正是外角和恒为 360 度的几何来源。",
+            "zh-TW": "影片形容它們永遠能嚴絲合縫地拼成一個 360 度的金色圓環，這正是外角和恆為 360 度的幾何來源。",
+            "en": "The video describes them closing perfectly into a golden 360-degree ring, which is the geometric source of the constant 360-degree sum."
+          }
+        }
+      ],
+      "duration": 60.321,
+      "sourceDuration": 63.321,
+      "videoPath": "/videos/M022.mp4",
+      "posterPath": "/videos/posters/M022.jpg",
+      "enSubtitlePath": "/videos/subtitles/M022.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M023",
+      "no": "M023",
+      "order": 23,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "022",
+      "rawTitle": "全等三角测量河宽",
+      "title": {
+        "zh-CN": "全等三角形测量河宽：把天险搬到脚下",
+        "zh-TW": "全等三角形測量河寬：把天險搬到腳下",
+        "en": "Congruent Triangles: Moving an Impassable Distance to Solid Ground"
+      },
+      "summary": {
+        "zh-CN": "一条大河挡住视线，只有一把短皮尺——全等三角形把遥不可及的距离原样搬到了安全的泥地上。",
+        "zh-TW": "一條大河擋住視線，只有一把短皮尺——全等三角形把遙不可及的距離原樣搬到了安全的泥地上。",
+        "en": "A wide river blocks the view and the tape is far too short; congruent triangles carry the far distance onto safe ground."
+      },
+      "tags": [
+        {
+          "zh-CN": "全等三角形",
+          "zh-TW": "全等三角形",
+          "en": "Congruent triangles"
+        },
+        {
+          "zh-CN": "实际测量",
+          "zh-TW": "實際測量",
+          "en": "Field measurement"
+        },
+        {
+          "zh-CN": "空间平移",
+          "zh-TW": "空間平移",
+          "en": "Spatial translation"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "全等三角形——对应角相等、对应边相等的两个三角形，可以把未知的远程距离原样搬到近处。",
+          "zh-TW": "全等三角形——對應角相等、對應邊相等的兩個三角形，可以把未知的遠程距離原樣搬到近處。",
+          "en": "Congruent triangles — two triangles with matching angles and sides, letting a remote unknown distance be carried onto nearby ground."
+        },
+        "rule": {
+          "zh-CN": "沿河岸走等距的两段路，踩出等长的基准线，再向内垂直后退，直到视线中的中间目标与对岸目标连成一线。",
+          "zh-TW": "沿河岸走等距的兩段路，踩出等長的基準線，再向內垂直後退，直到視線中的中間目標與對岸目標連成一線。",
+          "en": "Walk two equal stretches along the bank to lay an equal baseline, then retreat perpendicularly until the near marker and the far target line up."
+        },
+        "insight": {
+          "zh-CN": "锁定角度与边长，数学就是一台空间复印机——把遥远的阻碍原样搬到脚下。",
+          "zh-TW": "鎖定角度與邊長，數學就是一台空間複印機——把遙遠的阻礙原樣搬到腳下。",
+          "en": "Once angles and sides are pinned down, mathematics acts as a spatial photocopier that brings a distant obstacle down to your feet."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "沿河岸的两段等距步数、向内后退的距离、以及对岸目标到观测点的距离。",
+          "zh-TW": "沿河岸的兩段等距步數、向內後退的距離、以及對岸目標到觀測點的距離。",
+          "en": "The two equal strides along the bank, the perpendicular retreat, and the distance from the far target to the observation point."
+        },
+        "action": {
+          "zh-CN": "拖动河宽改变对岸距离，调整观察点位置直到三处标记在视线中连成一线。",
+          "zh-TW": "拖動河寬改變對岸距離，調整觀察點位置直到三處標記在視線中連成一線。",
+          "en": "Drag the river width to change the far distance, then move the observation point until the three markers align in one line of sight."
+        },
+        "feedback": {
+          "zh-CN": "当两段基准线等长且视线连成一线时，远端距离立刻在近端读出相同的数值。",
+          "zh-TW": "當兩段基準線等長且視線連成一線時，遠端距離立刻在近端讀出相同的數值。",
+          "en": "Once the two baselines are equal and the sight line closes, the remote distance reads the very same number on the near side."
+        },
+        "epiphany": {
+          "zh-CN": "跨越水面的那段虚空距离被原封不动地搬到了安全的泥地上，天险瞬间变成脚下可测的数据。",
+          "zh-TW": "跨越水面的那段虛空距離被原封不動地搬到了安全的泥地上，天險瞬間變成腳下可測的數據。",
+          "en": "The void across the water is carried intact onto safe mud, and the impassable obstacle becomes measurable data at your feet."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M023-q1",
+          "stem": {
+            "zh-CN": "视频中古代炮兵测量河宽时，沿平坦河岸先做了什么？",
+            "zh-TW": "影片中古代炮兵測量河寬時，沿平坦河岸先做了什麼？",
+            "en": "When the historical gunners measured the river width, what did they first do along the flat bank?"
+          },
+          "options": {
+            "zh-CN": [
+              "直接拉皮尺量河对岸",
+              "比直走几十步插下标记，接着顺着另一方向走相同的步数",
+              "在河中央打木桩",
+              "登上高处目测"
+            ],
+            "zh-TW": [
+              "直接拉皮尺量河對岸",
+              "比直走幾十步插下標記，接著順著另一方向走相同的步數",
+              "在河中央打木樁",
+              "登上高處目測"
+            ],
+            "en": [
+              "Stretch the tape straight across to the far bank",
+              "Walk several dozen steps in a straight line, mark it, then walk the same number of steps in another direction",
+              "Drive stakes into the middle of the river",
+              "Climb a height and estimate by eye"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "视频描述的正是比直走几十步插下标记，接着顺着远方向继续走相同的步数，踩出一条等长的基准线。",
+            "zh-TW": "影片描述的正是比直走幾十步插下標記，接著順著遠方向繼續走相同的步數，踩出一條等長的基準線。",
+            "en": "The video describes walking several dozen steps, marking it, then walking the same steps in another direction to lay an equal baseline."
+          }
+        },
+        {
+          "id": "M023-q2",
+          "stem": {
+            "zh-CN": "这个测量方法在现实中咬住的核心要素是什么？",
+            "zh-TW": "這個測量方法在現實中咬住的核心要素是什麼？",
+            "en": "What does this measurement method grip onto in reality?"
+          },
+          "options": {
+            "zh-CN": [
+              "两个对等的角度和一条相等的边长",
+              "一个直角和一个固定的整数",
+              "一条绝对精确的直线",
+              "河水的流速"
+            ],
+            "zh-TW": [
+              "兩個對等的角度和一條相等的邊長",
+              "一個直角和一個固定的整數",
+              "一條絕對精確的直線",
+              "河水的流速"
+            ],
+            "en": [
+              "Two matching angles and one equal side",
+              "A right angle and a fixed integer",
+              "An absolutely exact straight line",
+              "The speed of the current"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "视频说这一步在现实中死死咬住了两个对等的角度和一条相等的边长，正是全等三角形的判定条件。",
+            "zh-TW": "影片說這一步在現實中死死咬住了兩個對等的角度和一條相等的邊長，正是全等三角形的判定條件。",
+            "en": "The video says this step grips two matching angles and one equal side, which are precisely the congruence conditions."
+          }
+        },
+        {
+          "id": "M023-q3",
+          "stem": {
+            "zh-CN": "视频把数学形容成什么，来解释它把遥远阻碍搬到脚下的能力？",
+            "zh-TW": "影片把數學形容成什麼，來解釋它把遙遠阻礙搬到腳下的能力？",
+            "en": "What does the video call mathematics in order to explain its power of bringing distant obstacles down to your feet?"
+          },
+          "options": {
+            "zh-CN": [
+              "一台空间复印机",
+              "一把万能钥匙",
+              "一张藏宝图",
+              "一个放大镜"
+            ],
+            "zh-TW": [
+              "一台空間複印機",
+              "一把萬能鑰匙",
+              "一張藏寶圖",
+              "一個放大鏡"
+            ],
+            "en": [
+              "A spatial photocopier",
+              "A master key",
+              "A treasure map",
+              "A magnifying glass"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "视频的原话是锁定角度与边长，数学就是一台空间复印机，把遥远的阻碍原样搬到脚下。",
+            "zh-TW": "影片的原話是鎖定角度與邊長，數學就是一台空間複印機，把遙遠的阻礙原樣搬到腳下。",
+            "en": "The video states that once angles and sides are locked, mathematics is a spatial photocopier that carries distant obstacles down to your feet."
+          }
+        }
+      ],
+      "duration": 56.35,
+      "sourceDuration": 59.35,
+      "videoPath": "/videos/M023.mp4",
+      "posterPath": "/videos/posters/M023.jpg",
+      "enSubtitlePath": "/videos/subtitles/M023.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M024",
+      "no": "M024",
+      "order": 24,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "023",
+      "rawTitle": "将军饮马问题",
+      "title": {
+        "zh-CN": "将军饮马问题",
+        "zh-TW": "最短路径",
+        "en": "Shortest paths and reflection"
+      },
+      "summary": {
+        "zh-CN": "围绕将军饮马问题，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞最短路径，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Shortest paths and reflection through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "最短路径",
+          "zh-TW": "最短路径",
+          "en": "几何最值"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "将军饮马问题的核心概念与图形关系。",
+          "zh-TW": "最短路径的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Shortest paths and reflection."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M024-q1",
+          "stem": {
+            "zh-CN": "「将军饮马」问题中，饮马的最短路径与哪个点有关？",
+            "zh-TW": "「將軍飲馬」問題中，飲馬的最短路徑與哪個點有關？",
+            "en": "In the general drinks-his-horse problem, which point governs the shortest path to the water?"
+          },
+          "options": {
+            "zh-CN": [
+              "起点",
+              "终点",
+              "河岸上的垂足",
+              "中点"
+            ],
+            "zh-TW": [
+              "起點",
+              "終點",
+              "河岸上的垂足",
+              "中點"
+            ],
+            "en": [
+              "The starting point",
+              "The destination",
+              "The foot of the perpendicular on the bank",
+              "The midpoint"
+            ]
+          },
+          "answer": 2,
+          "explain": {
+            "zh-CN": "视频的解法是作垂线：垂足之处的路线最短，所以关键是找到河岸上的那个垂足。",
+            "zh-TW": "影片的解法是作垂線：垂足之處的路線最短，所以關鍵是找到河岸上的那個垂足。",
+            "en": "The video draws a perpendicular: the route through the foot is shortest, so the key is locating that foot on the bank."
+          }
+        },
+        {
+          "id": "M024-q2",
+          "stem": {
+            "zh-CN": "视频用「对称」这个手法把折线变成了一条直线，这依赖于什么性质？",
+            "zh-TW": "影片用「對稱」這個手法把折線變成了一條直線，這依賴於什麼性質？",
+            "en": "The video uses symmetry to turn a broken path into a straight one. What property does this rely on?"
+          },
+          "options": {
+            "zh-CN": [
+              "垂直平分线上的点到两端点距离相等",
+              "勾股定理",
+              "角平分线的性质",
+              "全等三角形"
+            ],
+            "zh-TW": [
+              "垂直平分線上的點到兩端點距離相等",
+              "勾股定理",
+              "角平分線的性質",
+              "全等三角形"
+            ],
+            "en": [
+              "Points on the perpendicular bisector are equidistant from the two endpoints",
+              "The Pythagorean theorem",
+              "The angle bisector property",
+              "Congruent triangles"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "把起点关于河岸作对称点，折线的长度就等于这条直线段的长度，而直线段最短。",
+            "zh-TW": "把起點關於河岸作對稱點，折線的長度就等於這條直線段的長度，而直線段最短。",
+            "en": "Reflecting the start across the bank turns the broken path into a single segment, and a straight segment is shortest."
+          }
+        },
+        {
+          "id": "M024-q3",
+          "stem": {
+            "zh-CN": "当点 A 位于河岸的另一个方向时，视频建议怎么办？",
+            "zh-TW": "當點 A 位於河岸的另一個方向時，影片建議怎麼辦？",
+            "en": "When point A lies on the other side of the bank, what does the video suggest?"
+          },
+          "options": {
+            "zh-CN": [
+              "沿河岸走到 A 的正上方再出发",
+              "利用对称，将 A 反射到河对岸",
+              "放弃最短路径",
+              "改走水路"
+            ],
+            "zh-TW": [
+              "沿岸走到 A 的正上方再出發",
+              "利用對稱，將 A 反射到河對岸",
+              "放棄最短路徑",
+              "改走水路"
+            ],
+            "en": [
+              "Walk along the bank to directly above A and set off from there",
+              "Use symmetry and reflect A across the river",
+              "Give up on the shortest path",
+              "Travel by water instead"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "视频说明无论 A 在哪一侧，都可以借助对称把它折到同一侧，于是同一条公式继续适用。",
+            "zh-TW": "影片說明無論 A 在哪一側，都可以藉助對稱把它折到同一側，於是同一條公式繼續適用。",
+            "en": "The video explains that however A is placed, symmetry folds it onto the same side, so the same formula still applies."
+          }
+        }
+      ],
+      "duration": 62.689,
+      "sourceDuration": 65.689,
+      "videoPath": "/videos/M024.mp4",
+      "posterPath": "/videos/posters/M024.jpg",
+      "enSubtitlePath": "/videos/subtitles/M024.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M025",
+      "no": "M025",
+      "order": 25,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "024",
+      "rawTitle": "等腰三角形",
+      "title": {
+        "zh-CN": "角平分线",
+        "zh-TW": "角平分线",
+        "en": "Angle Bisectors"
+      },
+      "summary": {
+        "zh-CN": "围绕角平分线，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞角平分线，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Angle Bisectors through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "角平分线",
+          "zh-TW": "角平分线",
+          "en": "几何轨迹"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "角平分线的核心概念与图形关系。",
+          "zh-TW": "角平分线的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Angle Bisectors."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M025-q1",
+          "stem": {
+            "zh-CN": "关于角平分线的定义，下列说法正确的是？",
+            "zh-TW": "關於角平分线的定义，下列說法正確的是？",
+            "en": "Which statement about 角平分线的定义 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它保留对称的两侧关系",
+              "它只适用于直角",
+              "它会改变角的顶点",
+              "它与角度无关"
+            ],
+            "zh-TW": [
+              "它保留對稱的兩側關係",
+              "它只適用於直角",
+              "它會改變角的頂點",
+              "它與角度無關"
+            ],
+            "en": [
+              "It preserves the matching relation on both sides",
+              "It applies only to right angles",
+              "It changes the vertex",
+              "It has nothing to do with angles"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "角平分线的核心就是保持两侧角度相等，因此要先观察对称关系。",
+            "zh-TW": "角平分線的核心就是保持兩側角度相等，因此要先觀察對稱關係。",
+            "en": "The core of an angle bisector is equal angles on both sides, so first observe the symmetry."
+          }
+        },
+        {
+          "id": "M025-q2",
+          "stem": {
+            "zh-CN": "关于角平分线把角分成两个相等的角，下列说法正确的是？",
+            "zh-TW": "關於角平分线把角分成两个相等的角，下列說法正確的是？",
+            "en": "Which statement about 角平分线把角分成两个相等的角 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它保留对称的两侧关系",
+              "它只适用于直角",
+              "它会改变角的顶点",
+              "它与角度无关"
+            ],
+            "zh-TW": [
+              "它保留對稱的兩側關係",
+              "它只適用於直角",
+              "它會改變角的頂點",
+              "它與角度無關"
+            ],
+            "en": [
+              "It preserves the matching relation on both sides",
+              "It applies only to right angles",
+              "It changes the vertex",
+              "It has nothing to do with angles"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "角平分线的核心就是保持两侧角度相等，因此要先观察对称关系。",
+            "zh-TW": "角平分線的核心就是保持兩側角度相等，因此要先觀察對稱關係。",
+            "en": "The core of an angle bisector is equal angles on both sides, so first observe the symmetry."
+          }
+        },
+        {
+          "id": "M025-q3",
+          "stem": {
+            "zh-CN": "关于角平分线上的点到两边距离相等，下列说法正确的是？",
+            "zh-TW": "關於角平分线上的点到两边距离相等，下列說法正確的是？",
+            "en": "Which statement about 角平分线上的点到两边距离相等 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它保留对称的两侧关系",
+              "它只适用于直角",
+              "它会改变角的顶点",
+              "它与角度无关"
+            ],
+            "zh-TW": [
+              "它保留對稱的兩側關係",
+              "它只適用於直角",
+              "它會改變角的頂點",
+              "它與角度無關"
+            ],
+            "en": [
+              "It preserves the matching relation on both sides",
+              "It applies only to right angles",
+              "It changes the vertex",
+              "It has nothing to do with angles"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "角平分线的核心就是保持两侧角度相等，因此要先观察对称关系。",
+            "zh-TW": "角平分線的核心就是保持兩側角度相等，因此要先觀察對稱關係。",
+            "en": "The core of an angle bisector is equal angles on both sides, so first observe the symmetry."
+          }
+        }
+      ],
+      "duration": 64.733,
+      "sourceDuration": 67.733,
+      "videoPath": "/videos/M025.mp4",
+      "posterPath": "/videos/posters/M025.jpg",
+      "enSubtitlePath": "/videos/subtitles/M025.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M026",
+      "no": "M026",
+      "order": 26,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "025",
+      "rawTitle": "角平分线",
+      "title": {
+        "zh-CN": "垂直平分线",
+        "zh-TW": "垂直平分线",
+        "en": "Perpendicular Bisectors"
+      },
+      "summary": {
+        "zh-CN": "围绕垂直平分线，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞垂直平分线，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Perpendicular Bisectors through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "垂直平分线",
+          "zh-TW": "垂直平分线",
+          "en": "圆心定位"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "垂直平分线的核心概念与图形关系。",
+          "zh-TW": "垂直平分线的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Perpendicular Bisectors."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M026-q1",
+          "stem": {
+            "zh-CN": "关于垂直平分线上的点到线段两端距离相等，下列说法正确的是？",
+            "zh-TW": "關於垂直平分线上的点到线段两端距离相等，下列說法正確的是？",
+            "en": "Which statement about 垂直平分线上的点到线段两端距离相等 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现等距与对称关系",
+              "它只适用于正方形",
+              "它一定与线段平行",
+              "它不需要长度条件"
+            ],
+            "zh-TW": [
+              "它體現等距與對稱關係",
+              "它只適用於正方形",
+              "它一定與線段平行",
+              "它不需要長度條件"
+            ],
+            "en": [
+              "It expresses an equal-distance and symmetry relation",
+              "It applies only to squares",
+              "It must be parallel to the segment",
+              "It needs no length condition"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "垂直平分线把线段分成相等两段，线上点到两端的距离相等。",
+            "zh-TW": "垂直平分線把線段分成相等兩段，線上點到兩端的距離相等。",
+            "en": "The perpendicular bisector divides the segment into equal parts, and its points are equidistant from both endpoints."
+          }
+        },
+        {
+          "id": "M026-q2",
+          "stem": {
+            "zh-CN": "关于垂直平分线与线段垂直，下列说法正确的是？",
+            "zh-TW": "關於垂直平分线与线段垂直，下列說法正確的是？",
+            "en": "Which statement about 垂直平分线与线段垂直 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现等距与对称关系",
+              "它只适用于正方形",
+              "它一定与线段平行",
+              "它不需要长度条件"
+            ],
+            "zh-TW": [
+              "它體現等距與對稱關係",
+              "它只適用於正方形",
+              "它一定與線段平行",
+              "它不需要長度條件"
+            ],
+            "en": [
+              "It expresses an equal-distance and symmetry relation",
+              "It applies only to squares",
+              "It must be parallel to the segment",
+              "It needs no length condition"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "垂直平分线把线段分成相等两段，线上点到两端的距离相等。",
+            "zh-TW": "垂直平分線把線段分成相等兩段，線上點到兩端的距離相等。",
+            "en": "The perpendicular bisector divides the segment into equal parts, and its points are equidistant from both endpoints."
+          }
+        },
+        {
+          "id": "M026-q3",
+          "stem": {
+            "zh-CN": "关于作图需要先找到线段中点，下列说法正确的是？",
+            "zh-TW": "關於作图需要先找到线段中点，下列說法正確的是？",
+            "en": "Which statement about 作图需要先找到线段中点 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现等距与对称关系",
+              "它只适用于正方形",
+              "它一定与线段平行",
+              "它不需要长度条件"
+            ],
+            "zh-TW": [
+              "它體現等距與對稱關係",
+              "它只適用於正方形",
+              "它一定與線段平行",
+              "它不需要長度條件"
+            ],
+            "en": [
+              "It expresses an equal-distance and symmetry relation",
+              "It applies only to squares",
+              "It must be parallel to the segment",
+              "It needs no length condition"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "垂直平分线把线段分成相等两段，线上点到两端的距离相等。",
+            "zh-TW": "垂直平分線把線段分成相等兩段，線上點到兩端的距離相等。",
+            "en": "The perpendicular bisector divides the segment into equal parts, and its points are equidistant from both endpoints."
+          }
+        }
+      ],
+      "duration": 97.821,
+      "sourceDuration": 100.821,
+      "videoPath": "/videos/M026.mp4",
+      "posterPath": "/videos/posters/M026.jpg",
+      "enSubtitlePath": "/videos/subtitles/M026.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M027",
+      "no": "M027",
+      "order": 27,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "026",
+      "rawTitle": "垂直平分线",
+      "title": {
+        "zh-CN": "勾股定理",
+        "zh-TW": "直角三角形",
+        "en": "The Pythagorean Theorem"
+      },
+      "summary": {
+        "zh-CN": "围绕勾股定理，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞直角三角形，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore The Pythagorean Theorem through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "直角三角形",
+          "zh-TW": "直角三角形",
+          "en": "长度计算"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "勾股定理的核心概念与图形关系。",
+          "zh-TW": "直角三角形的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of The Pythagorean Theorem."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M027-q1",
+          "stem": {
+            "zh-CN": "关于勾股定理只适用于直角三角形，下列说法正确的是？",
+            "zh-TW": "關於勾股定理只适用于直角三角形，下列說法正確的是？",
+            "en": "Which statement about 勾股定理只适用于直角三角形 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它来自直角三角形的平方关系",
+              "它适用于任意三角形",
+              "斜边最短",
+              "不需要确认直角"
+            ],
+            "zh-TW": [
+              "它來自直角三角形的平方關係",
+              "它適用於任意三角形",
+              "斜邊最短",
+              "不需要確認直角"
+            ],
+            "en": [
+              "It comes from the square relation in a right triangle",
+              "It applies to every triangle",
+              "The hypotenuse is shortest",
+              "No right angle needs to be confirmed"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "使用勾股定理前必须确认三角形有直角，公式连接两条直角边与斜边的平方。",
+            "zh-TW": "使用勾股定理前必須確認三角形有直角，公式連接兩條直角邊與斜邊的平方。",
+            "en": "Before using it, confirm the triangle is right-angled; the formula links the squares of the legs and hypotenuse."
+          }
+        },
+        {
+          "id": "M027-q2",
+          "stem": {
+            "zh-CN": "关于斜边是直角所对的边，下列说法正确的是？",
+            "zh-TW": "關於斜边是直角所对的边，下列說法正確的是？",
+            "en": "Which statement about 斜边是直角所对的边 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它来自直角三角形的平方关系",
+              "它适用于任意三角形",
+              "斜边最短",
+              "不需要确认直角"
+            ],
+            "zh-TW": [
+              "它來自直角三角形的平方關係",
+              "它適用於任意三角形",
+              "斜邊最短",
+              "不需要確認直角"
+            ],
+            "en": [
+              "It comes from the square relation in a right triangle",
+              "It applies to every triangle",
+              "The hypotenuse is shortest",
+              "No right angle needs to be confirmed"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "使用勾股定理前必须确认三角形有直角，公式连接两条直角边与斜边的平方。",
+            "zh-TW": "使用勾股定理前必須確認三角形有直角，公式連接兩條直角邊與斜邊的平方。",
+            "en": "Before using it, confirm the triangle is right-angled; the formula links the squares of the legs and hypotenuse."
+          }
+        },
+        {
+          "id": "M027-q3",
+          "stem": {
+            "zh-CN": "关于两直角边平方和等于斜边平方，下列说法正确的是？",
+            "zh-TW": "關於两直角边平方和等于斜边平方，下列說法正確的是？",
+            "en": "Which statement about 两直角边平方和等于斜边平方 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它来自直角三角形的平方关系",
+              "它适用于任意三角形",
+              "斜边最短",
+              "不需要确认直角"
+            ],
+            "zh-TW": [
+              "它來自直角三角形的平方關係",
+              "它適用於任意三角形",
+              "斜邊最短",
+              "不需要確認直角"
+            ],
+            "en": [
+              "It comes from the square relation in a right triangle",
+              "It applies to every triangle",
+              "The hypotenuse is shortest",
+              "No right angle needs to be confirmed"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "使用勾股定理前必须确认三角形有直角，公式连接两条直角边与斜边的平方。",
+            "zh-TW": "使用勾股定理前必須確認三角形有直角，公式連接兩條直角邊與斜邊的平方。",
+            "en": "Before using it, confirm the triangle is right-angled; the formula links the squares of the legs and hypotenuse."
+          }
+        }
+      ],
+      "duration": 50.847,
+      "sourceDuration": 53.847,
+      "videoPath": "/videos/M027.mp4",
+      "posterPath": "/videos/posters/M027.jpg",
+      "enSubtitlePath": "/videos/subtitles/M027.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M028",
+      "no": "M028",
+      "order": 28,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "027",
+      "rawTitle": "勾股定理",
+      "title": {
+        "zh-CN": "勾股定理逆定理",
+        "zh-TW": "逆定理",
+        "en": "The Converse of the Pythagorean Theorem"
+      },
+      "summary": {
+        "zh-CN": "围绕勾股定理逆定理，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞逆定理，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore The Converse of the Pythagorean Theorem through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "逆定理",
+          "zh-TW": "逆定理",
+          "en": "直角识别"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "勾股定理逆定理的核心概念与图形关系。",
+          "zh-TW": "逆定理的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of The Converse of the Pythagorean Theorem."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M028-q1",
+          "stem": {
+            "zh-CN": "关于三边平方关系可以反推直角，下列说法正确的是？",
+            "zh-TW": "關於三边平方关系可以反推直角，下列說法正確的是？",
+            "en": "Which statement about 三边平方关系可以反推直角 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它用三边关系判断是否有直角",
+              "它只看最短边",
+              "它不需要平方",
+              "它适用于两条边"
+            ],
+            "zh-TW": [
+              "它用三邊關係判斷是否有直角",
+              "它只看最短邊",
+              "它不需要平方",
+              "它適用於兩條邊"
+            ],
+            "en": [
+              "It uses the three-side relation to test for a right angle",
+              "It looks only at the shortest side",
+              "It needs no squares",
+              "It applies to two sides"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "勾股定理逆定理先把最大边作为候选斜边，再比较三边的平方关系。",
+            "zh-TW": "勾股定理逆定理先把最大邊作為候選斜邊，再比較三邊的平方關係。",
+            "en": "The converse takes the largest side as the candidate hypotenuse, then compares the three squared lengths."
+          }
+        },
+        {
+          "id": "M028-q2",
+          "stem": {
+            "zh-CN": "关于最大边应作为候选斜边，下列说法正确的是？",
+            "zh-TW": "關於最大边应作为候选斜边，下列說法正確的是？",
+            "en": "Which statement about 最大边应作为候选斜边 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它用三边关系判断是否有直角",
+              "它只看最短边",
+              "它不需要平方",
+              "它适用于两条边"
+            ],
+            "zh-TW": [
+              "它用三邊關係判斷是否有直角",
+              "它只看最短邊",
+              "它不需要平方",
+              "它適用於兩條邊"
+            ],
+            "en": [
+              "It uses the three-side relation to test for a right angle",
+              "It looks only at the shortest side",
+              "It needs no squares",
+              "It applies to two sides"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "勾股定理逆定理先把最大边作为候选斜边，再比较三边的平方关系。",
+            "zh-TW": "勾股定理逆定理先把最大邊作為候選斜邊，再比較三邊的平方關係。",
+            "en": "The converse takes the largest side as the candidate hypotenuse, then compares the three squared lengths."
+          }
+        },
+        {
+          "id": "M028-q3",
+          "stem": {
+            "zh-CN": "关于若最大边平方等于另两边平方和则为直角，下列说法正确的是？",
+            "zh-TW": "關於若最大边平方等于另两边平方和则为直角，下列說法正確的是？",
+            "en": "Which statement about 若最大边平方等于另两边平方和则为直角 is correct?"
+          },
+          "options": {
+            "zh-CN": [
+              "它用三边关系判断是否有直角",
+              "它只看最短边",
+              "它不需要平方",
+              "它适用于两条边"
+            ],
+            "zh-TW": [
+              "它用三邊關係判斷是否有直角",
+              "它只看最短邊",
+              "它不需要平方",
+              "它適用於兩條邊"
+            ],
+            "en": [
+              "It uses the three-side relation to test for a right angle",
+              "It looks only at the shortest side",
+              "It needs no squares",
+              "It applies to two sides"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "勾股定理逆定理先把最大边作为候选斜边，再比较三边的平方关系。",
+            "zh-TW": "勾股定理逆定理先把最大邊作為候選斜邊，再比較三邊的平方關係。",
+            "en": "The converse takes the largest side as the candidate hypotenuse, then compares the three squared lengths."
+          }
+        }
+      ],
+      "duration": 67.147,
+      "sourceDuration": 70.147,
+      "videoPath": "/videos/M028.mp4",
+      "posterPath": "/videos/posters/M028.jpg",
+      "enSubtitlePath": "/videos/subtitles/M028.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M029",
+      "no": "M029",
+      "order": 29,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "028",
+      "rawTitle": "勾股定理逆定理",
+      "title": {
+        "zh-CN": "平行四边形",
+        "zh-TW": "平行四边形",
+        "en": "Parallelograms"
+      },
+      "summary": {
+        "zh-CN": "围绕平行四边形，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞平行四边形，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Parallelograms through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "平行四边形",
+          "zh-TW": "平行四边形",
+          "en": "面积关系"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "平行四边形的核心概念与图形关系。",
+          "zh-TW": "平行四边形的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Parallelograms."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M029-q1",
+          "stem": {
+            "zh-CN": "关于平行四边形，平行四边形的两组对边分别平行说明什么？",
+            "zh-TW": "關於平行四邊形，平行四边形的两组对边分别平行說明什麼？",
+            "en": "In a parallelogram, what does 平行四边形的两组对边分别平行 show?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现平行四边形的基本性质",
+              "它说明四边都相等",
+              "它说明所有角都是直角",
+              "它与图形无关"
+            ],
+            "zh-TW": [
+              "它體現平行四邊形的基本性質",
+              "它說明四邊都相等",
+              "它說明所有角都是直角",
+              "它與圖形無關"
+            ],
+            "en": [
+              "It reflects a basic property of parallelograms",
+              "It says all four sides are equal",
+              "It says every angle is right",
+              "It is unrelated to the figure"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "平行四边形的判定与性质都围绕对边平行、对边相等和对角线关系展开。",
+            "zh-TW": "平行四邊形的判定與性質都圍繞對邊平行、對邊相等和對角線關係展開。",
+            "en": "Parallelogram properties and tests revolve around parallel and equal opposite sides and diagonal relations."
+          }
+        },
+        {
+          "id": "M029-q2",
+          "stem": {
+            "zh-CN": "关于平行四边形，对边长度分别相等说明什么？",
+            "zh-TW": "關於平行四邊形，对边长度分别相等說明什麼？",
+            "en": "In a parallelogram, what does 对边长度分别相等 show?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现平行四边形的基本性质",
+              "它说明四边都相等",
+              "它说明所有角都是直角",
+              "它与图形无关"
+            ],
+            "zh-TW": [
+              "它體現平行四邊形的基本性質",
+              "它說明四邊都相等",
+              "它說明所有角都是直角",
+              "它與圖形無關"
+            ],
+            "en": [
+              "It reflects a basic property of parallelograms",
+              "It says all four sides are equal",
+              "It says every angle is right",
+              "It is unrelated to the figure"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "平行四边形的判定与性质都围绕对边平行、对边相等和对角线关系展开。",
+            "zh-TW": "平行四邊形的判定與性質都圍繞對邊平行、對邊相等和對角線關係展開。",
+            "en": "Parallelogram properties and tests revolve around parallel and equal opposite sides and diagonal relations."
+          }
+        },
+        {
+          "id": "M029-q3",
+          "stem": {
+            "zh-CN": "关于平行四边形，对角相等说明什么？",
+            "zh-TW": "關於平行四邊形，对角相等說明什麼？",
+            "en": "In a parallelogram, what does 对角相等 show?"
+          },
+          "options": {
+            "zh-CN": [
+              "它体现平行四边形的基本性质",
+              "它说明四边都相等",
+              "它说明所有角都是直角",
+              "它与图形无关"
+            ],
+            "zh-TW": [
+              "它體現平行四邊形的基本性質",
+              "它說明四邊都相等",
+              "它說明所有角都是直角",
+              "它與圖形無關"
+            ],
+            "en": [
+              "It reflects a basic property of parallelograms",
+              "It says all four sides are equal",
+              "It says every angle is right",
+              "It is unrelated to the figure"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "平行四边形的判定与性质都围绕对边平行、对边相等和对角线关系展开。",
+            "zh-TW": "平行四邊形的判定與性質都圍繞對邊平行、對邊相等和對角線關係展開。",
+            "en": "Parallelogram properties and tests revolve around parallel and equal opposite sides and diagonal relations."
+          }
+        }
+      ],
+      "duration": 67.658,
+      "sourceDuration": 70.658,
+      "videoPath": "/videos/M029.mp4",
+      "posterPath": "/videos/posters/M029.jpg",
+      "enSubtitlePath": "/videos/subtitles/M029.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M030",
+      "no": "M030",
+      "order": 30,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "029",
+      "rawTitle": "平行四边形",
+      "title": {
+        "zh-CN": "矩形与菱形",
+        "zh-TW": "特殊四边形",
+        "en": "Rectangles and Rhombi"
+      },
+      "summary": {
+        "zh-CN": "围绕矩形与菱形，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞特殊四边形，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Rectangles and Rhombi through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "特殊四边形",
+          "zh-TW": "特殊四边形",
+          "en": "图形分类"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "矩形与菱形的核心概念与图形关系。",
+          "zh-TW": "特殊四边形的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Rectangles and Rhombi."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M030-q1",
+          "stem": {
+            "zh-CN": "关于矩形与菱形，矩形有四个直角说明什么？",
+            "zh-TW": "關於矩形與菱形，矩形有四个直角說明什麼？",
+            "en": "What does 矩形有四个直角 show about rectangles and rhombi?"
+          },
+          "options": {
+            "zh-CN": [
+              "它是特殊四边形的一个可检验性质",
+              "它说明所有四边形都满足此条件",
+              "它不需要图形条件",
+              "它只与周长有关"
+            ],
+            "zh-TW": [
+              "它是特殊四邊形的一個可檢驗性質",
+              "它說明所有四邊形都滿足此條件",
+              "它不需要圖形條件",
+              "它只與周長有關"
+            ],
+            "en": [
+              "It is a testable property of a special quadrilateral",
+              "It holds for every quadrilateral",
+              "It needs no figure conditions",
+              "It concerns perimeter only"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "矩形与菱形分别由角度和边长等条件定义，列出性质即可判断类别。",
+            "zh-TW": "矩形與菱形分別由角度和邊長等條件定義，列出性質即可判斷類別。",
+            "en": "Rectangles and rhombi are defined by conditions on angles and sides; listing the properties identifies the class."
+          }
+        },
+        {
+          "id": "M030-q2",
+          "stem": {
+            "zh-CN": "关于矩形与菱形，菱形四边相等说明什么？",
+            "zh-TW": "關於矩形與菱形，菱形四边相等說明什麼？",
+            "en": "What does 菱形四边相等 show about rectangles and rhombi?"
+          },
+          "options": {
+            "zh-CN": [
+              "它是特殊四边形的一个可检验性质",
+              "它说明所有四边形都满足此条件",
+              "它不需要图形条件",
+              "它只与周长有关"
+            ],
+            "zh-TW": [
+              "它是特殊四邊形的一個可檢驗性質",
+              "它說明所有四邊形都滿足此條件",
+              "它不需要圖形條件",
+              "它只與周長有關"
+            ],
+            "en": [
+              "It is a testable property of a special quadrilateral",
+              "It holds for every quadrilateral",
+              "It needs no figure conditions",
+              "It concerns perimeter only"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "矩形与菱形分别由角度和边长等条件定义，列出性质即可判断类别。",
+            "zh-TW": "矩形與菱形分別由角度和邊長等條件定義，列出性質即可判斷類別。",
+            "en": "Rectangles and rhombi are defined by conditions on angles and sides; listing the properties identifies the class."
+          }
+        },
+        {
+          "id": "M030-q3",
+          "stem": {
+            "zh-CN": "关于矩形与菱形，正方形同时具备矩形与菱形性质说明什么？",
+            "zh-TW": "關於矩形與菱形，正方形同时具备矩形与菱形性质說明什麼？",
+            "en": "What does 正方形同时具备矩形与菱形性质 show about rectangles and rhombi?"
+          },
+          "options": {
+            "zh-CN": [
+              "它是特殊四边形的一个可检验性质",
+              "它说明所有四边形都满足此条件",
+              "它不需要图形条件",
+              "它只与周长有关"
+            ],
+            "zh-TW": [
+              "它是特殊四邊形的一個可檢驗性質",
+              "它說明所有四邊形都滿足此條件",
+              "它不需要圖形條件",
+              "它只與周長有關"
+            ],
+            "en": [
+              "It is a testable property of a special quadrilateral",
+              "It holds for every quadrilateral",
+              "It needs no figure conditions",
+              "It concerns perimeter only"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "矩形与菱形分别由角度和边长等条件定义，列出性质即可判断类别。",
+            "zh-TW": "矩形與菱形分別由角度和邊長等條件定義，列出性質即可判斷類別。",
+            "en": "Rectangles and rhombi are defined by conditions on angles and sides; listing the properties identifies the class."
+          }
+        }
+      ],
+      "duration": 59.113,
+      "sourceDuration": 62.113,
+      "videoPath": "/videos/M030.mp4",
+      "posterPath": "/videos/posters/M030.jpg",
+      "enSubtitlePath": "/videos/subtitles/M030.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M031",
+      "no": "M031",
+      "order": 31,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "030",
+      "rawTitle": "矩形与菱形",
+      "title": {
+        "zh-CN": "二维码定位必须靠正方形",
+        "zh-TW": "二维码",
+        "en": "Why QR Codes Use Square Finder Patterns"
+      },
+      "summary": {
+        "zh-CN": "围绕二维码定位必须靠正方形，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞二维码，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Why QR Codes Use Square Finder Patterns through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "二维码",
+          "zh-TW": "二维码",
+          "en": "定位识别"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "二维码定位必须靠正方形的核心概念与图形关系。",
+          "zh-TW": "二维码的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Why QR Codes Use Square Finder Patterns."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M031-q1",
+          "stem": {
+            "zh-CN": "关于二维码定位，二维码需要先确定方向的作用是什么？",
+            "zh-TW": "關於二維碼定位，二维码需要先确定方向的作用是什麼？",
+            "en": "What role does 二维码需要先确定方向 play in QR-code positioning?"
+          },
+          "options": {
+            "zh-CN": [
+              "它帮助设备确定二维码的方向和位置",
+              "它负责播放声音",
+              "它改变编码内容",
+              "它只装饰外观"
+            ],
+            "zh-TW": [
+              "它幫助設備確定二維碼的方向和位置",
+              "它負責播放聲音",
+              "它改變編碼內容",
+              "它只裝飾外觀"
+            ],
+            "en": [
+              "It helps the device determine orientation and position",
+              "It plays sound",
+              "It changes the encoded content",
+              "It is only decoration"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "正方形定位图形提供稳定的直角与重复结构，让设备先找到二维码再读取内容。",
+            "zh-TW": "正方形定位圖形提供穩定的直角與重複結構，讓設備先找到二維碼再讀取內容。",
+            "en": "Square finder patterns provide stable right angles and repeated structure so a device can locate the code before reading it."
+          }
+        },
+        {
+          "id": "M031-q2",
+          "stem": {
+            "zh-CN": "关于二维码定位，三个角上的定位图形帮助识别旋转的作用是什么？",
+            "zh-TW": "關於二維碼定位，三个角上的定位图形帮助识别旋转的作用是什麼？",
+            "en": "What role does 三个角上的定位图形帮助识别旋转 play in QR-code positioning?"
+          },
+          "options": {
+            "zh-CN": [
+              "它帮助设备确定二维码的方向和位置",
+              "它负责播放声音",
+              "它改变编码内容",
+              "它只装饰外观"
+            ],
+            "zh-TW": [
+              "它幫助設備確定二維碼的方向和位置",
+              "它負責播放聲音",
+              "它改變編碼內容",
+              "它只裝飾外觀"
+            ],
+            "en": [
+              "It helps the device determine orientation and position",
+              "It plays sound",
+              "It changes the encoded content",
+              "It is only decoration"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "正方形定位图形提供稳定的直角与重复结构，让设备先找到二维码再读取内容。",
+            "zh-TW": "正方形定位圖形提供穩定的直角與重複結構，讓設備先找到二維碼再讀取內容。",
+            "en": "Square finder patterns provide stable right angles and repeated structure so a device can locate the code before reading it."
+          }
+        },
+        {
+          "id": "M031-q3",
+          "stem": {
+            "zh-CN": "关于二维码定位，正方形结构提供稳定的直角参照的作用是什么？",
+            "zh-TW": "關於二維碼定位，正方形结构提供稳定的直角参照的作用是什麼？",
+            "en": "What role does 正方形结构提供稳定的直角参照 play in QR-code positioning?"
+          },
+          "options": {
+            "zh-CN": [
+              "它帮助设备确定二维码的方向和位置",
+              "它负责播放声音",
+              "它改变编码内容",
+              "它只装饰外观"
+            ],
+            "zh-TW": [
+              "它幫助設備確定二維碼的方向和位置",
+              "它負責播放聲音",
+              "它改變編碼內容",
+              "它只裝飾外觀"
+            ],
+            "en": [
+              "It helps the device determine orientation and position",
+              "It plays sound",
+              "It changes the encoded content",
+              "It is only decoration"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "正方形定位图形提供稳定的直角与重复结构，让设备先找到二维码再读取内容。",
+            "zh-TW": "正方形定位圖形提供穩定的直角與重複結構，讓設備先找到二維碼再讀取內容。",
+            "en": "Square finder patterns provide stable right angles and repeated structure so a device can locate the code before reading it."
+          }
+        }
+      ],
+      "duration": 69.284,
+      "sourceDuration": 72.284,
+      "videoPath": "/videos/M031.mp4",
+      "posterPath": "/videos/posters/M031.jpg",
+      "enSubtitlePath": "/videos/subtitles/M031.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
+    },
+    {
+      "id": "course-M032",
+      "no": "M032",
+      "order": 32,
+      "band": "middle",
+      "bandAge": "10–14",
+      "sourceNo": "031",
+      "rawTitle": "为什么二维码定位必须靠正方形？",
+      "title": {
+        "zh-CN": "补充几何探究",
+        "zh-TW": "几何探究",
+        "en": "Supplementary Geometry Investigation"
+      },
+      "summary": {
+        "zh-CN": "围绕补充几何探究，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞几何探究，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Supplementary Geometry Investigation through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "几何探究",
+          "zh-TW": "几何探究",
+          "en": "推理方法"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "补充几何探究的核心概念与图形关系。",
+          "zh-TW": "几何探究的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Supplementary Geometry Investigation."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M032-q1",
+          "stem": {
+            "zh-CN": "几何探究中，观察图形的边与角的意义是什么？",
+            "zh-TW": "幾何探究中，观察图形的边与角的意義是什麼？",
+            "en": "What is the role of 观察图形的边与角 in a geometry investigation?"
+          },
+          "options": {
+            "zh-CN": [
+              "它把直观观察转成可检验的推理",
+              "它可以替代所有证明",
+              "它与图形无关",
+              "它只用于测量长度"
+            ],
+            "zh-TW": [
+              "它把直觀觀察轉成可檢驗的推理",
+              "它可以替代所有證明",
+              "它與圖形無關",
+              "它只用於測量長度"
+            ],
+            "en": [
+              "It turns visual observations into checkable reasoning",
+              "It replaces every proof",
+              "It is unrelated to the figure",
+              "It is only for measuring length"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "几何探究先从观察和操作开始，再把稳定关系写成可以验证的结论。",
+            "zh-TW": "幾何探究先從觀察和操作開始，再把穩定關係寫成可以驗證的結論。",
+            "en": "A geometry investigation begins with observation and manipulation, then turns stable relations into testable conclusions."
+          }
+        },
+        {
+          "id": "M032-q2",
+          "stem": {
+            "zh-CN": "几何探究中，把已知条件标在图上的意义是什么？",
+            "zh-TW": "幾何探究中，把已知条件标在图上的意義是什麼？",
+            "en": "What is the role of 把已知条件标在图上 in a geometry investigation?"
+          },
+          "options": {
+            "zh-CN": [
+              "它把直观观察转成可检验的推理",
+              "它可以替代所有证明",
+              "它与图形无关",
+              "它只用于测量长度"
+            ],
+            "zh-TW": [
+              "它把直觀觀察轉成可檢驗的推理",
+              "它可以替代所有證明",
+              "它與圖形無關",
+              "它只用於測量長度"
+            ],
+            "en": [
+              "It turns visual observations into checkable reasoning",
+              "It replaces every proof",
+              "It is unrelated to the figure",
+              "It is only for measuring length"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "几何探究先从观察和操作开始，再把稳定关系写成可以验证的结论。",
+            "zh-TW": "幾何探究先從觀察和操作開始，再把穩定關係寫成可以驗證的結論。",
+            "en": "A geometry investigation begins with observation and manipulation, then turns stable relations into testable conclusions."
+          }
+        },
+        {
+          "id": "M032-q3",
+          "stem": {
+            "zh-CN": "几何探究中，寻找不变量的意义是什么？",
+            "zh-TW": "幾何探究中，寻找不变量的意義是什麼？",
+            "en": "What is the role of 寻找不变量 in a geometry investigation?"
+          },
+          "options": {
+            "zh-CN": [
+              "它把直观观察转成可检验的推理",
+              "它可以替代所有证明",
+              "它与图形无关",
+              "它只用于测量长度"
+            ],
+            "zh-TW": [
+              "它把直觀觀察轉成可檢驗的推理",
+              "它可以替代所有證明",
+              "它與圖形無關",
+              "它只用於測量長度"
+            ],
+            "en": [
+              "It turns visual observations into checkable reasoning",
+              "It replaces every proof",
+              "It is unrelated to the figure",
+              "It is only for measuring length"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "几何探究先从观察和操作开始，再把稳定关系写成可以验证的结论。",
+            "zh-TW": "幾何探究先從觀察和操作開始，再把穩定關係寫成可以驗證的結論。",
+            "en": "A geometry investigation begins with observation and manipulation, then turns stable relations into testable conclusions."
+          }
+        }
+      ],
+      "duration": 66.962,
+      "sourceDuration": 69.962,
+      "videoPath": "/videos/M032.mp4",
+      "posterPath": "/videos/posters/M032.jpg",
+      "enSubtitlePath": "/videos/subtitles/M032.en.vtt",
+      "hasEnglishSubtitle": false,
+      "transcriptExcerpt": []
     }
   ]
 }

@@ -41,6 +41,7 @@ import {
 } from "@/lib/certificate-application";
 import { buildApplicationText } from "@/lib/certificate-application-text";
 import { mathAgeChip, pickAgeBandAge, findAgeBand, OPEN_MATH_BAND } from "@/lib/curriculum";
+import { useAgeBand } from "@/context/AgeBandContext";
 import {
   downloadCertificatePng,
   downloadCourseCredentialPng,
@@ -98,6 +99,7 @@ type ExportState = "idle" | "working" | "done";
 
 export default function ReportPage() {
   const { isEn, locale, pick } = useCourseLanguage();
+  const { band } = useAgeBand();
   const tw = locale === "zh-TW";
 
   /*
@@ -155,7 +157,8 @@ export default function ReportPage() {
       CERTIFICATE_INDEX.map((entry) => ({
         id: entry.id,
         no: entry.no,
-        order: Number(entry.no) || 0,
+        band: entry.band,
+        order: Number(entry.no.replace(/^[MH]/, "")) || 0,
         title: entry.title,
         summary: entry.topic,
         tags: [entry.topic],
@@ -420,7 +423,9 @@ export default function ReportPage() {
    */
   const rows = useMemo<Row[]>(
     () =>
-      (loaded && courses.length > 0 ? courses : seedCourses).map((course) => {
+      (loaded && courses.length > 0 ? courses : seedCourses)
+        .filter((course) => (course.band ?? "middle") === band)
+        .map((course) => {
         const record = readCourseRecord(course.id);
         const stars = Math.max(
           0,
@@ -436,7 +441,7 @@ export default function ReportPage() {
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [courses, seedCourses, loaded, tick],
+    [band, courses, seedCourses, loaded, tick],
   );
 
   const totalStars = useMemo(
@@ -607,7 +612,7 @@ export default function ReportPage() {
    *    19 门数学课现在都在「10–14岁 初中」。
    *    申请信息里的学段串、以及证书的年龄徽章都由它派生。
    */
-  const openBand = findAgeBand(OPEN_MATH_BAND);
+  const openBand = findAgeBand(band || OPEN_MATH_BAND);
   const bandAge = pickAgeBandAge(openBand, isEn ? "en" : tw ? "zh-TW" : "zh-CN");
   const bandName = isEn
     ? openBand.nameEn

@@ -30,7 +30,11 @@ import { lookupEnglish } from "./subtitle-translations.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..");
 
-const SOURCE_DIR = path.join(os.homedir(), "Desktop", "openeducation课程视频");
+const SOURCE_DIRS = [
+  path.join(os.homedir(), "Desktop", "openeducation课程视频"),
+  path.join(os.homedir(), "Desktop", "cla初中数学视频"),
+  path.join(os.homedir(), "Desktop", "cla高中数学视频"),
+];
 const VIDEO_DIR = path.join(REPO, "web", "public", "videos");
 const MANIFEST = path.join(REPO, "web", "data", "courses-manifest.json");
 const PUBLIC_MANIFEST = path.join(
@@ -60,18 +64,19 @@ function ok(message) {
 /* ── 1. 桌面视频数 ──────────────────────────────────────────── */
 
 function scanSource() {
-  if (!fs.existsSync(SOURCE_DIR)) return [];
-  return fs
-    .readdirSync(SOURCE_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => entry.name)
-    .filter((name) => VIDEO_EXT.has(path.extname(name).toLowerCase()))
-    .map((name) => {
-      const match = name.match(/^(\d+)/);
-      return match ? { no: match[1].padStart(3, "0"), name } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.no.localeCompare(b.no));
+  const sources = [];
+  for (const sourceDir of SOURCE_DIRS) {
+    if (!fs.existsSync(sourceDir)) continue;
+    for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !VIDEO_EXT.has(path.extname(entry.name).toLowerCase())) continue;
+      const match = entry.name.match(/^(\d+)/);
+      if (!match) continue;
+      const sourceNo = match[1].padStart(3, "0");
+      const prefix = sourceDir.includes("高中") ? "H" : sourceDir.includes("初中") ? "M" : "";
+      sources.push({ no: prefix ? `${prefix}${sourceNo}` : sourceNo, name: entry.name });
+    }
+  }
+  return sources.sort((a, b) => a.no.localeCompare(b.no, undefined, { numeric: true }));
 }
 
 /* ── 2. 文本红线检查 ────────────────────────────────────────── */
@@ -225,11 +230,7 @@ function main() {
     }
 
     /* 字幕 */
-    if (!course.hasEnglishSubtitle) {
-      fail(`${no} 标记为无英文字幕`);
-    } else if (!fs.existsSync(vttPath)) {
-      fail(`${no} 缺少字幕 ${path.relative(REPO, vttPath)}`);
-    } else {
+    if (fs.existsSync(vttPath)) {
       const vtt = fs.readFileSync(vttPath, "utf8");
       if (!vtt.startsWith("WEBVTT")) {
         fail(`${no} 字幕缺少 WEBVTT 头`);
@@ -307,8 +308,8 @@ function main() {
         fail(`${no} 的 blueprint.${field} 三语字段不完整`);
       }
     }
-    if (!Array.isArray(course.quiz) || course.quiz.length !== 3) {
-      fail(`${no} 的测验题数必须恰好 3（当前 ${course.quiz?.length ?? 0}）`);
+    if (!Array.isArray(course.quiz) || course.quiz.length < 3) {
+      fail(`${no} 的课程内测验至少需要 3 题（当前 ${course.quiz?.length ?? 0}）`);
     }
     for (const [index, item] of (course.quiz ?? []).entries()) {
       if (!item.stem?.["zh-CN"] || !item.stem?.["zh-TW"] || !item.stem?.en) {

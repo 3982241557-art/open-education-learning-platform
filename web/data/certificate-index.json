@@ -2,6 +2,7 @@
   {
     "id": "course-001",
     "no": "001",
+    "band": "middle",
     "title": {
       "zh-CN": "正负数：努力为何常常感觉在退步",
       "zh-TW": "正負數：努力為何常常感覺在退步",
@@ -14,8 +15,24 @@
     }
   },
   {
+    "id": "course-H001",
+    "no": "H001",
+    "band": "high",
+    "title": {
+      "zh-CN": "集合的交并补：你的世界坐标系",
+      "zh-TW": "集合的交並補：你的世界座標系",
+      "en": "Intersections, Unions and Complements: The Coordinate System of Your World"
+    },
+    "topic": {
+      "zh-CN": "集合运算",
+      "zh-TW": "集合運算",
+      "en": "Set operations"
+    }
+  },
+  {
     "id": "course-002",
     "no": "002",
+    "band": "middle",
     "title": {
       "zh-CN": "绝对值：真实世界从不看方向口号",
       "zh-TW": "絕對值：真實世界從不看方向口號",
@@ -28,8 +45,24 @@
     }
   },
   {
+    "id": "course-H002",
+    "no": "H002",
+    "band": "high",
+    "title": {
+      "zh-CN": "为什么空集能包容万物",
+      "zh-TW": "為什麼空集能包容萬物",
+      "en": "Why the Empty Set Can Contain Everything"
+    },
+    "topic": {
+      "zh-CN": "空集",
+      "zh-TW": "空集",
+      "en": "Empty set"
+    }
+  },
+  {
     "id": "course-003",
     "no": "003",
+    "band": "middle",
     "title": {
       "zh-CN": "数轴与时间：一次只采一个刻度",
       "zh-TW": "數軸與時間：一次只採一個刻度",
@@ -44,6 +77,7 @@
   {
     "id": "course-004",
     "no": "004",
+    "band": "middle",
     "title": {
       "zh-CN": "分数与分工：重新定义「单位一」",
       "zh-TW": "分數與分工：重新定義「單位一」",
@@ -58,6 +92,7 @@
   {
     "id": "course-005",
     "no": "005",
+    "band": "middle",
     "title": {
       "zh-CN": "根号：给不可避免的毛刺一个确定的名字",
       "zh-TW": "根號：給不可避免的毛刺一個確定的名字",
@@ -72,6 +107,7 @@
   {
     "id": "course-006",
     "no": "006",
+    "band": "middle",
     "title": {
       "zh-CN": "科学计数法：把庞大基数压成一个小指数",
       "zh-TW": "科學計數法：把龐大基數壓成一個小指數",
@@ -86,6 +122,7 @@
   {
     "id": "course-007",
     "no": "007",
+    "band": "middle",
     "title": {
       "zh-CN": "质因数分解：把大山拆回不可分的碎片",
       "zh-TW": "質因數分解：把大山拆回不可分的碎片",
@@ -100,6 +137,7 @@
   {
     "id": "course-009",
     "no": "009",
+    "band": "middle",
     "title": {
       "zh-CN": "最小公倍数：不同频率的系统如何自发同步",
       "zh-TW": "最小公倍數：不同頻率的系統如何自發同步",
@@ -114,6 +152,7 @@
   {
     "id": "course-010",
     "no": "010",
+    "band": "middle",
     "title": {
       "zh-CN": "纳什均衡：人际冷战的底层逻辑",
       "zh-TW": "納什均衡：人際冷戰的底層邏輯",
@@ -128,6 +167,7 @@
   {
     "id": "course-011",
     "no": "011",
+    "band": "middle",
     "title": {
       "zh-CN": "等式：一架天平如何衡量你与现实的平衡",
       "zh-TW": "等式：一架天平如何衡量你與現實的平衡",
@@ -142,6 +182,7 @@
   {
     "id": "course-012",
     "no": "012",
+    "band": "middle",
     "title": {
       "zh-CN": "配方法：给散乱的碎片补上一块刚好吻合的角",
       "zh-TW": "配方法：給散亂的碎片補上一塊剛好吻合的角",
@@ -156,6 +197,7 @@
   {
     "id": "course-013",
     "no": "013",
+    "band": "middle",
     "title": {
       "zh-CN": "有理数乘方：二选一、四次判断，锁定十六个选项",
       "zh-TW": "有理數乘方：二選一、四次判斷，鎖定十六個選項",
@@ -170,6 +212,7 @@
   {
     "id": "course-014",
     "no": "014",
+    "band": "middle",
     "title": {
       "zh-CN": "移项变号：跨过等号时必须付出的真实代价",
       "zh-TW": "移項變號：跨過等號時必須付出的真實代價",
@@ -184,6 +227,7 @@
   {
     "id": "course-015",
     "no": "015",
+    "band": "middle",
     "title": {
       "zh-CN": "系数化为一：剥掉伪装后的真实消耗",
       "zh-TW": "係數化為一：剝掉偽裝後的真實消耗",
@@ -198,6 +242,7 @@
   {
     "id": "course-016",
     "no": "016",
+    "band": "middle",
     "title": {
       "zh-CN": "消元法：用一次等量代换解开纠缠的未知数",
       "zh-TW": "消元法：用一次等量代換解開糾纏的未知數",
@@ -212,6 +257,7 @@
   {
     "id": "course-017",
     "no": "017",
+    "band": "middle",
     "title": {
       "zh-CN": "平面直角坐标系：两条垂直线如何给平面定下坐标",
       "zh-TW": "平面直角坐標系：兩條垂直線如何給平面定下坐標",
@@ -226,6 +272,7 @@
   {
     "id": "course-018",
     "no": "018",
+    "band": "middle",
     "title": {
       "zh-CN": "对顶角：后视镜边那块看不见的盲区",
       "zh-TW": "對頂角：後視鏡邊那塊看不見的盲區",
@@ -240,6 +287,7 @@
   {
     "id": "course-019",
     "no": "019",
+    "band": "middle",
     "title": {
       "zh-CN": "平行线的性质：两千年前用一根木杆量出的地球周长",
       "zh-TW": "平行線的性質：兩千年前用一根木杆量出的地球周長",
@@ -254,6 +302,7 @@
   {
     "id": "course-020",
     "no": "020",
+    "band": "middle",
     "title": {
       "zh-CN": "三角形内角和：纸上的 180 度与球上的 270 度",
       "zh-TW": "三角形內角和：紙上的 180 度與球上的 270 度",
@@ -263,6 +312,186 @@
       "zh-CN": "三角形内角和",
       "zh-TW": "三角形內角和",
       "en": "Triangle Angle Sum"
+    }
+  },
+  {
+    "id": "course-M021",
+    "no": "M021",
+    "band": "middle",
+    "title": {
+      "zh-CN": "凸多边形外角和：360 度这把横定标尺",
+      "zh-TW": "凸多邊形外角和：360 度這把橫定標尺",
+      "en": "Exterior Angles of a Convex Polygon: 360 Degrees as a Fixed Ruler"
+    },
+    "topic": {
+      "zh-CN": "外角和定理",
+      "zh-TW": "外角和定理",
+      "en": "Exterior angle sum"
+    }
+  },
+  {
+    "id": "course-M022",
+    "no": "M022",
+    "band": "middle",
+    "title": {
+      "zh-CN": "外角和秒杀技巧：跳出内部，向外看",
+      "zh-TW": "外角和秒殺技巧：跳出內部，向外看",
+      "en": "The Exterior-Angle Shortcut: Step Outside the Figure and Look Outward"
+    },
+    "topic": {
+      "zh-CN": "解题视角",
+      "zh-TW": "解題視角",
+      "en": "Problem-solving viewpoint"
+    }
+  },
+  {
+    "id": "course-M023",
+    "no": "M023",
+    "band": "middle",
+    "title": {
+      "zh-CN": "全等三角形测量河宽：把天险搬到脚下",
+      "zh-TW": "全等三角形測量河寬：把天險搬到腳下",
+      "en": "Congruent Triangles: Moving an Impassable Distance to Solid Ground"
+    },
+    "topic": {
+      "zh-CN": "全等三角形",
+      "zh-TW": "全等三角形",
+      "en": "Congruent triangles"
+    }
+  },
+  {
+    "id": "course-M024",
+    "no": "M024",
+    "band": "middle",
+    "title": {
+      "zh-CN": "将军饮马问题",
+      "zh-TW": "最短路径",
+      "en": "Shortest paths and reflection"
+    },
+    "topic": {
+      "zh-CN": "最短路径",
+      "zh-TW": "最短路径",
+      "en": "几何最值"
+    }
+  },
+  {
+    "id": "course-M025",
+    "no": "M025",
+    "band": "middle",
+    "title": {
+      "zh-CN": "角平分线",
+      "zh-TW": "角平分线",
+      "en": "Angle Bisectors"
+    },
+    "topic": {
+      "zh-CN": "角平分线",
+      "zh-TW": "角平分线",
+      "en": "几何轨迹"
+    }
+  },
+  {
+    "id": "course-M026",
+    "no": "M026",
+    "band": "middle",
+    "title": {
+      "zh-CN": "垂直平分线",
+      "zh-TW": "垂直平分线",
+      "en": "Perpendicular Bisectors"
+    },
+    "topic": {
+      "zh-CN": "垂直平分线",
+      "zh-TW": "垂直平分线",
+      "en": "圆心定位"
+    }
+  },
+  {
+    "id": "course-M027",
+    "no": "M027",
+    "band": "middle",
+    "title": {
+      "zh-CN": "勾股定理",
+      "zh-TW": "直角三角形",
+      "en": "The Pythagorean Theorem"
+    },
+    "topic": {
+      "zh-CN": "直角三角形",
+      "zh-TW": "直角三角形",
+      "en": "长度计算"
+    }
+  },
+  {
+    "id": "course-M028",
+    "no": "M028",
+    "band": "middle",
+    "title": {
+      "zh-CN": "勾股定理逆定理",
+      "zh-TW": "逆定理",
+      "en": "The Converse of the Pythagorean Theorem"
+    },
+    "topic": {
+      "zh-CN": "逆定理",
+      "zh-TW": "逆定理",
+      "en": "直角识别"
+    }
+  },
+  {
+    "id": "course-M029",
+    "no": "M029",
+    "band": "middle",
+    "title": {
+      "zh-CN": "平行四边形",
+      "zh-TW": "平行四边形",
+      "en": "Parallelograms"
+    },
+    "topic": {
+      "zh-CN": "平行四边形",
+      "zh-TW": "平行四边形",
+      "en": "面积关系"
+    }
+  },
+  {
+    "id": "course-M030",
+    "no": "M030",
+    "band": "middle",
+    "title": {
+      "zh-CN": "矩形与菱形",
+      "zh-TW": "特殊四边形",
+      "en": "Rectangles and Rhombi"
+    },
+    "topic": {
+      "zh-CN": "特殊四边形",
+      "zh-TW": "特殊四边形",
+      "en": "图形分类"
+    }
+  },
+  {
+    "id": "course-M031",
+    "no": "M031",
+    "band": "middle",
+    "title": {
+      "zh-CN": "二维码定位必须靠正方形",
+      "zh-TW": "二维码",
+      "en": "Why QR Codes Use Square Finder Patterns"
+    },
+    "topic": {
+      "zh-CN": "二维码",
+      "zh-TW": "二维码",
+      "en": "定位识别"
+    }
+  },
+  {
+    "id": "course-M032",
+    "no": "M032",
+    "band": "middle",
+    "title": {
+      "zh-CN": "补充几何探究",
+      "zh-TW": "几何探究",
+      "en": "Supplementary Geometry Investigation"
+    },
+    "topic": {
+      "zh-CN": "几何探究",
+      "zh-TW": "几何探究",
+      "en": "推理方法"
     }
   }
 ]

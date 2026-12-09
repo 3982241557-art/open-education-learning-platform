@@ -102,6 +102,7 @@ const index = courses.map((course) => {
   return {
     id: course.id,
     no: course.no,
+    band: course.band ?? "middle",
     title: course.title,
     topic: refined
       ? { "zh-CN": refined.zh, "zh-TW": refined.tw, en: refined.en }

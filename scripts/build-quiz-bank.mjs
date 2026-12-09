@@ -53,8 +53,20 @@ for (const file of files) {
     problems.push(`${file} 没有导出数组`);
     continue;
   }
-  // 课程 id 从文件名推导——``001.js`` → ``course-001``。
-  const courseId = `course-${file.match(/^(\d+)/)?.[1] ?? ""}`;
+  /*
+   * 课程 id 从文件名推导——
+   *
+   *   ``001.js``  → ``course-001``   （历史遗留的裸编号）
+   *   ``M021.js`` → ``course-M021`` （双学段新增，带学段前缀）
+   *
+   * ⛔ 前缀是**学段编号空间**的一部分——
+   *    初中 ``M`` 与高中 ``H`` 的编号彼此独立，
+   *    所以文件名必须带前缀，不能只留数字。
+   */
+  const partName = file.replace(/\.js$/, "");
+  // 历史题库允许用 003a.js / 003b.js 分片，但它们仍属于 course-003。
+  const courseNo = partName.match(/^\d+/)?.[0] ?? partName;
+  const courseId = `course-${courseNo}`;
   const list = merged.get(courseId) ?? [];
   list.push(...questions);
   merged.set(courseId, list);
@@ -137,6 +149,16 @@ const output = {
 };
 
 writeFileSync(OUT_FILE, `${JSON.stringify(output, null, 2)}\n`, "utf8");
+
+// 新增学段课程的内嵌测验与完整题库保持同源，历史课程条目保持原样。
+for (const course of manifest.courses) {
+  if (/^[MH]\d+$/.test(course.no)) {
+    course.quiz = merged.get(course.id).slice(0, 3);
+  }
+}
+for (const relative of ["web/data/courses-manifest.json", "web/public/data/courses-manifest.json"]) {
+  writeFileSync(join(ROOT, relative), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+}
 
 console.log(`✓ 题库已生成：${OUT_FILE}`);
 console.log(`  课程数：${merged.size}`);
