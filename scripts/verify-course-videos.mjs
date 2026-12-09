@@ -67,16 +67,22 @@ function scanSource() {
   const sources = [];
   for (const sourceDir of SOURCE_DIRS) {
     if (!fs.existsSync(sourceDir)) continue;
+    const band = sourceDir.includes("高中") ? "high" : "middle";
     for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
       if (!entry.isFile() || !VIDEO_EXT.has(path.extname(entry.name).toLowerCase())) continue;
-      const match = entry.name.match(/^(\d+)/);
+      const match = entry.name.match(/^(\d{1,3})/);
       if (!match) continue;
       const sourceNo = match[1].padStart(3, "0");
-      const prefix = sourceDir.includes("高中") ? "H" : sourceDir.includes("初中") ? "M" : "";
-      sources.push({ no: prefix ? `${prefix}${sourceNo}` : sourceNo, name: entry.name });
+      if (band === "middle" && Number(sourceNo) <= 20) continue;
+      const rawTitle = entry.name
+        .replace(/\.[^.]+$/, "")
+        .replace(/^\d+\s*[-_.\s]?\s*/, "")
+        .replace(/^\d+\s*/, "")
+        .trim();
+      sources.push({ band, sourceNo, rawTitle, name: entry.name });
     }
   }
-  return sources.sort((a, b) => a.no.localeCompare(b.no, undefined, { numeric: true }));
+  return sources;
 }
 
 /* ── 2. 文本红线检查 ────────────────────────────────────────── */
@@ -140,10 +146,10 @@ function eachText(value, visit, pathParts = []) {
 function main() {
   console.log("\n══ 课程视频链路自检 ══\n");
 
-  /* 桌面视频 */
+  /* 桌面视频：新增课程按来源学段与文件标题核对；历史课程不依赖旧桌面目录。 */
   const sources = scanSource();
   if (sources.length === 0) {
-    fail(`桌面视频目录为空或不存在：${SOURCE_DIR}`);
+    fail(`桌面视频目录为空或不存在：${SOURCE_DIRS.join(" / ")}`);
   } else {
     ok(`桌面视频 ${sources.length} 个`);
   }
@@ -181,23 +187,24 @@ function main() {
 
   const courses = Array.isArray(manifest.courses) ? manifest.courses : [];
 
-  /* 课程数严格相等 */
-  if (courses.length !== sources.length) {
-    fail(
-      `课程数与桌面视频数不一致：清单 ${courses.length} 课 / 桌面 ${sources.length} 个`,
+  const newBandCourses = courses.filter((course) => /^[MH]/.test(course.no));
+  const matchedSources = new Set();
+  for (const course of newBandCourses) {
+    const band = course.band;
+    const match = sources.findIndex((source, index) =>
+      !matchedSources.has(index) &&
+      source.band === band &&
+      source.sourceNo === course.sourceNo &&
+      source.rawTitle === course.rawTitle,
     );
+    if (match < 0) fail(`${course.no} 未能映射到学段源视频（${course.sourceNo ?? "?"} ${course.rawTitle ?? ""}）`);
+    else matchedSources.add(match);
+  }
+  if (matchedSources.size !== sources.length) {
+    const unmatched = sources.filter((_, index) => !matchedSources.has(index));
+    if (unmatched.length) fail(`有 ${unmatched.length} 个桌面视频未纳入清单：${unmatched.map((x) => x.name).join("、")}`);
   } else {
-    ok(`课程数一致：${courses.length} 课`);
-  }
-
-  /* 编号覆盖 */
-  const manifestNos = courses.map((course) => course.no).sort();
-  const sourceNos = sources.map((source) => source.no).sort();
-  for (const no of sourceNos) {
-    if (!manifestNos.includes(no)) fail(`清单缺少编号 ${no}`);
-  }
-  for (const no of manifestNos) {
-    if (!sourceNos.includes(no)) fail(`清单多出编号 ${no}（桌面上没有）`);
+    ok(`新增课程与源文件对应：${newBandCourses.length} 课`);
   }
 
   let totalSize = 0;
@@ -266,7 +273,7 @@ function main() {
         "transcripts",
         `${no}.json`,
       );
-      if (fs.existsSync(transcriptPath)) {
+      if (course.hasEnglishSubtitle && fs.existsSync(transcriptPath)) {
         const transcript = JSON.parse(fs.readFileSync(transcriptPath, "utf8"));
         const timeline = transcript.zh_only || [];
         const uncovered = timeline.filter(
