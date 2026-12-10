@@ -343,13 +343,18 @@ export function TowerMeasureLab() {
   const [eye, setEye] = useState(1.6);
 
   const height = distance * Math.tan(deg(elevation)) + eye;
-  const mirrorHeight = (distance / distance) * eye; // 镜面法示意：等距
+  /*
+   * 镜面法：人眼高 eye、人到镜距离已知、镜到塔距离 = distance，
+   * 入射角 = 反射角 ⇒ 两个直角三角形相似 ⇒ 塔高 = eye × (镜到塔 / 人到镜)。
+   * 这里约定人到镜为 distance 的一半，所以比例是 2。
+   */
+  const mirrorHeight = eye * 2;
 
   const readout: Tri =
     method === "sight"
       ? { "zh-CN": `水平距离 ${distance} 米，仰角 ${elevation}°，眼高 ${eye} 米 → 塔高约 ${height.toFixed(1)} 米。`, "zh-TW": `水平距離 ${distance} 米，仰角 ${elevation}°，眼高 ${eye} 米 → 塔高約 ${height.toFixed(1)} 米。`, en: `Distance ${distance} m, elevation ${elevation}°, eye ${eye} m → tower ≈ ${height.toFixed(1)} m.` }
       : method === "mirror"
-        ? { "zh-CN": `镜面反射：入射角等于反射角，人 ${eye} 米、到镜距离与镜到塔等距时，塔高 = 人高 ${mirrorHeight.toFixed(1)} 米（等距示意图）。`, "zh-TW": `鏡面反射：入射角等於反射角，人 ${eye} 米、到鏡距離與鏡到塔等距時，塔高 = 人高 ${mirrorHeight.toFixed(1)} 米（等距示意圖）。`, en: `Mirror: incidence equals reflection, so at equal distances the tower equals the person's ${mirrorHeight.toFixed(1)} m (schematic).` }
+        ? { "zh-CN": `镜面反射：入射角 = 反射角，人眼 ${eye} 米；镜到塔是人到镜的 2 倍 → 塔高 = ${eye} × 2 = ${mirrorHeight.toFixed(1)} 米。`, "zh-TW": `鏡面反射：入射角 = 反射角，人眼 ${eye} 米；鏡到塔是人到鏡的 2 倍 → 塔高 = ${eye} × 2 = ${mirrorHeight.toFixed(1)} 米。`, en: `Mirror: incidence = reflection, eye ${eye} m; mirror-to-tower is twice person-to-mirror → tower = ${eye} × 2 = ${mirrorHeight.toFixed(1)} m.` }
         : { "zh-CN": `位似：以中心缩放，对应点共线，塔的像与人成同一比例。`, "zh-TW": `位似：以中心縮放，對應點共線，塔的像與人成同一比例。`, en: `Homothety: scaling from a centre keeps matching points collinear, so the tower's image is proportional to the person.` };
 
   return (
@@ -495,6 +500,10 @@ export function AltitudeDropLab() {
   const [side, setSide] = useState(6);
   const [foot, setFoot] = useState(3);
 
+  /*
+   * ⛔ 垂足在底边外时，底边分段是「差」：两段分别为 foot 与 |base − foot|，
+   *    高仍由勾股定理给出，但底边长度必须取绝对值，不能出现负面积。
+   */
   const h = Math.sqrt(Math.max(0, side * side - foot * foot));
   const inside = foot >= 0 && foot <= base;
   const other = Math.sqrt(Math.max(0, side * side - (base - foot) * (base - foot)));
@@ -621,14 +630,25 @@ export function PerpendicularChordLab() {
   const [r, setR] = useState(10);
   const [chord, setChord] = useState(12);
 
-  const half = Math.min(r, chord / 2);
-  const dist = Math.sqrt(Math.max(0, r * r - half * half));
+  /*
+   * ⛔ **不静默截断**——弦长超过直径是真实的不可能状态，
+   *    要让学习者看见，而不是偷偷把半弦夹到半径。
+   *    不可能时半弦按真实值算，弦心距显示为 0（避免根号下负数）。
+   */
   const valid = chord <= 2 * r;
+  const half = chord / 2;
+  const dist = valid ? Math.sqrt(Math.max(0, r * r - half * half)) : 0;
 
   const readout: Tri = {
-    "zh-CN": `半径 ${r}、弦长 ${chord}：半弦 ${half}，弦心距 ${dist.toFixed(2)}。`,
-    "zh-TW": `半徑 ${r}、弦長 ${chord}：半弦 ${half}，弦心距 ${dist.toFixed(2)}。`,
-    en: `Radius ${r}, chord ${chord}: half-chord ${half}, distance to centre ${dist.toFixed(2)}.`,
+    "zh-CN": valid
+      ? `半径 ${r}、弦长 ${chord}：半弦 ${half}，弦心距 ${dist.toFixed(2)}（r² = a² + d²）。`
+      : `弦长 ${chord} 超过直径 ${2 * r}：这样的弦不存在。`,
+    "zh-TW": valid
+      ? `半徑 ${r}、弦長 ${chord}：半弦 ${half}，弦心距 ${dist.toFixed(2)}（r² = a² + d²）。`
+      : `弦長 ${chord} 超過直徑 ${2 * r}：這樣的弦不存在。`,
+    en: valid
+      ? `Radius ${r}, chord ${chord}: half-chord ${half}, distance to centre ${dist.toFixed(2)} (r² = a² + d²).`
+      : `Chord ${chord} exceeds the diameter ${2 * r}: no such chord exists.`,
   };
 
   return (
@@ -639,7 +659,7 @@ export function PerpendicularChordLab() {
         en: "Drag radius and chord and watch r² = half-chord² + distance² hold every time.",
       }}
       readout={readout}
-      reached={!valid || chord === 2 * r}
+      reached={valid && chord === 2 * r}
       epiphany={{
         "zh-CN": "垂径定理把圆的问题变成直角三角形问题：弦的一半、弦心距、半径，正好凑成勾股。",
         "zh-TW": "垂徑定理把圓的問題變成直角三角形問題：弦的一半、弦心距、半徑，正好湊成勾股。",
@@ -650,8 +670,15 @@ export function PerpendicularChordLab() {
         <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
           <svg viewBox="0 0 200 160" className="w-full max-w-[220px]">
             <circle cx="100" cy="80" r={r * 6} fill="none" stroke="var(--foreground)" strokeWidth="1.4" />
-            {/* 弦 */}
-            <line x1={100 - half * 6} y1={80 + dist * 6} x2={100 + half * 6} y2={80 + dist * 6} stroke="#1D4ED8" strokeWidth="2" />
+            {/* 弦（不可能时画成直径并标红） */}
+            <line
+              x1={100 - Math.min(half, r) * 6}
+              y1={80 + dist * 6}
+              x2={100 + Math.min(half, r) * 6}
+              y2={80 + dist * 6}
+              stroke={valid ? "#1D4ED8" : "#DC2626"}
+              strokeWidth="2"
+            />
             {/* 弦心距 */}
             <line x1="100" y1="80" x2="100" y2={80 + dist * 6} stroke="#60A5FA" strokeWidth="1.3" strokeDasharray="3 2" />
             {/* 半径 */}
@@ -670,7 +697,7 @@ export function PerpendicularChordLab() {
           {[
             { k: "r²", v: (r * r).toString() },
             { k: "a²", v: (half * half).toString() },
-            { k: "d²", v: (dist * dist).toFixed(1) },
+            { k: "d²", v: valid ? (dist * dist).toFixed(1) : "—" },
           ].map((it) => (
             <div key={it.k} className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-2 text-center">
               <p className="font-mono text-[10px] text-[var(--muted-foreground)]">{it.k}</p>

@@ -360,6 +360,21 @@ function scanBand(band, publishedIndex) {
 
   /* ── ① 滤掉已上架（按课题核心词 + 裸编号，不依赖站内号）─── */
 
+  /*
+   * ⛔ **补做模式**：已上架的课也参与「素材补做」——
+   *    只要它缺有效字幕，就按清单里的站内编号补做。
+   *
+   *    正常模式下已上架的课一律跳过，绝不重做。
+   */
+  const repairing = REPAIR || STAGE === "repair";
+  const needsRepair = (no) => {
+    const vttPath = path.join(PUBLIC_DIR, "subtitles", `${no}.en.vtt`);
+    if (!fs.existsSync(vttPath)) return true;
+    return !/\d{2}:\d{2}:\d{2}\.\d{3}\s+-->/.test(
+      fs.readFileSync(vttPath, "utf8"),
+    );
+  };
+
   const fresh = [];
   for (const item of parsed) {
     const itemCore = item.rawTitle.split(/[：:]/)[0].trim();
@@ -374,6 +389,19 @@ function scanBand(band, publishedIndex) {
           entry.core === itemCore ||
           entry.fp === itemFp),
     );
+
+    if (alreadyPublished && repairing && needsRepair(alreadyPublished.course.no)) {
+      fresh.push({
+        ...item,
+        band: band.id,
+        bandLabel: band.label,
+        siteNo: alreadyPublished.course.no,
+        siteOrder: Number(String(alreadyPublished.course.no).replace(/^[A-Za-z]/, "")),
+        repairOnly: true,
+        reuseNo: true,
+      });
+      continue;
+    }
 
     if (alreadyPublished) {
       skipped.push({
@@ -409,6 +437,7 @@ function scanBand(band, publishedIndex) {
     ...[...used].map((no) => Number(no) + 1).filter(Number.isFinite),
   );
   for (const item of fresh) {
+    if (item.reuseNo) continue;
     let siteNo;
     do {
       siteNo = `${band.prefix}${String(nextNo).padStart(3, "0")}`;
@@ -573,6 +602,45 @@ function cacheValid(cachePath, source, trim) {
   }
 }
 
+/**
+ * 现有字幕是否与听写缓存对得上。
+ *
+ * 取字幕里第一条英文，反查它属于哪条中文句子，再看这句中文
+ * 是否出现在缓存的听写里。字幕缺省时返回 true（交给下游处理）。
+ */
+function subtitleMatchesCache(cachePath, vttPath) {
+  if (!fs.existsSync(cachePath) || !fs.existsSync(vttPath)) return true;
+  const vtt = fs.readFileSync(vttPath, "utf8");
+  const firstEn = vtt
+    .split("\n")
+    .map((line) => line.trim())
+    .find((line) => line && !line.includes("-->") && line !== "WEBVTT" && !/^\d+$/.test(line));
+  if (!firstEn) return true;
+  const cached = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+  const timeline = cached.zh_only?.length ? cached.zh_only : cached.segments || [];
+  const zhSentences = timeline.map((seg) => seg.text ?? seg.zh ?? "");
+  const owned = zhSentences.find((zh) => lookupEnglish(zh) === firstEn);
+  /* 字幕第一句在这份听写里找不到出处 → 是别的课的字幕，判为不匹配。 */
+  if (!owned) return false;
+  const key = normalizeZh(owned);
+  return (cached.segments || []).some((seg) => normalizeZh(seg.zh ?? "") === key);
+}
+
+/** 缓存里是否有可用的听写句子（不比对源文件指纹）。 */
+function cacheHasSegments(cachePath) {
+  if (!fs.existsSync(cachePath)) return false;
+  try {
+    const cached = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+    return (
+      Array.isArray(cached.segments) &&
+      cached.segments.length > 0 &&
+      Array.isArray(cached.zh_only)
+    );
+  } catch {
+    return false;
+  }
+}
+
 /** 跑一次听写（中文转写 + 英文翻译）。 */
 async function transcribe(video, trimmedPath, cachePath) {
   const python = resolvePython();
@@ -721,7 +789,9 @@ async function main() {
       );
 
       // ① 裁剪。
+      /* ⛔ 补做模式绝不重新裁剪——已有视频一字不动。 */
       let needTrim = (FORCE && !video.repairOnly) || !fs.existsSync(trimmedPath);
+      if (REPAIR || STAGE === "repair") needTrim = !fs.existsSync(trimmedPath);
       if (!needTrim) {
         const existing = probeDuration(trimmedPath);
         needTrim = Math.abs(existing - targetDuration) > 0.35;
@@ -744,9 +814,33 @@ async function main() {
       // ③ 听写。
       let transcript = null;
       if (!NO_TRANSCRIBE) {
-        if (cacheValid(cachePath, video.sourcePath, TRIM_TAIL_SECONDS)) {
+        /*
+         * ⛔ **补做模式下缓存只按「有内容」判断**——
+         *    源文件的 mtime 会随拷贝 / 同步变化，若严格比对
+         *    sourceSize+mtime，真实听写会被判失效而重新转写。
+         *    补做模式的语义是「资源已存在，只补缺失的字幕」，
+         *    所以这里只要缓存里有句子就直接复用。
+         */
+        const cachedOk =
+          REPAIR || STAGE === "repair"
+            ? cacheHasSegments(cachePath)
+            : cacheValid(cachePath, video.sourcePath, TRIM_TAIL_SECONDS);
+        if (cachedOk) {
           transcript = JSON.parse(fs.readFileSync(cachePath, "utf8"));
-          console.log(`   · 听写缓存命中（${transcript.segments.length} 段）`);
+          /*
+           * ⛔ 缓存按站内编号存，但编号可能对错了课（历史遗留）。
+           *    补做模式下核对：字幕里的中文句子必须真出现在视频听写里，
+           *    对不上就视为无缓存，绝不把别的课的字幕安到这课上。
+           */
+          const mismatch =
+            (REPAIR || STAGE === "repair") &&
+            !subtitleMatchesCache(cachePath, vttPath);
+          if (mismatch) {
+            console.log("   ! 现有字幕与听写不匹配（编号错位），跳过、不重写");
+            transcript = null;
+          } else {
+            console.log(`   · 听写缓存命中（${transcript.segments.length} 段）`);
+          }
         } else {
           console.log("   ⏳ Whisper 听写中（中文转写 + 英文翻译）…");
           transcript = await transcribe(video, trimmedPath, cachePath);
@@ -759,6 +853,27 @@ async function main() {
       // ④ 英文字幕。
       let subtitleOk = fs.existsSync(vttPath) &&
         /\d{2}:\d{2}:\d{2}\.\d{3}\s+-->/.test(fs.readFileSync(vttPath, "utf8"));
+      /*
+       * ⛔ **补做模式下已有的有效字幕一字不动**（需求红线）；
+       *    只有字幕缺失或为空时才重新生成。
+       */
+      if ((REPAIR || STAGE === "repair") && subtitleOk) {
+        console.log("   · 英文字幕已存在且有效，保持原样");
+        if (transcript) {
+          results.push({
+            video,
+            sourceDuration,
+            duration: targetDuration,
+            trimmedPath,
+            posterPath,
+            vttPath,
+            subtitleOk,
+            transcript,
+            size: fs.existsSync(trimmedPath) ? fs.statSync(trimmedPath).size : 0,
+          });
+        }
+        continue;
+      }
       if (transcript && (transcript.zh_only || transcript.segments).length > 0) {
         subtitleOk = writeVtt(transcript, vttPath);
         console.log(
@@ -784,6 +899,19 @@ async function main() {
 
   if (results.length === 0) {
     console.log("\n✓ 没有新增视频——已上架数据一字未动。");
+    return;
+  }
+
+  /* ⛔ **补做模式：只补素材，不写清单**——清单条目已存在，一字不动。 */
+  if (REPAIR || STAGE === "repair") {
+    console.log("\n══ 补做完成（清单未写）══");
+    for (const result of results) {
+      console.log(
+        `  ${result.video.siteNo}  ${result.video.bandLabel}  ` +
+          `字幕 ${result.subtitleOk ? "✓" : "✗"}  ` +
+          `听写 ${result.transcript?.segments?.length ?? 0} 段`,
+      );
+    }
     return;
   }
 

@@ -5,7 +5,10 @@ import {
   LabShell,
   LabSlider,
   LabChoice,
+  LabParams,
+  LabDerivation,
   useTri,
+  type DerivationStep,
   type Tri,
 } from "@/components/interactives/lab-primitives";
 
@@ -17,6 +20,134 @@ import {
  * 各自的交互实验。视觉延续黑 / 蓝 / 白极简风格，
  * 兼容浅色与深色模式。
  */
+
+/* ══════════════════ M024 将军饮马 · 镜面最短路径 ══════════════════ */
+
+/**
+ * 将军饮马：从 A 出发、到河边 P 饮水、再回 B，找最短路线。
+ *
+ * 把 B 关于河线（x 轴）镜像成 B′，则 |AP| + |PB| = |AP| + |PB′|，
+ * 最小值在 A、P、B′ 共线时取得，等于 |AB′|。
+ */
+export function ReflectedPathLab() {
+  const t = useTri();
+  const [ax, setAx] = useState(30);
+  const [ay, setAy] = useState(70);
+  const [bx, setBx] = useState(140);
+  const [by, setBy] = useState(50);
+
+  /* ── 唯一的几何状态与计算 ── 画布用同一组量。 */
+  const riverY = 110; // 河线（画布坐标，y 向下）
+  const bMirrorY = 2 * riverY - by; // B 关于河线的镜像
+
+  /* 最优饮水点 P：A 与 B′ 连线与河线的交点。 */
+  const denom = bMirrorY - ay;
+  const pX = Math.abs(denom) < 1e-9 ? ax : ax + ((riverY - ay) * (bx - ax)) / denom;
+
+  const dist = (x1: number, y1: number, x2: number, y2: number) =>
+    Math.hypot(x2 - x1, y2 - y1);
+
+  const shortest = dist(ax, ay, bx, bMirrorY);
+  const viaP = dist(ax, ay, pX, riverY) + dist(pX, riverY, bx, by);
+  const naive = dist(ax, ay, bx / 2, riverY) + dist(bx / 2, riverY, bx, by);
+
+  const fmt = (n: number) => n.toFixed(1);
+
+  const readout: Tri = {
+    "zh-CN": `最短路线 A → P → B = ${fmt(shortest)}；任意点在河中间饮水为 ${fmt(naive)}。P 落在 x = ${fmt(pX)}。`,
+    "zh-TW": `最短路線 A → P → B = ${fmt(shortest)}；任意點在河中間飲水為 ${fmt(naive)}。P 落在 x = ${fmt(pX)}。`,
+    en: `Shortest A → P → B = ${fmt(shortest)}; drinking mid-river gives ${fmt(naive)}. P falls at x = ${fmt(pX)}.`,
+  };
+
+  const steps: DerivationStep[] = [
+    {
+      formula: "PB = PB′",
+      substituted: `（对称）`,
+      result: `B′ = (${bx}, ${bMirrorY})`,
+    },
+    {
+      formula: "AP + PB = AP + PB′ ≥ AB′",
+      substituted: `≥ ${fmt(shortest)}`,
+      result: "",
+    },
+    {
+      formula: "P = AB′ ∩ 河线",
+      substituted: `x = ${fmt(pX)}`,
+      result: `AP+PB = ${fmt(viaP)}`,
+    },
+  ];
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动 A、B：把 B 关于河线镜像成 B′，最短饮水路线就是直线 AB′。",
+        "zh-TW": "拖動 A、B：把 B 關於河線鏡像成 B′，最短飲水路線就是直線 AB′。",
+        en: "Drag A and B: mirror B across the river into B′; the shortest route is the straight line AB′.",
+      }}
+      readout={readout}
+      reached={Math.abs(viaP - shortest) < 0.2}
+      epiphany={{
+        "zh-CN": "折线的最短问题，交给镜像变成直线问题：两点之间，线段最短。",
+        "zh-TW": "折線的最短問題，交給鏡像變成直線問題：兩點之間，線段最短。",
+        en: "A shortest-broken-path problem becomes a shortest-straight-line problem after reflection: the segment between two points.",
+      }}
+    >
+      <div className="space-y-3">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
+          <svg viewBox="0 0 200 150" className="w-full max-w-[280px]">
+            {/* 河 */}
+            <rect x="0" y={riverY} width="200" height="40" fill="#60A5FA" opacity="0.12" />
+            <line x1="0" y1={riverY} x2="200" y2={riverY} stroke="#60A5FA" strokeWidth="1.4" />
+            <text x="6" y={riverY + 13} className="fill-[#60A5FA] text-[8.5px]">
+              {t({ "zh-CN": "河岸", "zh-TW": "河岸", en: "river" })}
+            </text>
+
+            {/* 镜像 B′ */}
+            <circle cx={bx} cy={bMirrorY} r="3" fill="none" stroke="#94A3B8" strokeDasharray="2 2" />
+            <text x={bx + 5} y={bMirrorY + 3} className="fill-[var(--muted-foreground)] text-[8.5px]">
+              B′
+            </text>
+            <line x1={bx} y1={by} x2={bx} y2={bMirrorY} stroke="#94A3B8" strokeDasharray="3 2" strokeWidth="0.9" />
+
+            {/* 最优折线 A → P → B */}
+            <polyline
+              points={`${ax},${ay} ${pX},${riverY} ${bx},${by}`}
+              fill="none"
+              stroke="#1D4ED8"
+              strokeWidth="2"
+            />
+            {/* 直线 A → B′ */}
+            <line x1={ax} y1={ay} x2={bx} y2={bMirrorY} stroke="#1D4ED8" strokeDasharray="3 2" strokeWidth="1" opacity="0.7" />
+
+            <circle cx={ax} cy={ay} r="3.2" fill="#1D4ED8" />
+            <text x={ax - 10} y={ay - 4} className="fill-[var(--foreground)] text-[9px] font-semibold">A</text>
+            <circle cx={bx} cy={by} r="3.2" fill="#1D4ED8" />
+            <text x={bx + 5} y={by - 4} className="fill-[var(--foreground)] text-[9px] font-semibold">B</text>
+            <circle cx={pX} cy={riverY} r="3" fill="#fff" stroke="#1D4ED8" strokeWidth="1.6" />
+            <text x={pX + 5} y={riverY - 3} className="fill-[#1D4ED8] text-[9px] font-semibold">P</text>
+          </svg>
+        </div>
+
+        <LabParams
+          rows={[
+            { symbol: "A", value: `(${ax}, ${ay})`, labelZh: "起点", labelTw: "起點", labelEn: "start" },
+            { symbol: "B", value: `(${bx}, ${by})`, labelZh: "终点", labelTw: "終點", labelEn: "end" },
+            { symbol: "B′", value: `(${bx}, ${bMirrorY})`, labelZh: "镜像", labelTw: "鏡像", labelEn: "mirror" },
+            { symbol: "P", value: `(${fmt(pX)}, ${riverY})`, labelZh: "饮水点", labelTw: "飲水點", labelEn: "drink point" },
+            { symbol: "L", value: fmt(shortest), labelZh: "最短", labelTw: "最短", labelEn: "shortest" },
+          ]}
+        />
+
+        <LabSlider spec={{ id: "ax", label: { "zh-CN": "A 横向位置", "zh-TW": "A 橫向位置", en: "A horizontal" }, min: 10, max: 100, step: 5, initial: 30 }} value={ax} onChange={setAx} />
+        <LabSlider spec={{ id: "ay", label: { "zh-CN": "A 离河距离", "zh-TW": "A 離河距離", en: "A distance to river" }, min: 30, max: 95, step: 5, initial: 70 }} value={ay} onChange={setAy} />
+        <LabSlider spec={{ id: "bx", label: { "zh-CN": "B 横向位置", "zh-TW": "B 橫向位置", en: "B horizontal" }, min: 100, max: 190, step: 5, initial: 140 }} value={bx} onChange={setBx} />
+        <LabSlider spec={{ id: "by", label: { "zh-CN": "B 离河距离", "zh-TW": "B 離河距離", en: "B distance to river" }, min: 20, max: 95, step: 5, initial: 50 }} value={by} onChange={setBy} />
+
+        <LabDerivation steps={steps} />
+      </div>
+    </LabShell>
+  );
+}
 
 /* ══════════════════ M021 凸多边形外角和 ══════════════════ */
 
@@ -428,28 +559,151 @@ export function PerpendicularBisectorLab() {
 
 export function SetOperationsLab() {
   const t = useTri();
-  const [cx, setCx] = useState(90);
-  const [r, setR] = useState(34);
 
-  const overlap = Math.max(0, 2 * r - Math.abs(cx - 100));
-  const union = 2 * Math.PI * r * r - overlap;
-  const universe = Math.PI * 70 * 70;
+  /* ── 唯一的几何状态 ── 画布与计算共用这一组量。 */
+  const RA = 52; // 大圆 A（全集内的集合）
+  const [cx, setCx] = useState(100); // 小圆 B 的圆心横坐标
+  const [rB, setRB] = useState(34); // 小圆 B 的半径
+  const [region, setRegion] = useState<"inter" | "union" | "complement">(
+    "inter",
+  );
+
+  const cy = 70;
+  const d = Math.abs(cx - 100); // 圆心距
+  const ra = RA;
+  const rb = rB;
+
+  /* ── 精确的面积计算：相离 / 内含 / 相交 三种情况 ── */
+  const { areaA, areaB, inter, union, complement, phase } = useMemo(() => {
+    const aA = Math.PI * ra * ra;
+    const aB = Math.PI * rb * rb;
+    const dd = Math.min(d, ra + rb);
+    let iA = 0;
+    let p: "separate" | "inside" | "overlap" = "overlap";
+    if (d >= ra + rb) {
+      iA = 0;
+      p = "separate";
+    } else if (d <= Math.abs(ra - rb)) {
+      iA = Math.PI * Math.min(ra, rb) ** 2;
+      p = "inside";
+    } else {
+      // 标准双圆弓形相交公式。
+      const part1 =
+        ra * ra * Math.acos((d * d + ra * ra - rb * rb) / (2 * d * ra));
+      const part2 =
+        rb * rb * Math.acos((d * d + rb * rb - ra * ra) / (2 * d * rb));
+      const part3 =
+        0.5 *
+        Math.sqrt(
+          Math.max(
+            0,
+            (-d + ra + rb) * (d + ra - rb) * (d - ra + rb) * (d + ra + rb),
+          ),
+        );
+      iA = part1 + part2 - part3;
+    }
+    void dd;
+    const uA = aA + aB - iA;
+    return {
+      areaA: aA,
+      areaB: aB,
+      inter: iA,
+      union: uA,
+      complement: Math.max(0, aA - uA),
+      phase: p,
+    };
+  }, [ra, rb, d]);
+
+  const fmt = (n: number) => n.toFixed(1);
+
+  const phaseText = {
+    "zh-CN":
+      phase === "separate"
+        ? "两圆相离"
+        : phase === "inside"
+          ? d <= ra - rb
+            ? "B 完全包含于 A"
+            : "A 完全包含于 B"
+          : "两圆相交",
+    "zh-TW":
+      phase === "separate"
+        ? "兩圓相離"
+        : phase === "inside"
+          ? d <= ra - rb
+            ? "B 完全包含於 A"
+            : "A 完全包含於 B"
+          : "兩圓相交",
+    en:
+      phase === "separate"
+        ? "circles separate"
+        : phase === "inside"
+          ? d <= ra - rb
+            ? "B lies inside A"
+            : "A lies inside B"
+          : "circles overlap",
+  } as Tri;
+
+  const regionName = {
+    "zh-CN": region === "inter" ? "交集 A∩B" : region === "union" ? "并集 A∪B" : "补集 ∁(A∪B)",
+    "zh-TW": region === "inter" ? "交集 A∩B" : region === "union" ? "並集 A∪B" : "補集 ∁(A∪B)",
+    en: region === "inter" ? "Intersection A∩B" : region === "union" ? "Union A∪B" : "Complement ∁(A∪B)",
+  } as Tri;
+
+  const regionArea = region === "inter" ? inter : region === "union" ? union : complement;
 
   const readout: Tri = {
-    "zh-CN": `交集面积 ${overlap.toFixed(0)}，并集面积 ${union.toFixed(0)}，补集面积 ${(universe - union).toFixed(0)}。`,
-    "zh-TW": `交集面積 ${overlap.toFixed(0)}，並集面積 ${union.toFixed(0)}，補集面積 ${(universe - union).toFixed(0)}。`,
-    en: `Intersection ${overlap.toFixed(0)}, union ${union.toFixed(0)}, complement ${(universe - union).toFixed(0)}.`,
+    "zh-CN": `${t(phaseText)}：${t(regionName)} 面积 ${fmt(regionArea)}（A ${fmt(areaA)}，B ${fmt(areaB)}，全集 U ${fmt(areaA)}）。`,
+    "zh-TW": `${t(phaseText)}：${t(regionName)} 面積 ${fmt(regionArea)}（A ${fmt(areaA)}，B ${fmt(areaB)}，全集 U ${fmt(areaA)}）。`,
+    en: `${t(phaseText)}: ${t(regionName)} = ${fmt(regionArea)} (A ${fmt(areaA)}, B ${fmt(areaB)}, universe U ${fmt(areaA)}).`,
   };
 
+  /* ── 推导步骤：随滑块实时变化 ── */
+  const steps: DerivationStep[] = [
+    {
+      formula: "S(A) = π·r_A²",
+      substituted: `= π × ${ra}²`,
+      result: `= ${fmt(areaA)}`,
+    },
+    {
+      formula: "S(B) = π·r_B²",
+      substituted: `= π × ${rb}²`,
+      result: `= ${fmt(areaB)}`,
+    },
+    {
+      formula:
+        phase === "separate"
+          ? "d ≥ r_A + r_B ⇒ S(A∩B) = 0"
+          : phase === "inside"
+            ? "d ≤ |r_A − r_B| ⇒ S(A∩B) = π·min(r_A,r_B)²"
+            : "S(A∩B) = r_A²·acos(…) + r_B²·acos(…) − ½√(…)",
+      substituted: `d = ${fmt(d)}`,
+      result: `= ${fmt(inter)}`,
+    },
+    {
+      formula: "S(A∪B) = S(A) + S(B) − S(A∩B)",
+      substituted: `= ${fmt(areaA)} + ${fmt(areaB)} − ${fmt(inter)}`,
+      result: `= ${fmt(union)}`,
+    },
+    {
+      formula: "S(∁(A∪B)) = S(U) − S(A∪B)",
+      substituted: `= ${fmt(areaA)} − ${fmt(union)}`,
+      result: `= ${fmt(complement)}`,
+    },
+  ];
+
+  /* ── 画布：与计算共用 d、rA、rB ── */
+  const showLens = phase === "overlap";
   return (
     <LabShell
       intro={{
-        "zh-CN": "拖动圆心与半径，实时读出交集、并集与补集的面积。",
-        "zh-TW": "拖動圓心與半徑，實時讀出交集、並集與補集的面積。",
-        en: "Drag the centre and radius to read the area of the intersection, union and complement live.",
+        "zh-CN":
+          "拖动圆心距与半径：画布、参数表与推导区共用同一组数据，实时算出交集、并集与补集面积。",
+        "zh-TW":
+          "拖動圓心距與半徑：畫布、參數表與推導區共用同一組數據，實時算出交集、並集與補集面積。",
+        en: "Drag the centre distance and radius: the canvas, the parameter table and the derivation share one data source and compute the intersection, union and complement live.",
       }}
       readout={readout}
-      reached={overlap > 0}
+      reached={inter > 0 && region === "inter"}
       epiphany={{
         "zh-CN":
           "交集是「同时属于」，并集是「至少属于」，补集是「明确不属于」——先分清是哪一种，困境就不再模糊。",
@@ -459,43 +713,163 @@ export function SetOperationsLab() {
           "Intersection means belonging to both, union means belonging to at least one, complement means explicitly not belonging; name the kind first and the dilemma sharpens.",
       }}
     >
-      <div className="space-y-4">
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
-          <svg viewBox="0 0 200 140" className="w-full max-w-[260px]">
-            <rect x="10" y="10" width="180" height="120" fill="none" stroke="#94A3B8" strokeWidth="1" strokeDasharray="4 3" />
-            <circle cx="100" cy="70" r="52" fill="#1D4ED8" opacity="0.14" stroke="#1D4ED8" strokeWidth="1" />
-            <circle cx={cx} cy="70" r={r} fill="#1D4ED8" opacity="0.22" stroke="#1D4ED8" strokeWidth="1.6" />
-            <text x="100" y="128" textAnchor="middle" className="fill-[var(--muted-foreground)] text-[8.5px]">
-              {t({ "zh-CN": "全集 U", "zh-TW": "全集 U", en: "Universe U" })}
+      <div className="space-y-3">
+        {/* 画布 */}
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
+          <svg viewBox="0 0 200 140" className="w-full max-w-[280px]">
+            <defs>
+              <clipPath id="clipA">
+                <circle cx="100" cy="70" r={ra} />
+              </clipPath>
+              <clipPath id="clipB">
+                <circle cx={cx} cy="70" r={rb} />
+              </clipPath>
+            </defs>
+
+            {/* 全集 U = 大圆 A 的外接方形（坐标参考） */}
+            <rect
+              x="10"
+              y="10"
+              width="180"
+              height="120"
+              fill="none"
+              stroke="#94A3B8"
+              strokeWidth="1"
+              strokeDasharray="4 3"
+            />
+            <text
+              x="100"
+              y="126"
+              textAnchor="middle"
+              className="fill-[var(--muted-foreground)] text-[8px]"
+            >
+              U
+            </text>
+
+            {/* 圆 A（全集内的集合） */}
+            <circle
+              cx="100"
+              cy="70"
+              r={ra}
+              fill="#1D4ED8"
+              opacity={region === "union" ? 0.16 : 0.1}
+              stroke="#1D4ED8"
+              strokeWidth="1.3"
+            />
+            {/* 圆 B */}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={rb}
+              fill="#1D4ED8"
+              opacity={region === "union" ? 0.16 : 0.1}
+              stroke="#1D4ED8"
+              strokeWidth="1.3"
+            />
+
+            {/* 高亮所选区域 */}
+            {region === "inter" && showLens ? (
+              <>
+                <circle cx="100" cy="70" r={ra} fill="#1D4ED8" opacity="0.34" clipPath="url(#clipB)" />
+                <circle cx={cx} cy={cy} r={rb} fill="#1D4ED8" opacity="0.34" clipPath="url(#clipA)" />
+              </>
+            ) : null}
+            {region === "union" ? (
+              <>
+                <circle cx="100" cy="70" r={ra} fill="#1D4ED8" opacity="0.2" />
+                <circle cx={cx} cy={cy} r={rb} fill="#1D4ED8" opacity="0.2" />
+              </>
+            ) : null}
+
+            {/* 圆心 + 半径 + 圆心距标注 */}
+            <circle cx="100" cy="70" r="1.8" fill="#1D4ED8" />
+            <circle cx={cx} cy={cy} r="1.8" fill="#1D4ED8" />
+            <line
+              x1="100"
+              y1="70"
+              x2={cx}
+              y2={cy}
+              stroke="#0B162C"
+              strokeWidth="1"
+              strokeDasharray="3 2"
+            />
+            <text
+              x={(100 + cx) / 2}
+              y={64}
+              textAnchor="middle"
+              className="fill-[var(--foreground)] text-[8px] font-semibold"
+            >
+              d={fmt(d)}
+            </text>
+            <line x1="100" y1="70" x2="100" y2={70 - ra} stroke="#1D4ED8" strokeWidth="1.2" />
+            <text x="103" y={70 - ra / 2} className="fill-[#1D4ED8] text-[8px] font-semibold">
+              r_A={ra}
+            </text>
+            <line x1={cx} y1={cy} x2={cx + rb} y2={cy} stroke="#1D4ED8" strokeWidth="1.2" />
+            <text x={cx + rb / 2} y={cy - 4} textAnchor="middle" className="fill-[#1D4ED8] text-[8px] font-semibold">
+              r_B={rb}
+            </text>
+            <text x="100" y="62" textAnchor="middle" className="fill-[var(--foreground)] text-[9px] font-semibold">
+              A
+            </text>
+            <text x={cx} y={cy - rb - 4} textAnchor="middle" className="fill-[var(--foreground)] text-[9px] font-semibold">
+              B
             </text>
           </svg>
         </div>
+
+        {/* 参数表 */}
+        <LabParams
+          rows={[
+            { symbol: "r_A", value: String(ra), labelZh: "A 半径", labelTw: "A 半徑", labelEn: "radius A" },
+            { symbol: "r_B", value: String(rb), labelZh: "B 半径", labelTw: "B 半徑", labelEn: "radius B" },
+            { symbol: "d", value: fmt(d), labelZh: "圆心距", labelTw: "圓心距", labelEn: "centre distance" },
+            { symbol: "S(A)", value: fmt(areaA), labelZh: "A 面积", labelTw: "A 面積", labelEn: "area A" },
+            { symbol: "S(B)", value: fmt(areaB), labelZh: "B 面积", labelTw: "B 面積", labelEn: "area B" },
+            { symbol: "S_U", value: fmt(areaA), labelZh: "全集面积", labelTw: "全集面積", labelEn: "universe" },
+          ]}
+        />
+
+        {/* 区域切换 */}
+        <LabChoice
+          spec={[
+            { id: "inter", label: { "zh-CN": "高亮交集", "zh-TW": "高亮交集", en: "Highlight A∩B" } },
+            { id: "union", label: { "zh-CN": "高亮并集", "zh-TW": "高亮並集", en: "Highlight A∪B" } },
+            { id: "complement", label: { "zh-CN": "高亮补集", "zh-TW": "高亮補集", en: "Highlight ∁(A∪B)" } },
+          ]}
+          value={region}
+          onChange={setRegion}
+          columns={3}
+        />
+
+        {/* 滑块 */}
         <LabSlider
           spec={{
             id: "cx",
-            label: { "zh-CN": "小圆圆心横移", "zh-TW": "小圓圓心橫移", en: "Centre of the small set" },
-            min: 40,
-            max: 160,
+            label: { "zh-CN": "B 圆心位置", "zh-TW": "B 圓心位置", en: "Centre of B" },
+            min: 48,
+            max: 152,
             step: 2,
-            initial: 90,
-            unit: "",
+            initial: 100,
           }}
           value={cx}
           onChange={setCx}
         />
         <LabSlider
           spec={{
-            id: "r",
-            label: { "zh-CN": "小圆半径", "zh-TW": "小圓半徑", en: "Radius of the small set" },
-            min: 14,
-            max: 50,
+            id: "rb",
+            label: { "zh-CN": "B 半径 r_B", "zh-TW": "B 半徑 r_B", en: "Radius of B" },
+            min: 8,
+            max: 60,
             step: 2,
             initial: 34,
-            unit: "",
           }}
-          value={r}
-          onChange={setR}
+          value={rb}
+          onChange={setRB}
         />
+
+        {/* 实时推导 */}
+        <LabDerivation steps={steps} />
       </div>
     </LabShell>
   );
@@ -583,50 +957,127 @@ export function EmptySetLab() {
 
 export function GeometryExplorationLab() {
   const t = useTri();
-  const [value, setValue] = useState(50);
-  const [mode, setMode] = useState<"length" | "angle">("length");
-  const label = mode === "length" ? "长度" : "角度";
-  const result = mode === "length" ? value : Math.min(180, value * 1.8);
+
+  /* ── 唯一的几何状态：两条直角边 a、b ── 画布与计算共用。 */
+  const [a, setA] = useState(60);
+  const [b, setB] = useState(80);
+
+  const hyp = Math.sqrt(a * a + b * b);
+  const area = (a * b) / 2;
+  const perimeter = a + b + hyp;
+  const angleA = (Math.atan2(a, b) * 180) / Math.PI; // 对着 a 的锐角
+
+  const fmt = (n: number) => n.toFixed(1);
+
+  /* ── 画布比例尺：把最大边缩进 200×130 的视框。 */
+  const scale = Math.min(180 / Math.max(a, b, 1), 90 / Math.max(a, b, 1));
+  const ax = 20 + b * scale;
+  const ay = 120;
+  const bx = 20;
+  const by = 120 - a * scale;
+
+  const readout: Tri = {
+    "zh-CN": `直角边 a = ${a}，b = ${b} → 斜边 c = ${fmt(hyp)}，面积 ${fmt(area)}，周长 ${fmt(perimeter)}。`,
+    "zh-TW": `直角邊 a = ${a}，b = ${b} → 斜邊 c = ${fmt(hyp)}，面積 ${fmt(area)}，周長 ${fmt(perimeter)}。`,
+    en: `Legs a = ${a}, b = ${b} → hypotenuse c = ${fmt(hyp)}, area ${fmt(area)}, perimeter ${fmt(perimeter)}.`,
+  };
+
+  const steps: DerivationStep[] = [
+    { formula: "c² = a² + b²", substituted: `= ${a}² + ${b}²`, result: `= ${a * a + b * b}` },
+    { formula: "c = √(a² + b²)", substituted: `= √${a * a + b * b}`, result: `= ${fmt(hyp)}` },
+    { formula: "S = ½·a·b", substituted: `= ½ × ${a} × ${b}`, result: `= ${fmt(area)}` },
+    {
+      formula: "tan A = a / b",
+      substituted: `= ${a} / ${b}`,
+      result: `= ${(a / b).toFixed(3)} → A = ${angleA.toFixed(1)}°`,
+    },
+  ];
+
   return (
     <LabShell
       intro={{
-        "zh-CN": "拖动参数，观察图形关系如何变化，再把稳定关系写成可验证的结论。",
-        "zh-TW": "拖動參數，觀察圖形關係如何變化，再把穩定關係寫成可驗證的結論。",
-        en: "Adjust the parameter, observe the figure, and turn the stable relation into a checkable conclusion.",
+        "zh-CN":
+          "拖动两条直角边：画布、参数表与推导区共用同一组数据，实时验证勾股关系、面积与夹角。",
+        "zh-TW":
+          "拖動兩條直角邊：畫布、參數表與推導區共用同一組數據，實時驗證勾股關係、面積與夾角。",
+        en: "Drag the two legs: the canvas, the parameter table and the derivation share one data source and check Pythagoras, area and angle live.",
       }}
-      readout={{
-        "zh-CN": `${label}参数 ${value}，当前读数 ${result.toFixed(1)}。`,
-        "zh-TW": `${label}參數 ${value}，目前讀數 ${result.toFixed(1)}。`,
-        en: `${label} parameter ${value}; current reading ${result.toFixed(1)}.`,
-      }}
-      reached={value !== 50}
+      readout={readout}
+      reached={Math.abs(a - b) < 1}
       epiphany={{
         "zh-CN": "先观察不变量，再选择定理，推理会比盲目计算更短。",
         "zh-TW": "先觀察不變量，再選擇定理，推理會比盲目計算更短。",
         en: "Observe the invariant first, then choose the theorem; the reasoning becomes shorter than blind calculation.",
       }}
     >
-      <div className="space-y-4">
-        <LabChoice
-          spec={[
-            { id: "length", label: { "zh-CN": "长度关系", "zh-TW": "長度關係", en: "Length relation" } },
-            { id: "angle", label: { "zh-CN": "角度关系", "zh-TW": "角度關係", en: "Angle relation" } },
-          ]}
-          value={mode}
-          onChange={(id) => setMode(id as "length" | "angle")}
-        />
-        <LabSlider
-          spec={{ id: "parameter", label: { "zh-CN": "探究参数", "zh-TW": "探究參數", en: "Investigation parameter" }, min: 10, max: 90, step: 5, initial: 50, unit: mode === "length" ? "" : "°" }}
-          value={value}
-          onChange={setValue}
-        />
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-5">
-          <svg viewBox="0 0 220 110" className="w-full max-w-[280px]">
-            <polygon points={`35,85 110,${85 - value * 0.55} 185,85`} fill="#1D4ED8" opacity="0.12" stroke="#1D4ED8" strokeWidth="2" />
-            <line x1="110" y1={85 - value * 0.55} x2="110" y2="85" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
-            <text x="110" y="103" textAnchor="middle" className="fill-[var(--muted-foreground)] text-[9px]">{mode === "length" ? "可调几何关系" : "角度变化"}</text>
+      <div className="space-y-3">
+        {/* 画布 */}
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
+          <svg viewBox="0 0 220 140" className="w-full max-w-[280px]">
+            {/* 多边形 */}
+            <polygon
+              points={`${bx},${ay} ${ax},${ay} ${bx},${by}`}
+              fill="#1D4ED8"
+              opacity="0.14"
+              stroke="#1D4ED8"
+              strokeWidth="1.8"
+            />
+            {/* 直角标记 */}
+            <path
+              d={`M ${bx} ${ay - 10} L ${bx + 10} ${ay - 10} L ${bx + 10} ${ay}`}
+              fill="none"
+              stroke="#1D4ED8"
+              strokeWidth="1.2"
+            />
+            {/* 边长标注 */}
+            <text x={(bx + ax) / 2} y={ay + 12} textAnchor="middle" className="fill-[var(--foreground)] text-[9px] font-semibold">
+              b = {b}
+            </text>
+            <text x={bx - 6} y={(ay + by) / 2} textAnchor="end" className="fill-[var(--foreground)] text-[9px] font-semibold">
+              a = {a}
+            </text>
+            <text x={(ax + bx) / 2 + 8} y={(ay + by) / 2 - 6} className="fill-[#1D4ED8] text-[9px] font-semibold">
+              c = {fmt(hyp)}
+            </text>
+            {/* 角标注 */}
+            <path
+              d={`M ${ax - 26} ${ay} A 26 26 0 0 0 ${ax - 26 * Math.cos((angleA * Math.PI) / 180)} ${ay - 26 * Math.sin((angleA * Math.PI) / 180)}`}
+              fill="none"
+              stroke="#60A5FA"
+              strokeWidth="1.4"
+            />
+            <text x={ax - 44} y={ay - 6} className="fill-[#60A5FA] text-[8.5px]">
+              A={angleA.toFixed(1)}°
+            </text>
           </svg>
         </div>
+
+        {/* 参数表 */}
+        <LabParams
+          rows={[
+            { symbol: "a", value: String(a), labelZh: "直角边", labelTw: "直角邊", labelEn: "leg a" },
+            { symbol: "b", value: String(b), labelZh: "直角边", labelTw: "直角邊", labelEn: "leg b" },
+            { symbol: "c", value: fmt(hyp), labelZh: "斜边", labelTw: "斜邊", labelEn: "hypotenuse" },
+            { symbol: "S", value: fmt(area), labelZh: "面积", labelTw: "面積", labelEn: "area" },
+            { symbol: "P", value: fmt(perimeter), labelZh: "周长", labelTw: "周長", labelEn: "perimeter" },
+            { symbol: "A", value: `${angleA.toFixed(1)}°`, labelZh: "锐角", labelTw: "銳角", labelEn: "acute angle" },
+          ]}
+        />
+
+        {/* 滑块 */}
+        <LabSlider
+          spec={{ id: "a", label: { "zh-CN": "直角边 a", "zh-TW": "直角邊 a", en: "Leg a" }, min: 20, max: 110, step: 5, initial: 60 }}
+          value={a}
+          onChange={setA}
+        />
+        <LabSlider
+          spec={{ id: "b", label: { "zh-CN": "直角边 b", "zh-TW": "直角邊 b", en: "Leg b" }, min: 20, max: 110, step: 5, initial: 80 }}
+          value={b}
+          onChange={setB}
+        />
+
+        {/* 实时推导 */}
+        <LabDerivation steps={steps} />
       </div>
     </LabShell>
   );

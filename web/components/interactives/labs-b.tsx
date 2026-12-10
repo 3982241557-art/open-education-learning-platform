@@ -261,7 +261,11 @@ export function LcmLab() {
 
   const gcd = (x: number, y: number): number =>
     y === 0 ? x : gcd(y, x % y);
-  const lcm = (x: number, y: number) => (x * y) / gcd(x, y);
+  /* ⛔ gcd 为 0 只会发生在两者都为 0 时——此时 lcm 定义为 0，不能除以零。 */
+  const lcm = (x: number, y: number) => {
+    const g = gcd(x, y);
+    return g === 0 ? 0 : (x * y) / g;
+  };
   const common = lcm(a, b);
 
   // 找两个周期共同的波峰位置。

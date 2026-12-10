@@ -295,6 +295,114 @@ export function LabScale({
   );
 }
 
+/** 参数表里的一行。 */
+export interface ParamRow {
+  /** 符号（如 ``r_A``、``d``、``h``）。 */
+  symbol: string;
+  /** 当前数值（已格式化）。 */
+  value: string;
+  /** 中文说明。 */
+  labelZh: string;
+  labelTw: string;
+  labelEn: string;
+}
+
+/**
+ * 基础参数表
+ * ==========
+ *
+ * 列出当前所有输入量与衍生基础量。画布上每个参与运算的对象
+ * 都应在这里有对应的一行（同名符号），保证「画面 ↔ 数字」一致。
+ */
+export function LabParams({ rows }: { rows: ParamRow[] }) {
+  const { locale } = useLocale();
+  const label = (row: ParamRow) =>
+    locale === "en" ? row.labelEn : locale === "zh-TW" ? row.labelTw : row.labelZh;
+  return (
+    <div
+      data-oe-lab-params
+      className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 sm:grid-cols-3"
+    >
+      {rows.map((row) => (
+        <div key={row.symbol} className="flex items-baseline gap-1.5 text-[10.5px]">
+          <span className="font-mono font-semibold text-[var(--primary)]">
+            {row.symbol}
+          </span>
+          <span className="font-mono tabular-nums text-[var(--foreground)]">
+            {row.value}
+          </span>
+          <span className="truncate text-[var(--muted-foreground)]">
+            {label(row)}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** 推导链条中的一步。 */
+export interface DerivationStep {
+  /** 公式原型，如 ``S(A∩B) = π·min(r_A,r_B)²``。 */
+  formula: string;
+  /** 当前数值代入，如 ``= 3.1416 × 28²``。 */
+  substituted?: string;
+  /** 最终结果，如 ``= 2463.01``。 */
+  result?: string;
+  /** 这一步的结论说明（三语）。 */
+  note?: Tri;
+}
+
+/**
+ * 实时推导区
+ * ==========
+ *
+ * 随滑块动态展示：**公式原型 → 当前数值代入 → 最终结果**。
+ * 每一步一行，最后一步高亮为结论。
+ */
+export function LabDerivation({
+  title,
+  steps,
+}: {
+  title?: Tri;
+  steps: DerivationStep[];
+}) {
+  const t = useTri();
+  const heading = title ?? {
+    "zh-CN": "实时推导",
+    "zh-TW": "實時推導",
+    en: "Live derivation",
+  };
+  return (
+    <div
+      data-oe-lab-derivation
+      className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2"
+    >
+      <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
+        {t(heading)}
+      </p>
+      <ol className="mt-1.5 space-y-1">
+        {steps.map((step, index) => (
+          <li
+            key={index}
+            className={cn(
+              "font-mono text-[11px] leading-relaxed break-words",
+              index === steps.length - 1
+                ? "font-semibold text-[var(--primary)]"
+                : "text-[var(--foreground)]/80",
+            )}
+          >
+            <span>{step.formula}</span>
+            {step.substituted ? (
+              <span className="text-[var(--muted-foreground)]"> {step.substituted}</span>
+            ) : null}
+            {step.result ? <span> {step.result}</span> : null}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /**
  * 一个简单的滑块状态 hook。
  */

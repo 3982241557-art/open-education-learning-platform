@@ -29,6 +29,7 @@ import {
   TriangleAngleSumLab,
 } from "@/components/interactives/labs-d";
 import {
+  ReflectedPathLab,
   ExteriorAngleSumLab,
   ExteriorAngleShortcutLab,
   CongruentRiverLab,
@@ -86,7 +87,7 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-M021": ExteriorAngleSumLab,
   "course-M022": ExteriorAngleShortcutLab,
   "course-M023": CongruentRiverLab,
-  "course-M024": GeometryExplorationLab,
+  "course-M024": ReflectedPathLab,
   "course-M025": AngleBisectorLab,
   "course-M026": PerpendicularBisectorLab,
   "course-M027": GeometryExplorationLab,
