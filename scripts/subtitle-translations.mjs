@@ -38,6 +38,14 @@ export function normalizeZh(text) {
 const INCREMENTAL_OVERRIDES =
   require("./subtitle-translations-011-020.mjs").ENGLISH_OVERRIDES_011_020;
 
+/** 增量分卷 · ``021``–``040``（初中新增几何课）。 */
+const INCREMENTAL_OVERRIDES_021_040 =
+  require("./subtitle-translations-021-040.mjs").ENGLISH_OVERRIDES_021_040;
+
+/** 增量分卷 · 大学（``U001``–``U004``）。 */
+const INCREMENTAL_OVERRIDES_UNIVERSITY =
+  require("./subtitle-translations-university.mjs").ENGLISH_OVERRIDES_UNIVERSITY;
+
 /** 校订对照表：中文归一化原句 → 英文。 */
 export const ENGLISH_OVERRIDES = {
   /* ── 001 正负数 ─────────────────────────────────────────── */
@@ -465,10 +473,20 @@ export function lookupEnglish(zh) {
   if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES, key)) {
     return INCREMENTAL_OVERRIDES[key];
   }
+  // 增量分卷 —— ``021``–``040`` 的校订条目。
+  if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES_021_040, key)) {
+    return INCREMENTAL_OVERRIDES_021_040[key];
+  }
+  // 增量分卷 —— 大学的校订条目。
+  if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES_UNIVERSITY, key)) {
+    return INCREMENTAL_OVERRIDES_UNIVERSITY[key];
+  }
   return null;
 }
 
 /** 校订条数。 */
 export const OVERRIDE_COUNT =
   Object.keys(ENGLISH_OVERRIDES).length +
-  Object.keys(INCREMENTAL_OVERRIDES).length;
+  Object.keys(INCREMENTAL_OVERRIDES).length +
+  Object.keys(INCREMENTAL_OVERRIDES_021_040).length +
+  Object.keys(INCREMENTAL_OVERRIDES_UNIVERSITY).length;

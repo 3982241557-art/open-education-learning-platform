@@ -30,7 +30,7 @@ export interface CertificateIndexCourse {
   id: string;
   /** 三位编号。 */
   no: string;
-  band: "middle" | "high";
+  band: "middle" | "high" | "university";
   /** 课程原名（三语）。 */
   title: CourseText;
   /** 核心知识点（三语）——证书上印的就是它。 */

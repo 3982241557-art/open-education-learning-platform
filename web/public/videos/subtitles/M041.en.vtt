@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.800
+The perpendicular-chord theorem is the core of circle calculation.
+
+2
+00:00:02.800 --> 00:00:06.280
+In archaeology we often hold only a broken fragment,
+
+3
+00:00:06.280 --> 00:00:08.560
+say a shattered piece of bone disc.
+
+4
+00:00:08.560 --> 00:00:10.480
+From the small stretch of arc left,
+
+5
+00:00:10.480 --> 00:00:13.000
+how do you restore its original size exactly?
+
+6
+00:00:13.000 --> 00:00:16.390
+The breakthrough is the circle's perfect axial symmetry.
+
+7
+00:00:16.390 --> 00:00:18.350
+Fold along any diameter
+
+8
+00:00:18.350 --> 00:00:20.700
+and the two halves close seamlessly.
+
+9
+00:00:20.700 --> 00:00:24.660
+When a numerical diameter crosses a horizontal segment perpendicularly,
+
+10
+00:00:24.660 --> 00:00:26.300
+it stays perpendicular
+
+11
+00:00:26.300 --> 00:00:29.420
+and splits that segment and the arcs above and below
+
+12
+00:00:29.420 --> 00:00:31.060
+perfectly in half.
+
+13
+00:00:31.060 --> 00:00:32.860
+Watch a common trap:
+
+14
+00:00:32.860 --> 00:00:35.660
+a line that bisects another need not be perpendicular,
+
+15
+00:00:35.660 --> 00:00:38.420
+as when two diameters cross at a slant.
+
+16
+00:00:38.420 --> 00:00:42.000
+So the bisected horizontal line must never be a diameter.
+
+17
+00:00:42.000 --> 00:00:44.320
+Join the centre to an endpoint of the segment
+
+18
+00:00:44.320 --> 00:00:46.520
+and you frame a right triangle.
+
+19
+00:00:46.520 --> 00:00:49.160
+It locks together the radius,
+
+20
+00:00:49.160 --> 00:00:52.120
+half the chord length,
+
+21
+00:00:52.120 --> 00:00:53.480
+and the perpendicular distance from centre to chord, the apothem.
+
+22
+00:00:53.480 --> 00:00:55.040
+Plug them into the Pythagorean equation
+
+23
+00:00:55.040 --> 00:00:57.040
+and the radius squared on both sides
+
+24
+00:00:57.040 --> 00:00:57.960
+cancels magically,
+
+25
+00:00:57.960 --> 00:00:59.200
+and the answer appears at once.
+
+26
+00:00:59.880 --> 00:01:01.480
+Back to restoring the bone disc:
+
+27
+00:01:01.480 --> 00:01:03.640
+you do not need a complete circle at all.
+
+28
+00:01:04.080 --> 00:01:06.240
+Draw two segments on the fragment
+
+29
+00:01:06.240 --> 00:01:07.400
+and find their perpendicular bisectors;
+
+30
+00:01:07.560 --> 00:01:09.720
+their intersection is the vanished centre.

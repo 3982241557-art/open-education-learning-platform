@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+You fill five workbooks, and a hard geometry problem still stops you cold.
+
+2
+00:00:04.600 --> 00:00:08.720
+A screen full of crooked auxiliary lines and the brain just freezes.
+
+3
+00:00:08.720 --> 00:00:13.800
+Most of those hard problems hide just three minimal proportional skeletons underneath:
+
+4
+00:00:13.800 --> 00:00:17.240
+the A shape, the X shape, and three equal angles on one line.
+
+5
+00:00:17.240 --> 00:00:20.240
+Start with the A and X shapes, the easiest to trip on.
+
+6
+00:00:20.240 --> 00:00:22.720
+Once the figure tilts and loses its parallel lines,
+
+7
+00:00:22.720 --> 00:00:26.360
+casually matching left to left throws the whole calculation off.
+
+8
+00:00:26.360 --> 00:00:30.190
+The defence is to lock your eyes on the equal angles.
+
+9
+00:00:30.190 --> 00:00:34.590
+If the angles correspond diagonally, the crossed sides must follow that diagonal too.
+
+10
+00:00:34.590 --> 00:00:38.480
+The hardest to see is three equal angles on one line, the K shape.
+
+11
+00:00:38.480 --> 00:00:40.880
+It is really a perfect angle puzzle.
+
+12
+00:00:40.880 --> 00:00:43.440
+Three equal angles stand on a straight line.
+
+13
+00:00:43.440 --> 00:00:46.720
+On the left, the triangle's interior angles sum to 180 degrees.
+
+14
+00:00:46.720 --> 00:00:50.320
+Below, the flat angle on the line is also 180 degrees.
+
+15
+00:00:50.320 --> 00:00:52.720
+The two equal angles mesh like gears,
+
+16
+00:00:52.720 --> 00:00:56.960
+cancelling the middle variable so the two outer angle sets become exactly equal.
+
+17
+00:00:56.960 --> 00:00:58.880
+The similarity condition is forced into place.
+
+18
+00:00:58.880 --> 00:01:00.840
+Back to that tangled mess:
+
+19
+00:01:00.840 --> 00:01:03.760
+trace the skeleton first, mark the equal angles,
+
+20
+00:01:03.760 --> 00:01:05.920
+align the ratios along those equal angles,
+
+21
+00:01:05.920 --> 00:01:09.760
+and even the most tangled lines collapse into a simple fraction.

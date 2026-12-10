@@ -172,7 +172,7 @@ function drawOrnament(
 /**
  * 绘制顶部金色徽章（外虚线环 + 内实线环 + 内刻文字）。
  */
-function drawBadge(ctx: CanvasRenderingContext2D): void {
+function drawBadge(ctx: CanvasRenderingContext2D, bandText?: string): void {
   const b = SPEC.badge;
   const cx = SPEC.width / 2;
 
@@ -192,7 +192,7 @@ function drawBadge(ctx: CanvasRenderingContext2D): void {
   ctx.stroke();
 
   // 内刻文字。
-  drawText(ctx, SPEC.badge.bandText, cx, b.cy + 2, {
+  drawText(ctx, bandText || SPEC.badge.bandText, cx, b.cy + 2, {
     family: "serif",
     weight: b.weight,
     size: b.fontSize,
@@ -298,6 +298,12 @@ export interface CertificatePayload {
   brand: string;
   /** 中文是否用繁体。 */
   traditional: boolean;
+  /**
+   * 顶部圆形徽章里刻的学段串（``10–14`` / ``14–18`` / ``18+``）。
+   *
+   * ⛔ 切换学段时动态传入——不传则沿用规格里的默认值。
+   */
+  badgeText?: string;
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -353,7 +359,7 @@ export function renderCertificateToCanvas(
   }
 
   /* ── ④ 顶部徽章 ─────────────────────────────────────────── */
-  drawBadge(ctx);
+  drawBadge(ctx, payload.badgeText);
 
   /* ── ⑤ 商标 + 唯一 ® ───────────────────────────────────── */
   drawLogo(ctx, logoImage);

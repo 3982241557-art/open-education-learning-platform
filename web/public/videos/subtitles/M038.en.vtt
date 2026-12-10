@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Trigonometry turns an angle into side lengths.
+
+2
+00:00:03.400 --> 00:00:07.000
+After all, engineering cannot wait until the building stands to measure it.
+
+3
+00:00:07.000 --> 00:00:10.560
+Say you are building a 1-metre-high accessible ramp.
+
+4
+00:00:10.560 --> 00:00:14.060
+With a 30-degree slope, how do you pre-compute the steel plate length?
+
+5
+00:00:14.060 --> 00:00:17.960
+Shrink the big ramp into a 30-degree right triangle.
+
+6
+00:00:17.960 --> 00:00:19.360
+By similarity,
+
+7
+00:00:19.360 --> 00:00:21.960
+the ratios of corresponding sides are forever locked.
+
+8
+00:00:21.960 --> 00:00:23.790
+Standing at acute angle A,
+
+9
+00:00:23.790 --> 00:00:26.590
+the opposite side faces you, the adjacent side touches you,
+
+10
+00:00:26.590 --> 00:00:28.590
+and the longest is the hypotenuse.
+
+11
+00:00:28.590 --> 00:00:31.200
+Opposite over hypotenuse is sine,
+
+12
+00:00:31.200 --> 00:00:33.400
+adjacent over hypotenuse is cosine,
+
+13
+00:00:33.400 --> 00:00:36.040
+and opposite over adjacent is tangent.
+
+14
+00:00:36.040 --> 00:00:37.530
+For special angles,
+
+15
+00:00:37.530 --> 00:00:39.330
+draw an isosceles right triangle.
+
+16
+00:00:39.330 --> 00:00:40.810
+Set the short sides to 1
+
+17
+00:00:40.810 --> 00:00:42.810
+and the side ratios fall out immediately.
+
+18
+00:00:42.810 --> 00:00:44.130
+When solving, note this:
+
+19
+00:00:44.130 --> 00:00:46.370
+sin A is a single symbol,
+
+20
+00:00:46.370 --> 00:00:48.730
+never split it into letters multiplied together.
+
+21
+00:00:48.730 --> 00:00:49.880
+Also,
+
+22
+00:00:49.880 --> 00:00:51.880
+if you switch to the other acute angle B at the top,
+
+23
+00:00:51.880 --> 00:00:54.760
+opposite and adjacent swap at once.
+
+24
+00:00:54.760 --> 00:00:56.240
+Back to the ramp:
+
+25
+00:00:56.240 --> 00:00:58.080
+the 1-metre height is the opposite side,
+
+26
+00:00:58.080 --> 00:01:00.180
+and sine 30 degrees is one half,
+
+27
+00:01:00.180 --> 00:01:02.280
+so the plate length works out to 2 metres.
+
+28
+00:01:02.280 --> 00:01:05.880
+Tangent gives the ground run: about 1.73 metres.
+
+29
+00:01:05.880 --> 00:01:07.660
+Switch to physics and forces:
+
+30
+00:01:07.660 --> 00:01:10.660
+the downhill component of gravity is computed the same way, by ratio.
+
+31
+00:01:10.660 --> 00:01:12.960
+The steeper the slope, the larger the sine,
+
+32
+00:01:12.960 --> 00:01:15.960
+the bigger the downward pull, and the harder it is to push.
+
+33
+00:01:15.960 --> 00:01:17.800
+The angle fixes the ratio,
+
+34
+00:01:17.800 --> 00:01:21.500
+and one angle on the drawing drives every dimension of the project.

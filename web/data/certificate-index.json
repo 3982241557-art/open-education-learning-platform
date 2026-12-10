@@ -30,6 +30,21 @@
     }
   },
   {
+    "id": "course-U001",
+    "no": "U001",
+    "band": "university",
+    "title": {
+      "zh-CN": "链式法则：把嵌套结构拆成齿轮传动",
+      "zh-TW": "鏈式法則：把嵌套結構拆成齒輪傳動",
+      "en": "The Chain Rule: Unwinding Nested Structure Like a Gear Train"
+    },
+    "topic": {
+      "zh-CN": "链式法则",
+      "zh-TW": "鏈式法則",
+      "en": "Chain rule"
+    }
+  },
+  {
     "id": "course-002",
     "no": "002",
     "band": "middle",
@@ -60,6 +75,21 @@
     }
   },
   {
+    "id": "course-U002",
+    "no": "U002",
+    "band": "university",
+    "title": {
+      "zh-CN": "洛必达法则：0/0 的速度淘汰赛",
+      "zh-TW": "洛必達法則：0/0 的速度淘汰賽",
+      "en": "L'Hôpital's Rule: A Race of Speeds at 0/0"
+    },
+    "topic": {
+      "zh-CN": "洛必达法则",
+      "zh-TW": "洛必達法則",
+      "en": "L'Hôpital's rule"
+    }
+  },
+  {
     "id": "course-003",
     "no": "003",
     "band": "middle",
@@ -75,6 +105,21 @@
     }
   },
   {
+    "id": "course-U003",
+    "no": "U003",
+    "band": "university",
+    "title": {
+      "zh-CN": "负数与时间：跨期消费是一张时间契约",
+      "zh-TW": "負數與時間：跨期消費是一張時間契約",
+      "en": "Negative Numbers and Time: Intertemporal Spending as a Time Contract"
+    },
+    "topic": {
+      "zh-CN": "负数",
+      "zh-TW": "負數",
+      "en": "Negative numbers"
+    }
+  },
+  {
     "id": "course-004",
     "no": "004",
     "band": "middle",
@@ -87,6 +132,21 @@
       "zh-CN": "分数与分工",
       "zh-TW": "分數與分工",
       "en": "Fractions"
+    }
+  },
+  {
+    "id": "course-U004",
+    "no": "U004",
+    "band": "university",
+    "title": {
+      "zh-CN": "等价无穷小：人生也是一个分数",
+      "zh-TW": "等價無窮小：人生也是一個分數",
+      "en": "Equivalent Infinitesimals: Life Is a Fraction Too"
+    },
+    "topic": {
+      "zh-CN": "等价无穷小",
+      "zh-TW": "等價無窮小",
+      "en": "Equivalent infinitesimals"
     }
   },
   {
@@ -492,6 +552,141 @@
       "zh-CN": "几何探究",
       "zh-TW": "几何探究",
       "en": "推理方法"
+    }
+  },
+  {
+    "id": "course-M033",
+    "no": "M033",
+    "band": "middle",
+    "title": {
+      "zh-CN": "平行线分线段成比例：把 10 厘米木条三等分",
+      "zh-TW": "平行線分線段成比例：把 10 厘米木條三等分",
+      "en": "Parallel Lines Cut a Segment in Proportion: Trisecting a 10 cm Strip"
+    },
+    "topic": {
+      "zh-CN": "平行线分线段成比例",
+      "zh-TW": "平行線分線段成比例",
+      "en": "Parallel-line proportion"
+    }
+  },
+  {
+    "id": "course-M034",
+    "no": "M034",
+    "band": "middle",
+    "title": {
+      "zh-CN": "相似三角形隔空测高：一根 1.5 米杆子量出大树",
+      "zh-TW": "相似三角形隔空測高：一根 1.5 米桿子量出大樹",
+      "en": "Similar Triangles Measure Height at a Distance: A 1.5 m Pole for a Big Tree"
+    },
+    "topic": {
+      "zh-CN": "相似三角形",
+      "zh-TW": "相似三角形",
+      "en": "Similar triangles"
+    }
+  },
+  {
+    "id": "course-M035",
+    "no": "M035",
+    "band": "middle",
+    "title": {
+      "zh-CN": "相似三角形的面积：为什么按平方放大",
+      "zh-TW": "相似三角形的面積：為什麼按平方放大",
+      "en": "Area of Similar Triangles: Why It Grows by the Square"
+    },
+    "topic": {
+      "zh-CN": "相似三角形",
+      "zh-TW": "相似三角形",
+      "en": "Similar triangles"
+    }
+  },
+  {
+    "id": "course-M036",
+    "no": "M036",
+    "band": "middle",
+    "title": {
+      "zh-CN": "破解几何压轴题的相似骨架：A 字、X 字与一线三等角",
+      "zh-TW": "破解幾何壓軸題的相似骨架：A 字、X 字與一線三等角",
+      "en": "Cracking the Similarity Skeletons: A, X, and Three Equal Angles"
+    },
+    "topic": {
+      "zh-CN": "相似骨架",
+      "zh-TW": "相似骨架",
+      "en": "Similarity skeleton"
+    }
+  },
+  {
+    "id": "course-M037",
+    "no": "M037",
+    "band": "middle",
+    "title": {
+      "zh-CN": "没影子怎么量古塔：视线、镜子与位似图形",
+      "zh-TW": "沒影子怎麼量古塔：視線、鏡子與位似圖形",
+      "en": "Measuring a Tower Without a Shadow: Sight Lines, Mirrors and Homothety"
+    },
+    "topic": {
+      "zh-CN": "相似三角形",
+      "zh-TW": "相似三角形",
+      "en": "Similar triangles"
+    }
+  },
+  {
+    "id": "course-M038",
+    "no": "M038",
+    "band": "middle",
+    "title": {
+      "zh-CN": "锐角三角函数：一个角如何决定三边",
+      "zh-TW": "銳角三角函數：一個角如何決定三邊",
+      "en": "Acute Trigonometry: How One Angle Fixes Three Sides"
+    },
+    "topic": {
+      "zh-CN": "正弦",
+      "zh-TW": "正弦",
+      "en": "Sine"
+    }
+  },
+  {
+    "id": "course-M039",
+    "no": "M039",
+    "band": "middle",
+    "title": {
+      "zh-CN": "作高法拆解普通三角形：把斜的变直的",
+      "zh-TW": "作高法拆解普通三角形：把斜的變直的",
+      "en": "Splitting Any Triangle with an Altitude: Turning Slant into Straight"
+    },
+    "topic": {
+      "zh-CN": "作高法",
+      "zh-TW": "作高法",
+      "en": "Altitude method"
+    }
+  },
+  {
+    "id": "course-M040",
+    "no": "M040",
+    "band": "middle",
+    "title": {
+      "zh-CN": "测绘三大难题：仰角、坡度与方位角",
+      "zh-TW": "測繪三大難題：仰角、坡度與方位角",
+      "en": "Three Surveying Problems: Elevation, Slope and Bearing"
+    },
+    "topic": {
+      "zh-CN": "仰角与俯角",
+      "zh-TW": "仰角與俯角",
+      "en": "Elevation and depression"
+    }
+  },
+  {
+    "id": "course-M041",
+    "no": "M041",
+    "band": "middle",
+    "title": {
+      "zh-CN": "垂径定理：用残缺圆弧复原整个圆",
+      "zh-TW": "垂徑定理：用殘缺圓弧復原整個圓",
+      "en": "The Perpendicular-Chord Theorem: Rebuilding a Circle from a Broken Arc"
+    },
+    "topic": {
+      "zh-CN": "垂径定理",
+      "zh-TW": "垂徑定理",
+      "en": "Perpendicular chord"
     }
   }
 ]

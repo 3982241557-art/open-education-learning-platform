@@ -36,7 +36,7 @@
 export type SubjectId = "math" | "language";
 
 /** 学段 id。 */
-export type AgeBandId = "primary" | "middle" | "high";
+export type AgeBandId = "primary" | "middle" | "high" | "university";
 
 /** 一门学科。 */
 export interface Subject {
@@ -129,6 +129,16 @@ export const AGE_BANDS: AgeBand[] = [
     ageTw: "14–18歲",
     ageEn: "Ages 14–18",
     courseCount: 2,
+  },
+  {
+    id: "university",
+    nameZh: "大学",
+    nameTw: "大學",
+    nameEn: "University",
+    ageZh: "18岁+",
+    ageTw: "18歲+",
+    ageEn: "Ages 18+",
+    courseCount: 4,
   },
 ];
 

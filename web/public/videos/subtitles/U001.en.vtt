@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.340
+At an exam you meet an exponential composite function,
+
+2
+00:00:04.340 --> 00:00:06.680
+and if you stubbornly expand it by brute force,
+
+3
+00:00:06.680 --> 00:00:09.000
+you will not finish before the paper is collected.
+
+4
+00:00:09.000 --> 00:00:13.740
+Many get stuck here because they treat it as one inseparable whole
+
+5
+00:00:13.740 --> 00:00:15.540
+and try to overpower it.
+
+6
+00:00:15.540 --> 00:00:19.640
+The first move of the chain rule is to decompose the layers:
+
+7
+00:00:19.640 --> 00:00:25.200
+it peels a tangled equation into an outer frame and an inner core.
+
+8
+00:00:25.260 --> 00:00:27.340
+Like a precision gear train,
+
+9
+00:00:27.340 --> 00:00:28.740
+you do not have to wrestle the whole.
+
+10
+00:00:28.740 --> 00:00:31.740
+Just watch how each gear turns.
+
+11
+00:00:31.740 --> 00:00:35.140
+The outer gear's rate times the inner gear's rate
+
+12
+00:00:35.140 --> 00:00:37.740
+equals the rate of the whole.
+
+13
+00:00:37.740 --> 00:00:40.540
+That is the logic behind multiplying derivatives.
+
+14
+00:00:40.540 --> 00:00:42.140
+Back to that deadlock:
+
+15
+00:00:42.140 --> 00:00:44.740
+apply the derivative formula to the outer layer,
+
+16
+00:00:44.740 --> 00:00:47.140
+then multiply by the inner core's derivative.
+
+17
+00:00:47.140 --> 00:00:50.540
+The despairing problem that once needed pages of scratch work
+
+18
+00:00:50.540 --> 00:00:53.440
+collapses into a one-line answer.
+
+19
+00:00:53.440 --> 00:00:57.040
+Zhuangzi spoke of the cook carving the ox along its natural grain.
+
+20
+00:00:57.040 --> 00:01:00.040
+Mathematics is never blind physical labour;
+
+21
+00:01:00.040 --> 00:01:03.520
+it is the art of seeing how things nest inside each other.
+
+22
+00:01:03.520 --> 00:01:06.650
+Those real-world sticking points that look unbeatable
+
+23
+00:01:06.650 --> 00:01:08.810
+do not actually need you to fight them to the death.
+
+24
+00:01:08.810 --> 00:01:12.250
+See through the nested transmission chain
+
+25
+00:01:12.250 --> 00:01:15.050
+and you will find the least-effort path.

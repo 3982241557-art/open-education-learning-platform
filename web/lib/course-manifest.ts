@@ -128,7 +128,7 @@ export interface Course {
    * ⛔ **旧课程没有这个字段**——它们一律属于初中，
    *    所以读的时候按「缺省即初中」处理。
    */
-  band?: "middle" | "high";
+  band?: "middle" | "high" | "university";
   /** 学段年龄标签——``10–14`` / ``14–18``。 */
   bandAge?: string;
   /** 桌面源文件编号——供后续增量去重比对。 */

@@ -31,6 +31,15 @@ function l(zhCN, zhTW, en) {
   return { "zh-CN": zhCN, "zh-TW": zhTW, en };
 }
 
+/**
+ * 大学卷文案。
+ *
+ * ⛔ 大学是独立学段，文案放在自己的分卷里
+ *    （``course-editorial-university.mjs``），这里只做合并，
+ *    保证 ``EDITORIAL_BAND[siteNo]`` 仍是一个统一的查表入口。
+ */
+import { EDITORIAL_UNIVERSITY } from "./course-editorial-university.mjs";
+
 /** 双学段新增课程（按站内编号索引）。 */
 export const EDITORIAL_BAND = {
   /* ══════════════ 初中 · 10–14岁 · M021 ══════════════ */
@@ -812,5 +821,8 @@ function fallbackEditorial(no) {
 for (const [no] of Object.entries(FALLBACK_TOPICS)) {
   if (!EDITORIAL_BAND[no]) EDITORIAL_BAND[no] = fallbackEditorial(no);
 }
+
+// 大学卷随主表一起导出。
+Object.assign(EDITORIAL_BAND, EDITORIAL_UNIVERSITY);
 
 export default EDITORIAL_BAND;

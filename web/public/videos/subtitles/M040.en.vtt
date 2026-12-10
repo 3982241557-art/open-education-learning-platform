@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+Faced with elevation, slope-ratio and bearing word problems,
+
+2
+00:00:03.360 --> 00:00:05.840
+many students think three different formulas must be memorised.
+
+3
+00:00:05.840 --> 00:00:09.640
+But for a building, a dam and a ship,
+
+4
+00:00:09.640 --> 00:00:12.640
+you only need to find three hidden reference lines.
+
+5
+00:00:12.640 --> 00:00:14.240
+First, the building:
+
+6
+00:00:14.240 --> 00:00:16.080
+the key is the horizontal line.
+
+7
+00:00:16.080 --> 00:00:18.120
+Looking up gives an angle of elevation,
+
+8
+00:00:18.120 --> 00:00:19.800
+looking down an angle of depression.
+
+9
+00:00:19.800 --> 00:00:23.320
+The easiest way to lose marks is using the wall itself as the baseline.
+
+10
+00:00:23.320 --> 00:00:27.280
+Remember: the angle must be measured against the horizontal.
+
+11
+00:00:27.280 --> 00:00:28.720
+Second, the dam:
+
+12
+00:00:28.720 --> 00:00:30.440
+the key is the slope ratio.
+
+13
+00:00:30.840 --> 00:00:34.280
+Slope is vertical height over horizontal width,
+
+14
+00:00:34.760 --> 00:00:38.080
+so for a slope of 1 to 2, never treat the slanted side as 2.
+
+15
+00:00:38.240 --> 00:00:41.360
+Set the horizontal as 2 and use Pythagoras for the slanted side.
+
+16
+00:00:41.880 --> 00:00:44.720
+Third, navigation: the baseline becomes the north-south axis.
+
+17
+00:00:45.120 --> 00:00:48.400
+The trick is to redraw the cross at every new position.
+
+18
+00:00:48.800 --> 00:00:51.920
+Parallel north-south lines give alternate interior angles instantly.
+
+19
+00:00:52.500 --> 00:00:55.860
+Strip away the real-world costume of building, dam and ship,
+
+20
+00:00:55.860 --> 00:00:58.940
+and the auxiliary lines of all three diagrams blink into place:
+
+21
+00:00:58.940 --> 00:01:03.060
+elevation hugs the horizontal, slope uses tangent, bearing finds north-south.
+
+22
+00:01:03.060 --> 00:01:06.540
+Get the reference line right and every case is a basic right triangle.

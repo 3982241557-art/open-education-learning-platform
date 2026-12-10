@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:02.110
+The key property of similar triangles:
+
+2
+00:00:02.110 --> 00:00:05.430
+area grows faster than side length.
+
+3
+00:00:05.430 --> 00:00:08.430
+Double the side of a triangular billboard
+
+4
+00:00:08.430 --> 00:00:09.430
+and buy two cans of paint,
+
+5
+00:00:09.430 --> 00:00:12.430
+and the paint runs out halfway,
+
+6
+00:00:12.430 --> 00:00:14.590
+leaving most of it bare.
+
+7
+00:00:14.590 --> 00:00:16.590
+When a figure is enlarged at similarity ratio two,
+
+8
+00:00:16.590 --> 00:00:18.590
+look first at one-dimensional length:
+
+9
+00:00:18.590 --> 00:00:20.660
+the matching height and the perimeter
+
+10
+00:00:20.660 --> 00:00:23.850
+do double along with the sides.
+
+11
+00:00:23.850 --> 00:00:25.850
+Paint covers a two-dimensional surface,
+
+12
+00:00:25.850 --> 00:00:27.850
+and area depends on both base and height.
+
+13
+00:00:27.850 --> 00:00:32.850
+Double both base and height and a simple doubling no longer holds.
+
+14
+00:00:32.850 --> 00:00:38.100
+Join the midpoints of the big triangle's sides and watch the split:
+
+15
+00:00:38.100 --> 00:00:43.300
+the interior divides neatly into exactly four copies.
+
+16
+00:00:43.300 --> 00:00:47.300
+So the area multiplier is always the square of the similarity ratio.
+
+17
+00:00:47.300 --> 00:00:52.460
+If a problem gives an area ratio of 9 to 4, never use it as a length ratio.
+
+18
+00:00:52.460 --> 00:00:56.460
+Take the square root first: 3 to 2 is the true one-dimensional ratio.
+
+19
+00:00:56.460 --> 00:01:00.840
+Push it to three dimensions and doubling a model's sides gives eight times the volume.
+
+20
+00:01:00.840 --> 00:01:05.900
+That is why a huge elephant needs such thick, sturdy legs.

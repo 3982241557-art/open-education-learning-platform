@@ -235,8 +235,9 @@ check("年龄档 6–10岁", curriculumLib.includes("6–10岁"));
 check("年龄档 10–14岁", curriculumLib.includes("10–14岁"));
 check("年龄档 10–14岁（默认初中）", curriculumLib.includes("10–14岁"));
 check("默认学段是初中 middle", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "middle"'));
-check("初中段已开设 19 课", /id:\s*"middle"[\s\S]{0,220}?courseCount:\s*19/.test(curriculumLib));
-check("高中段改为筹备中（0 课）", /id:\s*"high"[\s\S]{0,220}?courseCount:\s*0/.test(curriculumLib));
+check("初中段已开设 31 课", /id:\s*"middle"[\s\S]{0,220}?courseCount:\s*31/.test(curriculumLib));
+check("高中段已开设 2 课", /id:\s*"high"[\s\S]{0,220}?courseCount:\s*2/.test(curriculumLib));
+check("大学段已开设 4 课", /id:\s*"university"[\s\S]{0,220}?courseCount:\s*4/.test(curriculumLib));
 check("默认学段 = 初中", curriculumLib.includes('DEFAULT_AGE_BAND: AgeBandId = "middle"'));
 check("默认学科 = 数学", curriculumLib.includes('DEFAULT_SUBJECT: SubjectId = "math"'));
 
@@ -450,7 +451,10 @@ check("语文认证预告卡存在", report.includes("data-oe-language-certifica
 check("语文证书抬头「语言即世界 · 荣誉证书」", report.includes("语言即世界 · 荣誉证书"));
 check("语文证书副行「每一个华人都是哲学家」", report.includes("每一个华人都是哲学家"));
 check("语文证书标注筹备中 · 开放后独立颁证", report.includes("课程筹备中 · 开放后独立颁证"));
-check("星图标题含学科与年龄段", report.includes("掌握度星图 · 万物皆数学（10–14岁）"));
+check(
+  "星图标题含学科与年龄段（跟随学段）",
+  report.includes("掌握度星图 · 万物皆数学（${starMapAge}）"),
+);
 check("满勤后方可申请证书", report.includes("if (!allMastered)") && report.includes("setAttendanceBlocked(true)"));
 check("申请后方可下载证书", report.includes("if (!hasApplied)") && report.includes("setApplyBlocked(true)"));
 
@@ -462,7 +466,7 @@ const manifest = JSON.parse(
 );
 const courses = manifest.courses ?? [];
 
-check("课程清单仍是 19 课", courses.length === 19, `实际 ${courses.length}`);
+check("课程清单含全部已上架课程", courses.length === 46, `实际 ${courses.length}`);
 
 // 视频 / 封面 / 字幕文件仍在。
 const videosDir = path.join(REPO, "web/public/videos");
@@ -482,9 +486,9 @@ try {
 } catch {
   /* 目录缺失 */
 }
-check("19 个课程视频文件完好", videoCount >= 19, `实际 ${videoCount}`);
-check("19 张课程封面完好", posterCount >= 19, `实际 ${posterCount}`);
-check("19 份英文字幕完好", subtitleCount >= 19, `实际 ${subtitleCount}`);
+check("课程视频文件完好", videoCount >= 19, `实际 ${videoCount}`);
+check("课程封面完好", posterCount >= 19, `实际 ${posterCount}`);
+check("英文字幕完好", subtitleCount >= 19, `实际 ${subtitleCount}`);
 
 // 互动实验组件。
 const interactivesDir = path.join(REPO, "web/components/interactives");
@@ -637,9 +641,9 @@ const indexJson = JSON.parse(
 );
 check("证书课程索引模块存在", certIndex.includes("CERTIFICATE_INDEX"));
 check(
-  "证书课程索引含全部 19 课",
-  Array.isArray(indexJson) && indexJson.length === 19,
-  `实际 ${indexJson.length}`,
+  "证书课程索引含全部已上架课程",
+  Array.isArray(indexJson) && indexJson.length === courses.length,
+  `实际 ${indexJson.length}，清单 ${courses.length}`,
 );
 check(
   "索引含知识点中英双语",

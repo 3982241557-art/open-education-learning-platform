@@ -77,6 +77,7 @@ const BANDS = [
     id: "middle",
     label: "10–14岁 初中",
     prefix: "M",
+    age: "10–14",
     sourceDir: path.join(os.homedir(), "Desktop", "cla初中数学视频"),
     startAt: 21,
   },
@@ -84,7 +85,16 @@ const BANDS = [
     id: "high",
     label: "14–18岁 高中",
     prefix: "H",
+    age: "14–18",
     sourceDir: path.join(os.homedir(), "Desktop", "cla高中数学视频"),
+    startAt: 1,
+  },
+  {
+    id: "university",
+    label: "18岁+ 大学",
+    prefix: "U",
+    age: "18+",
+    sourceDir: path.join(os.homedir(), "Desktop", "cla大学数学视频"),
     startAt: 1,
   },
 ];
@@ -247,20 +257,24 @@ function fingerprint(title) {
  * 查重索引。
  *
  * ⛔ **裸编号（``001``）一律归属初中**——
- *    那是历史遗留的资产。高中从 ``H001`` 起，绝不与初中混号。
+ *    那是历史遗留的资产。高中从 ``H001`` 起、大学从 ``U001`` 起，
+ *    各学段编号空间彼此独立，绝不混号。
  */
 function buildPublishedIndex(published) {
   return published.map((course) => {
     const no = course.no ?? "";
     const hasPrefix = /^[A-Za-z]/.test(no);
+    const prefix = hasPrefix ? no[0].toLowerCase() : "";
     return {
       course,
       bareNo: no.replace(/^[A-Za-z]/, ""),
-      band: hasPrefix
-        ? no[0].toLowerCase() === "m"
-          ? "middle"
-          : "high"
-        : "middle",
+      band: !hasPrefix
+        ? "middle"
+        : prefix === "h"
+          ? "high"
+          : prefix === "u"
+            ? "university"
+            : "middle",
       core: coreTitle(course.title),
       fp: fingerprint(course.title),
     };
@@ -383,7 +397,17 @@ function scanBand(band, publishedIndex) {
   /* 资源文件不参与编号占用判断：它们可能是上一轮中断留下的、
    * 尚未写入清单的素材，必须按当前源文件顺序重新绑定。 */
 
-  let nextNo = band.startAt;
+  /*
+   * ⛔ **起始号取「配置下限」与「已用最大号 + 1」的较大者**——
+   *
+   *    初中已经上架到 M032，再配置 ``startAt: 21`` 就会从 21 开始找空位；
+   *    这里显式跳过已占用的编号，保证新号永远排在最末尾，
+   *    不会插进历史课程的中间。
+   */
+  let nextNo = Math.max(
+    band.startAt,
+    ...[...used].map((no) => Number(no) + 1).filter(Number.isFinite),
+  );
   for (const item of fresh) {
     let siteNo;
     do {
@@ -878,7 +902,12 @@ function buildCourseEntry(result, editorial) {
     order: video.siteOrder,
     /** 学段归属——目录页据此分栏。 */
     band: video.band,
-    bandAge: video.band === "high" ? "14–18" : "10–14",
+    bandAge:
+      video.band === "university"
+        ? "18+"
+        : video.band === "high"
+          ? "14–18"
+          : "10–14",
     /** 桌面源文件的编号与课题名——供后续增量去重比对。 */
     sourceNo: video.sourceNo,
     rawTitle: video.rawTitle,
@@ -908,6 +937,7 @@ function buildCourseEntry(result, editorial) {
 /* ── 编辑文案（由 scripts/course-editorial.mjs 提供） ───────── */
 
 let editorialModule = null;
+let universityEditorialModule = null;
 
 function loadEditorial(video) {
   if (video.band === "middle" || video.band === "high") {
@@ -916,6 +946,16 @@ function loadEditorial(video) {
       editorialModule = require("./course-editorial-band.mjs");
     }
     const editorial = editorialModule.EDITORIAL_BAND[video.siteNo];
+    if (!editorial) throw new Error(`缺少课程文案：${video.siteNo}`);
+    return editorial;
+  }
+  if (video.band === "university") {
+    if (!universityEditorialModule) {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      universityEditorialModule = require("./course-editorial-university.mjs");
+    }
+    const editorial =
+      universityEditorialModule.EDITORIAL_UNIVERSITY[video.siteNo];
     if (!editorial) throw new Error(`缺少课程文案：${video.siteNo}`);
     return editorial;
   }

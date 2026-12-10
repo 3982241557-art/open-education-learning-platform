@@ -105,7 +105,14 @@ export default function CurriculumDirectory() {
     const s = params.get("subject");
     const b = params.get("band");
     if (s === "math" || s === "language") setSubject(s);
-    if (b === "primary" || b === "middle" || b === "high") setBand(b);
+    if (
+      b === "primary" ||
+      b === "middle" ||
+      b === "high" ||
+      b === "university"
+    ) {
+      setBand(b);
+    }
   }, []);
 
   const persistView = useCallback(
@@ -266,7 +273,26 @@ export default function CurriculumDirectory() {
   const currentBand = findAgeBand(band);
   const bandName = pickAgeBandName(currentBand, pageLocale);
   const bandAge = pickAgeBandAge(currentBand, pageLocale);
-  const bandPrepared = currentBand.courseCount === 0;
+  /**
+   * ⛔ **「是否筹备中」以真实清单为准**——
+   *
+   *    ``AGE_BANDS`` 里的 ``courseCount`` 只是文案基准值，
+   *    新增大学板块后它会过时。这里直接数已上架的课程，
+   *    清单没加载完时再退回基准值。
+   */
+  const bandLiveCount = useMemo(
+    () =>
+      courses.filter(
+        (course) =>
+          (course.band ?? "middle") ===
+          (band === "primary" ? "middle" : band),
+      ).length,
+    [courses, band],
+  );
+  const bandPrepared =
+    loaded && courses.length > 0
+      ? band !== "primary" && bandLiveCount === 0
+      : currentBand.courseCount === 0;
   const ageChip = bandAge;
 
   /* ── 学科切换栏 ───────────────────────────────────────────── */
@@ -377,7 +403,14 @@ export default function CurriculumDirectory() {
             const active = band === item.id;
             const name = pickAgeBandName(item, pageLocale);
             const age = pickAgeBandAge(item, pageLocale);
-            const prepared = item.courseCount === 0;
+            const liveCount = courses.filter(
+              (course) => (course.band ?? "middle") === item.id,
+            ).length;
+            const prepared =
+              loaded && courses.length > 0
+                ? item.id !== "primary" && liveCount === 0
+                : item.courseCount === 0;
+            const count = loaded && courses.length > 0 ? liveCount : item.courseCount;
             return (
               <button
                 key={item.id}
@@ -402,7 +435,7 @@ export default function CurriculumDirectory() {
                   </span>
                 ) : (
                   <span className="rounded-full bg-[var(--primary)]/15 px-1.5 py-px font-mono text-[9.5px] text-[var(--primary)]">
-                    {item.courseCount} {L.coursesLabel}
+                    {count} {L.coursesLabel}
                   </span>
                 )}
               </button>

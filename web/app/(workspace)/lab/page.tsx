@@ -163,7 +163,9 @@ function LabBackButton() {
      */
     next.set(
       "band",
-      band === "primary" || band === "high" ? band : "middle",
+      band === "primary" || band === "high" || band === "university"
+        ? band
+        : "middle",
     );
     return `/map?${next.toString()}`;
   };
@@ -205,12 +207,17 @@ function LabStage() {
       originSubject === "language" ? "language" : "math",
     );
     /*
-     * ⛔ **默认学段是「10–14岁 初中」**——
-     *    19 门数学课都在初中段，直接打开某课也回到初中段。
+     * ⛔ **保留来源学段**——初中 / 高中 / 大学都已开设，
+     *    只要 URL 带的是合法学段就原样还原；缺省才回落初中。
      */
     params.set(
       "band",
-      originBand === "primary" || originBand === "high" ? originBand : "middle",
+      originBand === "primary" ||
+        originBand === "middle" ||
+        originBand === "high" ||
+        originBand === "university"
+        ? originBand
+        : "middle",
     );
     return `/map?${params.toString()}`;
   }, [originSubject, originBand]);

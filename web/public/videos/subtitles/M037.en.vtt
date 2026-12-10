@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.880
+Cloudy day, no shadow, and a wall in front of the ancient tower.
+
+2
+00:00:02.880 --> 00:00:04.960
+How do you measure the tower's height?
+
+3
+00:00:04.960 --> 00:00:06.960
+With no sunlight, use your line of sight.
+
+4
+00:00:06.960 --> 00:00:09.520
+Stand a pole upright, step back until it lines up with the tower's top,
+
+5
+00:00:09.520 --> 00:00:11.520
+and a similar triangle appears at once.
+
+6
+00:00:11.520 --> 00:00:13.280
+Here comes the easy mistake:
+
+7
+00:00:13.280 --> 00:00:15.600
+the ratio only covers the part above eye level.
+
+8
+00:00:15.600 --> 00:00:17.600
+You must add your eye height back at the end.
+
+9
+00:00:17.600 --> 00:00:20.240
+If that is a hassle, lay a mirror flat on the ground
+
+10
+00:00:20.240 --> 00:00:23.040
+and equal reflection angles still build a similar triangle.
+
+11
+00:00:23.040 --> 00:00:23.920
+One step and it is solved.
+
+12
+00:00:23.920 --> 00:00:25.760
+Refine the pattern further:
+
+13
+00:00:25.760 --> 00:00:27.840
+if every line joining corresponding points
+
+14
+00:00:27.840 --> 00:00:29.440
+converges on a single centre,
+
+15
+00:00:29.440 --> 00:00:32.440
+the figure scales perfectly and proportionally.
+
+16
+00:00:32.440 --> 00:00:34.940
+In mathematics this is called a homothetic figure.
+
+17
+00:00:34.940 --> 00:00:36.440
+Put it on a coordinate plane
+
+18
+00:00:36.440 --> 00:00:38.240
+and multiply every coordinate by two:
+
+19
+00:00:38.240 --> 00:00:40.440
+the figure doubles on the same side.
+
+20
+00:00:40.440 --> 00:00:41.940
+But here is a big pitfall.
+
+21
+00:00:41.940 --> 00:00:43.940
+If the problem never says same side,
+
+22
+00:00:43.940 --> 00:00:45.740
+the figure can pass through the origin
+
+23
+00:00:45.740 --> 00:00:46.940
+into the opposite quadrant,
+
+24
+00:00:46.940 --> 00:00:49.440
+drawn flipped by a factor of -2.
+
+25
+00:00:49.440 --> 00:00:50.940
+Miss that second copy
+
+26
+00:00:50.940 --> 00:00:52.140
+and you lose the marks.
+
+27
+00:00:52.140 --> 00:00:52.940
+In the real world,
+
+28
+00:00:52.940 --> 00:00:54.440
+this centre is the painter's
+
+29
+00:00:54.440 --> 00:00:56.940
+vanishing point where the rails converge,
+
+30
+00:00:56.940 --> 00:00:59.240
+and the foundation of 3D engines and projectors
+
+31
+00:00:59.240 --> 00:01:01.740
+enlarging an image faithfully.
+
+32
+00:01:02.000 --> 00:01:05.940
+You need not measure height by brute force, nor scale a figure side by side.
+
+33
+00:01:06.080 --> 00:01:08.380
+Find the sight height and the centre,
+
+34
+00:01:08.380 --> 00:01:12.280
+and ratio alone settles the whole, letting you command the space.

@@ -38,6 +38,21 @@ import {
   EmptySetLab,
   GeometryExplorationLab,
 } from "@/components/interactives/labs-e";
+import {
+  ProportionTransferLab,
+  ShadowMeasureLab,
+  AreaSquareLab,
+  SkeletonSpotterLab,
+  TowerMeasureLab,
+  TrigRatioLab,
+  AltitudeDropLab,
+  SurveyToolkitLab,
+  PerpendicularChordLab,
+  ChainRuleGearsLab,
+  LHopitalLab,
+  TimeOverdraftLab,
+  SurvivorFractionLab,
+} from "@/components/interactives/labs-f";
 
 /**
  * 互动实验注册表
@@ -82,6 +97,19 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-M032": GeometryExplorationLab,
   "course-H001": SetOperationsLab,
   "course-H002": EmptySetLab,
+  "course-M033": ProportionTransferLab,
+  "course-M034": ShadowMeasureLab,
+  "course-M035": AreaSquareLab,
+  "course-M036": SkeletonSpotterLab,
+  "course-M037": TowerMeasureLab,
+  "course-M038": TrigRatioLab,
+  "course-M039": AltitudeDropLab,
+  "course-M040": SurveyToolkitLab,
+  "course-M041": PerpendicularChordLab,
+  "course-U001": ChainRuleGearsLab,
+  "course-U002": LHopitalLab,
+  "course-U003": TimeOverdraftLab,
+  "course-U004": SurvivorFractionLab,
 };
 
 /** 拿到某一课的实验组件。 */

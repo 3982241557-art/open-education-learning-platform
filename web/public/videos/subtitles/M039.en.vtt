@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.400
+Measuring height in real life,
+
+2
+00:00:01.400 --> 00:00:03.400
+where are all those ready-made right angles?
+
+3
+00:00:03.400 --> 00:00:04.720
+Does the trigonometry in your hand
+
+4
+00:00:04.720 --> 00:00:06.560
+become useless?
+
+5
+00:00:06.560 --> 00:00:07.080
+For example,
+
+6
+00:00:07.080 --> 00:00:08.720
+two people 100 metres apart
+
+7
+00:00:08.720 --> 00:00:10.520
+spot a hot-air balloon at 45 and 30 degree elevation angles.
+
+8
+00:00:10.520 --> 00:00:11.760
+Line the balloon up with them,
+
+9
+00:00:11.760 --> 00:00:12.640
+join it all together,
+
+10
+00:00:12.640 --> 00:00:14.840
+and you get a deadlock with no right angle at all.
+
+11
+00:00:14.840 --> 00:00:15.880
+The hidden card
+
+12
+00:00:15.880 --> 00:00:17.120
+is drawing an altitude.
+
+13
+00:00:17.120 --> 00:00:19.680
+One line turns the slanted into the straight.
+
+14
+00:00:19.680 --> 00:00:21.520
+But there is a red line that is easy to cross:
+
+15
+00:00:21.520 --> 00:00:23.560
+never split a special angle.
+
+16
+00:00:23.560 --> 00:00:24.480
+If you take the lazy route
+
+17
+00:00:24.480 --> 00:00:25.920
+and drop the altitude from the lower-left corner,
+
+18
+00:00:25.920 --> 00:00:27.120
+the perfect 45-degree angle
+
+19
+00:00:27.120 --> 00:00:28.400
+is ruined.
+
+20
+00:00:28.400 --> 00:00:29.200
+The correct move
+
+21
+00:00:29.200 --> 00:00:33.440
+is to drop the altitude straight down from the top vertex, where nothing is marked.
+
+22
+00:00:33.760 --> 00:00:36.240
+Split that way, the left keeps its 45 degrees
+
+23
+00:00:36.240 --> 00:00:38.720
+and the right keeps its 30, both intact.
+
+24
+00:00:39.120 --> 00:00:40.960
+The left becomes an isosceles right triangle,
+
+25
+00:00:40.960 --> 00:00:42.560
+so its base equals the height.
+
+26
+00:00:42.800 --> 00:00:44.480
+On the right, tangent of 30
+
+27
+00:00:44.480 --> 00:00:46.560
+makes the base root three times the height.
+
+28
+00:00:47.100 --> 00:00:49.340
+The two bases add up to 100 metres.
+
+29
+00:00:49.340 --> 00:00:52.140
+One simple equation and the height surfaces at once.
+
+30
+00:00:52.380 --> 00:00:53.660
+Whether it is a balloon,
+
+31
+00:00:53.660 --> 00:00:55.820
+or locating a forest fire on a map,
+
+32
+00:00:56.060 --> 00:00:57.900
+drop the altitude, protect the special angles,
+
+33
+00:00:57.900 --> 00:01:00.900
+and even a complicated oblique triangle returns to old friends.

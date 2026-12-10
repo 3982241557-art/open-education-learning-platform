@@ -51,7 +51,7 @@ function code(rel) {
    ① 任务一 · 学段迁移
    ══════════════════════════════════════════════════════════════ */
 
-console.log("\n── ① 学段迁移（19 课归入 10–14岁 初中）");
+console.log("\n── ① 学段架构（初中 / 高中 / 大学 三学段已开设）");
 
 const curriculum = read("web/lib/curriculum.ts");
 const directory = code("web/components/curriculum/CurriculumDirectory.tsx");
@@ -62,17 +62,24 @@ const spec = read("web/lib/certificateSpec.ts");
 check("curriculum.ts 存在", curriculum !== null);
 
 if (curriculum) {
-  // 初中段：19 课、已开设。
+  // 初中段：31 课、已开设。
   check(
-    "「10–14岁 初中」已开设 19 课",
-    /id:\s*"middle"[\s\S]{0,220}?ageZh:\s*"10–14岁"[\s\S]{0,220}?courseCount:\s*19/.test(
+    "「10–14岁 初中」已开设 31 课",
+    /id:\s*"middle"[\s\S]{0,220}?ageZh:\s*"10–14岁"[\s\S]{0,220}?courseCount:\s*31/.test(
       curriculum,
     ),
   );
-  // 高中段：0 课（筹备中）。
+  // 高中段：2 课、已开设。
   check(
-    "「14–18岁 高中」改为 0 课（筹备中）",
-    /id:\s*"high"[\s\S]{0,220}?ageZh:\s*"14–18岁"[\s\S]{0,220}?courseCount:\s*0/.test(
+    "「14–18岁 高中」已开设 2 课",
+    /id:\s*"high"[\s\S]{0,220}?ageZh:\s*"14–18岁"[\s\S]{0,220}?courseCount:\s*2/.test(
+      curriculum,
+    ),
+  );
+  // 大学段：4 课、已开设。
+  check(
+    "「18岁+ 大学」已开设 4 课",
+    /id:\s*"university"[\s\S]{0,220}?ageZh:\s*"18岁\+"[\s\S]{0,220}?courseCount:\s*4/.test(
       curriculum,
     ),
   );
@@ -100,12 +107,19 @@ if (directory) {
 if (lab) {
   check("学习页学段徽章是 10–14 岁", lab.includes("Ages 10–14") && lab.includes("万物皆数学 · 10–14岁"));
   check("⛔ 学习页不再出现 14–18 岁徽章", !lab.includes("Ages 14–18") && !lab.includes("万物皆数学 · 14–18岁"));
-  check("返回目录默认学段是 middle", /band === "primary" \|\| band === "high" \? band : "middle"/.test(lab));
+  check(
+    "返回目录保留已开设学段（含大学）",
+    /originBand === "primary"[\s\S]{0,120}?originBand === "university"/.test(lab),
+  );
 }
 
 if (report) {
-  check("星图标题是 10–14 岁", report.includes("万物皆数学（10–14岁）") && report.includes("Ages 10–14"));
-  check("⛔ 星图标题不再是 14–18 岁", !report.includes("万物皆数学（14–18岁）"));
+  check(
+    "星图标题跟随学段动态生成",
+    report.includes("掌握度星图 · 万物皆数学（${starMapAge}）") && report.includes("starMapAge"),
+  );
+  check("⛔ 星图标题不再写死 14–18 岁", !report.includes("万物皆数学（14–18岁）"));
+  check("⛔ 星图标题不再写死 10–14 岁", !report.includes("万物皆数学（10–14岁）"));
 }
 
 if (spec) {

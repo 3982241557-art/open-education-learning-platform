@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.400
+In ordinary arithmetic,
+
+2
+00:00:01.400 --> 00:00:04.000
+zero divided by zero is a forbidden dead end.
+
+3
+00:00:04.000 --> 00:00:06.800
+But L'Hôpital's rule in calculus tells us
+
+4
+00:00:06.800 --> 00:00:08.400
+that this is an illusion.
+
+5
+00:00:08.400 --> 00:00:09.460
+Imagine
+
+6
+00:00:09.460 --> 00:00:11.460
+two cars racing toward an extreme point,
+
+7
+00:00:11.460 --> 00:00:12.860
+both slamming the brakes,
+
+8
+00:00:12.860 --> 00:00:15.360
+until their distance to the midpoint
+
+9
+00:00:15.360 --> 00:00:16.860
+falls to zero together.
+
+10
+00:00:16.860 --> 00:00:18.930
+At the very instant they stop,
+
+11
+00:00:18.930 --> 00:00:21.430
+the ratio of distances is zero over zero.
+
+12
+00:00:21.430 --> 00:00:23.030
+Judged by that frozen picture,
+
+13
+00:00:23.030 --> 00:00:24.730
+the computation jams.
+
+14
+00:00:24.730 --> 00:00:27.360
+L'Hôpital's view is far cleverer:
+
+15
+00:00:27.360 --> 00:00:29.560
+it makes you stop comparing final positions
+
+16
+00:00:29.560 --> 00:00:30.960
+and zooms the lens in
+
+17
+00:00:30.960 --> 00:00:34.560
+to trace the changing speed at which the two cars vanish.
+
+18
+00:00:34.560 --> 00:00:38.620
+That instantaneous rate is called the derivative.
+
+19
+00:00:38.620 --> 00:00:40.120
+Inside a limit's narrow window,
+
+20
+00:00:40.120 --> 00:00:42.020
+whichever decays more steeply
+
+21
+00:00:42.020 --> 00:00:43.980
+vanishes faster.
+
+22
+00:00:43.980 --> 00:00:46.380
+If the red car brakes far faster than the blue,
+
+23
+00:00:46.380 --> 00:00:47.980
+then at the last moment before zero
+
+24
+00:00:47.980 --> 00:00:51.910
+its remaining distance is negligible beside the blue's.
+
+25
+00:00:51.910 --> 00:00:53.910
+A static deadlock that could not be computed
+
+26
+00:00:53.910 --> 00:00:57.980
+becomes a dynamic race of speeds.
+
+27
+00:00:57.980 --> 00:01:00.540
+So what is zero over zero, really?
+
+28
+00:01:00.540 --> 00:01:01.820
+The answer depends entirely on
+
+29
+00:01:01.820 --> 00:01:03.700
+who fades more slowly
+
+30
+00:01:03.700 --> 00:01:05.700
+in the second before everything hits zero.

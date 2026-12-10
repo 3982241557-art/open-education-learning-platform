@@ -231,6 +231,11 @@ export default function ReportPage() {
   }, []);
 
   /* ── 三语文案 ─────────────────────────────────────────────── */
+  /** 当前学段的年龄段串——星图标题跟着学段走。 */
+  const starMapAge = pickAgeBandAge(
+    findAgeBand(band),
+    isEn ? "en" : tw ? "zh-TW" : "zh-CN",
+  );
   const L = useMemo(
     () => ({
       title: isEn ? "Growth & Honours" : tw ? "成長與榮譽" : "成长与荣誉",
@@ -362,10 +367,10 @@ export default function ReportPage() {
 
       /* ── 星图 ── */
       starMap: isEn
-        ? "Mastery Map · Everything Is Mathematics (Ages 10–14)"
+        ? `Mastery Map · Everything Is Mathematics (${starMapAge})`
         : tw
-          ? "掌握度星圖 · 萬物皆數學（10–14歲）"
-          : "掌握度星图 · 万物皆数学（10–14岁）",
+          ? `掌握度星圖 · 萬物皆數學（${starMapAge}）`
+          : `掌握度星图 · 万物皆数学（${starMapAge}）`,
       filters: {
         all: isEn ? "All" : tw ? "全部" : "全部",
         mastered: isEn ? "Mastered" : tw ? "已滿星" : "已满星",
@@ -410,7 +415,7 @@ export default function ReportPage() {
           ? "DreamClass 夢想課堂"
           : "DreamClass 梦想课堂",
     }),
-    [isEn, tw],
+    [isEn, tw, starMapAge],
   );
 
   /* ── 行数据 ───────────────────────────────────────────────── */
@@ -510,11 +515,15 @@ export default function ReportPage() {
       {
         key: "scholar",
         title: isEn ? "Full-Star Scholar" : tw ? "全星學者" : "全星学者",
+        /*
+         * ⛔ 课数**动态取自本学段**——初中加到 40 课、大学新开 4 课，
+         *    这里都跟着变，绝不写死一个过时的数字。
+         */
         condition: isEn
-          ? "Master all 19 courses"
+          ? `Master all ${rows.length} courses`
           : tw
-            ? "全部 19 課滿星精通"
-            : "全部 19 课满星精通",
+            ? `全部 ${rows.length} 課滿星精通`
+            : `全部 ${rows.length} 课满星精通`,
         reached: allOf(allIds),
       },
     ];
@@ -591,6 +600,18 @@ export default function ReportPage() {
       serialLabel: certText.serialLabel,
       brand: certText.brand,
       traditional: tw,
+      /*
+       * ⛔ 徽章跟着学段走——初中刻 ``10–14``、高中 ``14–18``、
+       *    大学 ``18+``。网页预览与 PNG 导出共用这一个 payload。
+       */
+      badgeText:
+        band === "university"
+          ? "18+"
+          : band === "high"
+            ? "14–18"
+            : band === "primary"
+              ? "6–10"
+              : "10–14",
     }),
     [
       issued,
@@ -601,6 +622,7 @@ export default function ReportPage() {
       certCourses,
       certText,
       tw,
+      band,
     ],
   );
 

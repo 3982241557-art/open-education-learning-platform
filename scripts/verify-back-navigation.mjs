@@ -182,7 +182,7 @@ check("学习页返回目录时还原学科 / 学段", lab.includes("curriculumH
 console.log("\n── ⑧ 核心资产保护 ──");
 
 const manifest = JSON.parse(read("web/data/courses-manifest.json") || '{"courses":[]}');
-check("课程清单仍是 19 课", (manifest.courses ?? []).length === 19);
+check("课程清单含全部已上架课程", (manifest.courses ?? []).length === 46, `实际 ${(manifest.courses ?? []).length}`);
 
 const videosDir = path.join(REPO, "web/public/videos");
 let videos = 0;
