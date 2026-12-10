@@ -40,8 +40,9 @@ import {
   readCertificateApplication,
 } from "@/lib/certificate-application";
 import { buildApplicationText } from "@/lib/certificate-application-text";
-import { mathAgeChip, pickAgeBandAge, findAgeBand, OPEN_MATH_BAND } from "@/lib/curriculum";
+import { findSubject, pickAgeBandAge, findAgeBand, OPEN_MATH_BAND } from "@/lib/curriculum";
 import { useAgeBand } from "@/context/AgeBandContext";
+import { useSubject } from "@/context/SubjectContext";
 import {
   downloadCertificatePng,
   downloadCourseCredentialPng,
@@ -100,6 +101,7 @@ type ExportState = "idle" | "working" | "done";
 export default function ReportPage() {
   const { isEn, locale, pick } = useCourseLanguage();
   const { band } = useAgeBand();
+  const { subject } = useSubject();
   const tw = locale === "zh-TW";
 
   /*
@@ -158,6 +160,7 @@ export default function ReportPage() {
         id: entry.id,
         no: entry.no,
         band: entry.band,
+        subject: entry.subject,
         order: Number(entry.no.replace(/^[MH]/, "")) || 0,
         title: entry.title,
         summary: entry.topic,
@@ -236,6 +239,11 @@ export default function ReportPage() {
     findAgeBand(band),
     isEn ? "en" : tw ? "zh-TW" : "zh-CN",
   );
+  /** 当前学科的三语名称——星图标题跟着学科走。 */
+  const subjectMeta = findSubject(subject);
+  const subjectNameZh = subjectMeta.nameZh;
+  const subjectNameTw = subjectMeta.nameTw;
+  const subjectNameEn = subjectMeta.nameEn;
   const L = useMemo(
     () => ({
       title: isEn ? "Growth & Honours" : tw ? "成長與榮譽" : "成长与荣誉",
@@ -367,10 +375,10 @@ export default function ReportPage() {
 
       /* ── 星图 ── */
       starMap: isEn
-        ? `Mastery Map · Everything Is Mathematics (${starMapAge})`
+        ? `Mastery Map · ${subjectNameEn} (${starMapAge})`
         : tw
-          ? `掌握度星圖 · 萬物皆數學（${starMapAge}）`
-          : `掌握度星图 · 万物皆数学（${starMapAge}）`,
+          ? `掌握度星圖 · ${subjectNameTw}（${starMapAge}）`
+          : `掌握度星图 · ${subjectNameZh}（${starMapAge}）`,
       filters: {
         all: isEn ? "All" : tw ? "全部" : "全部",
         mastered: isEn ? "Mastered" : tw ? "已滿星" : "已满星",
@@ -415,7 +423,7 @@ export default function ReportPage() {
           ? "DreamClass 夢想課堂"
           : "DreamClass 梦想课堂",
     }),
-    [isEn, tw, starMapAge],
+    [isEn, tw, starMapAge, subjectNameZh, subjectNameTw, subjectNameEn],
   );
 
   /* ── 行数据 ───────────────────────────────────────────────── */
@@ -429,7 +437,11 @@ export default function ReportPage() {
   const rows = useMemo<Row[]>(
     () =>
       (loaded && courses.length > 0 ? courses : seedCourses)
-        .filter((course) => (course.band ?? "middle") === band)
+        .filter(
+          (course) =>
+            (course.subject ?? "math") === subject &&
+            (course.band ?? "middle") === band,
+        )
         .map((course) => {
         const record = readCourseRecord(course.id);
         const stars = Math.max(
@@ -446,7 +458,7 @@ export default function ReportPage() {
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [band, courses, seedCourses, loaded, tick],
+    [band, subject, courses, seedCourses, loaded, tick],
   );
 
   const totalStars = useMemo(

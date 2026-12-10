@@ -4,6 +4,8 @@ import SmartEntryRedirect from "@/components/layout/SmartEntryRedirect";
 import { ShellActionsProvider } from "@/context/ShellActionsContext";
 import { ProfileProvider } from "@/context/ProfileContext";
 import { SidebarProvider } from "@/context/SidebarContext";
+import { SubjectProvider } from "@/context/SubjectContext";
+import { AgeBandProvider } from "@/context/AgeBandContext";
 
 /**
  * 工作区路由组的外壳
@@ -41,6 +43,8 @@ export default function WorkspaceLayout({
 }>) {
   return (
     <ProfileProvider>
+      <SubjectProvider>
+        <AgeBandProvider>
       <SidebarProvider>
         <ShellActionsProvider>
               <AppShell homeHref="/">
@@ -55,6 +59,8 @@ export default function WorkspaceLayout({
               </AppShell>
         </ShellActionsProvider>
       </SidebarProvider>
+        </AgeBandProvider>
+      </SubjectProvider>
     </ProfileProvider>
   );
 }

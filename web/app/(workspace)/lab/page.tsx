@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   Award,
   Beaker,
   Lightbulb,
@@ -31,6 +32,19 @@ import {
   type CourseNotes,
 } from "@/lib/course-notes";
 import BackButton, { BACK_LABELS } from "@/components/layout/BackButton";
+import {
+  readLastWatched,
+  recordLastWatched,
+  subscribeLastWatched,
+  type LastWatchedCourse,
+} from "@/lib/last-watched";
+import { touchCourseEntry } from "@/lib/learner-activity";
+import {
+  findAgeBand,
+  findSubject,
+  pickAgeBandAge,
+  pickSubjectName,
+} from "@/lib/curriculum";
 
 /**
  * 课程学习页（/lab?course=<id>）
@@ -232,6 +246,16 @@ function LabStage() {
   const [notes, setNotes] = useState<CourseNotes>({});
   /** 本课备注的编辑草稿。 */
   const [noteDraft, setNoteDraft] = useState("");
+  /** 上一次学习的课程——默认引导页展示「继续学习」。 */
+  const [lastWatched, setLastWatched] = useState<LastWatchedCourse | null>(
+    null,
+  );
+
+  /* ── 上一次学习的课程：读取 + 订阅 ───────────────────────── */
+  useEffect(() => {
+    setLastWatched(readLastWatched());
+    return subscribeLastWatched(() => setLastWatched(readLastWatched()));
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -284,6 +308,17 @@ function LabStage() {
     [course, tick],
   );
 
+  /*
+   * ── 打开任意课程：记下「上一次学习」+ 活跃时间 ─────────────
+   *
+   * ⛔ 只在课程真正存在时写入，且每次切换课程记一次。
+   */
+  useEffect(() => {
+    if (!course) return;
+    recordLastWatched(course);
+    touchCourseEntry(course);
+  }, [course?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const passed = course ? isCoursePassed(course.id) : false;
 
   const onComplete = useCallback(() => {
@@ -298,15 +333,35 @@ function LabStage() {
     const tw = locale === "zh-TW";
     return {
       pick: isEn
-        ? "Pick a course"
+        ? "Pick a course to begin"
         : tw
-          ? "先從畫廊裡選一課"
-          : "先从画廊里选一课",
+          ? "選一課開始學習"
+          : "选一课开始学习",
       pickHint: isEn
         ? "Every course is a real recorded lecture with an English subtitle track and three in-class questions."
         : tw
           ? "每一課都是真實錄製的講解影片，附英文字幕與三道隨堂測驗題。"
           : "每一课都是真实录制的讲解视频，附英文字幕与三道随堂测验题。",
+      goCurriculum: isEn
+        ? "Go to Curriculum"
+        : tw
+          ? "前往課程目錄"
+          : "前往课程目录",
+      lastWatched: isEn
+        ? "Last watched"
+        : tw
+          ? "上一次學習"
+          : "上一次学习",
+      continueLearning: isEn
+        ? "Continue learning"
+        : tw
+          ? "繼續學習"
+          : "继续学习",
+      noHistory: isEn
+        ? "No recent learning yet. Head to the curriculum to start your first course."
+        : tw
+          ? "暫無最近學習記錄，前往課程目錄開啟第一節課。"
+          : "暂无最近学习记录，前往课程目录开启第一节课。",
       back: isEn ? "← Curriculum" : tw ? "← 課程目錄" : "← 课程目录",
       interact: isEn ? "Interactive Lab" : tw ? "互動實驗" : "互动实验",
       quiz: isEn
@@ -370,35 +425,87 @@ function LabStage() {
     };
   }, [isEn, locale]);
 
-  /* ── 无课程 → 引导 ─────────────────────────────────────────── */
+  /* ── 无课程 → 极简引导卡（去目录选课 + 上一次学习）───────── */
   if (loaded && !course) {
+    const last = lastWatched;
+    const lastSubject = last
+      ? pickSubjectName(
+          findSubject(last.subject),
+          isEn ? "en" : locale === "zh-TW" ? "zh-TW" : "zh-CN",
+        )
+      : "";
+    const lastBand = last
+      ? pickAgeBandAge(
+          findAgeBand(last.band),
+          isEn ? "en" : locale === "zh-TW" ? "zh-TW" : "zh-CN",
+        )
+      : "";
+    const lastTitle = last
+      ? isEn
+        ? last.title.en
+        : locale === "zh-TW"
+          ? last.title["zh-TW"]
+          : last.title["zh-CN"]
+      : "";
+    const continueHref = last
+      ? `/lab?course=${encodeURIComponent(last.courseId)}&subject=${last.subject}&band=${last.band}`
+      : curriculumHref;
+
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 bg-[var(--background)] p-8 text-center">
-        <div>
-          <p className="text-[15px] font-semibold text-[var(--foreground)]">
+      <div className="flex h-full items-center justify-center bg-[var(--background)] p-8">
+        <div
+          data-oe-lab-guide
+          className="w-full max-w-[30rem] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-8 py-10 text-center shadow-sm"
+        >
+          <div className="mx-auto mb-6 h-px w-14 bg-[var(--primary)]/35" />
+          <p className="font-[family-name:var(--font-serif-sc)] text-[17px] leading-relaxed font-semibold text-[var(--foreground)]">
             {labels.pick}
           </p>
-          <p className="mt-1.5 max-w-md text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mx-auto mt-2 max-w-[24rem] text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {labels.pickHint}
           </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {courses.map((item) => (
-            <Link
-              key={item.id}
-              href={`/lab?course=${encodeURIComponent(item.id)}`}
-              className="rounded-lg bg-[#0B162C] px-4 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-[#152a4d]"
-            >
-              {item.no} · {pick(item.title)}
-            </Link>
-          ))}
+
           <Link
             href={curriculumHref}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
+            data-oe-lab-guide-curriculum
+            className="mt-7 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-5 py-2.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
-            <ArrowLeft size={14} strokeWidth={2.2} />
-            {labels.back}
+            {labels.goCurriculum}
+            <ArrowRight size={14} strokeWidth={2.2} />
           </Link>
+
+          <div className="mx-auto my-7 h-px w-14 bg-[var(--border)]" />
+
+          {last ? (
+            <div data-oe-lab-guide-last className="text-left">
+              <p className="text-[10px] font-medium tracking-[0.14em] text-[var(--muted-foreground)] uppercase">
+                {labels.lastWatched}
+              </p>
+              <p className="mt-2 text-[13.5px] leading-snug font-semibold text-[var(--foreground)]">
+                <span className="mr-1.5 font-mono text-[12px] text-[var(--muted-foreground)]">
+                  {last.no}
+                </span>
+                {lastTitle}
+              </p>
+              <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+                {`${lastSubject} · ${lastBand}`}
+              </p>
+              <Link
+                href={continueHref}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary)]/10 px-4 py-2 text-[12px] font-medium text-[var(--primary)] transition-colors hover:bg-[var(--primary)]/15"
+              >
+                {labels.continueLearning}
+                <ArrowRight size={13} strokeWidth={2.2} />
+              </Link>
+            </div>
+          ) : (
+            <p
+              data-oe-lab-guide-empty
+              className="text-[11.5px] leading-relaxed text-[var(--muted-foreground)]"
+            >
+              {labels.noHistory}
+            </p>
+          )}
         </div>
       </div>
     );

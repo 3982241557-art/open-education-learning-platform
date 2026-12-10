@@ -902,6 +902,8 @@ function buildCourseEntry(result, editorial) {
     order: video.siteOrder,
     /** 学段归属——目录页据此分栏。 */
     band: video.band,
+    /** 学科归属——数学视频归入《万物皆数学》。 */
+    subject: "math",
     bandAge:
       video.band === "university"
         ? "18+"

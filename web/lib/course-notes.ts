@@ -34,6 +34,59 @@ export const NOTES_UPDATED_EVENT = "classique:course-notes-updated";
 /** 备注表：课程 id → 备注正文。 */
 export type CourseNotes = Record<string, string>;
 
+/**
+ * 带时间戳的备注记录。
+ *
+ * ⛔ **向后兼容**——旧数据是裸字符串 ``{"<id>": "正文"}``，
+ *    新数据是 ``{"<id>": {"text": "正文", "updatedAt": 123}}``。
+ *    读取时两种都认，写入时统一用新形状。
+ */
+function parseEntry(value: unknown): { text: string; updatedAt: number } | null {
+  if (typeof value === "string") {
+    return value.trim() ? { text: value, updatedAt: 0 } : null;
+  }
+  if (value && typeof value === "object") {
+    const record = value as { text?: unknown; updatedAt?: unknown };
+    const text = typeof record.text === "string" ? record.text : "";
+    if (!text.trim()) return null;
+    return {
+      text,
+      updatedAt: typeof record.updatedAt === "number" ? record.updatedAt : 0,
+    };
+  }
+  return null;
+}
+
+/** 一条带元信息的备注。 */
+export interface NoteEntry {
+  courseId: string;
+  text: string;
+  /** 更新时间（毫秒）。旧数据没有时间戳时为 0。 */
+  updatedAt: number;
+}
+
+/** 读全部备注（带时间戳），按更新时间倒序。 */
+export function readNoteEntries(): NoteEntry[] {
+  const s = store();
+  if (!s) return [];
+  try {
+    const raw = s.getItem(NOTES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return [];
+    const out: NoteEntry[] = [];
+    for (const [courseId, value] of Object.entries(
+      parsed as Record<string, unknown>,
+    )) {
+      const entry = parseEntry(value);
+      if (entry) out.push({ courseId, ...entry });
+    }
+    return out.sort((a, b) => b.updatedAt - a.updatedAt);
+  } catch {
+    return [];
+  }
+}
+
 /** 安全拿 localStorage。 */
 function store(): Storage | null {
   if (typeof window === "undefined") return null;
@@ -57,8 +110,9 @@ export function readAllNotes(): CourseNotes {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return {};
     const out: CourseNotes = {};
-    for (const [id, text] of Object.entries(parsed as Record<string, unknown>)) {
-      if (typeof text === "string" && text.trim()) out[id] = text;
+    for (const [id, value] of Object.entries(parsed as Record<string, unknown>)) {
+      const entry = parseEntry(value);
+      if (entry) out[id] = entry.text;
     }
     return out;
   } catch {
@@ -81,13 +135,26 @@ export function writeCourseNote(courseId: string, text: string): void {
   if (s) {
     const all = readAllNotes();
     const trimmed = text.trim();
+    /*
+     * ⛔ 保留其它课程的原始条目（可能是带时间戳的新形状，
+     *    也可能是旧的裸字符串）——只改当前这一课。
+     */
+    let raw: Record<string, unknown> = {};
+    try {
+      raw = JSON.parse(s.getItem(NOTES_STORAGE_KEY) || "{}") ?? {};
+    } catch {
+      raw = {};
+    }
+    for (const [id, value] of Object.entries(all)) {
+      if (raw[id] === undefined) raw[id] = value;
+    }
     if (trimmed) {
-      all[courseId] = text;
+      raw[courseId] = { text, updatedAt: Date.now() };
     } else {
-      delete all[courseId];
+      delete raw[courseId];
     }
     try {
-      s.setItem(NOTES_STORAGE_KEY, JSON.stringify(all));
+      s.setItem(NOTES_STORAGE_KEY, JSON.stringify(raw));
     } catch {
       /* 配额满——忽略 */
     }

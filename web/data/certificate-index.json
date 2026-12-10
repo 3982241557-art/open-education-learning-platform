@@ -3,6 +3,7 @@
     "id": "course-001",
     "no": "001",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "正负数：努力为何常常感觉在退步",
       "zh-TW": "正負數：努力為何常常感覺在退步",
@@ -18,6 +19,7 @@
     "id": "course-H001",
     "no": "H001",
     "band": "high",
+    "subject": "math",
     "title": {
       "zh-CN": "集合的交并补：你的世界坐标系",
       "zh-TW": "集合的交並補：你的世界座標系",
@@ -33,6 +35,7 @@
     "id": "course-U001",
     "no": "U001",
     "band": "university",
+    "subject": "math",
     "title": {
       "zh-CN": "链式法则：把嵌套结构拆成齿轮传动",
       "zh-TW": "鏈式法則：把嵌套結構拆成齒輪傳動",
@@ -48,6 +51,7 @@
     "id": "course-002",
     "no": "002",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "绝对值：真实世界从不看方向口号",
       "zh-TW": "絕對值：真實世界從不看方向口號",
@@ -63,6 +67,7 @@
     "id": "course-H002",
     "no": "H002",
     "band": "high",
+    "subject": "math",
     "title": {
       "zh-CN": "为什么空集能包容万物",
       "zh-TW": "為什麼空集能包容萬物",
@@ -78,6 +83,7 @@
     "id": "course-U002",
     "no": "U002",
     "band": "university",
+    "subject": "math",
     "title": {
       "zh-CN": "洛必达法则：0/0 的速度淘汰赛",
       "zh-TW": "洛必達法則：0/0 的速度淘汰賽",
@@ -93,6 +99,7 @@
     "id": "course-003",
     "no": "003",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "数轴与时间：一次只采一个刻度",
       "zh-TW": "數軸與時間：一次只採一個刻度",
@@ -108,6 +115,7 @@
     "id": "course-U003",
     "no": "U003",
     "band": "university",
+    "subject": "math",
     "title": {
       "zh-CN": "负数与时间：跨期消费是一张时间契约",
       "zh-TW": "負數與時間：跨期消費是一張時間契約",
@@ -123,6 +131,7 @@
     "id": "course-004",
     "no": "004",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "分数与分工：重新定义「单位一」",
       "zh-TW": "分數與分工：重新定義「單位一」",
@@ -138,6 +147,7 @@
     "id": "course-U004",
     "no": "U004",
     "band": "university",
+    "subject": "math",
     "title": {
       "zh-CN": "等价无穷小：人生也是一个分数",
       "zh-TW": "等價無窮小：人生也是一個分數",
@@ -153,6 +163,7 @@
     "id": "course-005",
     "no": "005",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "根号：给不可避免的毛刺一个确定的名字",
       "zh-TW": "根號：給不可避免的毛刺一個確定的名字",
@@ -168,6 +179,7 @@
     "id": "course-006",
     "no": "006",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "科学计数法：把庞大基数压成一个小指数",
       "zh-TW": "科學計數法：把龐大基數壓成一個小指數",
@@ -183,6 +195,7 @@
     "id": "course-007",
     "no": "007",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "质因数分解：把大山拆回不可分的碎片",
       "zh-TW": "質因數分解：把大山拆回不可分的碎片",
@@ -198,6 +211,7 @@
     "id": "course-009",
     "no": "009",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "最小公倍数：不同频率的系统如何自发同步",
       "zh-TW": "最小公倍數：不同頻率的系統如何自發同步",
@@ -213,6 +227,7 @@
     "id": "course-010",
     "no": "010",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "纳什均衡：人际冷战的底层逻辑",
       "zh-TW": "納什均衡：人際冷戰的底層邏輯",
@@ -228,6 +243,7 @@
     "id": "course-011",
     "no": "011",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "等式：一架天平如何衡量你与现实的平衡",
       "zh-TW": "等式：一架天平如何衡量你與現實的平衡",
@@ -243,6 +259,7 @@
     "id": "course-012",
     "no": "012",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "配方法：给散乱的碎片补上一块刚好吻合的角",
       "zh-TW": "配方法：給散亂的碎片補上一塊剛好吻合的角",
@@ -258,6 +275,7 @@
     "id": "course-013",
     "no": "013",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "有理数乘方：二选一、四次判断，锁定十六个选项",
       "zh-TW": "有理數乘方：二選一、四次判斷，鎖定十六個選項",
@@ -273,6 +291,7 @@
     "id": "course-014",
     "no": "014",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "移项变号：跨过等号时必须付出的真实代价",
       "zh-TW": "移項變號：跨過等號時必須付出的真實代價",
@@ -288,6 +307,7 @@
     "id": "course-015",
     "no": "015",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "系数化为一：剥掉伪装后的真实消耗",
       "zh-TW": "係數化為一：剝掉偽裝後的真實消耗",
@@ -303,6 +323,7 @@
     "id": "course-016",
     "no": "016",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "消元法：用一次等量代换解开纠缠的未知数",
       "zh-TW": "消元法：用一次等量代換解開糾纏的未知數",
@@ -318,6 +339,7 @@
     "id": "course-017",
     "no": "017",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "平面直角坐标系：两条垂直线如何给平面定下坐标",
       "zh-TW": "平面直角坐標系：兩條垂直線如何給平面定下坐標",
@@ -333,6 +355,7 @@
     "id": "course-018",
     "no": "018",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "对顶角：后视镜边那块看不见的盲区",
       "zh-TW": "對頂角：後視鏡邊那塊看不見的盲區",
@@ -348,6 +371,7 @@
     "id": "course-019",
     "no": "019",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "平行线的性质：两千年前用一根木杆量出的地球周长",
       "zh-TW": "平行線的性質：兩千年前用一根木杆量出的地球周長",
@@ -363,6 +387,7 @@
     "id": "course-020",
     "no": "020",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "三角形内角和：纸上的 180 度与球上的 270 度",
       "zh-TW": "三角形內角和：紙上的 180 度與球上的 270 度",
@@ -378,6 +403,7 @@
     "id": "course-M021",
     "no": "M021",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "凸多边形外角和：360 度这把横定标尺",
       "zh-TW": "凸多邊形外角和：360 度這把橫定標尺",
@@ -393,6 +419,7 @@
     "id": "course-M022",
     "no": "M022",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "外角和秒杀技巧：跳出内部，向外看",
       "zh-TW": "外角和秒殺技巧：跳出內部，向外看",
@@ -408,6 +435,7 @@
     "id": "course-M023",
     "no": "M023",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "全等三角形测量河宽：把天险搬到脚下",
       "zh-TW": "全等三角形測量河寬：把天險搬到腳下",
@@ -423,6 +451,7 @@
     "id": "course-M024",
     "no": "M024",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "将军饮马问题",
       "zh-TW": "最短路径",
@@ -438,6 +467,7 @@
     "id": "course-M025",
     "no": "M025",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "角平分线",
       "zh-TW": "角平分线",
@@ -453,6 +483,7 @@
     "id": "course-M026",
     "no": "M026",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "垂直平分线",
       "zh-TW": "垂直平分线",
@@ -468,6 +499,7 @@
     "id": "course-M027",
     "no": "M027",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "勾股定理",
       "zh-TW": "直角三角形",
@@ -483,6 +515,7 @@
     "id": "course-M028",
     "no": "M028",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "勾股定理逆定理",
       "zh-TW": "逆定理",
@@ -498,6 +531,7 @@
     "id": "course-M029",
     "no": "M029",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "平行四边形",
       "zh-TW": "平行四边形",
@@ -513,6 +547,7 @@
     "id": "course-M030",
     "no": "M030",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "矩形与菱形",
       "zh-TW": "特殊四边形",
@@ -528,6 +563,7 @@
     "id": "course-M031",
     "no": "M031",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "二维码定位必须靠正方形",
       "zh-TW": "二维码",
@@ -543,6 +579,7 @@
     "id": "course-M032",
     "no": "M032",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "补充几何探究",
       "zh-TW": "几何探究",
@@ -558,6 +595,7 @@
     "id": "course-M033",
     "no": "M033",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "平行线分线段成比例：把 10 厘米木条三等分",
       "zh-TW": "平行線分線段成比例：把 10 厘米木條三等分",
@@ -573,6 +611,7 @@
     "id": "course-M034",
     "no": "M034",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "相似三角形隔空测高：一根 1.5 米杆子量出大树",
       "zh-TW": "相似三角形隔空測高：一根 1.5 米桿子量出大樹",
@@ -588,6 +627,7 @@
     "id": "course-M035",
     "no": "M035",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "相似三角形的面积：为什么按平方放大",
       "zh-TW": "相似三角形的面積：為什麼按平方放大",
@@ -603,6 +643,7 @@
     "id": "course-M036",
     "no": "M036",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "破解几何压轴题的相似骨架：A 字、X 字与一线三等角",
       "zh-TW": "破解幾何壓軸題的相似骨架：A 字、X 字與一線三等角",
@@ -618,6 +659,7 @@
     "id": "course-M037",
     "no": "M037",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "没影子怎么量古塔：视线、镜子与位似图形",
       "zh-TW": "沒影子怎麼量古塔：視線、鏡子與位似圖形",
@@ -633,6 +675,7 @@
     "id": "course-M038",
     "no": "M038",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "锐角三角函数：一个角如何决定三边",
       "zh-TW": "銳角三角函數：一個角如何決定三邊",
@@ -648,6 +691,7 @@
     "id": "course-M039",
     "no": "M039",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "作高法拆解普通三角形：把斜的变直的",
       "zh-TW": "作高法拆解普通三角形：把斜的變直的",
@@ -663,6 +707,7 @@
     "id": "course-M040",
     "no": "M040",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "测绘三大难题：仰角、坡度与方位角",
       "zh-TW": "測繪三大難題：仰角、坡度與方位角",
@@ -678,6 +723,7 @@
     "id": "course-M041",
     "no": "M041",
     "band": "middle",
+    "subject": "math",
     "title": {
       "zh-CN": "垂径定理：用残缺圆弧复原整个圆",
       "zh-TW": "垂徑定理：用殘缺圓弧復原整個圓",

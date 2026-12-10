@@ -15,6 +15,8 @@ import { useAppearance } from "@/context/AppearanceContext";
 import ClassiqueLogo from "@/components/ClassiqueLogo";
 import { HOME_HREF } from "@/lib/home-href";
 import { useSidebar } from "@/context/SidebarContext";
+import { useSubject } from "@/context/SubjectContext";
+import { coursesInSubject } from "@/lib/course-band";
 import { SidebarCollapseButton } from "@/components/layout/SidebarToggle";
 
 export interface WorkspaceSidebarProps {
@@ -25,7 +27,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
   const pathname = usePathname();
   const { locale, setLocale } = useLocale();
   const { displayName } = useProfile();
-  const [profileOpen, setProfileOpen] = useState(false);
+  const { subject } = useSubject();
   const [stats, setStats] = useState({ done: 0, total: 0 });
   const tw = useTraditional();
   // 默认昵称是简体中文的「学习者」——繁体模式下需要转换。
@@ -38,9 +40,11 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
     const refresh = () => {
       void loadCourses().then((list) => {
         if (!alive) return;
+        /* ⛔ 进度只统计当前学科——数学与语文绝不串台。 */
+        const mine = coursesInSubject(list, subject);
         setStats({
-          done: countPassed(list.map((course) => course.id)),
-          total: list.length,
+          done: countPassed(mine.map((course) => course.id)),
+          total: mine.length,
         });
       });
     };
@@ -53,7 +57,7 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
       window.removeEventListener("classique:course-progress-updated", onUpdate);
       window.removeEventListener("storage", onUpdate);
     };
-  }, []);
+  }, [subject]);
 
   const isEn = locale === "en";
 
@@ -217,11 +221,23 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
           />
         </button>
 
-        <button
-          type="button"
-          onClick={() => setProfileOpen((v) => !v)}
-          aria-expanded={profileOpen}
-          className="mt-2 flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/8"
+        {/*
+         * ⛔ **「学习者」直接打开学习者中心**（``/me``）——
+         *    不再弹出小浮窗菜单。当前在 ``/me`` 时整张卡片高亮。
+         */}
+        <Link
+          href="/me"
+          aria-current={pathname.startsWith("/me") ? "page" : undefined}
+          data-oe-sidebar-learner
+          data-oe-sidebar-learner-active={
+            pathname.startsWith("/me") ? "true" : undefined
+          }
+          className={cn(
+            "mt-2 flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors",
+            pathname.startsWith("/me")
+              ? "bg-[#1D4ED8] text-white"
+              : "hover:bg-white/8",
+          )}
         >
           <UserAvatar size={26} />
           <span className="min-w-0 flex-1">
@@ -236,41 +252,8 @@ export default function WorkspaceSidebar({ children }: WorkspaceSidebarProps) {
                   : `${stats.done} / ${stats.total} 课`}
             </span>
           </span>
-        </button>
+        </Link>
       </div>
-
-      {profileOpen ? (
-        <div className="absolute bottom-16 left-3 z-50 w-[216px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[0_18px_44px_-14px_rgba(11,22,44,0.35)]">
-          <div className="border-b border-[var(--border)] px-3.5 py-3">
-            <p className="truncate text-[13px] font-semibold">{displayLabel}</p>
-            <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
-              {isEn
-                ? `${stats.done} of ${stats.total} courses passed`
-                : locale === "zh-TW"
-                  ? `已完成 ${stats.done} / ${stats.total} 課`
-                  : `已完成 ${stats.done} / ${stats.total} 课`}
-            </p>
-          </div>
-          <div className="p-1.5">
-            <Link
-              href="/report"
-              onClick={() => setProfileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[var(--muted)]"
-            >
-              <Award size={13} strokeWidth={2.2} className="text-[#C59B38]" />
-              {isEn ? "Certificates" : tw("学习凭证与证书")}
-            </Link>
-            <Link
-              href="/map"
-              onClick={() => setProfileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors hover:bg-[var(--muted)]"
-            >
-              <Compass size={13} strokeWidth={2.2} className="text-[#1D4ED8]" />
-              {isEn ? "Curriculum" : tw("课程目录")}
-            </Link>
-          </div>
-        </div>
-      ) : null}
     </aside>
   );
 }

@@ -192,7 +192,8 @@
         "但看着掉下来的排名",
         "数学里的正复数啊",
         "如果拿全校第一档原点"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-H001",
@@ -383,7 +384,8 @@
       "posterPath": "/videos/posters/H001.jpg",
       "enSubtitlePath": "/videos/subtitles/H001.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-U001",
@@ -578,7 +580,8 @@
         "企图用蛮力硬钢",
         "但练试法则要做的第一步是降为拆解",
         "它把一团混沌的方程剥离成外部框架和内部核心"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-002",
@@ -769,7 +772,8 @@
         "想象你站在远点零",
         "朝东边蒙跑50米",
         "数学寄作正50"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-H002",
@@ -960,7 +964,8 @@
       "posterPath": "/videos/posters/H002.jpg",
       "enSubtitlePath": "/videos/subtitles/H002.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-U002",
@@ -1155,7 +1160,8 @@
         "同时踩死傻车",
         "双双变成了0",
         "胜于距离的比值就是0比0"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-003",
@@ -1346,7 +1352,8 @@
         "对此,树轴做了一次降维",
         "它画出直线,亮起原点,把杂势瞬间压扁",
         "但依偎系统绝不容许并排拥挤"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-U003",
@@ -1541,7 +1548,8 @@
         "看到信物卡弹出了付1000元的数字",
         "可现实中明明不存在付半个苹果",
         "既然空间里不能比无更少"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-004",
@@ -1732,7 +1740,8 @@
         "切不出完全相等的三块",
         "如果硬把任务声硬的 继承三等法",
         "只会得到边缘坑八的碎块 谁都觉得吃亏"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-U004",
@@ -1927,7 +1936,8 @@
         "衡量价值从不看绝对数量",
         "而是内部的比例",
         "两千多年前古人发明了三分损一法"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-005",
@@ -2118,7 +2128,8 @@
         "比如一个边长规规矩矩等于1的正方形",
         "小用整齐的刻度去卡死这条线",
         "面对除不尽的毛刺"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-006",
@@ -2309,7 +2320,8 @@
         "50块明明是5块的10倍,在庞大技术面前却微不足道。",
         "伟博费新大定律揭示了一个真相,大脑从不看绝对差额。",
         "我们的神经感知,天生只依赖成法比例。"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-007",
@@ -2500,7 +2512,8 @@
         "这种假象会让你误以为灾难是单一的整体,无从下刀",
         "破局的唯一解法就是拨除噪音",
         "期末烤完蛋根本不是一座大山"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-009",
@@ -2691,7 +2704,8 @@
         "觀察這兩條獨立的軌道,一條不嘗試四,另一條試試六",
         "他們互不干擾,各自按絕對的周期向前推進",
         "在前幾個會合中,雙方的落腳點完美錯開"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-010",
@@ -2882,7 +2896,8 @@
         "要不要先发微信服软",
         "双方同时开口道歉",
         "总收益最高"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-011",
@@ -3073,7 +3088,8 @@
         "想象,你心里有一家天平",
         "左边是靠谱的自我认知",
         "右边是首约的日常行为"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-012",
@@ -3264,7 +3280,8 @@
         "没法直接开放所有常规计算都在这里卡死",
         "但在几合图上它其实是个缺了角的拼图",
         "两个长条面积是AX"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-013",
@@ -3455,7 +3472,8 @@
         "从一个起点 一分为二",
         "这种指数递增的翻倍 就是有理数的成方",
         "要是大脑去逐个对比16次 带宽早就彻底耗尽"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-014",
@@ -3646,7 +3664,8 @@
         "想像一個發生希熱反應的密封稍微 中間是等號隔板",
         "這道等號就是絕對嚴苛的物理界標",
         "任何物質想跨過這道界標都絕不能白占便宜"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-015",
@@ -3837,7 +3856,8 @@
         "你需要归一化",
         "轿车跑100公里耗9升",
         "直觉上 到底谁跟你废油"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-016",
@@ -4028,7 +4048,8 @@
         "能立刻列出三个等式",
         "三个等式却存在四个未知书",
         "必然故死失比陷入混乱"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-017",
@@ -4219,7 +4240,8 @@
         "打電話告訴朋友",
         "我就在中間偏右一點",
         "朋友像眉頭蒼硬一樣亂轉"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-018",
@@ -4410,7 +4432,8 @@
         "那是被对顶角框死的物理亡居",
         "随便画两条交叉线",
         "念对面的两个角就叫对顶角"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-019",
@@ -4601,7 +4624,8 @@
         "但在下之正午一口深井毫无阴影",
         "远处的木杆却投下了一道黑影",
         "因为太阳极其遥远"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-020",
@@ -4792,7 +4816,8 @@
         "难道是故意绕远路多烧油",
         "三角形内角核 丝丝锁在180度",
         "刚好能严丝合缝 拼成一条纸线"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M021",
@@ -4983,7 +5008,8 @@
       "posterPath": "/videos/posters/M021.jpg",
       "enSubtitlePath": "/videos/subtitles/M021.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M022",
@@ -5174,7 +5200,8 @@
       "posterPath": "/videos/posters/M022.jpg",
       "enSubtitlePath": "/videos/subtitles/M022.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M023",
@@ -5365,7 +5392,8 @@
       "posterPath": "/videos/posters/M023.jpg",
       "enSubtitlePath": "/videos/subtitles/M023.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M024",
@@ -5556,7 +5584,8 @@
       "posterPath": "/videos/posters/M024.jpg",
       "enSubtitlePath": "/videos/subtitles/M024.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M025",
@@ -5747,7 +5776,8 @@
       "posterPath": "/videos/posters/M025.jpg",
       "enSubtitlePath": "/videos/subtitles/M025.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M026",
@@ -5938,7 +5968,8 @@
       "posterPath": "/videos/posters/M026.jpg",
       "enSubtitlePath": "/videos/subtitles/M026.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M027",
@@ -6129,7 +6160,8 @@
       "posterPath": "/videos/posters/M027.jpg",
       "enSubtitlePath": "/videos/subtitles/M027.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M028",
@@ -6320,7 +6352,8 @@
       "posterPath": "/videos/posters/M028.jpg",
       "enSubtitlePath": "/videos/subtitles/M028.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M029",
@@ -6511,7 +6544,8 @@
       "posterPath": "/videos/posters/M029.jpg",
       "enSubtitlePath": "/videos/subtitles/M029.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M030",
@@ -6702,7 +6736,8 @@
       "posterPath": "/videos/posters/M030.jpg",
       "enSubtitlePath": "/videos/subtitles/M030.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M031",
@@ -6893,7 +6928,8 @@
       "posterPath": "/videos/posters/M031.jpg",
       "enSubtitlePath": "/videos/subtitles/M031.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M032",
@@ -7084,7 +7120,8 @@
       "posterPath": "/videos/posters/M032.jpg",
       "enSubtitlePath": "/videos/subtitles/M032.en.vtt",
       "hasEnglishSubtitle": false,
-      "transcriptExcerpt": []
+      "transcriptExcerpt": [],
+      "subject": "math"
     },
     {
       "id": "course-M033",
@@ -7282,7 +7319,8 @@
         "得靠平行线分线断成比例",
         "斜线虽然分好了",
         "转移到木条上"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M034",
@@ -7480,7 +7518,8 @@
         "各有一个直角",
         "同一时刻平行的太阳光又造出相同的倾斜角",
         "形状就彻底锁定了"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M035",
@@ -7678,7 +7717,8 @@
         "结果刷到一半油漆见底",
         "剩下一大半全部空着",
         "我们先看一倍长度"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M036",
@@ -7876,7 +7916,8 @@
         "A字型、X字型,还有一线三等角",
         "先看最容易踩坑的A字和X字",
         "顺手左边比左边,就会直接全盘算错"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M037",
@@ -8074,7 +8115,8 @@
         "闲麻烦 地上平放角镜子",
         "这种规律继续提炼",
         "只要让所有对应点的连线"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M038",
@@ -8272,7 +8314,8 @@
         "最长的那条是斜边",
         "对边比斜边就是正弦",
         "临边比斜边是余弦"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M039",
@@ -8470,7 +8513,8 @@
         "就是一个毫无直角的死局",
         "一条线就能化斜为直",
         "但有个极易踩坑的红线"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M040",
@@ -8668,7 +8712,8 @@
         "测会员只需要找出三个隐藏的基准线",
         "核心是找准水平线",
         "往下低则是浮脚"
-      ]
+      ],
+      "subject": "math"
     },
     {
       "id": "course-M041",
@@ -8866,7 +8911,8 @@
         "仅靠剩下的一小截胡绵",
         "怎么精准复原它原本的大小",
         "破举点在于圆的绝对肘对称"
-      ]
+      ],
+      "subject": "math"
     }
   ]
 }

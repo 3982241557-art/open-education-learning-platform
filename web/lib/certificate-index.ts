@@ -31,6 +31,8 @@ export interface CertificateIndexCourse {
   /** 三位编号。 */
   no: string;
   band: "middle" | "high" | "university";
+  /** 学科归属（缺省即数学）。 */
+  subject?: "math" | "language";
   /** 课程原名（三语）。 */
   title: CourseText;
   /** 核心知识点（三语）——证书上印的就是它。 */

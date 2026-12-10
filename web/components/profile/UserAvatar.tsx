@@ -1,6 +1,7 @@
 "use client";
 
 import { useProfile, type PresetAvatar } from "@/context/ProfileContext";
+import { PRESET_AVATARS } from "@/lib/avatars";
 import { cn } from "@/lib/cn";
 
 /**
@@ -30,12 +31,12 @@ export function UserAvatar({
   size?: number;
   className?: string;
 }) {
-  const { profile, meta } = useProfile();
-  const preset: PresetAvatar | undefined = meta.avatars.find(
+  const { profile } = useProfile();
+  const preset: PresetAvatar | undefined = PRESET_AVATARS.find(
     (item) => item.id === profile.avatar_id,
   );
 
-  // 自定义头像优先。
+  // 自定义头像优先（上传的图片，已压缩成 Base64）。
   if (profile.avatar_url) {
     return (
       // eslint-disable-next-line @next/next/no-img-element

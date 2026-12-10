@@ -6,6 +6,8 @@ import { ArrowRight, Search, Star } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { loadCourses, pickText, type Course } from "@/lib/course-manifest";
 import { readCourseRecord } from "@/lib/course-progress";
+import { courseBand, courseSubject } from "@/lib/course-band";
+import { useSubject } from "@/context/SubjectContext";
 import {
   AGE_BANDS,
   DEFAULT_AGE_BAND,
@@ -76,7 +78,7 @@ export default function CurriculumDirectory() {
     locale === "en" ? "en" : locale === "zh-TW" ? "zh-TW" : "zh-CN";
   const isEn = pageLocale === "en";
 
-  const [subject, setSubject] = useState<SubjectId>(DEFAULT_SUBJECT);
+  const { subject, setSubject } = useSubject();
   const [band, setBand] = useState<AgeBandId>(DEFAULT_AGE_BAND);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -113,6 +115,7 @@ export default function CurriculumDirectory() {
     ) {
       setBand(b);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const persistView = useCallback(
@@ -227,9 +230,18 @@ export default function CurriculumDirectory() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courses, progressTick]);
 
+  /*
+   * ⛔ **「学科 + 学段」双重过滤**——
+   *    切到「语言即世界」后这里恒为空，Tab 全部显示「筹备中」，
+   *    绝不会串用数学的课数。
+   */
   const bandCourses = useMemo(
-    () => courses.filter((course) => (course.band ?? "middle") === band),
-    [band, courses],
+    () =>
+      courses.filter(
+        (course) =>
+          courseSubject(course) === subject && courseBand(course) === band,
+      ),
+    [band, courses, subject],
   );
   const masteredCount = useMemo(
     () => bandCourses.filter((c) => (starsByCourse.get(c.id) ?? 0) >= 3).length,
@@ -240,8 +252,8 @@ export default function CurriculumDirectory() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return courses.filter((course) => {
-      const courseBand = course.band ?? "middle";
-      if (courseBand !== band) return false;
+      if (courseSubject(course) !== subject) return false;
+      if (courseBand(course) !== band) return false;
       const stars = starsByCourse.get(course.id) ?? 0;
       if (filter === "mastered" && stars < 3) return false;
       if (filter === "pending" && stars >= 3) return false;
@@ -254,7 +266,7 @@ export default function CurriculumDirectory() {
         course.no.includes(q)
       );
     });
-  }, [band, courses, filter, query, starsByCourse, pageLocale]);
+  }, [band, courses, filter, query, starsByCourse, pageLocale, subject]);
 
   const openCourse = useCallback(
     (courseId: string) => {
@@ -284,10 +296,10 @@ export default function CurriculumDirectory() {
     () =>
       courses.filter(
         (course) =>
-          (course.band ?? "middle") ===
-          (band === "primary" ? "middle" : band),
+          courseSubject(course) === subject &&
+          courseBand(course) === (band === "primary" ? "middle" : band),
       ).length,
-    [courses, band],
+    [courses, band, subject],
   );
   const bandPrepared =
     loaded && courses.length > 0
@@ -326,7 +338,13 @@ export default function CurriculumDirectory() {
                 data-oe-subject-tab={tab.id}
                 onClick={() => {
                   setSubject(tab.id);
-                  persistView(tab.id, band);
+                  /*
+                   * ⛔ 切学科时回到默认学段（初中）——
+                   *    语文板块当前 0 课，避免停在一个空学段。
+                   */
+                  const nextBand = tab.id === "math" ? band : DEFAULT_AGE_BAND;
+                  setBand(nextBand);
+                  persistView(tab.id, nextBand);
                 }}
                 className={cn(
                   "flex-1 rounded-xl border px-4 py-2.5 text-left transition-all",
@@ -377,8 +395,8 @@ export default function CurriculumDirectory() {
           <h1 className="font-[family-name:var(--font-serif-sc)] text-[30px] leading-tight font-semibold tracking-tight text-[var(--foreground)] sm:text-[38px]">
             {subject === "math" ? L.mathName : L.languageName}
           </h1>
-          {/* 学段总进度 —— 仅数学学科有 */}
-          {subject === "math" && loaded ? (
+          {/* 学段总进度 —— 有课程时显示，按「学科 + 学段」过滤 */}
+          {loaded && bandCourses.length > 0 ? (
             <p
               data-oe-curriculum-progress
               className="pb-1 text-[12.5px] text-[var(--muted-foreground)]"
@@ -403,14 +421,26 @@ export default function CurriculumDirectory() {
             const active = band === item.id;
             const name = pickAgeBandName(item, pageLocale);
             const age = pickAgeBandAge(item, pageLocale);
+            /*
+             * ⛔ 小学段沿用旧口径：没有「小学」课程时按初中课程数展示。
+             */
             const liveCount = courses.filter(
-              (course) => (course.band ?? "middle") === item.id,
+              (course) =>
+                courseSubject(course) === subject &&
+                courseBand(course) ===
+                  (item.id === "primary" ? "middle" : item.id),
             ).length;
+            /*
+             * ⛔ 语文板块 0 课：4 个学段统一显示「筹备中」；
+             *    数学沿用旧规则（小学段显示基准值）。
+             */
             const prepared =
               loaded && courses.length > 0
-                ? item.id !== "primary" && liveCount === 0
+                ? liveCount === 0 &&
+                  (subject === "language" || item.id !== "primary")
                 : item.courseCount === 0;
-            const count = loaded && courses.length > 0 ? liveCount : item.courseCount;
+            const count =
+              loaded && courses.length > 0 ? liveCount : item.courseCount;
             return (
               <button
                 key={item.id}

@@ -21,9 +21,28 @@
  */
 
 import type { Course } from "./course-manifest";
+import type { SubjectId } from "./curriculum";
 
 /** 学段 id。 */
 export type CourseBandId = "middle" | "high" | "university";
+
+/**
+ * 一门课属于哪个学科。
+ *
+ * ⛔ **缺省即数学**——旧课程没有 ``subject`` 字段，
+ *    它们全部来自《万物皆数学》。
+ */
+export function courseSubject(course: Course): SubjectId {
+  return course.subject === "language" ? "language" : "math";
+}
+
+/** 按学科筛课。 */
+export function coursesInSubject(
+  courses: Course[],
+  subject: SubjectId,
+): Course[] {
+  return courses.filter((course) => courseSubject(course) === subject);
+}
 
 /** 学段年龄标签。 */
 export const BAND_AGE: Record<CourseBandId, string> = {
@@ -57,6 +76,22 @@ export function coursesInBand(
   band: CourseBandId,
 ): Course[] {
   return courses.filter((course) => courseBand(course) === band);
+}
+
+/**
+ * 按「学科 + 学段」双重筛课。
+ *
+ * ⛔ 目录 Tab 计数与课程列表**必须**用它——
+ *    禁止直接统计全局或数学课程数组，否则切到语文会串用。
+ */
+export function coursesInSubjectBand(
+  courses: Course[],
+  subject: SubjectId,
+  band: CourseBandId,
+): Course[] {
+  return courses.filter(
+    (course) => courseSubject(course) === subject && courseBand(course) === band,
+  );
 }
 
 /** 各学段的课数。 */
