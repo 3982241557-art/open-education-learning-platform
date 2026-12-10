@@ -54,6 +54,23 @@ import {
   TimeOverdraftLab,
   SurvivorFractionLab,
 } from "@/components/interactives/labs-f";
+import {
+  ScoreLadderLab,
+  EffortDistanceLab,
+  TaskTimelineLab,
+  FairShareLab,
+  AreaSideLab,
+  InscribedAngleLab,
+  RightAngleCentreLab,
+  TangentDistanceLab,
+  InradiusLab,
+  CircleScalingLab,
+  LadderLocusLab,
+  ExponentRulesLab,
+  SquareFormulaLab,
+  FactorPairLab,
+  FractionDomainLab,
+} from "@/components/interactives/labs-g";
 
 /**
  * 互动实验注册表
@@ -111,6 +128,21 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-U002": LHopitalLab,
   "course-U003": TimeOverdraftLab,
   "course-U004": SurvivorFractionLab,
+  "course-P001": ScoreLadderLab,
+  "course-P002": EffortDistanceLab,
+  "course-P003": TaskTimelineLab,
+  "course-P004": FairShareLab,
+  "course-P005": AreaSideLab,
+  "course-M042": InscribedAngleLab,
+  "course-M043": RightAngleCentreLab,
+  "course-M044": TangentDistanceLab,
+  "course-M045": InradiusLab,
+  "course-M046": CircleScalingLab,
+  "course-M047": LadderLocusLab,
+  "course-M048": ExponentRulesLab,
+  "course-M049": SquareFormulaLab,
+  "course-M050": FactorPairLab,
+  "course-M051": FractionDomainLab,
 };
 
 /** 拿到某一课的实验组件。 */

@@ -39,6 +39,7 @@ function l(zhCN, zhTW, en) {
  *    保证 ``EDITORIAL_BAND[siteNo]`` 仍是一个统一的查表入口。
  */
 import { EDITORIAL_UNIVERSITY } from "./course-editorial-university.mjs";
+import { EDITORIAL_PRIMARY } from "./course-editorial-primary.mjs";
 
 /** 双学段新增课程（按站内编号索引）。 */
 export const EDITORIAL_BAND = {
@@ -793,6 +794,16 @@ const FALLBACK_TOPICS = {
   M032: ["补充几何探究", "Supplementary Geometry Investigation", "几何探究", "图形关系", "推理方法"],
   H001: ["集合的交并补", "Intersections, Unions and Complements", "集合运算", "交集并集", "补集"],
   H002: ["为什么空集能包容万物", "Why the Empty Set Can Contain Everything", "空集", "集合运算", "逻辑基础"],
+  M042: ["圆周角定理：如何锁定最大射门视角", "The Inscribed Angle Theorem: Finding the Best Shooting Angle", "圆周角", "同弧等角", "射门视角"],
+  M043: ["一把直角尺如何秒找圆心", "Finding the Center of a Circle with a Right Angle", "找圆心", "圆周角", "直角尺"],
+  M044: ["证明切线：车轮为何能平稳滚动", "Proving a Tangent: Why Wheels Roll Smoothly", "切线", "垂直半径", "相切"],
+  M045: ["切线长定理如何精准定位三角形内心", "The Tangent Length Theorem and the Incenter", "内心", "切线长", "角平分线"],
+  M046: ["披萨与跑道背后的圆周切分定律", "The Circle Laws Behind Pizza and Running Tracks", "圆周", "弧长", "面积"],
+  M047: ["为什么滑落的直梯会画出圆", "Why a Sliding Ladder Traces a Circle", "隐圆", "轨迹", "直角三角形"],
+  M048: ["幂的运算：指数为什么会相加", "Exponents: Why Powers Add Their Exponents", "幂", "同底相乘", "指数"],
+  M049: ["为什么乘法公式总容易漏项", "Why We Keep Missing Terms in Multiplication Formulas", "乘法公式", "平方差", "面积"],
+  M050: ["因式分解：如何把加减拆回乘法", "Factoring: Turning Sums Back into Products", "因式分解", "十字相乘", "面积"],
+  M051: ["分式基本性质：为什么分母绝对不能等于零", "Fractions with Variables: Why the Denominator Can Never Be Zero", "分式", "分母为零", "约分"],
 };
 
 function fallbackEditorial(no) {
@@ -822,7 +833,8 @@ for (const [no] of Object.entries(FALLBACK_TOPICS)) {
   if (!EDITORIAL_BAND[no]) EDITORIAL_BAND[no] = fallbackEditorial(no);
 }
 
-// 大学卷随主表一起导出。
+// 大学卷与小学卷随主表一起导出。
 Object.assign(EDITORIAL_BAND, EDITORIAL_UNIVERSITY);
+Object.assign(EDITORIAL_BAND, EDITORIAL_PRIMARY);
 
 export default EDITORIAL_BAND;

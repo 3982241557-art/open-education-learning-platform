@@ -292,18 +292,21 @@ export default function CurriculumDirectory() {
    *    新增大学板块后它会过时。这里直接数已上架的课程，
    *    清单没加载完时再退回基准值。
    */
+  /*
+   * ⛔ **严格按「学科 + 学段」双字段统计**——
+   *    小学段绝不能再借用初中的课数（此前小学未上架却显示 40 课）。
+   */
   const bandLiveCount = useMemo(
     () =>
       courses.filter(
         (course) =>
-          courseSubject(course) === subject &&
-          courseBand(course) === (band === "primary" ? "middle" : band),
+          courseSubject(course) === subject && courseBand(course) === band,
       ).length,
     [courses, band, subject],
   );
   const bandPrepared =
     loaded && courses.length > 0
-      ? band !== "primary" && bandLiveCount === 0
+      ? bandLiveCount === 0
       : currentBand.courseCount === 0;
   const ageChip = bandAge;
 
@@ -422,22 +425,17 @@ export default function CurriculumDirectory() {
             const name = pickAgeBandName(item, pageLocale);
             const age = pickAgeBandAge(item, pageLocale);
             /*
-             * ⛔ 小学段沿用旧口径：没有「小学」课程时按初中课程数展示。
+             * ⛔ **严格按「学科 + 学段」双字段统计**——
+             *    每个 Tab 只数属于自己的课，绝不跨学段借用。
              */
             const liveCount = courses.filter(
               (course) =>
                 courseSubject(course) === subject &&
-                courseBand(course) ===
-                  (item.id === "primary" ? "middle" : item.id),
+                courseBand(course) === item.id,
             ).length;
-            /*
-             * ⛔ 语文板块 0 课：4 个学段统一显示「筹备中」；
-             *    数学沿用旧规则（小学段显示基准值）。
-             */
             const prepared =
               loaded && courses.length > 0
-                ? liveCount === 0 &&
-                  (subject === "language" || item.id !== "primary")
+                ? liveCount === 0
                 : item.courseCount === 0;
             const count =
               loaded && courses.length > 0 ? liveCount : item.courseCount;

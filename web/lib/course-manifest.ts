@@ -128,7 +128,7 @@ export interface Course {
    * ⛔ **旧课程没有这个字段**——它们一律属于初中，
    *    所以读的时候按「缺省即初中」处理。
    */
-  band?: "middle" | "high" | "university";
+  band?: "primary" | "middle" | "high" | "university";
   /**
    * ⛔ **学科归属**——目录、进度、证书都按它隔离。
    *

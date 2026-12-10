@@ -74,6 +74,14 @@ const TRIM_TAIL_SECONDS = 3.0;
  */
 const BANDS = [
   {
+    id: "primary",
+    label: "6–10岁 小学",
+    prefix: "P",
+    age: "6–10",
+    sourceDir: path.join(os.homedir(), "Desktop", "cla小学数学视频"),
+    startAt: 1,
+  },
+  {
     id: "middle",
     label: "10–14岁 初中",
     prefix: "M",
@@ -270,11 +278,13 @@ function buildPublishedIndex(published) {
       bareNo: no.replace(/^[A-Za-z]/, ""),
       band: !hasPrefix
         ? "middle"
-        : prefix === "h"
-          ? "high"
-          : prefix === "u"
-            ? "university"
-            : "middle",
+        : prefix === "p"
+          ? "primary"
+          : prefix === "h"
+            ? "high"
+            : prefix === "u"
+              ? "university"
+              : "middle",
       core: coreTitle(course.title),
       fp: fingerprint(course.title),
     };
@@ -1037,7 +1047,9 @@ function buildCourseEntry(result, editorial) {
         ? "18+"
         : video.band === "high"
           ? "14–18"
-          : "10–14",
+          : video.band === "primary"
+            ? "6–10"
+            : "10–14",
     /** 桌面源文件的编号与课题名——供后续增量去重比对。 */
     sourceNo: video.sourceNo,
     rawTitle: video.rawTitle,
@@ -1070,7 +1082,11 @@ let editorialModule = null;
 let universityEditorialModule = null;
 
 function loadEditorial(video) {
-  if (video.band === "middle" || video.band === "high") {
+  if (
+    video.band === "primary" ||
+    video.band === "middle" ||
+    video.band === "high"
+  ) {
     if (!editorialModule) {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       editorialModule = require("./course-editorial-band.mjs");

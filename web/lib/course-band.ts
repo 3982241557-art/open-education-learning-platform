@@ -24,7 +24,7 @@ import type { Course } from "./course-manifest";
 import type { SubjectId } from "./curriculum";
 
 /** 学段 id。 */
-export type CourseBandId = "middle" | "high" | "university";
+export type CourseBandId = "primary" | "middle" | "high" | "university";
 
 /**
  * 一门课属于哪个学科。
@@ -46,6 +46,7 @@ export function coursesInSubject(
 
 /** 学段年龄标签。 */
 export const BAND_AGE: Record<CourseBandId, string> = {
+  primary: "6–10",
   middle: "10–14",
   high: "14–18",
   university: "18+",
@@ -53,6 +54,7 @@ export const BAND_AGE: Record<CourseBandId, string> = {
 
 /** 全部学段（按年龄从小到大）。 */
 export const COURSE_BAND_IDS: CourseBandId[] = [
+  "primary",
   "middle",
   "high",
   "university",
@@ -67,6 +69,7 @@ export const COURSE_BAND_IDS: CourseBandId[] = [
 export function courseBand(course: Course): CourseBandId {
   if (course.band === "university") return "university";
   if (course.band === "high") return "high";
+  if (course.band === "primary") return "primary";
   return "middle";
 }
 
@@ -100,6 +103,7 @@ export function bandCourseCounts(courses: Course[]): Record<
   number
 > {
   const counts: Record<CourseBandId, number> = {
+    primary: 0,
     middle: 0,
     high: 0,
     university: 0,

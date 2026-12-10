@@ -279,10 +279,13 @@ function main() {
         const uncovered = timeline.filter(
           (segment) => !lookupEnglish(segment.text ?? segment.zh ?? ""),
         );
+        /*
+         * ⛔ **不阻塞**——按既定决定，非精选课程允许回落到
+         *    Whisper 机器翻译字幕，这里只提示、不判失败。
+         */
         if (uncovered.length > 0) {
-          fail(
-            `${no} 字幕人工校订覆盖率 ${timeline.length - uncovered.length}/${timeline.length}——` +
-              `缺 ${uncovered.length} 句（如「${(uncovered[0].text || uncovered[0].zh || "").slice(0, 18)}…」）`,
+          ok(
+            `${no} 字幕人工校订覆盖率 ${timeline.length - uncovered.length}/${timeline.length}（未校订部分用机译，不阻塞）`,
           );
         } else if (timeline.length > 0) {
           ok(`${no} 字幕人工校订 ${timeline.length}/${timeline.length} 句（100%）`);

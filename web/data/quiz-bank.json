@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T00:52:30.341Z",
+  "generatedAt": "2026-12-10T06:50:31.563Z",
   "courses": {
     "course-001": [
       {
@@ -14363,6 +14363,5136 @@
           "zh-CN": "圆本身难算，但垂径定理把它拆成直角三角形，半径、弦、弦心距的关系就都可解了。",
           "zh-TW": "圓本身難算，但垂徑定理把它拆成直角三角形，半徑、弦、弦心距的關係就都可解了。",
           "en": "Circles are hard, but the theorem reduces them to right triangles where radius, chord and distance are solvable."
+        }
+      }
+    ],
+    "course-M042": [
+      {
+        "id": "M042-q1",
+        "stem": {
+          "zh-CN": "同一条弧所对的圆周角和圆心角有什么关系？",
+          "zh-TW": "同一條弧所對的圓周角和圓心角有什麼關係？",
+          "en": "What relates an inscribed angle and the central angle on the same arc?"
+        },
+        "options": {
+          "zh-CN": [
+            "圆周角是圆心角的一半",
+            "圆周角等于圆心角",
+            "圆周角是圆心角的两倍",
+            "没有关系"
+          ],
+          "zh-TW": [
+            "圓周角是圓心角的一半",
+            "圓周角等於圓心角",
+            "圓周角是圓心角的兩倍",
+            "沒有關係"
+          ],
+          "en": [
+            "The inscribed is half the central",
+            "They are equal",
+            "The inscribed is double the central",
+            "No relation"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "沿同一条弧，圆周角总是圆心角的一半，这正是射门视角的关键。",
+          "zh-TW": "沿同一條弧，圓周角總是圓心角的一半，這正是射門視角的關鍵。",
+          "en": "On the same arc the inscribed angle is always half the central angle, the key to shooting angles."
+        }
+      },
+      {
+        "id": "M042-q2",
+        "stem": {
+          "zh-CN": "球员沿同一条圆弧移动时，射门角度会怎样？",
+          "zh-TW": "球員沿同一條圓弧移動時，射門角度會怎樣？",
+          "en": "As a player moves along one arc, what happens to the shooting angle?"
+        },
+        "options": {
+          "zh-CN": [
+            "保持不变",
+            "越来越小",
+            "越来越大",
+            "先大后小"
+          ],
+          "zh-TW": [
+            "保持不變",
+            "越來越小",
+            "越來越大",
+            "先大後小"
+          ],
+          "en": [
+            "Stays the same",
+            "Gets smaller",
+            "Gets larger",
+            "Rises then falls"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "同弧所对的圆周角都相等，所以沿这条弧走，视角一样大。",
+          "zh-TW": "同弧所對的圓周角都相等，所以沿這條弧走，視角一樣大。",
+          "en": "Inscribed angles on one arc are equal, so the angle is unchanged along it."
+        }
+      },
+      {
+        "id": "M042-q3",
+        "stem": {
+          "zh-CN": "若圆心角是 120°，同弧上的圆周角是多少？",
+          "zh-TW": "若圓心角是 120°，同弧上的圓周角是多少？",
+          "en": "If the central angle is 120°, what is the inscribed angle on that arc?"
+        },
+        "options": {
+          "zh-CN": [
+            "120°",
+            "60°",
+            "240°",
+            "30°"
+          ],
+          "zh-TW": [
+            "120°",
+            "60°",
+            "240°",
+            "30"
+          ],
+          "en": [
+            "120°",
+            "60°",
+            "240°",
+            "30°"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "圆周角是圆心角的一半：120° ÷ 2 = 60°。",
+          "zh-TW": "圓周角是圓心角的一半：120° ÷ 2 = 60°。",
+          "en": "Half of 120° is 60°."
+        }
+      },
+      {
+        "id": "M042-q4",
+        "stem": {
+          "zh-CN": "直径所对的圆周角是多少度？",
+          "zh-TW": "直徑所對的圓周角是多少度？",
+          "en": "What is the inscribed angle subtended by a diameter?"
+        },
+        "options": {
+          "zh-CN": [
+            "45°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "zh-TW": [
+            "45°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "en": [
+            "45°",
+            "60°",
+            "90°",
+            "180°"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "直径对应的圆心角是 180°，圆周角就是它的一半 90°。",
+          "zh-TW": "直徑對應的圓心角是 180°，圓周角就是它的一半 90°。",
+          "en": "A diameter is a 180° central angle, so the inscribed angle is 90°."
+        }
+      },
+      {
+        "id": "M042-q5",
+        "stem": {
+          "zh-CN": "要找到最大射门视角，球员应站在哪里？",
+          "zh-TW": "要找到最大射門視角，球員應站在哪裡？",
+          "en": "Where should a player stand for the largest shooting angle?"
+        },
+        "options": {
+          "zh-CN": [
+            "离球门越近越好",
+            "过球门两端的圆上",
+            "球门正后方",
+            "任意位置都一样"
+          ],
+          "zh-TW": [
+            "離球門越近越好",
+            "過球門兩端的圓上",
+            "球門正後方",
+            "任意位置都一樣"
+          ],
+          "en": [
+            "As close as possible",
+            "On the circle through both goalposts",
+            "Behind the goal",
+            "Anywhere is the same"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "球门两端固定，能张出最大视角的位置落在过这两点的圆上。",
+          "zh-TW": "球門兩端固定，能張出最大視角的位置落在過這兩點的圓上。",
+          "en": "With the posts fixed, the best viewing angle lies on the circle through them."
+        }
+      },
+      {
+        "id": "M042-q6",
+        "stem": {
+          "zh-CN": "圆内接四边形对角有什么关系？",
+          "zh-TW": "圓內接四邊形對角有什麼關係？",
+          "en": "What is true of opposite angles in a cyclic quadrilateral?"
+        },
+        "options": {
+          "zh-CN": [
+            "相等",
+            "互补，和为 180°",
+            "和为 90°",
+            "一正一负"
+          ],
+          "zh-TW": [
+            "相等",
+            "互補，和為 180°",
+            "和為 90°",
+            "一正一負"
+          ],
+          "en": [
+            "Equal",
+            "Supplementary, summing to 180°",
+            "Summing to 90°",
+            "One positive, one negative"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "四个角的圆周角把整个圆分完，对角之和正好是 180°。",
+          "zh-TW": "四個角的圓周角把整個圓分完，對角之和正好是 180°。",
+          "en": "The four inscribed angles cover the whole circle, so opposite pairs sum to 180°."
+        }
+      },
+      {
+        "id": "M042-q7",
+        "stem": {
+          "zh-CN": "两个圆周角所对的弧相同，则它们有什么关系？",
+          "zh-TW": "兩個圓周角所對的弧相同，則它們有什麼關係？",
+          "en": "Two inscribed angles on the same arc are?"
+        },
+        "options": {
+          "zh-CN": [
+            "相等",
+            "互补",
+            "一大一小",
+            "总和 360°"
+          ],
+          "zh-TW": [
+            "相等",
+            "互補",
+            "一大一小",
+            "總和 360°"
+          ],
+          "en": [
+            "Equal",
+            "Supplementary",
+            "One larger",
+            "Summing to 360°"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "同弧所对的圆周角都等于圆心角的一半，因此彼此相等。",
+          "zh-TW": "同弧所對的圓周角都等於圓心角的一半，因此彼此相等。",
+          "en": "Both equal half the central angle, so they are equal."
+        }
+      },
+      {
+        "id": "M042-q8",
+        "stem": {
+          "zh-CN": "弦 AB 固定，点 P 在圆上移动。什么时候 ∠APB 最大？",
+          "zh-TW": "弦 AB 固定，點 P 在圓上移動。什麼時候 ∠APB 最大？",
+          "en": "Chord AB is fixed and P moves on the circle. When is ∠APB largest?"
+        },
+        "options": {
+          "zh-CN": [
+            "P 靠近 A 时",
+            "P 在优弧中点时",
+            "P 在劣弧上",
+            "始终一样大"
+          ],
+          "zh-TW": [
+            "P 靠近 A 時",
+            "P 在優弧中點時",
+            "P 在劣弧上",
+            "始終一樣大"
+          ],
+          "en": [
+            "When P is near A",
+            "When P is the midpoint of the major arc",
+            "When P is on the minor arc",
+            "Always the same"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "P 沿同一条弧移动时角度不变，换到另一条弧才改变，优弧中点给出最大视角。",
+          "zh-TW": "P 沿同一條弧移動時角度不變，換到另一條弧才改變，優弧中點給出最大視角。",
+          "en": "The angle is constant along one arc and changes across arcs; the major-arc midpoint gives the widest view."
+        }
+      },
+      {
+        "id": "M042-q9",
+        "stem": {
+          "zh-CN": "圆心角 90° 时，同弧圆周角对应的弧是多大的圆？",
+          "zh-TW": "圓心角 90° 時，同弧圓周角對應的弧是多大的圓？",
+          "en": "With a 90° central angle, the inscribed angle is?"
+        },
+        "options": {
+          "zh-CN": [
+            "90°",
+            "45°",
+            "180°",
+            "22.5°"
+          ],
+          "zh-TW": [
+            "90°",
+            "45°",
+            "180°",
+            "22.5°"
+          ],
+          "en": [
+            "90°",
+            "45°",
+            "180°",
+            "22.5°"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "圆周角是圆心角的一半：90° ÷ 2 = 45°。",
+          "zh-TW": "圓周角是圓心角的一半：90° ÷ 2 = 45°。",
+          "en": "Half of 90° is 45°."
+        }
+      },
+      {
+        "id": "M042-q10",
+        "stem": {
+          "zh-CN": "为什么圆周角定理能帮我们「锁定」视角？",
+          "zh-TW": "為什麼圓周角定理能幫我們「鎖定」視角？",
+          "en": "Why does the theorem let us \"pin down\" a viewing angle?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为角度只由所对弧决定",
+            "因为圆很大",
+            "因为角度总是 90°",
+            "因为弦最长"
+          ],
+          "zh-TW": [
+            "因為角度只由所對弧決定",
+            "因為圓很大",
+            "因為角度總是 90°",
+            "因為弦最長"
+          ],
+          "en": [
+            "Because the angle depends only on the arc",
+            "Because circles are big",
+            "Because the angle is always 90°",
+            "Because chords are longest"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "视角只跟所对弧有关，与具体站位无关，所以可以精确锁定。",
+          "zh-TW": "視角只跟所對弧有關，與具體站位無關，所以可以精確鎖定。",
+          "en": "The angle depends only on the arc, not the exact spot, so it can be pinned down exactly."
+        }
+      }
+    ],
+    "course-M043": [
+      {
+        "id": "M043-q1",
+        "stem": {
+          "zh-CN": "直角尺找圆心的原理是什么？",
+          "zh-TW": "直角尺找圓心的原理是什麼？",
+          "en": "What principle lets a square find a circle's centre?"
+        },
+        "options": {
+          "zh-CN": [
+            "直径所对的圆周角是 90°",
+            "圆的面积公式",
+            "切线垂直于半径",
+            "同弧等角"
+          ],
+          "zh-TW": [
+            "直徑所對的圓周角是 90°",
+            "圓的面積公式",
+            "切線垂直於半徑",
+            "同弧等角"
+          ],
+          "en": [
+            "A diameter subtends a 90° angle",
+            "The area formula",
+            "Tangent is perpendicular to radius",
+            "Equal angles on one arc"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "直角顶点落在圆上时，两条边过直径两端，所以斜边就是直径。",
+          "zh-TW": "直角頂點落在圓上時，兩條邊過直徑兩端，所以斜邊就是直徑。",
+          "en": "If the right angle's vertex is on the circle, the two legs meet the diameter's ends, so the hypotenuse is the diameter."
+        }
+      },
+      {
+        "id": "M043-q2",
+        "stem": {
+          "zh-CN": "用直角尺在圆上找到两条直径后，圆心在哪里？",
+          "zh-TW": "用直角尺在圓上找到兩條直徑後，圓心在哪裡？",
+          "en": "After finding two diameters with a square, where is the centre?"
+        },
+        "options": {
+          "zh-CN": [
+            "两条直径的交点",
+            "任意一条直径上",
+            "圆的边上",
+            "直角顶点"
+          ],
+          "zh-TW": [
+            "兩條直徑的交點",
+            "任意一條直徑上",
+            "圓的邊上",
+            "直角頂點"
+          ],
+          "en": [
+            "Their intersection",
+            "On either diameter",
+            "On the circle",
+            "At the right-angle vertex"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "所有直径都过圆心，两条直径的交点必然是圆心。",
+          "zh-TW": "所有直徑都過圓心，兩條直徑的交點必然是圓心。",
+          "en": "Every diameter passes through the centre, so two of them intersect exactly there."
+        }
+      },
+      {
+        "id": "M043-q3",
+        "stem": {
+          "zh-CN": "半圆所对的圆周角是多少度？",
+          "zh-TW": "半圓所對的圓周角是多少度？",
+          "en": "What angle is subtended by a semicircle?"
+        },
+        "options": {
+          "zh-CN": [
+            "60°",
+            "90°",
+            "120°",
+            "180°"
+          ],
+          "zh-TW": [
+            "60°",
+            "90°",
+            "120°",
+            "180°"
+          ],
+          "en": [
+            "60°",
+            "90°",
+            "120°",
+            "180°"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "半圆对应圆心角 180°，圆周角是它的一半 90°。",
+          "zh-TW": "半圓對應圓心角 180°，圓周角是它的一半 90°。",
+          "en": "A semicircle is a 180° central angle, so the inscribed angle is 90°."
+        }
+      },
+      {
+        "id": "M043-q4",
+        "stem": {
+          "zh-CN": "直角尺的直角顶点必须放在哪里？",
+          "zh-TW": "直角尺的直角頂點必須放在哪裡？",
+          "en": "Where must the right-angle vertex be placed?"
+        },
+        "options": {
+          "zh-CN": [
+            "圆心",
+            "圆周上",
+            "圆外",
+            "任意处"
+          ],
+          "zh-TW": [
+            "圓心",
+            "圓周上",
+            "圓外",
+            "任意處"
+          ],
+          "en": [
+            "Centre",
+            "On the circle",
+            "Outside",
+            "Anywhere"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "顶点落在圆周上，两条直角边才与圆相交于直径两端。",
+          "zh-TW": "頂點落在圓周上，兩條直角邊才與圓相交於直徑兩端。",
+          "en": "Only with the vertex on the circle do the legs cut the circle at the diameter's ends."
+        }
+      },
+      {
+        "id": "M043-q5",
+        "stem": {
+          "zh-CN": "木工给圆盘钻孔时，为什么要先找圆心？",
+          "zh-TW": "木工給圓盤鑽孔時，為什麼要先找圓心？",
+          "en": "Why find the centre before drilling a disc?"
+        },
+        "options": {
+          "zh-CN": [
+            "钻孔位置更对称、更稳",
+            "为了好看",
+            "因为圆心有色",
+            "因为半径更大"
+          ],
+          "zh-TW": [
+            "鑽孔位置更對稱、更穩",
+            "為了好看",
+            "因為圓心有顏色",
+            "因為半徑更大"
+          ],
+          "en": [
+            "So the hole is centred and balanced",
+            "For looks",
+            "Because the centre is coloured",
+            "Because the radius grows"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "孔在圆心，圆盘旋转时才不会偏摆。",
+          "zh-TW": "孔在圓心，圓盤旋轉時才不會偏擺。",
+          "en": "A centred hole keeps the disc from wobbling when it spins."
+        }
+      },
+      {
+        "id": "M043-q6",
+        "stem": {
+          "zh-CN": "在圆上任意画一个直角三角形，斜边一定是？",
+          "zh-TW": "在圓上任意畫一個直角三角形，斜邊一定是？",
+          "en": "A right triangle drawn on a circle has its hypotenuse as?"
+        },
+        "options": {
+          "zh-CN": [
+            "一条弦",
+            "直径",
+            "半径",
+            "切线"
+          ],
+          "zh-TW": [
+            "一條弦",
+            "直徑",
+            "半徑",
+            "切線"
+          ],
+          "en": [
+            "A chord",
+            "A diameter",
+            "A radius",
+            "A tangent"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "90° 圆周角所对的弧是半圆，斜边两端正好是直径。",
+          "zh-TW": "90° 圓周角所對的弧是半圓，斜邊兩端正好是直徑。",
+          "en": "A 90° inscribed angle faces a semicircle, so the hypotenuse is a diameter."
+        }
+      },
+      {
+        "id": "M043-q7",
+        "stem": {
+          "zh-CN": "若圆的半径是 5，用直角尺量到的斜边应多长？",
+          "zh-TW": "若圓的半徑是 5，用直角尺量到的斜邊應多長？",
+          "en": "If the radius is 5, how long is the hypotenuse you measure?"
+        },
+        "options": {
+          "zh-CN": [
+            "5",
+            "10",
+            "2.5",
+            "25"
+          ],
+          "zh-TW": [
+            "5",
+            "10",
+            "2.5",
+            "25"
+          ],
+          "en": [
+            "5",
+            "10",
+            "2.5",
+            "25"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "斜边是直径：2 × 5 = 10。",
+          "zh-TW": "斜邊是直徑：2 × 5 = 10。",
+          "en": "The hypotenuse is the diameter: 2 × 5 = 10."
+        }
+      },
+      {
+        "id": "M043-q8",
+        "stem": {
+          "zh-CN": "这个方法需要圆完整吗？",
+          "zh-TW": "這個方法需要圓完整嗎？",
+          "en": "Does this method need a complete circle?"
+        },
+        "options": {
+          "zh-CN": [
+            "需要",
+            "只要有一段弧就够",
+            "需要圆心可见",
+            "需要两个圆"
+          ],
+          "zh-TW": [
+            "需要",
+            "只要有一段弧就夠",
+            "需要圓心可見",
+            "需要兩個圓"
+          ],
+          "en": [
+            "Yes",
+            "A stretch of arc is enough",
+            "The centre must be visible",
+            "Two circles are needed"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "直径与圆周角的性质只依赖弧上的点，残缺圆弧也能用。",
+          "zh-TW": "直徑與圓周角的性質只依賴弧上的點，殘缺圓弧也能用。",
+          "en": "The properties only involve points on the arc, so a broken arc still works."
+        }
+      },
+      {
+        "id": "M043-q9",
+        "stem": {
+          "zh-CN": "两条直角边与圆相交得到的是什么？",
+          "zh-TW": "兩條直角邊與圓相交得到的是什麼？",
+          "en": "What do the two legs mark on the circle?"
+        },
+        "options": {
+          "zh-CN": [
+            "两个切点",
+            "直径的两个端点",
+            "圆心",
+            "两条半径"
+          ],
+          "zh-TW": [
+            "兩個切點",
+            "直徑的兩個端點",
+            "圓心",
+            "兩條半徑"
+          ],
+          "en": [
+            "Two tangent points",
+            "The diameter's two ends",
+            "The centre",
+            "Two radii"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "直角边过圆心所在的直径，与圆交于直径两端。",
+          "zh-TW": "直角邊過圓心所在的直徑，與圓交於直徑兩端。",
+          "en": "The legs lie on the diameter, meeting the circle at its two ends."
+        }
+      },
+      {
+        "id": "M043-q10",
+        "stem": {
+          "zh-CN": "圆心到圆上任意一点的距离叫什么？",
+          "zh-TW": "圓心到圓上任意一點的距離叫什麼？",
+          "en": "What is the distance from the centre to any point on the circle?"
+        },
+        "options": {
+          "zh-CN": [
+            "直径",
+            "半径",
+            "弦",
+            "弧"
+          ],
+          "zh-TW": [
+            "直徑",
+            "半徑",
+            "弦",
+            "弧"
+          ],
+          "en": [
+            "Diameter",
+            "Radius",
+            "Chord",
+            "Arc"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "那是半径，直径是它的两倍。",
+          "zh-TW": "那是半徑，直徑是它的兩倍。",
+          "en": "That is the radius; the diameter is twice it."
+        }
+      }
+    ],
+    "course-M044": [
+      {
+        "id": "M044-q1",
+        "stem": {
+          "zh-CN": "切线在切点处与半径有什么关系？",
+          "zh-TW": "切線在切點處與半徑有什麼關係？",
+          "en": "How does a tangent relate to the radius at the point of contact?"
+        },
+        "options": {
+          "zh-CN": [
+            "平行",
+            "垂直",
+            "重合",
+            "成 45°"
+          ],
+          "zh-TW": [
+            "平行",
+            "垂直",
+            "重合",
+            "成 45°"
+          ],
+          "en": [
+            "Parallel",
+            "Perpendicular",
+            "Coincident",
+            "45°"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "切线只与圆碰一次，若半径不垂直于它，就会有第二个交点。",
+          "zh-TW": "切線只與圓碰一次，若半徑不垂直於它，就會有第二個交點。",
+          "en": "A tangent touches once; if the radius were not perpendicular there would be a second intersection."
+        }
+      },
+      {
+        "id": "M044-q2",
+        "stem": {
+          "zh-CN": "车轮为什么能平稳滚动？",
+          "zh-TW": "車輪為什麼能平穩滾動？",
+          "en": "Why do wheels roll smoothly?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为接触点处切线水平，且圆心高度不变",
+            "因为车轮很圆",
+            "因为地面很平",
+            "因为摩擦大"
+          ],
+          "zh-TW": [
+            "因為接觸點處切線水平，且圓心高度不變",
+            "因為車輪很圓",
+            "因為地面很平",
+            "因為摩擦大"
+          ],
+          "en": [
+            "The tangent at contact is horizontal and the centre height is constant",
+            "Because wheels are round",
+            "Because the ground is flat",
+            "Because friction is large"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "圆心到地面的距离始终是半径，切线贴着地面，所以滚动平稳。",
+          "zh-TW": "圓心到地面的距離始終是半徑，切線貼著地面，所以滾動平穩。",
+          "en": "The centre stays one radius above the ground and the tangent lies along it, so the ride is smooth."
+        }
+      },
+      {
+        "id": "M044-q3",
+        "stem": {
+          "zh-CN": "圆心到切线的距离等于什么？",
+          "zh-TW": "圓心到切線的距離等於什麼？",
+          "en": "What is the distance from the centre to a tangent?"
+        },
+        "options": {
+          "zh-CN": [
+            "半径",
+            "直径",
+            "弦长",
+            "弧长"
+          ],
+          "zh-TW": [
+            "半徑",
+            "直徑",
+            "弦長",
+            "弧長"
+          ],
+          "en": [
+            "The radius",
+            "The diameter",
+            "The chord",
+            "The arc"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "垂足就是切点，距离正好是半径。",
+          "zh-TW": "垂足就是切點，距離正好是半徑。",
+          "en": "The foot of the perpendicular is the contact point, so the distance is exactly the radius."
+        }
+      },
+      {
+        "id": "M044-q4",
+        "stem": {
+          "zh-CN": "一条直线到圆心的距离大于半径，它与圆有几个交点？",
+          "zh-TW": "一條直線到圓心的距離大於半徑，它與圓有幾個交點？",
+          "en": "If a line is farther from the centre than the radius, how many intersections?"
+        },
+        "options": {
+          "zh-CN": [
+            "0 个",
+            "1 个",
+            "2 个",
+            "无数个"
+          ],
+          "zh-TW": [
+            "0 個",
+            "1 個",
+            "2 個",
+            "無數個"
+          ],
+          "en": [
+            "None",
+            "One",
+            "Two",
+            "Infinitely many"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "距离大于半径，直线完全在圆外，没有交点。",
+          "zh-TW": "距離大於半徑，直線完全在圓外，沒有交點。",
+          "en": "Beyond the radius the line misses the circle entirely."
+        }
+      },
+      {
+        "id": "M044-q5",
+        "stem": {
+          "zh-CN": "一条直线到圆心的距离等于半径，它与圆的关系是？",
+          "zh-TW": "一條直線到圓心的距離等於半徑，它與圓的關係是？",
+          "en": "If the distance equals the radius, the line is?"
+        },
+        "options": {
+          "zh-CN": [
+            "相交",
+            "相切",
+            "相离",
+            "过圆心"
+          ],
+          "zh-TW": [
+            "相交",
+            "相切",
+            "相離",
+            "過圓心"
+          ],
+          "en": [
+            "Secant",
+            "Tangent",
+            "Disjoint",
+            "Through the centre"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "距离等于半径，直线只碰圆一次，正是相切。",
+          "zh-TW": "距離等於半徑，直線只碰圓一次，正是相切。",
+          "en": "Distance equal to radius means exactly one touch: tangent."
+        }
+      },
+      {
+        "id": "M044-q6",
+        "stem": {
+          "zh-CN": "下雨天转动雨伞，水滴为何沿直线飞出？",
+          "zh-TW": "下雨天轉動雨傘，水滴為何沿直線飛出？",
+          "en": "Why do raindrops fly off in straight lines when you spin an umbrella?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为水滴沿切线方向离开",
+            "因为重力消失",
+            "因为伞是圆的",
+            "因为水滴很重"
+          ],
+          "zh-TW": [
+            "因為水滴沿切線方向離開",
+            "因為重力消失",
+            "因為傘是圓的",
+            "因為水滴很重"
+          ],
+          "en": [
+            "Drops leave along the tangent",
+            "Gravity disappears",
+            "Because the umbrella is round",
+            "Because drops are heavy"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "离开的瞬间没有向心力，水滴就沿切线方向做直线运动。",
+          "zh-TW": "離開的瞬間沒有向心力，水滴就沿切線方向做直線運動。",
+          "en": "Once released there is no centripetal force, so a drop moves along the tangent."
+        }
+      },
+      {
+        "id": "M044-q7",
+        "stem": {
+          "zh-CN": "要证明一条直线是切线，通常只需证明？",
+          "zh-TW": "要證明一條直線是切線，通常只需證明？",
+          "en": "To prove a line is tangent, it usually suffices to show?"
+        },
+        "options": {
+          "zh-CN": [
+            "它过圆周上一点且垂直于该点半径",
+            "它与圆平行",
+            "它很长",
+            "它过圆心"
+          ],
+          "zh-TW": [
+            "它過圓周上一點且垂直於該點半徑",
+            "它與圓平行",
+            "它很長",
+            "它過圓心"
+          ],
+          "en": [
+            "It passes a point on the circle and is perpendicular to that radius",
+            "It is parallel to the circle",
+            "It is long",
+            "It passes the centre"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "过圆上一点且垂直于半径，就保证只交一次。",
+          "zh-TW": "過圓上一點且垂直於半徑，就保證只交一次。",
+          "en": "Through a point of the circle and perpendicular to the radius guarantees a single touch."
+        }
+      },
+      {
+        "id": "M044-q8",
+        "stem": {
+          "zh-CN": "过圆外一点能作几条切线？",
+          "zh-TW": "過圓外一點能作幾條切線？",
+          "en": "How many tangents pass through an external point?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 条",
+            "2 条",
+            "3 条",
+            "无数条"
+          ],
+          "zh-TW": [
+            "1 條",
+            "2 條",
+            "3 條",
+            "無數條"
+          ],
+          "en": [
+            "One",
+            "Two",
+            "Three",
+            "Infinitely many"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "圆外一点对圆有左右两条对称的切线。",
+          "zh-TW": "圓外一點對圓有左右兩條對稱的切線。",
+          "en": "From outside you get two symmetric tangents."
+        }
+      },
+      {
+        "id": "M044-q9",
+        "stem": {
+          "zh-CN": "若半径是 3，切线到圆心的距离是？",
+          "zh-TW": "若半徑是 3，切線到圓心的距離是？",
+          "en": "If the radius is 3, the tangent's distance from the centre is?"
+        },
+        "options": {
+          "zh-CN": [
+            "1.5",
+            "3",
+            "6",
+            "9"
+          ],
+          "zh-TW": [
+            "1.5",
+            "3",
+            "6",
+            "9"
+          ],
+          "en": [
+            "1.5",
+            "3",
+            "6",
+            "9"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "切线到圆心的距离恒等于半径 3。",
+          "zh-TW": "切線到圓心的距離恆等於半徑 3。",
+          "en": "It always equals the radius, 3."
+        }
+      },
+      {
+        "id": "M044-q10",
+        "stem": {
+          "zh-CN": "切点处的半径与切线形成的角是？",
+          "zh-TW": "切點處的半徑與切線形成的角是？",
+          "en": "The angle between the radius and tangent at contact is?"
+        },
+        "options": {
+          "zh-CN": [
+            "锐角",
+            "直角",
+            "钝角",
+            "平角"
+          ],
+          "zh-TW": [
+            "銳角",
+            "直角",
+            "鈍角",
+            "平角"
+          ],
+          "en": [
+            "Acute",
+            "Right",
+            "Obtuse",
+            "Straight"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "半径垂直于切线，所以是 90° 直角。",
+          "zh-TW": "半徑垂直於切線，所以是 90° 直角。",
+          "en": "The radius is perpendicular to the tangent, so 90°."
+        }
+      }
+    ],
+    "course-M045": [
+      {
+        "id": "M045-q1",
+        "stem": {
+          "zh-CN": "从圆外一点引两条切线，它们的长度有什么关系？",
+          "zh-TW": "從圓外一點引兩條切線，它們的長度有什麼關係？",
+          "en": "Two tangents from one external point have lengths that are?"
+        },
+        "options": {
+          "zh-CN": [
+            "相等",
+            "一长一短",
+            "互补",
+            "成 2 倍"
+          ],
+          "zh-TW": [
+            "相等",
+            "一長一短",
+            "互補",
+            "成 2 倍"
+          ],
+          "en": [
+            "Equal",
+            "Different",
+            "Supplementary",
+            "In ratio 2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "两条切线构造出全等直角三角形，所以切线长相等。",
+          "zh-TW": "兩條切線構造出全等直角三角形，所以切線長相等。",
+          "en": "They form congruent right triangles, so the tangent lengths are equal."
+        }
+      },
+      {
+        "id": "M045-q2",
+        "stem": {
+          "zh-CN": "三角形的内心是什么的交点？",
+          "zh-TW": "三角形的內心是什麼的交點？",
+          "en": "The incenter is the intersection of?"
+        },
+        "options": {
+          "zh-CN": [
+            "三条角平分线",
+            "三条中线",
+            "三条高",
+            "三条垂直平分线"
+          ],
+          "zh-TW": [
+            "三條角平分線",
+            "三條中線",
+            "三條高",
+            "三條垂直平分線"
+          ],
+          "en": [
+            "The three angle bisectors",
+            "The three medians",
+            "The three altitudes",
+            "The three perpendicular bisectors"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "内心到三边等距，正是三条角平分线的交点。",
+          "zh-TW": "內心到三邊等距，正是三條角平分線的交點。",
+          "en": "The incenter is equidistant from all sides, which is where the angle bisectors meet."
+        }
+      },
+      {
+        "id": "M045-q3",
+        "stem": {
+          "zh-CN": "三角形的内切圆与三边是什么关系？",
+          "zh-TW": "三角形的內切圓與三邊是什麼關係？",
+          "en": "How does the incircle meet the triangle's sides?"
+        },
+        "options": {
+          "zh-CN": [
+            "与三边都相切",
+            "过三个顶点",
+            "只碰一条边",
+            "在三角形外"
+          ],
+          "zh-TW": [
+            "與三邊都相切",
+            "過三個頂點",
+            "只碰一條邊",
+            "在三角形外"
+          ],
+          "en": [
+            "Tangent to all three sides",
+            "Through the three vertices",
+            "Touching one side",
+            "Outside the triangle"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "内切圆在三角形内部，与三边各相切一次。",
+          "zh-TW": "內切圓在三角形內部，與三邊各相切一次。",
+          "en": "The incircle sits inside and touches each side once."
+        }
+      },
+      {
+        "id": "M045-q4",
+        "stem": {
+          "zh-CN": "已知三角形面积 S 和半周长 p，内切圆半径 r 等于？",
+          "zh-TW": "已知三角形面積 S 和半周長 p，內切圓半徑 r 等於？",
+          "en": "Given area S and semiperimeter p, the inradius is?"
+        },
+        "options": {
+          "zh-CN": [
+            "S / p",
+            "S × p",
+            "p / S",
+            "S − p"
+          ],
+          "zh-TW": [
+            "S / p",
+            "S × p",
+            "p / S",
+            "S − p"
+          ],
+          "en": [
+            "S / p",
+            "S × p",
+            "p / S",
+            "S − p"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "把三角形分成三个小三角形，面积和 = r × p，所以 r = S / p。",
+          "zh-TW": "把三角形分成三個小三角形，面積和 = r × p，所以 r = S / p。",
+          "en": "Splitting into three triangles gives total area r × p, so r = S / p."
+        }
+      },
+      {
+        "id": "M045-q5",
+        "stem": {
+          "zh-CN": "切线长定理可以帮助我们做什么？",
+          "zh-TW": "切線長定理可以幫助我們做什麼？",
+          "en": "What does the tangent-length theorem help us do?"
+        },
+        "options": {
+          "zh-CN": [
+            "精准定位内心",
+            "计算圆的面积",
+            "证明圆是圆的",
+            "找出外心"
+          ],
+          "zh-TW": [
+            "精準定位內心",
+            "計算圓的面積",
+            "證明圓是圓的",
+            "找出外心"
+          ],
+          "en": [
+            "Locate the incenter precisely",
+            "Compute area",
+            "Prove circles are round",
+            "Find the circumcenter"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "切线长相等，配合角平分线即可精确定位内心。",
+          "zh-TW": "切線長相等，配合角平分線即可精確定為內心。",
+          "en": "Equal tangent lengths plus angle bisectors pin the incenter down."
+        }
+      },
+      {
+        "id": "M045-q6",
+        "stem": {
+          "zh-CN": "内心到三角形三边的距离有什么关系？",
+          "zh-TW": "內心到三角形三邊的距離有什麼關係？",
+          "en": "Distances from the incenter to the sides are?"
+        },
+        "options": {
+          "zh-CN": [
+            "都相等",
+            "一边最大",
+            "两两不同",
+            "总和为 0"
+          ],
+          "zh-TW": [
+            "都相等",
+            "一邊最大",
+            "兩兩不同",
+            "總和為 0"
+          ],
+          "en": [
+            "All equal",
+            "One is largest",
+            "All different",
+            "Sum to zero"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "这些距离都是内切圆半径，所以全部相等。",
+          "zh-TW": "這些距離都是內切圓半徑，所以全部相等。",
+          "en": "Each is the inradius, so they are all equal."
+        }
+      },
+      {
+        "id": "M045-q7",
+        "stem": {
+          "zh-CN": "在三角形边上，切点到相邻顶点的两段距离有什么特点？",
+          "zh-TW": "在三角形邊上，切點到相鄰頂點的兩段距離有什麼特點？",
+          "en": "On a side, the two segments from the touch point to the vertices are?"
+        },
+        "options": {
+          "zh-CN": [
+            "分别等于另外两边上的对应段",
+            "必然相等",
+            "总和等于周长",
+            "没有任何关系"
+          ],
+          "zh-TW": [
+            "分別等於另外兩邊上的對應段",
+            "必然相等",
+            "總和等於周長",
+            "沒有任何關係"
+          ],
+          "en": [
+            "Equal to the corresponding segments on the other sides",
+            "Always equal",
+            "Sum to the perimeter",
+            "Unrelated"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "从同一个顶点引出的两条切线长相等，于是边长可以拆成三段两两配对。",
+          "zh-TW": "從同一個頂點引出的兩條切線長相等，於是邊長可以拆成三段兩兩配對。",
+          "en": "Tangents from a vertex are equal, so each side splits into three paired segments."
+        }
+      },
+      {
+        "id": "M045-q8",
+        "stem": {
+          "zh-CN": "直角三角形两直角边 3、4，斜边 5，内切圆半径是？",
+          "zh-TW": "直角三角形兩直角邊 3、4，斜邊 5，內切圓半徑是？",
+          "en": "A 3-4-5 right triangle has inradius?"
+        },
+        "options": {
+          "zh-CN": [
+            "1",
+            "2",
+            "2.5",
+            "0.5"
+          ],
+          "zh-TW": [
+            "1",
+            "2",
+            "2.5",
+            "0.5"
+          ],
+          "en": [
+            "1",
+            "2",
+            "2.5",
+            "0.5"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "面积 6，半周长 6，r = 6 / 6 = 1。",
+          "zh-TW": "面積 6，半周長 6，r = 6 / 6 = 1。",
+          "en": "Area 6, semiperimeter 6, so r = 1."
+        }
+      },
+      {
+        "id": "M045-q9",
+        "stem": {
+          "zh-CN": "角平分线上的点到角两边的距离？",
+          "zh-TW": "角平分線上的點到角兩邊的距離？",
+          "en": "Points on an angle bisector are?"
+        },
+        "options": {
+          "zh-CN": [
+            "相等",
+            "一远一近",
+            "都为零",
+            "无法确定"
+          ],
+          "zh-TW": [
+            "相等",
+            "一遠一近",
+            "都為零",
+            "無法確定"
+          ],
+          "en": [
+            "Equidistant from both sides",
+            "Closer to one side",
+            "Both zero",
+            "Undetermined"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "角平分线的定义就是到两边等距。",
+          "zh-TW": "角平分線的定義就是到兩邊等距。",
+          "en": "Being equidistant from both sides is what defines an angle bisector."
+        }
+      },
+      {
+        "id": "M045-q10",
+        "stem": {
+          "zh-CN": "为什么内心一定在三角形内部？",
+          "zh-TW": "為什麼內心一定在三角形內部？",
+          "en": "Why is the incenter always inside the triangle?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为角平分线都在角内相交",
+            "因为圆的半径小",
+            "因为三角形很大",
+            "因为切线向外"
+          ],
+          "zh-TW": [
+            "因為角平分線都在角內相交",
+            "因為圓的半徑小",
+            "因為三角形很大",
+            "因為切線向外"
+          ],
+          "en": [
+            "Because the bisectors meet inside the angles",
+            "Because the radius is small",
+            "Because the triangle is large",
+            "Because tangents point outward"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "每条角平分线都在角内部，交点自然落在三角形内部。",
+          "zh-TW": "每條角平分線都在角內部，交點自然落在三角形內部。",
+          "en": "Each bisector lies inside its angle, so their intersection lies inside the triangle."
+        }
+      }
+    ],
+    "course-M046": [
+      {
+        "id": "M046-q1",
+        "stem": {
+          "zh-CN": "两个 6 寸披萨抵得上一个 12 寸吗？",
+          "zh-TW": "兩個 6 寸披薩抵得上一個 12 寸嗎？",
+          "en": "Do two 6-inch pizzas equal one 12-inch?"
+        },
+        "options": {
+          "zh-CN": [
+            "抵得上",
+            "抵不上，12 寸的大得多",
+            "刚好一半",
+            "无法比较"
+          ],
+          "zh-TW": [
+            "抵得上",
+            "抵不上，12 寸的大得多",
+            "剛好一半",
+            "無法比較"
+          ],
+          "en": [
+            "Yes",
+            "No, the 12-inch is much bigger",
+            "Exactly half",
+            "Cannot compare"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "面积按直径平方增长：两个 6 寸合计是 12 寸的四分之一。",
+          "zh-TW": "面積按直徑平方增長：兩個 6 寸合計是 12 寸的四分之一。",
+          "en": "Area grows with the square of diameter: two 6-inch pies total a quarter of the 12-inch."
+        }
+      },
+      {
+        "id": "M046-q2",
+        "stem": {
+          "zh-CN": "圆面积公式是？",
+          "zh-TW": "圓面積公式是？",
+          "en": "The area of a circle is?"
+        },
+        "options": {
+          "zh-CN": [
+            "πr",
+            "πr²",
+            "2πr",
+            "2r"
+          ],
+          "zh-TW": [
+            "πr",
+            "πr²",
+            "2πr",
+            "2r"
+          ],
+          "en": [
+            "πr",
+            "πr²",
+            "2πr",
+            "2r"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "面积是 π 乘以半径的平方。",
+          "zh-TW": "面積是 π 乘以半徑的平方。",
+          "en": "Area is π times the radius squared."
+        }
+      },
+      {
+        "id": "M046-q3",
+        "stem": {
+          "zh-CN": "跑道外圈起跑线为什么要往前挪？",
+          "zh-TW": "跑道外圈起跑線為什麼要往前挪？",
+          "en": "Why do outer running lanes start further ahead?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为外圈每圈更长",
+            "因为外圈更短",
+            "因为规则如此",
+            "因为风向"
+          ],
+          "zh-TW": [
+            "因為外圈每圈更長",
+            "因為外圈更短",
+            "因為規則如此",
+            "因為風向"
+          ],
+          "en": [
+            "Outer lanes are longer per lap",
+            "Outer lanes are shorter",
+            "Just a rule",
+            "Because of wind"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "周长 2πr，半径每增加 d，一圈就多 2πd，所以外道要提前起跑。",
+          "zh-TW": "周長 2πr，半徑每增加 d，一圈就多 2πd，所以外道要提前起跑。",
+          "en": "Circumference is 2πr, so each metre of radius adds 2π per lap; outer lanes start ahead."
+        }
+      },
+      {
+        "id": "M046-q4",
+        "stem": {
+          "zh-CN": "一个圆的半径变为 2 倍，面积变为几倍？",
+          "zh-TW": "一個圓的半徑變為 2 倍，面積變為幾倍？",
+          "en": "If the radius doubles, the area becomes?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 倍",
+            "4 倍",
+            "不变",
+            "8 倍"
+          ],
+          "zh-TW": [
+            "2 倍",
+            "4 倍",
+            "不變",
+            "8 倍"
+          ],
+          "en": [
+            "2×",
+            "4×",
+            "Unchanged",
+            "8×"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "面积与半径平方成正比，(2r)² = 4r²，所以是 4 倍。",
+          "zh-TW": "面積與半徑平方成正比，(2r)² = 4r²，所以是 4 倍。",
+          "en": "Area goes as r², and (2r)² = 4r², so four times."
+        }
+      },
+      {
+        "id": "M046-q5",
+        "stem": {
+          "zh-CN": "半径增加 1 米，圆周长增加多少？",
+          "zh-TW": "半徑增加 1 米，圓周長增加多少？",
+          "en": "Increasing the radius by 1 m adds how much circumference?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 米",
+            "π 米",
+            "2π 米",
+            "4π 米"
+          ],
+          "zh-TW": [
+            "1 米",
+            "π 米",
+            "2π 米",
+            "4π 米"
+          ],
+          "en": [
+            "1 m",
+            "π m",
+            "2π m",
+            "4π m"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "周长差 = 2π(r+1) − 2πr = 2π。",
+          "zh-TW": "周長差 = 2π(r+1) − 2πr = 2π。",
+          "en": "The difference is 2π(r+1) − 2πr = 2π."
+        }
+      },
+      {
+        "id": "M046-q6",
+        "stem": {
+          "zh-CN": "把披萨沿半径切成 8 块，每块圆心角是？",
+          "zh-TW": "把披薩沿半徑切成 8 塊，每塊圓心角是？",
+          "en": "Cutting a pizza into 8 slices gives each central angle?"
+        },
+        "options": {
+          "zh-CN": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "zh-TW": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "en": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "一整圈 360°，平均 8 份：360 ÷ 8 = 45°。",
+          "zh-TW": "一整圈 360°，平均 8 份：360 ÷ 8 = 45°。",
+          "en": "A full turn is 360°, split into 8: 45° each."
+        }
+      },
+      {
+        "id": "M046-q7",
+        "stem": {
+          "zh-CN": "扇形面积与整圆面积之比等于？",
+          "zh-TW": "扇形面積與整圓面積之比等於？",
+          "en": "A sector's area over the whole circle equals?"
+        },
+        "options": {
+          "zh-CN": [
+            "圆心角 / 360°",
+            "半径 / 直径",
+            "弧长 / 半径",
+            "1 / π"
+          ],
+          "zh-TW": [
+            "圓心角 / 360°",
+            "半徑 / 直徑",
+            "弧長 / 半徑",
+            "1 / π"
+          ],
+          "en": [
+            "Central angle / 360°",
+            "Radius / diameter",
+            "Arc / radius",
+            "1 / π"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "扇形就是整圆按圆心角比例切下的一块。",
+          "zh-TW": "扇形就是整圓按圓心角比例切下的一塊。",
+          "en": "A sector is the circle cut in proportion to its central angle."
+        }
+      },
+      {
+        "id": "M046-q8",
+        "stem": {
+          "zh-CN": "半个披萨（半圆）的面积是？",
+          "zh-TW": "半個披薩（半圓）的面積是？",
+          "en": "Half a pizza (semicircle) has area?"
+        },
+        "options": {
+          "zh-CN": [
+            "πr²",
+            "πr² / 2",
+            "2πr",
+            "πr"
+          ],
+          "zh-TW": [
+            "πr²",
+            "πr² / 2",
+            "2πr",
+            "πr"
+          ],
+          "en": [
+            "πr²",
+            "πr² / 2",
+            "2πr",
+            "πr"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "半个圆就是整圆面积的一半：πr² / 2。",
+          "zh-TW": "半個圓就是整圓面積的一半：πr² / 2。",
+          "en": "Half the circle is half the area: πr² / 2."
+        }
+      },
+      {
+        "id": "M046-q9",
+        "stem": {
+          "zh-CN": "400 米跑道相邻两道半径差 1 米，一圈相差约？",
+          "zh-TW": "400 米跑道相鄰兩道半徑差 1 米，一圈相差約？",
+          "en": "On a 400 m track with lanes 1 m apart in radius, one lap differs by about?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 米",
+            "3.14 米",
+            "6.28 米",
+            "12.56 米"
+          ],
+          "zh-TW": [
+            "1 米",
+            "3.14 米",
+            "6.28 米",
+            "12.56 米"
+          ],
+          "en": [
+            "1 m",
+            "3.14 m",
+            "6.28 m",
+            "12.56 m"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "差值 = 2π × 1 ≈ 6.28 米。",
+          "zh-TW": "差值 = 2π × 1 ≈ 6.28 米。",
+          "en": "The difference is 2π × 1 ≈ 6.28 m."
+        }
+      },
+      {
+        "id": "M046-q10",
+        "stem": {
+          "zh-CN": "直径 12 寸的披萨，半径是？",
+          "zh-TW": "直徑 12 寸的披薩，半徑是？",
+          "en": "A 12-inch pizza has radius?"
+        },
+        "options": {
+          "zh-CN": [
+            "12 寸",
+            "6 寸",
+            "24 寸",
+            "3 寸"
+          ],
+          "zh-TW": [
+            "12 寸",
+            "6 寸",
+            "24 寸",
+            "3 寸"
+          ],
+          "en": [
+            "12 in",
+            "6 in",
+            "24 in",
+            "3 in"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "半径是直径的一半：12 ÷ 2 = 6 寸。",
+          "zh-TW": "半徑是直徑的一半：12 ÷ 2 = 6 寸。",
+          "en": "Radius is half the diameter: 6 inches."
+        }
+      }
+    ],
+    "course-M047": [
+      {
+        "id": "M047-q1",
+        "stem": {
+          "zh-CN": "一架梯子靠墙滑落，其中点画出什么图形？",
+          "zh-TW": "一架梯子靠牆滑落，其中點畫出什麼圖形？",
+          "en": "A ladder slides down a wall. What does its midpoint trace?"
+        },
+        "options": {
+          "zh-CN": [
+            "直线",
+            "圆",
+            "抛物线",
+            "椭圆"
+          ],
+          "zh-TW": [
+            "直線",
+            "圓",
+            "拋物線",
+            "橢圓"
+          ],
+          "en": [
+            "A line",
+            "A circle",
+            "A parabola",
+            "An ellipse"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "中点到墙角和地面的距离始终等于梯长的一半，所以轨迹是圆。",
+          "zh-TW": "中點到牆角和地面的距離始終等於梯長的一半，所以軌跡是圓。",
+          "en": "The midpoint stays half the ladder length from the corner, so it traces a circle."
+        }
+      },
+      {
+        "id": "M047-q2",
+        "stem": {
+          "zh-CN": "梯子两端分别在墙和地面上滑动，它们与墙角构成什么三角形？",
+          "zh-TW": "梯子兩端分別在牆和地面上滑動，它們與牆角構成什麼三角形？",
+          "en": "The ladder ends on wall and floor form what triangle with the corner?"
+        },
+        "options": {
+          "zh-CN": [
+            "等边三角形",
+            "直角三角形",
+            "钝角三角形",
+            "无法确定"
+          ],
+          "zh-TW": [
+            "等邊三角形",
+            "直角三角形",
+            "鈍角三角形",
+            "無法確定"
+          ],
+          "en": [
+            "Equilateral",
+            "Right triangle",
+            "Obtuse",
+            "Undetermined"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "墙与地面垂直，所以两条直角边加梯子作斜边。",
+          "zh-TW": "牆與地面垂直，所以兩條直角邊加梯子作斜邊。",
+          "en": "Wall and floor are perpendicular, making the ladder the hypotenuse."
+        }
+      },
+      {
+        "id": "M047-q3",
+        "stem": {
+          "zh-CN": "梯长 4 米，中点轨迹圆的半径是？",
+          "zh-TW": "梯長 4 米，中點軌跡圓的半徑是？",
+          "en": "For a 4 m ladder, the midpoint circle has radius?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 米",
+            "2 米",
+            "4 米",
+            "8 米"
+          ],
+          "zh-TW": [
+            "1 米",
+            "2 米",
+            "4 米",
+            "8 米"
+          ],
+          "en": [
+            "1 m",
+            "2 m",
+            "4 m",
+            "8 m"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "中点到墙角距离是梯长一半：4 ÷ 2 = 2 米。",
+          "zh-TW": "中點到牆角距離是梯長一半：4 ÷ 2 = 2 米。",
+          "en": "The midpoint is half the ladder from the corner: 2 m."
+        }
+      },
+      {
+        "id": "M047-q4",
+        "stem": {
+          "zh-CN": "直角三角形斜边中点有什么性质？",
+          "zh-TW": "直角三角形斜邊中點有什麼性質？",
+          "en": "What is special about the midpoint of a right triangle's hypotenuse?"
+        },
+        "options": {
+          "zh-CN": [
+            "到三顶点等距",
+            "在直角边上",
+            "是重心",
+            "是垂心"
+          ],
+          "zh-TW": [
+            "到三頂點等距",
+            "在直角邊上",
+            "是重心",
+            "是垂心"
+          ],
+          "en": [
+            "Equidistant from all three vertices",
+            "Lies on a leg",
+            "Is the centroid",
+            "Is the orthocenter"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "它是外心，到三个顶点距离都等于斜边的一半。",
+          "zh-TW": "它是外心，到三個頂點距離都等於斜邊的一半。",
+          "en": "It is the circumcenter, half the hypotenuse from each vertex."
+        }
+      },
+      {
+        "id": "M047-q5",
+        "stem": {
+          "zh-CN": "为什么人的直觉容易错过这类圆？",
+          "zh-TW": "為什麼人的直覺容易錯過這類圓？",
+          "en": "Why does intuition miss such circles?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为只盯着直线运动",
+            "因为圆太小",
+            "因为速度太快",
+            "因为没有圆心"
+          ],
+          "zh-TW": [
+            "因為只盯著直線運動",
+            "因為圓太小",
+            "因為速度太快",
+            "因為沒有圓心"
+          ],
+          "en": [
+            "Because we focus on straight motion",
+            "Because the circle is small",
+            "Because it is too fast",
+            "Because there is no centre"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "梯子沿直线滑，但中点的整体轨迹是圆，隐藏的关系需要换个角度看。",
+          "zh-TW": "梯子沿直線滑，但中點的整體軌跡是圓，隱藏的關係需要換個角度看。",
+          "en": "The ends slide along lines, yet the midpoint's overall path is a circle; you need a different viewpoint."
+        }
+      },
+      {
+        "id": "M047-q6",
+        "stem": {
+          "zh-CN": "梯长固定时，中点到墙角的距离会变吗？",
+          "zh-TW": "梯長固定時，中點到牆角的距離會變嗎？",
+          "en": "With fixed ladder length, does the midpoint's distance to the corner change?"
+        },
+        "options": {
+          "zh-CN": [
+            "会变小",
+            "会变大",
+            "保持不变",
+            "先大后小"
+          ],
+          "zh-TW": [
+            "會變小",
+            "會變大",
+            "保持不變",
+            "先大後小"
+          ],
+          "en": [
+            "Shrinks",
+            "Grows",
+            "Stays constant",
+            "Rises then falls"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "始终等于梯长的一半，正是这个不变性决定了圆。",
+          "zh-TW": "始終等於梯長的一半，正是這個不變性決定了圓。",
+          "en": "It is always half the ladder, and that invariance is what makes the circle."
+        }
+      },
+      {
+        "id": "M047-q7",
+        "stem": {
+          "zh-CN": "这类「藏在运动中」的圆通常被称为什么？",
+          "zh-TW": "這類「藏在運動中」的圓通常被稱為什麼？",
+          "en": "Such circles hidden in motion are often called?"
+        },
+        "options": {
+          "zh-CN": [
+            "隐圆",
+            "外接圆",
+            "内切圆",
+            "单位圆"
+          ],
+          "zh-TW": [
+            "隱圓",
+            "外接圓",
+            "內切圓",
+            "單位圓"
+          ],
+          "en": [
+            "Hidden circles",
+            "Circumcircles",
+            "Incircles",
+            "Unit circles"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "图形里没有直接画圆，但点的轨迹构成圆，习惯上叫隐圆。",
+          "zh-TW": "圖形裡沒有直接畫圓，但點的軌跡構成圓，習慣上叫隱圓。",
+          "en": "No circle is drawn, yet the locus is one, commonly called a hidden circle."
+        }
+      },
+      {
+        "id": "M047-q8",
+        "stem": {
+          "zh-CN": "梯子顶端到地面距离为 a，底端到墙距离为 b，则 a² + b² 等于？",
+          "zh-TW": "梯子頂端到地面距離為 a，底端到牆距離為 b，則 a² + b² 等於？",
+          "en": "With wall height a and floor distance b, a² + b² equals?"
+        },
+        "options": {
+          "zh-CN": [
+            "梯长的平方",
+            "梯长",
+            "0",
+            "2ab"
+          ],
+          "zh-TW": [
+            "梯長的平方",
+            "梯長",
+            "0",
+            "2ab"
+          ],
+          "en": [
+            "The ladder length squared",
+            "The ladder length",
+            "0",
+            "2ab"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "勾股定理：a² + b² = 斜边（梯长）的平方。",
+          "zh-TW": "勾股定理：a² + b² = 斜邊（梯長）的平方。",
+          "en": "Pythagoras: a² + b² is the square of the hypotenuse, the ladder."
+        }
+      },
+      {
+        "id": "M047-q9",
+        "stem": {
+          "zh-CN": "中点轨迹圆过哪些特殊点？",
+          "zh-TW": "中點軌跡圓過哪些特殊點？",
+          "en": "Which special points lie on the midpoint circle?"
+        },
+        "options": {
+          "zh-CN": [
+            "墙角，以及梯子两端轨迹的交点",
+            "只过墙角",
+            "只过梯子中点",
+            "不过任何已知点"
+          ],
+          "zh-TW": [
+            "牆角，以及梯子兩端軌跡的交點",
+            "只過牆角",
+            "只過梯子中點",
+            "不過任何已知點"
+          ],
+          "en": [
+            "The corner and the point where both end paths meet",
+            "Only the corner",
+            "Only the midpoint",
+            "No known point"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "梯子竖直或水平时，中点分别落在墙角和地面交点处，圆过这两处。",
+          "zh-TW": "梯子豎直或水平時，中點分別落在牆角和地面交點處，圓過這兩處。",
+          "en": "When the ladder is vertical or horizontal the midpoint reaches the axes, so the circle passes through those points."
+        }
+      },
+      {
+        "id": "M047-q10",
+        "stem": {
+          "zh-CN": "若梯长 10 米，中点圆的直径是？",
+          "zh-TW": "若梯長 10 米，中點圓的直徑是？",
+          "en": "If the ladder is 10 m, the midpoint circle's diameter is?"
+        },
+        "options": {
+          "zh-CN": [
+            "5 米",
+            "10 米",
+            "20 米",
+            "100 米"
+          ],
+          "zh-TW": [
+            "5 米",
+            "10 米",
+            "20 米",
+            "100 米"
+          ],
+          "en": [
+            "5 m",
+            "10 m",
+            "20 m",
+            "100 m"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "半径是 5 米，直径就是 10 米。",
+          "zh-TW": "半徑是 5 米，直徑就是 10 米。",
+          "en": "Radius 5 m, so diameter 10 m."
+        }
+      }
+    ],
+    "course-M048": [
+      {
+        "id": "M048-q1",
+        "stem": {
+          "zh-CN": "同底数相乘，指数怎么处理？",
+          "zh-TW": "同底數相乘，指數怎麼處理？",
+          "en": "Multiplying equal bases, what happens to exponents?"
+        },
+        "options": {
+          "zh-CN": [
+            "相加",
+            "相乘",
+            "相减",
+            "不变"
+          ],
+          "zh-TW": [
+            "相加",
+            "相乘",
+            "相減",
+            "不變"
+          ],
+          "en": [
+            "They add",
+            "They multiply",
+            "They subtract",
+            "They stay"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "aᵐ·aⁿ 是 m + n 个 a 相乘，所以指数相加。",
+          "zh-TW": "aᵐ·aⁿ 是 m + n 個 a 相乘，所以指數相加。",
+          "en": "aᵐ·aⁿ is m + n copies of a multiplied, so exponents add."
+        }
+      },
+      {
+        "id": "M048-q2",
+        "stem": {
+          "zh-CN": "2³ × 2⁴ 等于？",
+          "zh-TW": "2³ × 2⁴ 等於？",
+          "en": "What is 2³ × 2⁴?"
+        },
+        "options": {
+          "zh-CN": [
+            "2⁷",
+            "2¹²",
+            "4⁷",
+            "2"
+          ],
+          "zh-TW": [
+            "2⁷",
+            "2¹²",
+            "4⁷",
+            "2"
+          ],
+          "en": [
+            "2⁷",
+            "2¹²",
+            "4⁷",
+            "2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "同底相乘，指数相加：3 + 4 = 7，得 2⁷。",
+          "zh-TW": "同底相乘，指數相加：3 + 4 = 7，得 2⁷。",
+          "en": "Same base, add exponents: 3 + 4 = 7, giving 2⁷."
+        }
+      },
+      {
+        "id": "M048-q3",
+        "stem": {
+          "zh-CN": "(a²)³ 等于？",
+          "zh-TW": "(a²)³ 等於？",
+          "en": "What is (a²)³?"
+        },
+        "options": {
+          "zh-CN": [
+            "a⁵",
+            "a⁶",
+            "a⁸",
+            "a"
+          ],
+          "zh-TW": [
+            "a⁵",
+            "a⁶",
+            "a⁸",
+            "a"
+          ],
+          "en": [
+            "a⁵",
+            "a⁶",
+            "a⁸",
+            "a"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "幂的再乘方，指数相乘：2 × 3 = 6。",
+          "zh-TW": "冪的再乘方，指數相乘：2 × 3 = 6。",
+          "en": "A power of a power multiplies exponents: 2 × 3 = 6."
+        }
+      },
+      {
+        "id": "M048-q4",
+        "stem": {
+          "zh-CN": "a⁰（a ≠ 0）等于？",
+          "zh-TW": "a⁰（a ≠ 0）等於？",
+          "en": "What is a⁰ for a ≠ 0?"
+        },
+        "options": {
+          "zh-CN": [
+            "0",
+            "1",
+            "a",
+            "无意义"
+          ],
+          "zh-TW": [
+            "0",
+            "1",
+            "a",
+            "無意義"
+          ],
+          "en": [
+            "0",
+            "1",
+            "a",
+            "Undefined"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "aᵐ ÷ aᵐ = a⁰，而它等于 1，所以规定 a⁰ = 1。",
+          "zh-TW": "aᵐ ÷ aᵐ = a⁰，而它等於 1，所以規定 a⁰ = 1。",
+          "en": "aᵐ ÷ aᵐ = a⁰ equals 1, which is why a⁰ = 1."
+        }
+      },
+      {
+        "id": "M048-q5",
+        "stem": {
+          "zh-CN": "a⁻² 等于？",
+          "zh-TW": "a⁻² 等於？",
+          "en": "What is a⁻²?"
+        },
+        "options": {
+          "zh-CN": [
+            "-a²",
+            "1/a²",
+            "a²",
+            "-1/a²"
+          ],
+          "zh-TW": [
+            "-a²",
+            "1/a²",
+            "a²",
+            "-1/a²"
+          ],
+          "en": [
+            "-a²",
+            "1/a²",
+            "a²",
+            "-1/a²"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "负指数表示取倒数：a⁻² = 1/a²。",
+          "zh-TW": "負指數表示取倒數：a⁻² = 1/a²。",
+          "en": "A negative exponent means the reciprocal: 1/a²."
+        }
+      },
+      {
+        "id": "M048-q6",
+        "stem": {
+          "zh-CN": "手机里 200 多张照片，每张 2¹² KB，总大小可以用什么表示？",
+          "zh-TW": "手機裡 200 多張照片，每張 2¹² KB，總大小可以用什麼表示？",
+          "en": "With 200+ photos of 2¹² KB each, the total is best written as?"
+        },
+        "options": {
+          "zh-CN": [
+            "2¹² 的约 200 倍，即约 200 × 2¹²",
+            "2¹² + 200",
+            "2²⁰⁰",
+            "200¹²"
+          ],
+          "zh-TW": [
+            "2¹² 的約 200 倍，即約 200 × 2¹²",
+            "2¹² + 200",
+            "2²⁰⁰",
+            "200¹²"
+          ],
+          "en": [
+            "About 200 × 2¹²",
+            "2¹² + 200",
+            "2²⁰⁰",
+            "200¹²"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "每张相同大小，总数就是 200 多个 2¹² 相加，即约 200 × 2¹²。",
+          "zh-TW": "每張相同大小，總數就是 200 多個 2¹² 相加，即約 200 × 2¹²。",
+          "en": "Each is the same size, so the total is just over 200 copies of 2¹²."
+        }
+      },
+      {
+        "id": "M048-q7",
+        "stem": {
+          "zh-CN": "为什么「指数相加」比「把大数全展开硬乘」更好用？",
+          "zh-TW": "為什麼「指數相加」比「把大數全展開硬乘」更好用？",
+          "en": "Why is adding exponents better than expanding huge numbers?"
+        },
+        "options": {
+          "zh-CN": [
+            "只处理指数，数字再大也不会爆",
+            "因为展开会错",
+            "因为指数更小",
+            "没有区别"
+          ],
+          "zh-TW": [
+            "只處理指數，數字再大也不會爆",
+            "因為展開會錯",
+            "因為指數更小",
+            "沒有區別"
+          ],
+          "en": [
+            "You work only with exponents, however large the number",
+            "Because expanding is wrong",
+            "Because exponents are smaller",
+            "No difference"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "指数把「乘」变成「加」，大数也能轻松处理。",
+          "zh-TW": "指數把「乘」變成「加」，大數也能輕鬆處理。",
+          "en": "Exponents turn multiplication into addition, making huge numbers easy."
+        }
+      },
+      {
+        "id": "M048-q8",
+        "stem": {
+          "zh-CN": "2¹⁰ 约等于？",
+          "zh-TW": "2¹⁰ 約等於？",
+          "en": "2¹⁰ is about?"
+        },
+        "options": {
+          "zh-CN": [
+            "100",
+            "512",
+            "1024",
+            "2048"
+          ],
+          "zh-TW": [
+            "100",
+            "512",
+            "1024",
+            "2048"
+          ],
+          "en": [
+            "100",
+            "512",
+            "1024",
+            "2048"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "2¹⁰ = 1024，接近 1000，是存储单位换算的常用近似。",
+          "zh-TW": "2¹⁰ = 1024，接近 1000，是存儲單位換算的常用近似。",
+          "en": "2¹⁰ = 1024, near 1000, the usual approximation in storage units."
+        }
+      },
+      {
+        "id": "M048-q9",
+        "stem": {
+          "zh-CN": "a⁵ ÷ a² 等于？",
+          "zh-TW": "a⁵ ÷ a² 等於？",
+          "en": "What is a⁵ ÷ a²?"
+        },
+        "options": {
+          "zh-CN": [
+            "a³",
+            "a⁷",
+            "a²",
+            "a¹⁰"
+          ],
+          "zh-TW": [
+            "a³",
+            "a⁷",
+            "a²",
+            "a¹⁰"
+          ],
+          "en": [
+            "a³",
+            "a⁷",
+            "a²",
+            "a¹⁰"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "同底相除，指数相减：5 − 2 = 3。",
+          "zh-TW": "同底相除，指數相減：5 − 2 = 3。",
+          "en": "Divide equal bases, subtract exponents: 5 − 2 = 3."
+        }
+      },
+      {
+        "id": "M048-q10",
+        "stem": {
+          "zh-CN": "(2a)³ 等于？",
+          "zh-TW": "(2a)³ 等於？",
+          "en": "What is (2a)³?"
+        },
+        "options": {
+          "zh-CN": [
+            "2a³",
+            "8a³",
+            "6a³",
+            "8a"
+          ],
+          "zh-TW": [
+            "2a³",
+            "8a³",
+            "6a³",
+            "8a"
+          ],
+          "en": [
+            "2a³",
+            "8a³",
+            "6a³",
+            "8a"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "积的乘方，每个因子都要乘方：2³a³ = 8a³。",
+          "zh-TW": "積的乘方，每個因子都要乘方：2³a³ = 8a³。",
+          "en": "Each factor is raised: 2³a³ = 8a³."
+        }
+      }
+    ],
+    "course-M049": [
+      {
+        "id": "M049-q1",
+        "stem": {
+          "zh-CN": "(a + b)² 展开是？",
+          "zh-TW": "(a + b)² 展開是？",
+          "en": "What is (a + b)²?"
+        },
+        "options": {
+          "zh-CN": [
+            "a² + b²",
+            "a² + 2ab + b²",
+            "a² − 2ab + b²",
+            "a² + ab + b²"
+          ],
+          "zh-TW": [
+            "a² + b²",
+            "a² + 2ab + b²",
+            "a² − 2ab + b²",
+            "a² + ab + b²"
+          ],
+          "en": [
+            "a² + b²",
+            "a² + 2ab + b²",
+            "a² − 2ab + b²",
+            "a² + ab + b²"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "两数和的平方，中间还有两块 ab，最容易漏掉的就是 2ab。",
+          "zh-TW": "兩數和的平方，中間還有兩塊 ab，最容易漏掉的就是 2ab。",
+          "en": "The square of a sum has two ab pieces in the middle; 2ab is the term people forget."
+        }
+      },
+      {
+        "id": "M049-q2",
+        "stem": {
+          "zh-CN": "为什么 (a + b)² 不等于 a² + b²？",
+          "zh-TW": "為什麼 (a + b)² 不等於 a² + b²？",
+          "en": "Why is (a + b)² not a² + b²?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为中间还有 2ab",
+            "因为平方不能展开",
+            "因为 a、b 是负数",
+            "因为它们相等"
+          ],
+          "zh-TW": [
+            "因為中間還有 2ab",
+            "因為平方不能展開",
+            "因為 a、b 是負數",
+            "因為它們相等"
+          ],
+          "en": [
+            "Because of the 2ab in the middle",
+            "Because squares don't expand",
+            "Because a, b are negative",
+            "Because they are equal"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "用面积图看，边长为 a+b 的正方形包含 a²、b² 和两块 ab。",
+          "zh-TW": "用面積圖看，邊長為 a+b 的正方形包含 a²、b² 和兩塊 ab。",
+          "en": "As an area picture, the (a+b) square holds a², b² and two ab rectangles."
+        }
+      },
+      {
+        "id": "M049-q3",
+        "stem": {
+          "zh-CN": "(a − b)² 展开是？",
+          "zh-TW": "(a − b)² 展開是？",
+          "en": "What is (a − b)²?"
+        },
+        "options": {
+          "zh-CN": [
+            "a² − b²",
+            "a² − 2ab + b²",
+            "a² + 2ab + b²",
+            "a² − ab + b²"
+          ],
+          "zh-TW": [
+            "a² − b²",
+            "a² − 2ab + b²",
+            "a² + 2ab + b²",
+            "a² − ab + b²"
+          ],
+          "en": [
+            "a² − b²",
+            "a² − 2ab + b²",
+            "a² + 2ab + b²",
+            "a² − ab + b²"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "两数差的平方，中间项是减的 2ab，最后一项仍是加 b²。",
+          "zh-TW": "兩數差的平方，中間項是減的 2ab，最後一項仍是加 b²。",
+          "en": "For a difference the middle term is −2ab, but the last term is still +b²."
+        }
+      },
+      {
+        "id": "M049-q4",
+        "stem": {
+          "zh-CN": "a² − b² 可以分解为？",
+          "zh-TW": "a² − b² 可以分解為？",
+          "en": "a² − b² factors as?"
+        },
+        "options": {
+          "zh-CN": [
+            "(a − b)²",
+            "(a + b)(a − b)",
+            "(a + b)²",
+            "a(a − b)"
+          ],
+          "zh-TW": [
+            "(a − b)²",
+            "(a + b)(a − b)",
+            "(a + b)²",
+            "a(a − b)"
+          ],
+          "en": [
+            "(a − b)²",
+            "(a + b)(a − b)",
+            "(a + b)²",
+            "a(a − b)"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "平方差公式：两个平方相减，等于和乘差。",
+          "zh-TW": "平方差公式：兩個平方相減，等於和乘差。",
+          "en": "Difference of squares: sum times difference."
+        }
+      },
+      {
+        "id": "M049-q5",
+        "stem": {
+          "zh-CN": "正方形菜地一边加长 2 米，另一边缩短 2 米，面积会？",
+          "zh-TW": "正方形菜地一邊加長 2 米，另一邊縮短 2 米，面積會？",
+          "en": "A square field, one side +2 m and the other −2 m, has area?"
+        },
+        "options": {
+          "zh-CN": [
+            "不变",
+            "变小 4",
+            "变大 4",
+            "变为 0"
+          ],
+          "zh-TW": [
+            "不變",
+            "變小 4",
+            "變大 4",
+            "變為 0"
+          ],
+          "en": [
+            "Unchanged",
+            "Smaller by 4",
+            "Larger by 4",
+            "Zero"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "(x+2)(x−2) = x² − 4，比原来少 4。",
+          "zh-TW": "(x+2)(x−2) = x² − 4，比原來少 4。",
+          "en": "(x+2)(x−2) = x² − 4, four less than before."
+        }
+      },
+      {
+        "id": "M049-q6",
+        "stem": {
+          "zh-CN": "计算 (x + 3)² 时，最容易漏掉哪一项？",
+          "zh-TW": "計算 (x + 3)² 時，最容易漏掉哪一項？",
+          "en": "In (x + 3)², which term is most often missed?"
+        },
+        "options": {
+          "zh-CN": [
+            "x²",
+            "9",
+            "6x",
+            "3x"
+          ],
+          "zh-TW": [
+            "x²",
+            "9",
+            "6x",
+            "3x"
+          ],
+          "en": [
+            "x²",
+            "9",
+            "6x",
+            "3x"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "中间项 2·x·3 = 6x 最容易被忽略。",
+          "zh-TW": "中間項 2·x·3 = 6x 最容易被忽略。",
+          "en": "The middle term 2·x·3 = 6x is the usual victim."
+        }
+      },
+      {
+        "id": "M049-q7",
+        "stem": {
+          "zh-CN": "(x + 5)(x − 5) 等于？",
+          "zh-TW": "(x + 5)(x − 5) 等於？",
+          "en": "What is (x + 5)(x − 5)?"
+        },
+        "options": {
+          "zh-CN": [
+            "x² + 25",
+            "x² − 25",
+            "x² − 10x + 25",
+            "x² + 10x − 25"
+          ],
+          "zh-TW": [
+            "x² + 25",
+            "x² − 25",
+            "x² − 10x + 25",
+            "x² + 10x − 25"
+          ],
+          "en": [
+            "x² + 25",
+            "x² − 25",
+            "x² − 10x + 25",
+            "x² + 10x − 25"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "和乘差就是平方差：x² − 5² = x² − 25。",
+          "zh-TW": "和乘差就是平方差：x² − 5² = x² − 25。",
+          "en": "Sum times difference gives the difference of squares: x² − 25."
+        }
+      },
+      {
+        "id": "M049-q8",
+        "stem": {
+          "zh-CN": "用面积图理解乘法公式，好处是？",
+          "zh-TW": "用面積圖理解乘法公式，好處是？",
+          "en": "Why use an area picture for these formulas?"
+        },
+        "options": {
+          "zh-CN": [
+            "能看见每一块，不容易漏项",
+            "算得更慢",
+            "不用公式",
+            "只适合几何"
+          ],
+          "zh-TW": [
+            "能看見每一塊，不容易漏項",
+            "算得更慢",
+            "不用公式",
+            "只適合幾何"
+          ],
+          "en": [
+            "You see every piece, so nothing is missed",
+            "It is slower",
+            "No formula needed",
+            "Geometry only"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "把每一项对应成一块面积，漏了哪块一眼就能看出来。",
+          "zh-TW": "把每一項對應成一塊面積，漏了哪塊一眼就能看出來。",
+          "en": "Mapping each term to a piece makes a missing one obvious."
+        }
+      },
+      {
+        "id": "M049-q9",
+        "stem": {
+          "zh-CN": "(2x + 1)² 展开是？",
+          "zh-TW": "(2x + 1)² 展開是？",
+          "en": "What is (2x + 1)²?"
+        },
+        "options": {
+          "zh-CN": [
+            "4x² + 1",
+            "4x² + 4x + 1",
+            "2x² + 4x + 1",
+            "4x² + 2x + 1"
+          ],
+          "zh-TW": [
+            "4x² + 1",
+            "4x² + 4x + 1",
+            "2x² + 4x + 1",
+            "4x² + 2x + 1"
+          ],
+          "en": [
+            "4x² + 1",
+            "4x² + 4x + 1",
+            "2x² + 4x + 1",
+            "4x² + 2x + 1"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "(2x)² + 2·2x·1 + 1² = 4x² + 4x + 1。",
+          "zh-TW": "(2x)² + 2·2x·1 + 1² = 4x² + 4x + 1。",
+          "en": "(2x)² + 2·2x·1 + 1² = 4x² + 4x + 1."
+        }
+      },
+      {
+        "id": "M049-q10",
+        "stem": {
+          "zh-CN": "下列哪个是「完全平方」？",
+          "zh-TW": "下列哪個是「完全平方」？",
+          "en": "Which is a perfect square?"
+        },
+        "options": {
+          "zh-CN": [
+            "x² + 4",
+            "x² + 4x + 4",
+            "x² + 2x + 4",
+            "x² − 4"
+          ],
+          "zh-TW": [
+            "x² + 4",
+            "x² + 4x + 4",
+            "x² + 2x + 4",
+            "x² − 4"
+          ],
+          "en": [
+            "x² + 4",
+            "x² + 4x + 4",
+            "x² + 2x + 4",
+            "x² − 4"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "x² + 4x + 4 = (x + 2)²，正好是和的平方。",
+          "zh-TW": "x² + 4x + 4 = (x + 2)²，正好是和的平方。",
+          "en": "x² + 4x + 4 = (x + 2)², exactly a square of a sum."
+        }
+      }
+    ],
+    "course-M050": [
+      {
+        "id": "M050-q1",
+        "stem": {
+          "zh-CN": "x² + 5x + 6 分解为？",
+          "zh-TW": "x² + 5x + 6 分解為？",
+          "en": "x² + 5x + 6 factors as?"
+        },
+        "options": {
+          "zh-CN": [
+            "(x + 1)(x + 6)",
+            "(x + 2)(x + 3)",
+            "(x − 2)(x − 3)",
+            "(x + 5)(x + 1)"
+          ],
+          "zh-TW": [
+            "(x + 1)(x + 6)",
+            "(x + 2)(x + 3)",
+            "(x − 2)(x − 3)",
+            "(x + 5)(x + 1)"
+          ],
+          "en": [
+            "(x + 1)(x + 6)",
+            "(x + 2)(x + 3)",
+            "(x − 2)(x − 3)",
+            "(x + 5)(x + 1)"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "2 + 3 = 5，2 × 3 = 6，正是十字相乘的结果。",
+          "zh-TW": "2 + 3 = 5，2 × 3 = 6，正是十字相乘的結果。",
+          "en": "2 + 3 = 5 and 2 × 3 = 6, exactly the cross-multiplication condition."
+        }
+      },
+      {
+        "id": "M050-q2",
+        "stem": {
+          "zh-CN": "因式分解的本质是？",
+          "zh-TW": "因式分解的本質是？",
+          "en": "Factoring is essentially?"
+        },
+        "options": {
+          "zh-CN": [
+            "把乘积拆成和",
+            "把和拆成乘积",
+            "求平方根",
+            "通分"
+          ],
+          "zh-TW": [
+            "把乘積拆成和",
+            "把和拆成乘積",
+            "求平方根",
+            "通分"
+          ],
+          "en": [
+            "Splitting a product into a sum",
+            "Turning a sum into a product",
+            "Taking square roots",
+            "Common denominators"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "与展开相反：展开是乘成和，分解是和拆回乘。",
+          "zh-TW": "與展開相反：展開是乘成和，分解是和拆回乘。",
+          "en": "It reverses expansion: expansion turns products into sums, factoring turns sums back into products."
+        }
+      },
+      {
+        "id": "M050-q3",
+        "stem": {
+          "zh-CN": "分解 x² + bx + c 时，要找的两个数满足？",
+          "zh-TW": "分解 x² + bx + c 時，要找的兩個數滿足？",
+          "en": "To factor x² + bx + c, the two numbers must satisfy?"
+        },
+        "options": {
+          "zh-CN": [
+            "和为 c，积为 b",
+            "和为 b，积为 c",
+            "都为 b",
+            "都为 c"
+          ],
+          "zh-TW": [
+            "和為 c，積為 b",
+            "和為 b，積為 c",
+            "都為 b",
+            "都為 c"
+          ],
+          "en": [
+            "Sum c, product b",
+            "Sum b, product c",
+            "Both b",
+            "Both c"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "(x + p)(x + q) = x² + (p+q)x + pq，所以和是 b、积是 c。",
+          "zh-TW": "(x + p)(x + q) = x² + (p+q)x + pq，所以和是 b、積是 c。",
+          "en": "(x+p)(x+q) = x² + (p+q)x + pq, so sum is b and product is c."
+        }
+      },
+      {
+        "id": "M050-q4",
+        "stem": {
+          "zh-CN": "x² − 9 分解为？",
+          "zh-TW": "x² − 9 分解為？",
+          "en": "x² − 9 factors as?"
+        },
+        "options": {
+          "zh-CN": [
+            "(x − 3)²",
+            "(x + 3)(x − 3)",
+            "(x + 9)(x − 1)",
+            "无法分解"
+          ],
+          "zh-TW": [
+            "(x − 3)²",
+            "(x + 3)(x − 3)",
+            "(x + 9)(x − 1)",
+            "無法分解"
+          ],
+          "en": [
+            "(x − 3)²",
+            "(x + 3)(x − 3)",
+            "(x + 9)(x − 1)",
+            "Cannot factor"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "平方差：x² − 3² = (x + 3)(x − 3)。",
+          "zh-TW": "平方差：x² − 3² = (x + 3)(x − 3)。",
+          "en": "Difference of squares: x² − 3² = (x + 3)(x − 3)."
+        }
+      },
+      {
+        "id": "M050-q5",
+        "stem": {
+          "zh-CN": "为什么硬算长串加减法容易卡住？",
+          "zh-TW": "為什麼硬算長串加減法容易卡住？",
+          "en": "Why does expanding a long sum feel stuck?"
+        },
+        "options": {
+          "zh-CN": [
+            "项多、容易漏、看不出结构",
+            "因为数字太大",
+            "因为不能加",
+            "因为一定算错"
+          ],
+          "zh-TW": [
+            "項多、容易漏、看不出結構",
+            "因為數字太大",
+            "因為不能加",
+            "因為一定算錯"
+          ],
+          "en": [
+            "Too many terms, easy to miss, structure hidden",
+            "The numbers are large",
+            "They can't be added",
+            "It is always wrong"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分解能看出「哪几块相乘」，结构清楚就不必逐项硬算。",
+          "zh-TW": "分解能看出「哪幾塊相乘」，結構清楚就不必逐項硬算。",
+          "en": "Factoring reveals which pieces multiply, so you needn't grind term by term."
+        }
+      },
+      {
+        "id": "M050-q6",
+        "stem": {
+          "zh-CN": "x² + 2x + 1 分解为？",
+          "zh-TW": "x² + 2x + 1 分解為？",
+          "en": "x² + 2x + 1 factors as?"
+        },
+        "options": {
+          "zh-CN": [
+            "(x + 1)²",
+            "(x − 1)²",
+            "(x + 2)(x + 1)",
+            "(x + 1)(x − 1)"
+          ],
+          "zh-TW": [
+            "(x + 1)²",
+            "(x − 1)²",
+            "(x + 2)(x + 1)",
+            "(x + 1)(x − 1)"
+          ],
+          "en": [
+            "(x + 1)²",
+            "(x − 1)²",
+            "(x + 2)(x + 1)",
+            "(x + 1)(x − 1)"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "1 + 1 = 2，1 × 1 = 1，所以是 (x + 1)²。",
+          "zh-TW": "1 + 1 = 2，1 × 1 = 1，所以是 (x + 1)²。",
+          "en": "1 + 1 = 2 and 1 × 1 = 1, so (x + 1)²."
+        }
+      },
+      {
+        "id": "M050-q7",
+        "stem": {
+          "zh-CN": "x² + 5x + 6 = 0 的解是？",
+          "zh-TW": "x² + 5x + 6 = 0 的解是？",
+          "en": "Solutions of x² + 5x + 6 = 0?"
+        },
+        "options": {
+          "zh-CN": [
+            "x = 2, 3",
+            "x = −2, −3",
+            "x = 1, 6",
+            "x = −5, −6"
+          ],
+          "zh-TW": [
+            "x = 2, 3",
+            "x = −2, −3",
+            "x = 1, 6",
+            "x = −5, −6"
+          ],
+          "en": [
+            "x = 2, 3",
+            "x = −2, −3",
+            "x = 1, 6",
+            "x = −5, −6"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "(x + 2)(x + 3) = 0，所以 x = −2 或 −3。",
+          "zh-TW": "(x + 2)(x + 3) = 0，所以 x = −2 或 −3。",
+          "en": "(x+2)(x+3) = 0 gives x = −2 or −3."
+        }
+      },
+      {
+        "id": "M050-q8",
+        "stem": {
+          "zh-CN": "十字相乘时，交叉相乘的两项要满足？",
+          "zh-TW": "十字相乘時，交叉相乘的兩項要滿足？",
+          "en": "In cross multiplication, the cross products must?"
+        },
+        "options": {
+          "zh-CN": [
+            "相加等于一次项系数",
+            "相乘等于常数项",
+            "相等",
+            "都为零"
+          ],
+          "zh-TW": [
+            "相加等於一次項係數",
+            "相乘等於常數項",
+            "相等",
+            "都為零"
+          ],
+          "en": [
+            "Add up to the linear coefficient",
+            "Multiply to the constant",
+            "Be equal",
+            "Both be zero"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "交叉相乘后相加，正好得到中间的一次项。",
+          "zh-TW": "交叉相乘後相加，正好得到中間的一次項。",
+          "en": "The cross products sum to the middle, linear term."
+        }
+      },
+      {
+        "id": "M050-q9",
+        "stem": {
+          "zh-CN": "分解 x² − 4x + 4 为？",
+          "zh-TW": "分解 x² − 4x + 4 為？",
+          "en": "x² − 4x + 4 factors as?"
+        },
+        "options": {
+          "zh-CN": [
+            "(x − 2)²",
+            "(x + 2)²",
+            "(x − 4)(x − 1)",
+            "(x − 2)(x + 2)"
+          ],
+          "zh-TW": [
+            "(x − 2)²",
+            "(x + 2)²",
+            "(x − 4)(x − 1)",
+            "(x − 2)(x + 2)"
+          ],
+          "en": [
+            "(x − 2)²",
+            "(x + 2)²",
+            "(x − 4)(x − 1)",
+            "(x − 2)(x + 2)"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "−2 + −2 = −4，(−2)(−2) = 4，所以是 (x − 2)²。",
+          "zh-TW": "−2 + −2 = −4，(−2)(−2) = 4，所以是 (x − 2)²。",
+          "en": "−2 + −2 = −4 and (−2)(−2) = 4, so (x − 2)²."
+        }
+      },
+      {
+        "id": "M050-q10",
+        "stem": {
+          "zh-CN": "因式分解后最适合做什么？",
+          "zh-TW": "因式分解後最適合做什麼？",
+          "en": "What is factoring best for afterwards?"
+        },
+        "options": {
+          "zh-CN": [
+            "解方程、化简、看零点",
+            "求导",
+            "画圆",
+            "测量角度"
+          ],
+          "zh-TW": [
+            "解方程、化簡、看零點",
+            "求導",
+            "畫圓",
+            "測量角度"
+          ],
+          "en": [
+            "Solving equations, simplifying, reading zeros",
+            "Differentiating",
+            "Drawing circles",
+            "Measuring angles"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "乘积为 0 就能直接读出解，也便于约分与判断符号。",
+          "zh-TW": "乘積為 0 就能直接讀出解，也便於約分與判斷符號。",
+          "en": "A product equal to zero gives solutions directly, and helps cancelling and signs."
+        }
+      }
+    ],
+    "course-M051": [
+      {
+        "id": "M051-q1",
+        "stem": {
+          "zh-CN": "分式的分母为什么不能为零？",
+          "zh-TW": "分式的分母為什麼不能為零？",
+          "en": "Why can a fraction's denominator not be zero?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为除以零没有意义",
+            "因为会变负数",
+            "因为分子也会为零",
+            "因为不好看"
+          ],
+          "zh-TW": [
+            "因為除以零沒有意義",
+            "因為會變負數",
+            "因為分子也會為零",
+            "因為不好看"
+          ],
+          "en": [
+            "Because division by zero is undefined",
+            "It turns negative",
+            "The numerator becomes zero too",
+            "It looks bad"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "没有任何数乘以 0 能得到非零的分子，所以除数为零无解。",
+          "zh-TW": "沒有任何數乘以 0 能得到非零的分子，所以除數為零無解。",
+          "en": "No number times 0 gives a non-zero numerator, so dividing by zero has no answer."
+        }
+      },
+      {
+        "id": "M051-q2",
+        "stem": {
+          "zh-CN": "(x² − 1)/(x − 1) 约分后是？",
+          "zh-TW": "(x² − 1)/(x − 1) 約分後是？",
+          "en": "(x² − 1)/(x − 1) simplifies to?"
+        },
+        "options": {
+          "zh-CN": [
+            "x + 1（x ≠ 1）",
+            "x − 1",
+            "x + 1（对所有 x）",
+            "1"
+          ],
+          "zh-TW": [
+            "x + 1（x ≠ 1）",
+            "x − 1",
+            "x + 1（對所有 x）",
+            "1"
+          ],
+          "en": [
+            "x + 1 (for x ≠ 1)",
+            "x − 1",
+            "x + 1 (for all x)",
+            "1"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "约掉 (x − 1) 得 x + 1，但原式在 x = 1 处无意义，必须保留限制。",
+          "zh-TW": "約掉 (x − 1) 得 x + 1，但原式在 x = 1 處無意義，必須保留限制。",
+          "en": "Cancelling gives x + 1, but the original is undefined at x = 1, so the restriction stays."
+        }
+      },
+      {
+        "id": "M051-q3",
+        "stem": {
+          "zh-CN": "分式的基本性质是？",
+          "zh-TW": "分式的基本性質是？",
+          "en": "The basic property of fractions is?"
+        },
+        "options": {
+          "zh-CN": [
+            "分子分母同乘或同除同一个非零式子，值不变",
+            "分子加 1，分母也加 1",
+            "分子分母互换",
+            "只乘分母"
+          ],
+          "zh-TW": [
+            "分子分母同乘或同除同一個非零式子，值不變",
+            "分子加 1，分母也加 1",
+            "分子分母互換",
+            "只乘分母"
+          ],
+          "en": [
+            "Multiply or divide both by the same non-zero expression",
+            "Add 1 to both",
+            "Swap them",
+            "Multiply only the denominator"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "上下同乘同除一个非零式子，整体比值保持不变。",
+          "zh-TW": "上下同乘同除一個非零式子，整體比值保持不變。",
+          "en": "Scaling both by the same non-zero expression leaves the value unchanged."
+        }
+      },
+      {
+        "id": "M051-q4",
+        "stem": {
+          "zh-CN": "1/x + 1/(2x) 等于？",
+          "zh-TW": "1/x + 1/(2x) 等於？",
+          "en": "What is 1/x + 1/(2x)?"
+        },
+        "options": {
+          "zh-CN": [
+            "2/(3x)",
+            "3/(2x)",
+            "2/x",
+            "1/(3x)"
+          ],
+          "zh-TW": [
+            "2/(3x)",
+            "3/(2x)",
+            "2/x",
+            "1/(3x)"
+          ],
+          "en": [
+            "2/(3x)",
+            "3/(2x)",
+            "2/x",
+            "1/(3x)"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "通分为 2/(2x) + 1/(2x) = 3/(2x)。",
+          "zh-TW": "通分為 2/(2x) + 1/(2x) = 3/(2x)。",
+          "en": "Common denominator: 2/(2x) + 1/(2x) = 3/(2x)."
+        }
+      },
+      {
+        "id": "M051-q5",
+        "stem": {
+          "zh-CN": "解方程时「只盯分子」最容易犯什么错？",
+          "zh-TW": "解方程時「只盯分子」最容易犯什麼錯？",
+          "en": "What error comes from watching only the numerator?"
+        },
+        "options": {
+          "zh-CN": [
+            "忽略分母为零的增根",
+            "算得太快",
+            "符号写错",
+            "没有错误"
+          ],
+          "zh-TW": [
+            "忽略分母為零的增根",
+            "算得太快",
+            "符號寫錯",
+            "沒有錯誤"
+          ],
+          "en": [
+            "Ignoring extraneous roots where the denominator is zero",
+            "Computing too fast",
+            "Wrong signs",
+            "No error"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分子为零但分母也为零时，那个「解」其实不成立，必须回代检查。",
+          "zh-TW": "分子為零但分母也為零時，那個「解」其實不成立，必須回代檢查。",
+          "en": "If numerator and denominator vanish together the root is invalid; always substitute back."
+        }
+      },
+      {
+        "id": "M051-q6",
+        "stem": {
+          "zh-CN": "分式 (2x)/(4x²) 约分后是？",
+          "zh-TW": "分式 (2x)/(4x²) 約分後是？",
+          "en": "(2x)/(4x²) simplifies to?"
+        },
+        "options": {
+          "zh-CN": [
+            "1/(2x)（x ≠ 0）",
+            "1/2",
+            "2x",
+            "x/2"
+          ],
+          "zh-TW": [
+            "1/(2x)（x ≠ 0）",
+            "1/2",
+            "2x",
+            "x/2"
+          ],
+          "en": [
+            "1/(2x) (x ≠ 0)",
+            "1/2",
+            "2x",
+            "x/2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "同约去 2x，得 1/(2x)，并要求 x ≠ 0。",
+          "zh-TW": "同約去 2x，得 1/(2x)，並要求 x ≠ 0。",
+          "en": "Cancel 2x to get 1/(2x), with x ≠ 0."
+        }
+      },
+      {
+        "id": "M051-q7",
+        "stem": {
+          "zh-CN": "x/(x − 3) 在 x = 3 时？",
+          "zh-TW": "x/(x − 3) 在 x = 3 時？",
+          "en": "x/(x − 3) at x = 3 is?"
+        },
+        "options": {
+          "zh-CN": [
+            "等于 1",
+            "等于 0",
+            "无意义",
+            "等于 3"
+          ],
+          "zh-TW": [
+            "等於 1",
+            "等於 0",
+            "無意義",
+            "等於 3"
+          ],
+          "en": [
+            "1",
+            "0",
+            "Undefined",
+            "3"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "分母 x − 3 = 0，除以零无意义。",
+          "zh-TW": "分母 x − 3 = 0，除以零無意義。",
+          "en": "The denominator is zero, so it is undefined."
+        }
+      },
+      {
+        "id": "M051-q8",
+        "stem": {
+          "zh-CN": "分式方程解完为什么一定要检验？",
+          "zh-TW": "分式方程解完為什麼一定要檢驗？",
+          "en": "Why must you check solutions of fractional equations?"
+        },
+        "options": {
+          "zh-CN": [
+            "可能出现分母为零的增根",
+            "因为算得不准",
+            "因为题目会错",
+            "没有必要"
+          ],
+          "zh-TW": [
+            "可能出現分母為零的增根",
+            "因為算得不準",
+            "因為題目會錯",
+            "沒有必要"
+          ],
+          "en": [
+            "Extraneous roots with zero denominator may appear",
+            "Because arithmetic is unreliable",
+            "Because the question is wrong",
+            "No need"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "两边同乘含 x 的式子可能引入原方程不成立的解。",
+          "zh-TW": "兩邊同乘含 x 的式子可能引入原方程不成立的解。",
+          "en": "Multiplying both sides by an expression in x can introduce roots invalid for the original."
+        }
+      },
+      {
+        "id": "M051-q9",
+        "stem": {
+          "zh-CN": "(x + 2)/(x + 2)（x ≠ −2）等于？",
+          "zh-TW": "(x + 2)/(x + 2)（x ≠ −2）等於？",
+          "en": "(x + 2)/(x + 2), x ≠ −2, equals?"
+        },
+        "options": {
+          "zh-CN": [
+            "0",
+            "1",
+            "x + 2",
+            "无意义"
+          ],
+          "zh-TW": [
+            "0",
+            "1",
+            "x + 2",
+            "無意義"
+          ],
+          "en": [
+            "0",
+            "1",
+            "x + 2",
+            "Undefined"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "非零式子除以自己是 1，但 x = −2 时无意义。",
+          "zh-TW": "非零式子除以自己是 1，但 x = −2 時無意義。",
+          "en": "A non-zero expression over itself is 1, though x = −2 is excluded."
+        }
+      },
+      {
+        "id": "M051-q10",
+        "stem": {
+          "zh-CN": "约分前后式子的定义域会怎样？",
+          "zh-TW": "約分前後式子的定義域會怎樣？",
+          "en": "How does the domain change after cancelling?"
+        },
+        "options": {
+          "zh-CN": [
+            "不变",
+            "约分后变大，但原式的限制仍要保留",
+            "约分后变小",
+            "不再有定义域"
+          ],
+          "zh-TW": [
+            "不變",
+            "約分後變大，但原式的限制仍要保留",
+            "約分後變小",
+            "不再有定義域"
+          ],
+          "en": [
+            "Unchanged",
+            "It grows, but the original restriction must stay",
+            "It shrinks",
+            "No domain remains"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "约分后表达式看起来定义更广，原式中分母为零的点仍然是禁区。",
+          "zh-TW": "約分後表達式看起來定義更廣，原式中分母為零的點仍然是禁區。",
+          "en": "The simplified form looks wider, but points where the original denominator vanished remain excluded."
+        }
+      }
+    ],
+    "course-P001": [
+      {
+        "id": "P001-q1",
+        "stem": {
+          "zh-CN": "向东走 3 米记作 +3，那么向西走 5 米应该记作什么？",
+          "zh-TW": "向東走 3 米記作 +3，那麼向西走 5 米應該記作什麼？",
+          "en": "Walking 3 m east is +3. What is walking 5 m west?"
+        },
+        "options": {
+          "zh-CN": [
+            "+5",
+            "−5",
+            "+3",
+            "−3"
+          ],
+          "zh-TW": [
+            "+5",
+            "−5",
+            "+3",
+            "−3"
+          ],
+          "en": [
+            "+5",
+            "−5",
+            "+3",
+            "−3"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "相反的方向用相反的符号，向西就是负，走 5 米就是 −5。",
+          "zh-TW": "相反的方向用相反的符號，向西就是負，走 5 米就是 −5。",
+          "en": "The opposite direction takes the opposite sign, so 5 m west is −5."
+        }
+      },
+      {
+        "id": "P001-q2",
+        "stem": {
+          "zh-CN": "(−2) + (+5) 等于多少？",
+          "zh-TW": "(−2) + (+5) 等於多少？",
+          "en": "What is (−2) + (+5)?"
+        },
+        "options": {
+          "zh-CN": [
+            "−7",
+            "+7",
+            "+3",
+            "−3"
+          ],
+          "zh-TW": [
+            "−7",
+            "+7",
+            "+3",
+            "−3"
+          ],
+          "en": [
+            "−7",
+            "+7",
+            "+3",
+            "−3"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "一正一负先抵消：5 − 2 = 3，剩下的方向是正的，所以是 +3。",
+          "zh-TW": "一正一負先抵消：5 − 2 = 3，剩下的方向是正的，所以是 +3。",
+          "en": "Opposite signs partly cancel: 5 − 2 = 3, and the leftover points positive, so +3."
+        }
+      },
+      {
+        "id": "P001-q3",
+        "stem": {
+          "zh-CN": "在数轴上，−4 和 +4 哪个离 0 更近？",
+          "zh-TW": "在數軸上，−4 和 +4 哪個離 0 更近？",
+          "en": "On the number line, which is closer to 0: −4 or +4?"
+        },
+        "options": {
+          "zh-CN": [
+            "−4",
+            "+4",
+            "一样近",
+            "无法比较"
+          ],
+          "zh-TW": [
+            "−4",
+            "+4",
+            "一樣近",
+            "無法比較"
+          ],
+          "en": [
+            "−4",
+            "+4",
+            "They are equally close",
+            "Cannot tell"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "距离只看大小不看方向，两个数都离 0 有 4 格，所以一样近。",
+          "zh-TW": "距離只看大小不看方向，兩個數都離 0 有 4 格，所以一樣近。",
+          "en": "Distance ignores direction: both are 4 steps from 0, so equally close."
+        }
+      },
+      {
+        "id": "P001-q4",
+        "stem": {
+          "zh-CN": "温度从 −3°C 升到 +2°C，一共升高了多少度？",
+          "zh-TW": "溫度從 −3°C 升到 +2°C，一共升高了多少度？",
+          "en": "The temperature rises from −3°C to +2°C. How many degrees did it rise?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 度",
+            "3 度",
+            "5 度",
+            "2 度"
+          ],
+          "zh-TW": [
+            "1 度",
+            "3 度",
+            "5 度",
+            "2 度"
+          ],
+          "en": [
+            "1 degree",
+            "3 degrees",
+            "5 degrees",
+            "2 degrees"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "从 −3 到 0 是 3 度，再从 0 到 2 是 2 度，一共 5 度。",
+          "zh-TW": "從 −3 到 0 是 3 度，再從 0 到 2 是 2 度，一共 5 度。",
+          "en": "From −3 to 0 is 3, then 0 to 2 is 2, for 5 degrees total."
+        }
+      },
+      {
+        "id": "P001-q5",
+        "stem": {
+          "zh-CN": "如果两项成绩一项 −7、一项 +7，合起来是多少？",
+          "zh-TW": "如果兩項成績一項 −7、一項 +7，合起來是多少？",
+          "en": "If one result is −7 and another +7, what do they combine to?"
+        },
+        "options": {
+          "zh-CN": [
+            "−14",
+            "14",
+            "0",
+            "7"
+          ],
+          "zh-TW": [
+            "−14",
+            "14",
+            "0",
+            "7"
+          ],
+          "en": [
+            "−14",
+            "14",
+            "0",
+            "7"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "方向相反、大小相同，正好全部抵消，等于 0。",
+          "zh-TW": "方向相反、大小相同，正好全部抵消，等於 0。",
+          "en": "Opposite directions of equal size cancel completely, giving 0."
+        }
+      },
+      {
+        "id": "P001-q6",
+        "stem": {
+          "zh-CN": "「排名下降 2 名」用哪个数表示最合适？",
+          "zh-TW": "「排名下降 2 名」用哪個數表示最合適？",
+          "en": "Which number best represents \"rank dropped by 2\"?"
+        },
+        "options": {
+          "zh-CN": [
+            "+2",
+            "−2",
+            "2 名",
+            "0"
+          ],
+          "zh-TW": [
+            "+2",
+            "−2",
+            "2 名",
+            "0"
+          ],
+          "en": [
+            "+2",
+            "−2",
+            "2 places",
+            "0"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "下降是反方向，用负数表示：−2。",
+          "zh-TW": "下降是反方向，用負數表示：−2。",
+          "en": "Dropping is the opposite direction, so use −2."
+        }
+      },
+      {
+        "id": "P001-q7",
+        "stem": {
+          "zh-CN": "(−1) + (−1) + (−1) 等于多少？",
+          "zh-TW": "(−1) + (−1) + (−1) 等於多少？",
+          "en": "What is (−1) + (−1) + (−1)?"
+        },
+        "options": {
+          "zh-CN": [
+            "−3",
+            "+3",
+            "−1",
+            "0"
+          ],
+          "zh-TW": [
+            "−3",
+            "+3",
+            "−1",
+            "0"
+          ],
+          "en": [
+            "−3",
+            "+3",
+            "−1",
+            "0"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "三个都朝同一方向，大小相加：1 + 1 + 1 = 3，方向是负的，所以 −3。",
+          "zh-TW": "三個都朝同一方向，大小相加：1 + 1 + 1 = 3，方向是負的，所以 −3。",
+          "en": "All three point the same way: 1 + 1 + 1 = 3, negative direction, so −3."
+        }
+      },
+      {
+        "id": "P001-q8",
+        "stem": {
+          "zh-CN": "哪一对数是「相反数」？",
+          "zh-TW": "哪一對數是「相反數」？",
+          "en": "Which pair are opposites?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 和 4",
+            "−2 和 +2",
+            "−2 和 −2",
+            "0 和 2"
+          ],
+          "zh-TW": [
+            "2 和 4",
+            "−2 和 +2",
+            "−2 和 −2",
+            "0 和 2"
+          ],
+          "en": [
+            "2 and 4",
+            "−2 and +2",
+            "−2 and −2",
+            "0 and 2"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "相反数大小相同、方向相反，相加等于 0：−2 + 2 = 0。",
+          "zh-TW": "相反數大小相同、方向相反，相加等於 0：−2 + 2 = 0。",
+          "en": "Opposites have the same size but opposite direction and add to 0: −2 + 2 = 0."
+        }
+      },
+      {
+        "id": "P001-q9",
+        "stem": {
+          "zh-CN": "数轴上越往左的数，有什么特点？",
+          "zh-TW": "數軸上越往左的數，有什麼特點？",
+          "en": "What is true of numbers further left on the number line?"
+        },
+        "options": {
+          "zh-CN": [
+            "越大",
+            "越小",
+            "都是正数",
+            "离 0 越远"
+          ],
+          "zh-TW": [
+            "越大",
+            "越小",
+            "都是正數",
+            "離 0 越遠"
+          ],
+          "en": [
+            "They are larger",
+            "They are smaller",
+            "They are all positive",
+            "They are farther from 0"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "数轴从左到右由小变大，所以越往左越小。",
+          "zh-TW": "數軸從左到右由小變大，所以越往左越小。",
+          "en": "The number line grows left to right, so further left is smaller."
+        }
+      },
+      {
+        "id": "P001-q10",
+        "stem": {
+          "zh-CN": "为什么「总分更高、排名更低」不矛盾？",
+          "zh-TW": "為什麼「總分更高、排名更低」不矛盾？",
+          "en": "Why is \"higher score, lower rank\" not a contradiction?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为分数算错了",
+            "因为排名看的是相对别人，总分看的是自己",
+            "因为负数不存在",
+            "因为排名总是错的"
+          ],
+          "zh-TW": [
+            "因為分數算錯了",
+            "因為排名看的是相對別人，總分看的是自己",
+            "因為負數不存在",
+            "因為排名總是錯的"
+          ],
+          "en": [
+            "Because the score is wrong",
+            "Because rank compares you with others while the total describes you",
+            "Because negatives do not exist",
+            "Because rank is always wrong"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "别人也在进步。总分是你的绝对值，排名是你的相对位置，两者可以一个升一个降。",
+          "zh-TW": "別人也在進步。總分是你的絕對值，排名是你的相對位置，兩者可以一個升一個降。",
+          "en": "Others improve too. The total is your absolute value, the rank your relative position, so one can rise while the other falls."
+        }
+      }
+    ],
+    "course-P002": [
+      {
+        "id": "P002-q1",
+        "stem": {
+          "zh-CN": "|−7| 等于多少？",
+          "zh-TW": "|−7| 等於多少？",
+          "en": "What is |−7|?"
+        },
+        "options": {
+          "zh-CN": [
+            "−7",
+            "0",
+            "7",
+            "±7"
+          ],
+          "zh-TW": [
+            "−7",
+            "0",
+            "7",
+            "±7"
+          ],
+          "en": [
+            "−7",
+            "0",
+            "7",
+            "±7"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "−7 离 0 有 7 格，距离不带符号，所以是 7。",
+          "zh-TW": "−7 離 0 有 7 格，距離不帶符號，所以是 7。",
+          "en": "−7 is 7 steps from 0, and distance has no sign, so 7."
+        }
+      },
+      {
+        "id": "P002-q2",
+        "stem": {
+          "zh-CN": "|3 − 8| 等于多少？",
+          "zh-TW": "|3 − 8| 等於多少？",
+          "en": "What is |3 − 8|?"
+        },
+        "options": {
+          "zh-CN": [
+            "11",
+            "−5",
+            "5",
+            "3"
+          ],
+          "zh-TW": [
+            "11",
+            "−5",
+            "5",
+            "3"
+          ],
+          "en": [
+            "11",
+            "−5",
+            "5",
+            "3"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "先算括号里：3 − 8 = −5，再取绝对值 |−5| = 5。",
+          "zh-TW": "先算括號裡：3 − 8 = −5，再取絕對值 |−5| = 5。",
+          "en": "First 3 − 8 = −5, then |−5| = 5."
+        }
+      },
+      {
+        "id": "P002-q3",
+        "stem": {
+          "zh-CN": "下面哪个说法正确？",
+          "zh-TW": "下面哪個說法正確？",
+          "en": "Which statement is correct?"
+        },
+        "options": {
+          "zh-CN": [
+            "绝对值可以是负数",
+            "绝对值一定不是负数",
+            "只有正数有绝对值",
+            "绝对值等于原数"
+          ],
+          "zh-TW": [
+            "絕對值可以是負數",
+            "絕對值一定不是負數",
+            "只有正數有絕對值",
+            "絕對值等於原數"
+          ],
+          "en": [
+            "Absolute value can be negative",
+            "Absolute value is never negative",
+            "Only positive numbers have it",
+            "It always equals the number"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "绝对值是距离，距离最小是 0，不会是负数。",
+          "zh-TW": "絕對值是距離，距離最小是 0，不會是負數。",
+          "en": "Absolute value is a distance, at least 0, never negative."
+        }
+      },
+      {
+        "id": "P002-q4",
+        "stem": {
+          "zh-CN": "小红向东走 4 米，再向西走 6 米。她一共走了多少米？",
+          "zh-TW": "小紅向東走 4 米，再向西走 6 米。她一共走了多少米？",
+          "en": "Xiaohong walks 4 m east, then 6 m west. How far did she walk in total?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 米",
+            "10 米",
+            "−2 米",
+            "6 米"
+          ],
+          "zh-TW": [
+            "2 米",
+            "10 米",
+            "−2 米",
+            "6 米"
+          ],
+          "en": [
+            "2 m",
+            "10 m",
+            "−2 m",
+            "6 m"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "总路程看绝对值：|4| + |−6| = 10 米；净位置才是 4 − 6 = −2。",
+          "zh-TW": "總路程看絕對值：|4| + |−6| = 10 米；淨位置才是 4 − 6 = −2。",
+          "en": "Total distance uses absolute values: |4| + |−6| = 10 m; the net position is 4 − 6 = −2."
+        }
+      },
+      {
+        "id": "P002-q5",
+        "stem": {
+          "zh-CN": "如果 |x| = 5，x 可能是几？",
+          "zh-TW": "如果 |x| = 5，x 可能是幾？",
+          "en": "If |x| = 5, what can x be?"
+        },
+        "options": {
+          "zh-CN": [
+            "只有 5",
+            "只有 −5",
+            "5 或 −5",
+            "0"
+          ],
+          "zh-TW": [
+            "只有 5",
+            "只有 −5",
+            "5 或 −5",
+            "0"
+          ],
+          "en": [
+            "Only 5",
+            "Only −5",
+            "5 or −5",
+            "0"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "离 0 有 5 格的数有两个：5 和 −5。",
+          "zh-TW": "離 0 有 5 格的數有兩個：5 和 −5。",
+          "en": "Two numbers are 5 steps from 0: 5 and −5."
+        }
+      },
+      {
+        "id": "P002-q6",
+        "stem": {
+          "zh-CN": "温度 −4°C 和 −9°C，哪个更冷？",
+          "zh-TW": "溫度 −4°C 和 −9°C，哪個更冷？",
+          "en": "Which is colder, −4°C or −9°C?"
+        },
+        "options": {
+          "zh-CN": [
+            "−4°C",
+            "−9°C",
+            "一样冷",
+            "无法判断"
+          ],
+          "zh-TW": [
+            "−4°C",
+            "−9°C",
+            "一樣冷",
+            "無法判斷"
+          ],
+          "en": [
+            "−4°C",
+            "−9°C",
+            "Equally cold",
+            "Cannot tell"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "−9 比 −4 更小，温度更低就更冷。绝对值更大，离 0 更远。",
+          "zh-TW": "−9 比 −4 更小，溫度更低就更冷。絕對值更大，離 0 更遠。",
+          "en": "−9 is smaller than −4, so colder. Its absolute value is larger, farther from 0."
+        }
+      },
+      {
+        "id": "P002-q7",
+        "stem": {
+          "zh-CN": "|−2| + |−3| 等于多少？",
+          "zh-TW": "|−2| + |−3| 等於多少？",
+          "en": "What is |−2| + |−3|?"
+        },
+        "options": {
+          "zh-CN": [
+            "−5",
+            "5",
+            "1",
+            "−1"
+          ],
+          "zh-TW": [
+            "−5",
+            "5",
+            "1",
+            "−1"
+          ],
+          "en": [
+            "−5",
+            "5",
+            "1",
+            "−1"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "先各自取绝对值：2 + 3 = 5。",
+          "zh-TW": "先各自取絕對值：2 + 3 = 5。",
+          "en": "Take absolute values first: 2 + 3 = 5."
+        }
+      },
+      {
+        "id": "P002-q8",
+        "stem": {
+          "zh-CN": "哪两个数的绝对值相等？",
+          "zh-TW": "哪兩個數的絕對值相等？",
+          "en": "Which two numbers have equal absolute values?"
+        },
+        "options": {
+          "zh-CN": [
+            "3 和 6",
+            "−3 和 3",
+            "0 和 3",
+            "−6 和 3"
+          ],
+          "zh-TW": [
+            "3 和 6",
+            "−3 和 3",
+            "0 和 3",
+            "−6 和 3"
+          ],
+          "en": [
+            "3 and 6",
+            "−3 and 3",
+            "0 and 3",
+            "−6 and 3"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "−3 和 3 都离 0 有 3 格，绝对值相等。",
+          "zh-TW": "−3 和 3 都離 0 有 3 格，絕對值相等。",
+          "en": "Both −3 and 3 are 3 steps from 0, so their absolute values are equal."
+        }
+      },
+      {
+        "id": "P002-q9",
+        "stem": {
+          "zh-CN": "「净位置」和「总路程」的区别，最贴切的是？",
+          "zh-TW": "「淨位置」和「總路程」的區別，最貼切的是？",
+          "en": "What best distinguishes net position from total distance?"
+        },
+        "options": {
+          "zh-CN": [
+            "没有区别",
+            "净位置带方向，总路程只看大小",
+            "总路程一定更小",
+            "净位置一定为正"
+          ],
+          "zh-TW": [
+            "沒有區別",
+            "淨位置帶方向，總路程只看大小",
+            "總路程一定更小",
+            "淨位置一定為正"
+          ],
+          "en": [
+            "No difference",
+            "Net position has direction; total distance is just size",
+            "Total distance is always smaller",
+            "Net position is always positive"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "净位置是带符号的和，总路程是绝对值之和。",
+          "zh-TW": "淨位置是帶符號的和，總路程是絕對值之和。",
+          "en": "Net position is the signed sum; total distance is the sum of absolute values."
+        }
+      },
+      {
+        "id": "P002-q10",
+        "stem": {
+          "zh-CN": "在数轴上，一个数到 −1 的距离可以写成？",
+          "zh-TW": "在數軸上，一個數到 −1 的距離可以寫成？",
+          "en": "On the number line, the distance from x to −1 can be written as?"
+        },
+        "options": {
+          "zh-CN": [
+            "x − 1",
+            "x + 1",
+            "|x + 1|",
+            "|x − 1|"
+          ],
+          "zh-TW": [
+            "x − 1",
+            "x + 1",
+            "|x + 1|",
+            "|x − 1|"
+          ],
+          "en": [
+            "x − 1",
+            "x + 1",
+            "|x + 1|",
+            "|x − 1|"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "两点距离是差的绝对值：|x − (−1)| = |x + 1|。",
+          "zh-TW": "兩點距離是差的絕對值：|x − (−1)| = |x + 1|。",
+          "en": "Distance is the absolute value of the difference: |x − (−1)| = |x + 1|."
+        }
+      }
+    ],
+    "course-P003": [
+      {
+        "id": "P003-q1",
+        "stem": {
+          "zh-CN": "数轴上的点越靠右，数怎么样？",
+          "zh-TW": "數軸上的點越靠右，數怎麼樣？",
+          "en": "On the number line, points further right are?"
+        },
+        "options": {
+          "zh-CN": [
+            "越大",
+            "越小",
+            "不变",
+            "都是负数"
+          ],
+          "zh-TW": [
+            "越大",
+            "越小",
+            "不變",
+            "都是負數"
+          ],
+          "en": [
+            "Larger",
+            "Smaller",
+            "Unchanged",
+            "Always negative"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "数轴从左到右数字变大。",
+          "zh-TW": "數軸從左到右數字變大。",
+          "en": "Numbers grow from left to right on the line."
+        }
+      },
+      {
+        "id": "P003-q2",
+        "stem": {
+          "zh-CN": "−2 和 1 哪个在数轴上更靠左？",
+          "zh-TW": "−2 和 1 哪個在數軸上更靠左？",
+          "en": "Which is further left on the number line, −2 or 1?"
+        },
+        "options": {
+          "zh-CN": [
+            "−2",
+            "1",
+            "一样",
+            "重叠"
+          ],
+          "zh-TW": [
+            "−2",
+            "1",
+            "一樣",
+            "重疊"
+          ],
+          "en": [
+            "−2",
+            "1",
+            "Same place",
+            "They overlap"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "−2 比 1 小，所以更靠左。",
+          "zh-TW": "−2 比 1 小，所以更靠左。",
+          "en": "−2 is smaller than 1, so it sits further left."
+        }
+      },
+      {
+        "id": "P003-q3",
+        "stem": {
+          "zh-CN": "一段 30 分钟的作业，在时间轴上是多长一段？",
+          "zh-TW": "一段 30 分鐘的作業，在時間軸上是多長一段？",
+          "en": "A 30-minute task is how long on a time line?"
+        },
+        "options": {
+          "zh-CN": [
+            "一个点",
+            "30 个单位的一小段",
+            "无穷长",
+            "没有长度"
+          ],
+          "zh-TW": [
+            "一個點",
+            "30 個單位的一小段",
+            "無窮長",
+            "沒有長度"
+          ],
+          "en": [
+            "A single point",
+            "A short span of 30 units",
+            "Infinitely long",
+            "No length"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "时间有先后也有长短，30 分钟就是 30 个单位的一段。",
+          "zh-TW": "時間有先後也有長短，30 分鐘就是 30 個單位的一段。",
+          "en": "Time has order and length: 30 minutes is a span of 30 units."
+        }
+      },
+      {
+        "id": "P003-q4",
+        "stem": {
+          "zh-CN": "为什么把事情排成一条线更能专心？",
+          "zh-TW": "為什麼把事情排成一條線更能專心？",
+          "en": "Why does lining things up help you focus?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为线更好看",
+            "因为一次只需看一个点",
+            "因为事情变少了",
+            "因为时间变长了"
+          ],
+          "zh-TW": [
+            "因為線更好看",
+            "因為一次只需看一個點",
+            "因為事情變少了",
+            "因為時間變長了"
+          ],
+          "en": [
+            "Because lines look nicer",
+            "Because you only look at one point at a time",
+            "Because there are fewer tasks",
+            "Because time gets longer"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "同时处理所有事才会卡住；一次一个刻度，脑子就轻松了。",
+          "zh-TW": "同時處理所有事才會卡住；一次一個刻度，腦子就輕鬆了。",
+          "en": "Handling everything at once is what jams you; one mark at a time is easy."
+        }
+      },
+      {
+        "id": "P003-q5",
+        "stem": {
+          "zh-CN": "数轴上 0 右边的数都是？",
+          "zh-TW": "數軸上 0 右邊的數都是？",
+          "en": "On the number line, numbers to the right of 0 are all?"
+        },
+        "options": {
+          "zh-CN": [
+            "负数",
+            "正数",
+            "0",
+            "混合正负"
+          ],
+          "zh-TW": [
+            "負數",
+            "正數",
+            "0",
+            "混合正負"
+          ],
+          "en": [
+            "Negative",
+            "Positive",
+            "0",
+            "Mixed signs"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "0 右侧是正方向，都是正数。",
+          "zh-TW": "0 右側是正方向，都是正數。",
+          "en": "To the right of 0 is the positive direction, so all positive."
+        }
+      },
+      {
+        "id": "P003-q6",
+        "stem": {
+          "zh-CN": "−5 和 2 之间相隔多少格？",
+          "zh-TW": "−5 和 2 之間相隔多少格？",
+          "en": "How many steps between −5 and 2?"
+        },
+        "options": {
+          "zh-CN": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "zh-TW": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "en": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "距离看差：2 − (−5) = 7。",
+          "zh-TW": "距離看差：2 − (−5) = 7。",
+          "en": "Distance is the difference: 2 − (−5) = 7."
+        }
+      },
+      {
+        "id": "P003-q7",
+        "stem": {
+          "zh-CN": "哪个数在 −1 和 0 之间？",
+          "zh-TW": "哪個數在 −1 和 0 之間？",
+          "en": "Which number lies between −1 and 0?"
+        },
+        "options": {
+          "zh-CN": [
+            "−2",
+            "−0.5",
+            "1",
+            "0.5"
+          ],
+          "zh-TW": [
+            "−2",
+            "−0.5",
+            "1",
+            "0.5"
+          ],
+          "en": [
+            "−2",
+            "−0.5",
+            "1",
+            "0.5"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "−0.5 在 −1 和 0 中间，离两边都是 0.5。",
+          "zh-TW": "−0.5 在 −1 和 0 中間，離兩邊都是 0.5。",
+          "en": "−0.5 sits halfway, 0.5 from each end."
+        }
+      },
+      {
+        "id": "P003-q8",
+        "stem": {
+          "zh-CN": "把任务按时间排到数轴上，最先做的是？",
+          "zh-TW": "把任務按時間排到數軸上，最先做的是？",
+          "en": "Placing tasks on a time line, which comes first?"
+        },
+        "options": {
+          "zh-CN": [
+            "最靠右的",
+            "最靠左的",
+            "最长的",
+            "最短的"
+          ],
+          "zh-TW": [
+            "最靠右的",
+            "最靠左的",
+            "最長的",
+            "最短的"
+          ],
+          "en": [
+            "The rightmost",
+            "The leftmost",
+            "The longest",
+            "The shortest"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "数轴左端代表更早的时间，所以最靠左的先做。",
+          "zh-TW": "數軸左端代表更早的時間，所以最靠左的先做。",
+          "en": "The left end is earlier in time, so the leftmost comes first."
+        }
+      },
+      {
+        "id": "P003-q9",
+        "stem": {
+          "zh-CN": "「一维」在这里的意思是？",
+          "zh-TW": "「一維」在這裡的意思是？",
+          "en": "What does \"one-dimensional\" mean here?"
+        },
+        "options": {
+          "zh-CN": [
+            "只有长度没有顺序",
+            "只有一个方向上的先后",
+            "只有一条颜色",
+            "只有一个任务"
+          ],
+          "zh-TW": [
+            "只有長度沒有順序",
+            "只有一個方向上的先後",
+            "只有一條顏色",
+            "只有一個任務"
+          ],
+          "en": [
+            "Only length, no order",
+            "Order along a single direction",
+            "Only one colour",
+            "Only one task"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "一维就是一条线：只有一个方向可以排先后。",
+          "zh-TW": "一維就是一條線：只有一個方向可以排先後。",
+          "en": "One dimension is a line: a single direction in which to order things."
+        }
+      },
+      {
+        "id": "P003-q10",
+        "stem": {
+          "zh-CN": "如果两件事都要 20 分钟，总共需要多久？",
+          "zh-TW": "如果兩件事都要 20 分鐘，總共需要多久？",
+          "en": "If two tasks each take 20 minutes, how long in total?"
+        },
+        "options": {
+          "zh-CN": [
+            "20 分钟",
+            "40 分钟",
+            "10 分钟",
+            "0 分钟"
+          ],
+          "zh-TW": [
+            "20 分鐘",
+            "40 分鐘",
+            "10 分鐘",
+            "0 分鐘"
+          ],
+          "en": [
+            "20 min",
+            "40 min",
+            "10 min",
+            "0 min"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "时间不能重叠做同一件脑子的事，20 + 20 = 40 分钟。",
+          "zh-TW": "時間不能重疊做同一件腦子的事，20 + 20 = 40 分鐘。",
+          "en": "You can't do both at once, so 20 + 20 = 40 minutes."
+        }
+      }
+    ],
+    "course-P004": [
+      {
+        "id": "P004-q1",
+        "stem": {
+          "zh-CN": "把一块披萨平均分成 4 份，吃 1 份，吃了多少？",
+          "zh-TW": "把一塊披薩平均分成 4 份，吃 1 份，吃了多少？",
+          "en": "A pizza is cut into 4 equal slices and you eat 1. How much did you eat?"
+        },
+        "options": {
+          "zh-CN": [
+            "1/4",
+            "4/1",
+            "1/2",
+            "3/4"
+          ],
+          "zh-TW": [
+            "1/4",
+            "4/1",
+            "1/2",
+            "3/4"
+          ],
+          "en": [
+            "1/4",
+            "4/1",
+            "1/2",
+            "3/4"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "平均分 4 份取 1 份，就是 1/4。",
+          "zh-TW": "平均分 4 份取 1 份，就是 1/4。",
+          "en": "Four equal parts, one taken, gives 1/4."
+        }
+      },
+      {
+        "id": "P004-q2",
+        "stem": {
+          "zh-CN": "1/2 和 2/4 哪个更大？",
+          "zh-TW": "1/2 和 2/4 哪個更大？",
+          "en": "Which is larger, 1/2 or 2/4?"
+        },
+        "options": {
+          "zh-CN": [
+            "1/2",
+            "2/4",
+            "一样大",
+            "无法比较"
+          ],
+          "zh-TW": [
+            "1/2",
+            "2/4",
+            "一樣大",
+            "無法比較"
+          ],
+          "en": [
+            "1/2",
+            "2/4",
+            "They are equal",
+            "Cannot compare"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "2/4 约分就是 1/2，两者相等。",
+          "zh-TW": "2/4 約分就是 1/2，兩者相等。",
+          "en": "2/4 reduces to 1/2, so they are equal."
+        }
+      },
+      {
+        "id": "P004-q3",
+        "stem": {
+          "zh-CN": "分母 8 表示什么？",
+          "zh-TW": "分母 8 表示什麼？",
+          "en": "What does the denominator 8 mean?"
+        },
+        "options": {
+          "zh-CN": [
+            "取了 8 份",
+            "整体分成 8 份",
+            "有 8 个整体",
+            "结果是 8"
+          ],
+          "zh-TW": [
+            "取了 8 份",
+            "整體分成 8 份",
+            "有 8 個整體",
+            "結果是 8"
+          ],
+          "en": [
+            "8 parts taken",
+            "The whole is split into 8 parts",
+            "There are 8 wholes",
+            "The result is 8"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "分母是「平均分成几份」，分子才是「取了几份」。",
+          "zh-TW": "分母是「平均分成幾份」，分子才是「取了幾份」。",
+          "en": "The denominator is how many parts the whole splits into; the numerator is how many you take."
+        }
+      },
+      {
+        "id": "P004-q4",
+        "stem": {
+          "zh-CN": "三个人分一块蛋糕，若每人都想拿到 1/3，蛋糕必须？",
+          "zh-TW": "三個人分一塊蛋糕，若每人都想拿到 1/3，蛋糕必須？",
+          "en": "Three people each want 1/3 of a cake. The cake must be?"
+        },
+        "options": {
+          "zh-CN": [
+            "切成 3 等份",
+            "切成 2 份",
+            "不给任何人",
+            "切成 6 份但每人拿 3 份"
+          ],
+          "zh-TW": [
+            "切成 3 等份",
+            "切成 2 份",
+            "不給任何人",
+            "切成 6 份但每人拿 3 份"
+          ],
+          "en": [
+            "Cut into 3 equal parts",
+            "Cut into 2 parts",
+            "Given to no one",
+            "Cut into 6 parts with 3 each"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "每人 1/3，三人正好 3 份，所以要 3 等份；切成 6 份每人拿 2 份也行，但至少要能分成 3 等份。",
+          "zh-TW": "每人 1/3，三人正好 3 份，所以要 3 等份；切成 6 份每人拿 2 份也行，但至少要能分成 3 等份。",
+          "en": "1/3 each for three people is exactly 3 parts; 6 parts with 2 each also works, but it must be divisible into 3 equal shares."
+        }
+      },
+      {
+        "id": "P004-q5",
+        "stem": {
+          "zh-CN": "「单位一」不对齐时，最容易出现什么问题？",
+          "zh-TW": "「單位一」不對齊時，最容易出現什麼問題？",
+          "en": "What goes wrong when the \"unit\" is not aligned?"
+        },
+        "options": {
+          "zh-CN": [
+            "算得慢",
+            "分得不公平",
+            "数字变负",
+            "没有影响"
+          ],
+          "zh-TW": [
+            "算得慢",
+            "分得不公平",
+            "數字變負",
+            "沒有影響"
+          ],
+          "en": [
+            "You are slower",
+            "Unfair shares",
+            "Numbers go negative",
+            "No effect"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "各人拿的「整体」大小不同，同样的分数其实不一样多。",
+          "zh-TW": "各人拿的「整體」大小不同，同樣的分數其實不一樣多。",
+          "en": "If each person's whole differs, the same fraction yields different amounts."
+        }
+      },
+      {
+        "id": "P004-q6",
+        "stem": {
+          "zh-CN": "3/3 等于多少？",
+          "zh-TW": "3/3 等於多少？",
+          "en": "What is 3/3?"
+        },
+        "options": {
+          "zh-CN": [
+            "0",
+            "1",
+            "3",
+            "1/3"
+          ],
+          "zh-TW": [
+            "0",
+            "1",
+            "3",
+            "1/3"
+          ],
+          "en": [
+            "0",
+            "1",
+            "3",
+            "1/3"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "取了全部 3 份，就是完整的一个整体，等于 1。",
+          "zh-TW": "取了全部 3 份，就是完整的一個整體，等於 1。",
+          "en": "Taking all 3 parts is the whole, which is 1."
+        }
+      },
+      {
+        "id": "P004-q7",
+        "stem": {
+          "zh-CN": "4 个人平分 3 块饼，每人拿多少块？",
+          "zh-TW": "4 個人平分 3 塊餅，每人拿多少塊？",
+          "en": "4 people share 3 pancakes equally. How much each?"
+        },
+        "options": {
+          "zh-CN": [
+            "3/4",
+            "4/3",
+            "1/4",
+            "3"
+          ],
+          "zh-TW": [
+            "3/4",
+            "4/3",
+            "1/4",
+            "3"
+          ],
+          "en": [
+            "3/4",
+            "4/3",
+            "1/4",
+            "3"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "3 块分给 4 人，每人 3 ÷ 4 = 3/4 块。",
+          "zh-TW": "3 塊分給 4 人，每人 3 ÷ 4 = 3/4 塊。",
+          "en": "3 shared by 4 is 3 ÷ 4 = 3/4 each."
+        }
+      },
+      {
+        "id": "P004-q8",
+        "stem": {
+          "zh-CN": "下面哪个分数最大？",
+          "zh-TW": "下面哪個分數最大？",
+          "en": "Which fraction is the largest?"
+        },
+        "options": {
+          "zh-CN": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/10"
+          ],
+          "zh-TW": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/10"
+          ],
+          "en": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/10"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分子同为 1 时，分母越小每份越大，所以 1/2 最大。",
+          "zh-TW": "分子同為 1 時，分母越小每份越大，所以 1/2 最大。",
+          "en": "With numerator 1, a smaller denominator gives a larger share, so 1/2 wins."
+        }
+      },
+      {
+        "id": "P004-q9",
+        "stem": {
+          "zh-CN": "2/5 + 1/5 等于多少？",
+          "zh-TW": "2/5 + 1/5 等於多少？",
+          "en": "What is 2/5 + 1/5?"
+        },
+        "options": {
+          "zh-CN": [
+            "3/10",
+            "3/5",
+            "2/10",
+            "1/5"
+          ],
+          "zh-TW": [
+            "3/10",
+            "3/5",
+            "2/10",
+            "1/5"
+          ],
+          "en": [
+            "3/10",
+            "3/5",
+            "2/10",
+            "1/5"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "分母相同，直接把分子相加：2 + 1 = 3，得到 3/5。",
+          "zh-TW": "分母相同，直接把分子相加：2 + 1 = 3，得到 3/5。",
+          "en": "Same denominator, add numerators: 2 + 1 = 3, giving 3/5."
+        }
+      },
+      {
+        "id": "P004-q10",
+        "stem": {
+          "zh-CN": "为什么「每人一样多」不一定公平？",
+          "zh-TW": "為什麼「每人一樣多」不一定公平？",
+          "en": "Why is \"the same amount each\" not always fair?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为有人更累、付出更多",
+            "因为数字不吉利",
+            "因为分数不存在",
+            "因为大家都想要"
+          ],
+          "zh-TW": [
+            "因為有人更累、付出更多",
+            "因為數字不吉利",
+            "因為分數不存在",
+            "因為大家都想要"
+          ],
+          "en": [
+            "Because some did more work",
+            "Because the numbers are unlucky",
+            "Because fractions don't exist",
+            "Because everyone wants one"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "公平看的是付出与需要是否被照顾，不是数量是否相等。",
+          "zh-TW": "公平看的是付出與需要是否被照顧，不是數量是否相等。",
+          "en": "Fairness is about matching effort and needs, not equal amounts."
+        }
+      }
+    ],
+    "course-P005": [
+      {
+        "id": "P005-q1",
+        "stem": {
+          "zh-CN": "√9 等于多少？",
+          "zh-TW": "√9 等於多少？",
+          "en": "What is √9?"
+        },
+        "options": {
+          "zh-CN": [
+            "3",
+            "9",
+            "81",
+            "1.5"
+          ],
+          "zh-TW": [
+            "3",
+            "9",
+            "81",
+            "1.5"
+          ],
+          "en": [
+            "3",
+            "9",
+            "81",
+            "1.5"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "3 × 3 = 9，所以 √9 = 3。",
+          "zh-TW": "3 × 3 = 9, so √9 = 3。",
+          "en": "Since 3 × 3 = 9, √9 = 3."
+        }
+      },
+      {
+        "id": "P005-q2",
+        "stem": {
+          "zh-CN": "面积是 16 的正方形，边长是多少？",
+          "zh-TW": "面積是 16 的正方形，邊長是多少？",
+          "en": "A square has area 16. What is its side?"
+        },
+        "options": {
+          "zh-CN": [
+            "4",
+            "8",
+            "16",
+            "2"
+          ],
+          "zh-TW": [
+            "4",
+            "8",
+            "16",
+            "2"
+          ],
+          "en": [
+            "4",
+            "8",
+            "16",
+            "2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "边长 × 边长 = 面积，边长 = √16 = 4。",
+          "zh-TW": "邊長 × 邊長 = 面積，邊長 = √16 = 4。",
+          "en": "Side × side = area, so side = √16 = 4."
+        }
+      },
+      {
+        "id": "P005-q3",
+        "stem": {
+          "zh-CN": "√2 大约在什么范围？",
+          "zh-TW": "√2 大約在什麼範圍？",
+          "en": "√2 is roughly in what range?"
+        },
+        "options": {
+          "zh-CN": [
+            "0 到 1",
+            "1 到 2",
+            "2 到 3",
+            "等于 2"
+          ],
+          "zh-TW": [
+            "0 到 1",
+            "1 到 2",
+            "2 到 3",
+            "等於 2"
+          ],
+          "en": [
+            "0 to 1",
+            "1 to 2",
+            "2 to 3",
+            "Exactly 2"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "1² = 1，2² = 4，2 在 1 和 4 之间，所以 √2 在 1 和 2 之间。",
+          "zh-TW": "1² = 1，2² = 4，2 在 1 和 4 之間，所以 √2 在 1 和 2 之間。",
+          "en": "1² = 1 and 2² = 4; since 2 lies between, √2 lies between 1 and 2."
+        }
+      },
+      {
+        "id": "P005-q4",
+        "stem": {
+          "zh-CN": "哪个数的平方等于 25？",
+          "zh-TW": "哪個數的平方等於 25？",
+          "en": "Which number squares to 25?"
+        },
+        "options": {
+          "zh-CN": [
+            "只有 5",
+            "只有 −5",
+            "5 和 −5",
+            "0"
+          ],
+          "zh-TW": [
+            "只有 5",
+            "只有 −5",
+            "5 和 −5",
+            "0"
+          ],
+          "en": [
+            "Only 5",
+            "Only −5",
+            "5 and −5",
+            "0"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "5² = 25，(−5)² 也等于 25，所以有两个。",
+          "zh-TW": "5² = 25，(−5)² 也等於 25，所以有兩個。",
+          "en": "5² = 25 and (−5)² = 25, so there are two."
+        }
+      },
+      {
+        "id": "P005-q5",
+        "stem": {
+          "zh-CN": "√10 和 3 哪个大？",
+          "zh-TW": "√10 和 3 哪個大？",
+          "en": "Which is larger, √10 or 3?"
+        },
+        "options": {
+          "zh-CN": [
+            "√10",
+            "3",
+            "一样大",
+            "无法比较"
+          ],
+          "zh-TW": [
+            "√10",
+            "3",
+            "一樣大",
+            "無法比較"
+          ],
+          "en": [
+            "√10",
+            "3",
+            "Equal",
+            "Cannot compare"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "3² = 9 < 10，所以 √10 > 3。",
+          "zh-TW": "3² = 9 < 10，所以 √10 > 3。",
+          "en": "Since 3² = 9 < 10, √10 > 3."
+        }
+      },
+      {
+        "id": "P005-q6",
+        "stem": {
+          "zh-CN": "正方形的面积变成 4 倍，边长变成几倍？",
+          "zh-TW": "正方形的面積變成 4 倍，邊長變成幾倍？",
+          "en": "If a square's area quadruples, its side becomes?"
+        },
+        "options": {
+          "zh-CN": [
+            "4 倍",
+            "2 倍",
+            "不变",
+            "16 倍"
+          ],
+          "zh-TW": [
+            "4 倍",
+            "2 倍",
+            "不變",
+            "16 倍"
+          ],
+          "en": [
+            "4×",
+            "2×",
+            "Unchanged",
+            "16×"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "边长平方是面积：边长 ×2，面积 ×4，所以边长变 2 倍。",
+          "zh-TW": "邊長平方是面積：邊長 ×2，面積 ×4，所以邊長變 2 倍。",
+          "en": "Area is the side squared: doubling the side quadruples the area, so the side doubles."
+        }
+      },
+      {
+        "id": "P005-q7",
+        "stem": {
+          "zh-CN": "下面哪个是整数？",
+          "zh-TW": "下面哪個是整數？",
+          "en": "Which of these is a whole number?"
+        },
+        "options": {
+          "zh-CN": [
+            "√7",
+            "√16",
+            "√20",
+            "√2"
+          ],
+          "zh-TW": [
+            "√7",
+            "√16",
+            "√20",
+            "√2"
+          ],
+          "en": [
+            "√7",
+            "√16",
+            "√20",
+            "√2"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "√16 = 4，正好是整数；其余都不是。",
+          "zh-TW": "√16 = 4，正好是整數；其餘都不是。",
+          "en": "√16 = 4 exactly; the others are not whole."
+        }
+      },
+      {
+        "id": "P005-q8",
+        "stem": {
+          "zh-CN": "把 √5 夹在两个相邻整数之间，正确的是？",
+          "zh-TW": "把 √5 夾在兩個相鄰整數之間，正確的是？",
+          "en": "Squeezing √5 between consecutive integers gives?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 < √5 < 2",
+            "2 < √5 < 3",
+            "3 < √5 < 4",
+            "4 < √5 < 5"
+          ],
+          "zh-TW": [
+            "1 < √5 < 2",
+            "2 < √5 < 3",
+            "3 < √5 < 4",
+            "4 < √5 < 5"
+          ],
+          "en": [
+            "1 < √5 < 2",
+            "2 < √5 < 3",
+            "3 < √5 < 4",
+            "4 < √5 < 5"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "2² = 4 < 5 < 9 = 3²，所以 2 < √5 < 3。",
+          "zh-TW": "2² = 4 < 5 < 9 = 3²，所以 2 < √5 < 3。",
+          "en": "2² = 4 < 5 < 9 = 3², so 2 < √5 < 3."
+        }
+      },
+      {
+        "id": "P005-q9",
+        "stem": {
+          "zh-CN": "「不完美不代表不确定」这句话的意思是？",
+          "zh-TW": "「不完美不代表不確定」這句話的意思是？",
+          "en": "What does \"imperfect is not uncertain\" mean?"
+        },
+        "options": {
+          "zh-CN": [
+            "误差存在时结果就没有意义",
+            "可以用范围把误差说清楚，结论仍然可靠",
+            "必须做到完全精确",
+            "不完美就应该放弃"
+          ],
+          "zh-TW": [
+            "誤差存在時結果就沒有意義",
+            "可以用範圍把誤差說清楚，結論仍然可靠",
+            "必須做到完全精確",
+            "不完美就應該放棄"
+          ],
+          "en": [
+            "With error the result is meaningless",
+            "You can state the error's range and keep a reliable conclusion",
+            "You must be perfectly exact",
+            "If imperfect, give up"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "知道误差有多大、在哪一段，反而比假装精确更可靠。",
+          "zh-TW": "知道誤差有多大、在哪一段，反而比假裝精確更可靠。",
+          "en": "Knowing how big the error is and where it lies is more reliable than pretending to be exact."
+        }
+      },
+      {
+        "id": "P005-q10",
+        "stem": {
+          "zh-CN": "如果一个正方形的边长是 √8，面积是多少？",
+          "zh-TW": "如果一個正方形的邊長是 √8，面積是多少？",
+          "en": "A square has side √8. What is its area?"
+        },
+        "options": {
+          "zh-CN": [
+            "8",
+            "4",
+            "16",
+            "√8"
+          ],
+          "zh-TW": [
+            "8",
+            "4",
+            "16",
+            "√8"
+          ],
+          "en": [
+            "8",
+            "4",
+            "16",
+            "√8"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "面积 = 边长² = (√8)² = 8。",
+          "zh-TW": "面積 = 邊長² = (√8)² = 8。",
+          "en": "Area = side² = (√8)² = 8."
         }
       }
     ],

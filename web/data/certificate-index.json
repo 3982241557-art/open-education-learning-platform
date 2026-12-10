@@ -32,6 +32,22 @@
     }
   },
   {
+    "id": "course-P001",
+    "no": "P001",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "正负数：努力常常像在退步",
+      "zh-TW": "正負數：努力常常像在退步",
+      "en": "Positive and Negative: Why Effort Feels Like Falling Behind"
+    },
+    "topic": {
+      "zh-CN": "正负数",
+      "zh-TW": "正負數",
+      "en": "Positive & negative"
+    }
+  },
+  {
     "id": "course-U001",
     "no": "U001",
     "band": "university",
@@ -80,6 +96,22 @@
     }
   },
   {
+    "id": "course-P002",
+    "no": "P002",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "绝对值：真实世界从不看方向",
+      "zh-TW": "絕對值：真實世界從不看方向",
+      "en": "Absolute Value: The Real World Ignores Direction"
+    },
+    "topic": {
+      "zh-CN": "绝对值",
+      "zh-TW": "絕對值",
+      "en": "Absolute value"
+    }
+  },
+  {
     "id": "course-U002",
     "no": "U002",
     "band": "university",
@@ -109,6 +141,22 @@
       "zh-CN": "数轴与时间",
       "zh-TW": "數軸與時間",
       "en": "Number Line"
+    }
+  },
+  {
+    "id": "course-P003",
+    "no": "P003",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "数轴与时间：一次只采一个刻度",
+      "zh-TW": "數軸與時間：一次只採一個刻度",
+      "en": "The Number Line and Time: One Beat at a Time"
+    },
+    "topic": {
+      "zh-CN": "数轴",
+      "zh-TW": "數軸",
+      "en": "Number line"
     }
   },
   {
@@ -144,6 +192,22 @@
     }
   },
   {
+    "id": "course-P004",
+    "no": "P004",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "分数与分工：重新定义「单位一」",
+      "zh-TW": "分數與分工：重新定義「單位一」",
+      "en": "Fractions and Sharing: Redefining \"One Unit\""
+    },
+    "topic": {
+      "zh-CN": "分数",
+      "zh-TW": "分數",
+      "en": "Fractions"
+    }
+  },
+  {
     "id": "course-U004",
     "no": "U004",
     "band": "university",
@@ -173,6 +237,22 @@
       "zh-CN": "根号",
       "zh-TW": "根號",
       "en": "Square Roots"
+    }
+  },
+  {
+    "id": "course-P005",
+    "no": "P005",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "根号：给不可避免的毛刺一个确定值",
+      "zh-TW": "根號：給不可避免的毛刺一個確定值",
+      "en": "Square Roots: Giving the Inevitable Wobble a Fixed Value"
+    },
+    "topic": {
+      "zh-CN": "根号",
+      "zh-TW": "根號",
+      "en": "Square root"
     }
   },
   {
@@ -733,6 +813,166 @@
       "zh-CN": "垂径定理",
       "zh-TW": "垂徑定理",
       "en": "Perpendicular chord"
+    }
+  },
+  {
+    "id": "course-M042",
+    "no": "M042",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "圆周角定理：如何锁定最大射门视角",
+      "zh-TW": "圆周角",
+      "en": "The Inscribed Angle Theorem: Finding the Best Shooting Angle"
+    },
+    "topic": {
+      "zh-CN": "圆周角",
+      "zh-TW": "圆周角",
+      "en": "射门视角"
+    }
+  },
+  {
+    "id": "course-M043",
+    "no": "M043",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "一把直角尺如何秒找圆心",
+      "zh-TW": "找圆心",
+      "en": "Finding the Center of a Circle with a Right Angle"
+    },
+    "topic": {
+      "zh-CN": "找圆心",
+      "zh-TW": "找圆心",
+      "en": "直角尺"
+    }
+  },
+  {
+    "id": "course-M044",
+    "no": "M044",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "证明切线：车轮为何能平稳滚动",
+      "zh-TW": "切线",
+      "en": "Proving a Tangent: Why Wheels Roll Smoothly"
+    },
+    "topic": {
+      "zh-CN": "切线",
+      "zh-TW": "切线",
+      "en": "相切"
+    }
+  },
+  {
+    "id": "course-M045",
+    "no": "M045",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "切线长定理如何精准定位三角形内心",
+      "zh-TW": "内心",
+      "en": "The Tangent Length Theorem and the Incenter"
+    },
+    "topic": {
+      "zh-CN": "内心",
+      "zh-TW": "内心",
+      "en": "角平分线"
+    }
+  },
+  {
+    "id": "course-M046",
+    "no": "M046",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "披萨与跑道背后的圆周切分定律",
+      "zh-TW": "圆周",
+      "en": "The Circle Laws Behind Pizza and Running Tracks"
+    },
+    "topic": {
+      "zh-CN": "圆周",
+      "zh-TW": "圆周",
+      "en": "面积"
+    }
+  },
+  {
+    "id": "course-M047",
+    "no": "M047",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "为什么滑落的直梯会画出圆",
+      "zh-TW": "隐圆",
+      "en": "Why a Sliding Ladder Traces a Circle"
+    },
+    "topic": {
+      "zh-CN": "隐圆",
+      "zh-TW": "隐圆",
+      "en": "直角三角形"
+    }
+  },
+  {
+    "id": "course-M048",
+    "no": "M048",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "幂的运算：指数为什么会相加",
+      "zh-TW": "幂",
+      "en": "Exponents: Why Powers Add Their Exponents"
+    },
+    "topic": {
+      "zh-CN": "幂",
+      "zh-TW": "幂",
+      "en": "指数"
+    }
+  },
+  {
+    "id": "course-M049",
+    "no": "M049",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "为什么乘法公式总容易漏项",
+      "zh-TW": "乘法公式",
+      "en": "Why We Keep Missing Terms in Multiplication Formulas"
+    },
+    "topic": {
+      "zh-CN": "乘法公式",
+      "zh-TW": "乘法公式",
+      "en": "面积"
+    }
+  },
+  {
+    "id": "course-M050",
+    "no": "M050",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "因式分解：如何把加减拆回乘法",
+      "zh-TW": "因式分解",
+      "en": "Factoring: Turning Sums Back into Products"
+    },
+    "topic": {
+      "zh-CN": "因式分解",
+      "zh-TW": "因式分解",
+      "en": "面积"
+    }
+  },
+  {
+    "id": "course-M051",
+    "no": "M051",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "分式基本性质：为什么分母绝对不能等于零",
+      "zh-TW": "分式",
+      "en": "Fractions with Variables: Why the Denominator Can Never Be Zero"
+    },
+    "topic": {
+      "zh-CN": "分式",
+      "zh-TW": "分式",
+      "en": "约分"
     }
   }
 ]
