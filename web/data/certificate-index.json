@@ -37,14 +37,14 @@
     "band": "primary",
     "subject": "math",
     "title": {
-      "zh-CN": "正负数：努力常常像在退步",
-      "zh-TW": "正負數：努力常常像在退步",
-      "en": "Positive and Negative: Why Effort Feels Like Falling Behind"
+      "zh-CN": "一一对应：不用数数也能比多少",
+      "zh-TW": "一一對應：不用數數也能比多少",
+      "en": "One-to-One Matching: Comparing Without Counting"
     },
     "topic": {
-      "zh-CN": "正负数",
-      "zh-TW": "正負數",
-      "en": "Positive & negative"
+      "zh-CN": "一一对应",
+      "zh-TW": "一一對應",
+      "en": "One-to-one"
     }
   },
   {
@@ -101,14 +101,14 @@
     "band": "primary",
     "subject": "math",
     "title": {
-      "zh-CN": "绝对值：真实世界从不看方向",
-      "zh-TW": "絕對值：真實世界從不看方向",
-      "en": "Absolute Value: The Real World Ignores Direction"
+      "zh-CN": "零的两层魔法：占位与放大",
+      "zh-TW": "零的兩層魔法：占位與放大",
+      "en": "The Two Powers of Zero: Empty and Amplify"
     },
     "topic": {
-      "zh-CN": "绝对值",
-      "zh-TW": "絕對值",
-      "en": "Absolute value"
+      "zh-CN": "零",
+      "zh-TW": "零",
+      "en": "Zero"
     }
   },
   {
@@ -149,14 +149,14 @@
     "band": "primary",
     "subject": "math",
     "title": {
-      "zh-CN": "数轴与时间：一次只采一个刻度",
-      "zh-TW": "數軸與時間：一次只採一個刻度",
-      "en": "The Number Line and Time: One Beat at a Time"
+      "zh-CN": "藏起来的鱼：整体减去已知",
+      "zh-TW": "藏起來的魚：整體減去已知",
+      "en": "Hidden Fish: Whole Minus Known"
     },
     "topic": {
-      "zh-CN": "数轴",
-      "zh-TW": "數軸",
-      "en": "Number line"
+      "zh-CN": "整体与部分",
+      "zh-TW": "整體與部分",
+      "en": "Whole & part"
     }
   },
   {
@@ -197,14 +197,14 @@
     "band": "primary",
     "subject": "math",
     "title": {
-      "zh-CN": "分数与分工：重新定义「单位一」",
-      "zh-TW": "分數與分工：重新定義「單位一」",
-      "en": "Fractions and Sharing: Redefining \"One Unit\""
+      "zh-CN": "传递性：借中间人比大小",
+      "zh-TW": "傳遞性：借中間人比大小",
+      "en": "Transitivity: Comparing Through a Middle"
     },
     "topic": {
-      "zh-CN": "分数",
-      "zh-TW": "分數",
-      "en": "Fractions"
+      "zh-CN": "传递性",
+      "zh-TW": "傳遞性",
+      "en": "Transitivity"
     }
   },
   {
@@ -245,14 +245,14 @@
     "band": "primary",
     "subject": "math",
     "title": {
-      "zh-CN": "根号：给不可避免的毛刺一个确定值",
-      "zh-TW": "根號：給不可避免的毛刺一個確定值",
-      "en": "Square Roots: Giving the Inevitable Wobble a Fixed Value"
+      "zh-CN": "加减互逆：顺着拼，倒着拆",
+      "zh-TW": "加減互逆：順著拼，倒著拆",
+      "en": "Inverse Operations: Build Forward, Undo Backward"
     },
     "topic": {
-      "zh-CN": "根号",
-      "zh-TW": "根號",
-      "en": "Square root"
+      "zh-CN": "加法",
+      "zh-TW": "加法",
+      "en": "Addition"
     }
   },
   {

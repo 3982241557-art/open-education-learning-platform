@@ -1,342 +1,343 @@
+/* P002 · 零的两层魔法：占位与放大 */
 module.exports = [
   {
     "id": "P002-q1",
     "stem": {
-      "zh-CN": "|−7| 等于多少？",
-      "zh-TW": "|−7| 等於多少？",
-      "en": "What is |−7|?"
+      "zh-CN": "在 1 后面加一个 0，变成多少？",
+      "zh-TW": "在 1 後面加一個 0，變成多少？",
+      "en": "Add one 0 after 1:"
     },
     "options": {
       "zh-CN": [
-        "−7",
-        "0",
-        "7",
-        "±7"
+        "10",
+        "1",
+        "2",
+        "100"
       ],
       "zh-TW": [
-        "−7",
-        "0",
-        "7",
-        "±7"
+        "10",
+        "1",
+        "2",
+        "100"
       ],
       "en": [
-        "−7",
-        "0",
-        "7",
-        "±7"
+        "10",
+        "1",
+        "2",
+        "100"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "−7 离 0 有 7 格，距离不带符号，所以是 7。",
-      "zh-TW": "−7 離 0 有 7 格，距離不帶符號，所以是 7。",
-      "en": "−7 is 7 steps from 0, and distance has no sign, so 7."
+      "zh-CN": "0 占住个位，把 1 推到十位，变成 10。",
+      "zh-TW": "0 占住個位，把 1 推到十位，變成 10。",
+      "en": "The 0 holds the ones place and pushes 1 to tens, making 10."
     }
   },
   {
     "id": "P002-q2",
     "stem": {
-      "zh-CN": "|3 − 8| 等于多少？",
-      "zh-TW": "|3 − 8| 等於多少？",
-      "en": "What is |3 − 8|?"
+      "zh-CN": "在 1 后面加两个 0，变成多少？",
+      "zh-TW": "在 1 後面加兩個 0，變成多少？",
+      "en": "Add two 0s after 1:"
     },
     "options": {
       "zh-CN": [
-        "11",
-        "−5",
-        "5",
-        "3"
+        "100",
+        "10",
+        "110",
+        "20"
       ],
       "zh-TW": [
-        "11",
-        "−5",
-        "5",
-        "3"
+        "100",
+        "10",
+        "110",
+        "20"
       ],
       "en": [
-        "11",
-        "−5",
-        "5",
-        "3"
+        "100",
+        "10",
+        "110",
+        "20"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "先算括号里：3 − 8 = −5，再取绝对值 |−5| = 5。",
-      "zh-TW": "先算括號裡：3 − 8 = −5，再取絕對值 |−5| = 5。",
-      "en": "First 3 − 8 = −5, then |−5| = 5."
+      "zh-CN": "1 被推到百位，就是 100。",
+      "zh-TW": "1 被推到百位，就是 100。",
+      "en": "1 moves to hundreds, giving 100."
     }
   },
   {
     "id": "P002-q3",
     "stem": {
-      "zh-CN": "下面哪个说法正确？",
-      "zh-TW": "下面哪個說法正確？",
-      "en": "Which statement is correct?"
+      "zh-CN": "零自己有没有数值？",
+      "zh-TW": "零自己有沒有數值？",
+      "en": "Does zero itself carry a value?"
     },
     "options": {
       "zh-CN": [
-        "绝对值可以是负数",
-        "绝对值一定不是负数",
-        "只有正数有绝对值",
-        "绝对值等于原数"
+        "没有，它只占位",
+        "有，等于 1",
+        "有，等于 10",
+        "有时有有时没有"
       ],
       "zh-TW": [
-        "絕對值可以是負數",
-        "絕對值一定不是負數",
-        "只有正數有絕對值",
-        "絕對值等於原數"
+        "沒有，它只占位",
+        "有，等於 1",
+        "有，等於 10",
+        "有時有有時沒有"
       ],
       "en": [
-        "Absolute value can be negative",
-        "Absolute value is never negative",
-        "Only positive numbers have it",
-        "It always equals the number"
+        "No, it only holds a place",
+        "Yes, it's 1",
+        "Yes, it's 10",
+        "Sometimes"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "绝对值是距离，距离最小是 0，不会是负数。",
-      "zh-TW": "絕對值是距離，距離最小是 0，不會是負數。",
-      "en": "Absolute value is a distance, at least 0, never negative."
+      "zh-CN": "零是空，但空出一个位置给别的数字。",
+      "zh-TW": "零是空，但空出一個位置給別的數字。",
+      "en": "Zero is empty, but it reserves a place for others."
     }
   },
   {
     "id": "P002-q4",
     "stem": {
-      "zh-CN": "小红向东走 4 米，再向西走 6 米。她一共走了多少米？",
-      "zh-TW": "小紅向東走 4 米，再向西走 6 米。她一共走了多少米？",
-      "en": "Xiaohong walks 4 m east, then 6 m west. How far did she walk in total?"
+      "zh-CN": "价签上的 500 元，后面的两个 0 表示什么？",
+      "zh-TW": "價籤上的 500 元，後面的兩個 0 表示什麼？",
+      "en": "On a 500-yuan tag, what do the two 0s do?"
     },
     "options": {
       "zh-CN": [
-        "2 米",
-        "10 米",
-        "−2 米",
-        "6 米"
+        "把 5 推到百位，放大价值",
+        "表示不要钱",
+        "表示打折",
+        "没有作用"
       ],
       "zh-TW": [
-        "2 米",
-        "10 米",
-        "−2 米",
-        "6 米"
+        "把 5 推到百位，放大價值",
+        "表示不要錢",
+        "表示打折",
+        "沒有作用"
       ],
       "en": [
-        "2 m",
-        "10 m",
-        "−2 m",
-        "6 m"
+        "Push 5 to hundreds, magnifying value",
+        "It's free",
+        "A discount",
+        "Nothing"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "总路程看绝对值：|4| + |−6| = 10 米；净位置才是 4 − 6 = −2。",
-      "zh-TW": "總路程看絕對值：|4| + |−6| = 10 米；淨位置才是 4 − 6 = −2。",
-      "en": "Total distance uses absolute values: |4| + |−6| = 10 m; the net position is 4 − 6 = −2."
+      "zh-CN": "两个 0 让 5 站到了百位，价值被放大。",
+      "zh-TW": "兩個 0 讓 5 站到了百位，價值被放大。",
+      "en": "Two zeros put 5 in the hundreds, magnifying the value."
     }
   },
   {
     "id": "P002-q5",
     "stem": {
-      "zh-CN": "如果 |x| = 5，x 可能是几？",
-      "zh-TW": "如果 |x| = 5，x 可能是幾？",
-      "en": "If |x| = 5, what can x be?"
+      "zh-CN": "为什么说零是「绝对起点」？",
+      "zh-TW": "為什麼說零是「絕對起點」？",
+      "en": "Why is zero the absolute starting point?"
     },
     "options": {
       "zh-CN": [
-        "只有 5",
-        "只有 −5",
-        "5 或 −5",
-        "0"
+        "数从零开始往上数",
+        "零最大",
+        "零最美",
+        "零没有意义"
       ],
       "zh-TW": [
-        "只有 5",
-        "只有 −5",
-        "5 或 −5",
-        "0"
+        "數從零開始往上數",
+        "零最大",
+        "零最美",
+        "零沒有意義"
       ],
       "en": [
-        "Only 5",
-        "Only −5",
-        "5 or −5",
-        "0"
+        "Counting starts from zero",
+        "Zero is largest",
+        "Zero is prettiest",
+        "Zero is meaningless"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "离 0 有 5 格的数有两个：5 和 −5。",
-      "zh-TW": "離 0 有 5 格的數有兩個：5 和 −5。",
-      "en": "Two numbers are 5 steps from 0: 5 and −5."
+      "zh-CN": "零是所有计数的起点，像空空的果篮。",
+      "zh-TW": "零是所有計數的起點，像空空的果籃。",
+      "en": "Zero is where counting begins, like an empty basket."
     }
   },
   {
     "id": "P002-q6",
     "stem": {
-      "zh-CN": "温度 −4°C 和 −9°C，哪个更冷？",
-      "zh-TW": "溫度 −4°C 和 −9°C，哪個更冷？",
-      "en": "Which is colder, −4°C or −9°C?"
+      "zh-CN": "30 里的 0 有什么作用？",
+      "zh-TW": "30 裡的 0 有什麼作用？",
+      "en": "What is the 0 doing in 30?"
     },
     "options": {
       "zh-CN": [
-        "−4°C",
-        "−9°C",
-        "一样冷",
-        "无法判断"
+        "占住个位，让 3 表示 3 个十",
+        "让数变 0",
+        "没有作用",
+        "表示 3"
       ],
       "zh-TW": [
-        "−4°C",
-        "−9°C",
-        "一樣冷",
-        "無法判斷"
+        "占住個位，讓 3 表示 3 個十",
+        "讓數變 0",
+        "沒有作用",
+        "表示 3"
       ],
       "en": [
-        "−4°C",
-        "−9°C",
-        "Equally cold",
-        "Cannot tell"
+        "Holding ones so 3 means three tens",
+        "Making it zero",
+        "Nothing",
+        "Meaning 3"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "−9 比 −4 更小，温度更低就更冷。绝对值更大，离 0 更远。",
-      "zh-TW": "−9 比 −4 更小，溫度更低就更冷。絕對值更大，離 0 更遠。",
-      "en": "−9 is smaller than −4, so colder. Its absolute value is larger, farther from 0."
+      "zh-CN": "0 占住个位，3 就稳稳站在十位。",
+      "zh-TW": "0 占住個位，3 就穩穩站在十位。",
+      "en": "The 0 holds the ones place so 3 sits in tens."
     }
   },
   {
     "id": "P002-q7",
     "stem": {
-      "zh-CN": "|−2| + |−3| 等于多少？",
-      "zh-TW": "|−2| + |−3| 等於多少？",
-      "en": "What is |−2| + |−3|?"
+      "zh-CN": "100 和 10 相比，多出来的 0 做了什么？",
+      "zh-TW": "100 和 10 相比，多出來的 0 做了什麼？",
+      "en": "Compared with 10, what does the extra 0 in 100 do?"
     },
     "options": {
       "zh-CN": [
-        "−5",
-        "5",
-        "1",
-        "−1"
+        "把 1 再往左推一位",
+        "让数变小",
+        "没有作用",
+        "变成 0"
       ],
       "zh-TW": [
-        "−5",
-        "5",
-        "1",
-        "−1"
+        "把 1 再往左推一位",
+        "讓數變小",
+        "沒有作用",
+        "變成 0"
       ],
       "en": [
-        "−5",
-        "5",
-        "1",
-        "−1"
+        "Pushes 1 one more place left",
+        "Makes it smaller",
+        "Nothing",
+        "Turns it to 0"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "先各自取绝对值：2 + 3 = 5。",
-      "zh-TW": "先各自取絕對值：2 + 3 = 5。",
-      "en": "Take absolute values first: 2 + 3 = 5."
+      "zh-CN": "多一个 0，1 就从十位到了百位。",
+      "zh-TW": "多一個 0，1 就從十位到了百位。",
+      "en": "One more 0 moves 1 from tens to hundreds."
     }
   },
   {
     "id": "P002-q8",
     "stem": {
-      "zh-CN": "哪两个数的绝对值相等？",
-      "zh-TW": "哪兩個數的絕對值相等？",
-      "en": "Which two numbers have equal absolute values?"
+      "zh-CN": "哪个数最大？",
+      "zh-TW": "哪個數最大？",
+      "en": "Which is largest?"
     },
     "options": {
       "zh-CN": [
-        "3 和 6",
-        "−3 和 3",
-        "0 和 3",
-        "−6 和 3"
+        "1000",
+        "100",
+        "10",
+        "1"
       ],
       "zh-TW": [
-        "3 和 6",
-        "−3 和 3",
-        "0 和 3",
-        "−6 和 3"
+        "1000",
+        "100",
+        "10",
+        "1"
       ],
       "en": [
-        "3 and 6",
-        "−3 and 3",
-        "0 and 3",
-        "−6 and 3"
+        "1000",
+        "100",
+        "10",
+        "1"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "−3 和 3 都离 0 有 3 格，绝对值相等。",
-      "zh-TW": "−3 和 3 都離 0 有 3 格，絕對值相等。",
-      "en": "Both −3 and 3 are 3 steps from 0, so their absolute values are equal."
+      "zh-CN": "0 越多，1 站得越靠左，数值越大。",
+      "zh-TW": "0 越多，1 站得越靠左，數值越大。",
+      "en": "More zeros push 1 further left, so the value is larger."
     }
   },
   {
     "id": "P002-q9",
     "stem": {
-      "zh-CN": "「净位置」和「总路程」的区别，最贴切的是？",
-      "zh-TW": "「淨位置」和「總路程」的區別，最貼切的是？",
-      "en": "What best distinguishes net position from total distance?"
+      "zh-CN": "零放在一个数的最前面（如 05），会怎样？",
+      "zh-TW": "零放在一個數的最前面（如 05），會怎樣？",
+      "en": "A leading zero like 05 does what?"
     },
     "options": {
       "zh-CN": [
-        "没有区别",
-        "净位置带方向，总路程只看大小",
-        "总路程一定更小",
-        "净位置一定为正"
+        "不改变数值",
+        "变成 50",
+        "变成 0",
+        "变大十倍"
       ],
       "zh-TW": [
-        "沒有區別",
-        "淨位置帶方向，總路程只看大小",
-        "總路程一定更小",
-        "淨位置一定為正"
+        "不改變數值",
+        "變成 50",
+        "變成 0",
+        "變大十倍"
       ],
       "en": [
-        "No difference",
-        "Net position has direction; total distance is just size",
-        "Total distance is always smaller",
-        "Net position is always positive"
+        "Doesn't change the value",
+        "Becomes 50",
+        "Becomes 0",
+        "Ten times bigger"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "净位置是带符号的和，总路程是绝对值之和。",
-      "zh-TW": "淨位置是帶符號的和，總路程是絕對值之和。",
-      "en": "Net position is the signed sum; total distance is the sum of absolute values."
+      "zh-CN": "最前面的 0 没有把谁推到更高位，数值不变。",
+      "zh-TW": "最前面的 0 沒有把誰推到更高位，數值不變。",
+      "en": "A leading 0 pushes nothing higher, so the value is unchanged."
     }
   },
   {
     "id": "P002-q10",
     "stem": {
-      "zh-CN": "在数轴上，一个数到 −1 的距离可以写成？",
-      "zh-TW": "在數軸上，一個數到 −1 的距離可以寫成？",
-      "en": "On the number line, the distance from x to −1 can be written as?"
+      "zh-CN": "下面哪个说法对？",
+      "zh-TW": "下面哪個說法對？",
+      "en": "Which statement is correct?"
     },
     "options": {
       "zh-CN": [
-        "x − 1",
-        "x + 1",
-        "|x + 1|",
-        "|x − 1|"
+        "零既表示空，也能占位放大",
+        "零只是空",
+        "零只是占位",
+        "零不能写在数里"
       ],
       "zh-TW": [
-        "x − 1",
-        "x + 1",
-        "|x + 1|",
-        "|x − 1|"
+        "零既表示空，也能占位放大",
+        "零只是空",
+        "零只是占位",
+        "零不能寫在數裡"
       ],
       "en": [
-        "x − 1",
-        "x + 1",
-        "|x + 1|",
-        "|x − 1|"
+        "Zero means empty and amplifies by placeholding",
+        "Zero is only empty",
+        "Zero only holds a place",
+        "Zero can't appear in numbers"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "两点距离是差的绝对值：|x − (−1)| = |x + 1|。",
-      "zh-TW": "兩點距離是差的絕對值：|x − (−1)| = |x + 1|。",
-      "en": "Distance is the absolute value of the difference: |x − (−1)| = |x + 1|."
+      "zh-CN": "空与占位是零的两层魔法。",
+      "zh-TW": "空與占位是零的兩層魔法。",
+      "en": "Empty and placeholder are zero's two powers."
     }
   }
 ];

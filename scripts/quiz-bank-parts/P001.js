@@ -1,342 +1,343 @@
+/* P001 · 一一对应：不用数数也能比多少 */
 module.exports = [
   {
     "id": "P001-q1",
     "stem": {
-      "zh-CN": "向东走 3 米记作 +3，那么向西走 5 米应该记作什么？",
-      "zh-TW": "向東走 3 米記作 +3，那麼向西走 5 米應該記作什麼？",
-      "en": "Walking 3 m east is +3. What is walking 5 m west?"
+      "zh-CN": "每个人坐一把椅子后，多出 2 把椅子，说明什么？",
+      "zh-TW": "每個人坐一把椅子後，多出 2 把椅子，說明什麼？",
+      "en": "After each kid sits, 2 chairs remain. What does that mean?"
     },
     "options": {
       "zh-CN": [
-        "+5",
-        "−5",
-        "+3",
-        "−3"
+        "椅子比人多",
+        "人比椅子多",
+        "一样多",
+        "无法判断"
       ],
       "zh-TW": [
-        "+5",
-        "−5",
-        "+3",
-        "−3"
+        "椅子比人多",
+        "人比椅子多",
+        "一樣多",
+        "無法判斷"
       ],
       "en": [
-        "+5",
-        "−5",
-        "+3",
-        "−3"
+        "More chairs than kids",
+        "More kids than chairs",
+        "Equal",
+        "Cannot tell"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "相反的方向用相反的符号，向西就是负，走 5 米就是 −5。",
-      "zh-TW": "相反的方向用相反的符號，向西就是負，走 5 米就是 −5。",
-      "en": "The opposite direction takes the opposite sign, so 5 m west is −5."
+      "zh-CN": "椅子还有剩余，说明椅子更多。",
+      "zh-TW": "椅子還有剩餘，說明椅子更多。",
+      "en": "Chairs are left over, so there are more chairs."
     }
   },
   {
     "id": "P001-q2",
     "stem": {
-      "zh-CN": "(−2) + (+5) 等于多少？",
-      "zh-TW": "(−2) + (+5) 等於多少？",
-      "en": "What is (−2) + (+5)?"
+      "zh-CN": "一一对应的最大好处是？",
+      "zh-TW": "一一對應的最大好處是？",
+      "en": "The biggest benefit of one-to-one matching?"
     },
     "options": {
       "zh-CN": [
-        "−7",
-        "+7",
-        "+3",
-        "−3"
+        "不用数数也能比多少",
+        "算得更快",
+        "更整齐",
+        "更容易记"
       ],
       "zh-TW": [
-        "−7",
-        "+7",
-        "+3",
-        "−3"
+        "不用數數也能比多少",
+        "算得更快",
+        "更整齊",
+        "更容易記"
       ],
       "en": [
-        "−7",
-        "+7",
-        "+3",
-        "−3"
+        "Compare without counting",
+        "Faster arithmetic",
+        "Neater",
+        "Easier to remember"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "一正一负先抵消：5 − 2 = 3，剩下的方向是正的，所以是 +3。",
-      "zh-TW": "一正一負先抵消：5 − 2 = 3，剩下的方向是正的，所以是 +3。",
-      "en": "Opposite signs partly cancel: 5 − 2 = 3, and the leftover points positive, so +3."
+      "zh-CN": "直接把两样东西配对，绕开抽象的计算。",
+      "zh-TW": "直接把兩樣東西配對，繞開抽象的計算。",
+      "en": "Pairing directly skips abstract calculation."
     }
   },
   {
     "id": "P001-q3",
     "stem": {
-      "zh-CN": "在数轴上，−4 和 +4 哪个离 0 更近？",
-      "zh-TW": "在數軸上，−4 和 +4 哪個離 0 更近？",
-      "en": "On the number line, which is closer to 0: −4 or +4?"
+      "zh-CN": "5 个小朋友、5 把椅子，配对后会怎样？",
+      "zh-TW": "5 個小朋友、5 把椅子，配對後會怎樣？",
+      "en": "5 kids and 5 chairs: what happens after pairing?"
     },
     "options": {
       "zh-CN": [
-        "−4",
-        "+4",
-        "一样近",
-        "无法比较"
+        "刚好配完，一样多",
+        "剩椅子",
+        "剩人",
+        "配不上"
       ],
       "zh-TW": [
-        "−4",
-        "+4",
-        "一樣近",
-        "無法比較"
+        "剛好配完，一樣多",
+        "剩椅子",
+        "剩人",
+        "配不上"
       ],
       "en": [
-        "−4",
-        "+4",
-        "They are equally close",
-        "Cannot tell"
+        "All matched, equal",
+        "Chairs left",
+        "Kids left",
+        "Nothing matches"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "距离只看大小不看方向，两个数都离 0 有 4 格，所以一样近。",
-      "zh-TW": "距離只看大小不看方向，兩個數都離 0 有 4 格，所以一樣近。",
-      "en": "Distance ignores direction: both are 4 steps from 0, so equally close."
+      "zh-CN": "一个对一个正好配完，说明一样多。",
+      "zh-TW": "一個對一個正好配完，說明一樣多。",
+      "en": "They pair exactly, so the counts are equal."
     }
   },
   {
     "id": "P001-q4",
     "stem": {
-      "zh-CN": "温度从 −3°C 升到 +2°C，一共升高了多少度？",
-      "zh-TW": "溫度從 −3°C 升到 +2°C，一共升高了多少度？",
-      "en": "The temperature rises from −3°C to +2°C. How many degrees did it rise?"
+      "zh-CN": "3 个小朋友、5 把椅子，谁更多？",
+      "zh-TW": "3 個小朋友、5 把椅子，誰更多？",
+      "en": "3 kids and 5 chairs: which is more?"
     },
     "options": {
       "zh-CN": [
-        "1 度",
-        "3 度",
-        "5 度",
-        "2 度"
+        "椅子",
+        "小朋友",
+        "一样多",
+        "说不清"
       ],
       "zh-TW": [
-        "1 度",
-        "3 度",
-        "5 度",
-        "2 度"
+        "椅子",
+        "小朋友",
+        "一樣多",
+        "說不清"
       ],
       "en": [
-        "1 degree",
-        "3 degrees",
-        "5 degrees",
-        "2 degrees"
+        "Chairs",
+        "Kids",
+        "Equal",
+        "Unclear"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "从 −3 到 0 是 3 度，再从 0 到 2 是 2 度，一共 5 度。",
-      "zh-TW": "從 −3 到 0 是 3 度，再從 0 到 2 是 2 度，一共 5 度。",
-      "en": "From −3 to 0 is 3, then 0 to 2 is 2, for 5 degrees total."
+      "zh-CN": "每人一把后还多 2 把椅子，椅子更多。",
+      "zh-TW": "每人一把後還多 2 把椅子，椅子更多。",
+      "en": "Two chairs remain, so there are more chairs."
     }
   },
   {
     "id": "P001-q5",
     "stem": {
-      "zh-CN": "如果两项成绩一项 −7、一项 +7，合起来是多少？",
-      "zh-TW": "如果兩項成績一項 −7、一項 +7，合起來是多少？",
-      "en": "If one result is −7 and another +7, what do they combine to?"
+      "zh-CN": "配对过程中，什么时候说明有一方更多？",
+      "zh-TW": "配對過程中，什麼時候說明有一方更多？",
+      "en": "During pairing, when do you know one side is bigger?"
     },
     "options": {
       "zh-CN": [
-        "−14",
-        "14",
-        "0",
-        "7"
+        "有一方先没得配时",
+        "数完以后",
+        "颜色不同时",
+        "一直都不知道"
       ],
       "zh-TW": [
-        "−14",
-        "14",
-        "0",
-        "7"
+        "有一方先沒得配時",
+        "數完以後",
+        "顏色不同時",
+        "一直都不知道"
       ],
       "en": [
-        "−14",
-        "14",
-        "0",
-        "7"
+        "When one side runs out",
+        "After counting",
+        "When colours differ",
+        "Never"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "方向相反、大小相同，正好全部抵消，等于 0。",
-      "zh-TW": "方向相反、大小相同，正好全部抵消，等於 0。",
-      "en": "Opposite directions of equal size cancel completely, giving 0."
+      "zh-CN": "先被消耗完的一方更少，另一方就更多。",
+      "zh-TW": "先被消耗完的一方更少，另一方就更多。",
+      "en": "The side that runs out is smaller; the other is bigger."
     }
   },
   {
     "id": "P001-q6",
     "stem": {
-      "zh-CN": "「排名下降 2 名」用哪个数表示最合适？",
-      "zh-TW": "「排名下降 2 名」用哪個數表示最合適？",
-      "en": "Which number best represents \"rank dropped by 2\"?"
+      "zh-CN": "4 个小朋友、4 把椅子，再加 1 个小朋友，谁多？",
+      "zh-TW": "4 個小朋友、4 把椅子，再加 1 個小朋友，誰多？",
+      "en": "4 kids, 4 chairs, then 1 more kid: which is more?"
     },
     "options": {
       "zh-CN": [
-        "+2",
-        "−2",
-        "2 名",
-        "0"
+        "小朋友",
+        "椅子",
+        "一样多",
+        "无法判断"
       ],
       "zh-TW": [
-        "+2",
-        "−2",
-        "2 名",
-        "0"
+        "小朋友",
+        "椅子",
+        "一樣多",
+        "無法判斷"
       ],
       "en": [
-        "+2",
-        "−2",
-        "2 places",
-        "0"
+        "Kids",
+        "Chairs",
+        "Equal",
+        "Cannot tell"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "下降是反方向，用负数表示：−2。",
-      "zh-TW": "下降是反方向，用負數表示：−2。",
-      "en": "Dropping is the opposite direction, so use −2."
+      "zh-CN": "5 人 4 椅，椅子不够，小朋友更多。",
+      "zh-TW": "5 人 4 椅，椅子不夠，小朋友更多。",
+      "en": "5 kids, 4 chairs: kids are left over."
     }
   },
   {
     "id": "P001-q7",
     "stem": {
-      "zh-CN": "(−1) + (−1) + (−1) 等于多少？",
-      "zh-TW": "(−1) + (−1) + (−1) 等於多少？",
-      "en": "What is (−1) + (−1) + (−1)?"
+      "zh-CN": "为什么一一对应能避免出错？",
+      "zh-TW": "為什麼一一對應能避免出錯？",
+      "en": "Why does one-to-one matching avoid mistakes?"
     },
     "options": {
       "zh-CN": [
-        "−3",
-        "+3",
-        "−1",
-        "0"
+        "不用一次记住两个数",
+        "因为很快",
+        "因为好看",
+        "因为没有数字"
       ],
       "zh-TW": [
-        "−3",
-        "+3",
-        "−1",
-        "0"
+        "不用一次記住兩個數",
+        "因為很快",
+        "因為好看",
+        "因為沒有數字"
       ],
       "en": [
-        "−3",
-        "+3",
-        "−1",
-        "0"
+        "You don't juggle two counts at once",
+        "Because it's fast",
+        "Because it looks nice",
+        "Because there are no numbers"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "三个都朝同一方向，大小相加：1 + 1 + 1 = 3，方向是负的，所以 −3。",
-      "zh-TW": "三個都朝同一方向，大小相加：1 + 1 + 1 = 3，方向是負的，所以 −3。",
-      "en": "All three point the same way: 1 + 1 + 1 = 3, negative direction, so −3."
+      "zh-CN": "大脑只需处理一对一的配对，不必同时点数两组。",
+      "zh-TW": "大腦只需處理一對一的配對，不必同時點數兩組。",
+      "en": "The brain handles one pair at a time instead of two counts at once."
     }
   },
   {
     "id": "P001-q8",
     "stem": {
-      "zh-CN": "哪一对数是「相反数」？",
-      "zh-TW": "哪一對數是「相反數」？",
-      "en": "Which pair are opposites?"
+      "zh-CN": "6 本书、4 个书架，一本书占一格，会剩下什么？",
+      "zh-TW": "6 本書、4 個書架，一本書占一格，會剩下什麼？",
+      "en": "6 books into 4 shelves, one book per slot: what remains?"
     },
     "options": {
       "zh-CN": [
-        "2 和 4",
-        "−2 和 +2",
-        "−2 和 −2",
-        "0 和 2"
+        "2 本书",
+        "2 个书架",
+        "没有剩",
+        "4 本书"
       ],
       "zh-TW": [
-        "2 和 4",
-        "−2 和 +2",
-        "−2 和 −2",
-        "0 和 2"
+        "2 本書",
+        "2 個書架",
+        "沒有剩",
+        "4 本書"
       ],
       "en": [
-        "2 and 4",
-        "−2 and +2",
-        "−2 and −2",
-        "0 and 2"
+        "2 books",
+        "2 shelves",
+        "Nothing",
+        "4 books"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "相反数大小相同、方向相反，相加等于 0：−2 + 2 = 0。",
-      "zh-TW": "相反數大小相同、方向相反，相加等於 0：−2 + 2 = 0。",
-      "en": "Opposites have the same size but opposite direction and add to 0: −2 + 2 = 0."
+      "zh-CN": "6 − 4 = 2，还剩 2 本书没处放。",
+      "zh-TW": "6 − 4 = 2，還剩 2 本書沒處放。",
+      "en": "6 − 4 = 2, so 2 books have no slot."
     }
   },
   {
     "id": "P001-q9",
     "stem": {
-      "zh-CN": "数轴上越往左的数，有什么特点？",
-      "zh-TW": "數軸上越往左的數，有什麼特點？",
-      "en": "What is true of numbers further left on the number line?"
+      "zh-CN": "一一对应时，如果两边都不剩，说明？",
+      "zh-TW": "一一對應時，如果兩邊都不剩，說明？",
+      "en": "If nothing is left on either side, then?"
     },
     "options": {
       "zh-CN": [
-        "越大",
-        "越小",
-        "都是正数",
-        "离 0 越远"
+        "两边一样多",
+        "左边多",
+        "右边多",
+        "配错了"
       ],
       "zh-TW": [
-        "越大",
-        "越小",
-        "都是正數",
-        "離 0 越遠"
+        "兩邊一樣多",
+        "左邊多",
+        "右邊多",
+        "配錯了"
       ],
       "en": [
-        "They are larger",
-        "They are smaller",
-        "They are all positive",
-        "They are farther from 0"
+        "Both are equal",
+        "Left is more",
+        "Right is more",
+        "Mismatched"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "数轴从左到右由小变大，所以越往左越小。",
-      "zh-TW": "數軸從左到右由小變大，所以越往左越小。",
-      "en": "The number line grows left to right, so further left is smaller."
+      "zh-CN": "全部成对，数量相等。",
+      "zh-TW": "全部成對，數量相等。",
+      "en": "All paired up means equal counts."
     }
   },
   {
     "id": "P001-q10",
     "stem": {
-      "zh-CN": "为什么「总分更高、排名更低」不矛盾？",
-      "zh-TW": "為什麼「總分更高、排名更低」不矛盾？",
-      "en": "Why is \"higher score, lower rank\" not a contradiction?"
+      "zh-CN": "下面哪种情况最适合用一一对应？",
+      "zh-TW": "下面哪種情況最適合用一一對應？",
+      "en": "Which case suits one-to-one matching best?"
     },
     "options": {
       "zh-CN": [
-        "因为分数算错了",
-        "因为排名看的是相对别人，总分看的是自己",
-        "因为负数不存在",
-        "因为排名总是错的"
+        "比较一筐苹果和一筐梨谁多",
+        "算 23 + 45",
+        "画一个三角形",
+        "背乘法口诀"
       ],
       "zh-TW": [
-        "因為分數算錯了",
-        "因為排名看的是相對別人，總分看的是自己",
-        "因為負數不存在",
-        "因為排名總是錯的"
+        "比較一筐蘋果和一筐梨誰多",
+        "算 23 + 45",
+        "畫一個三角形",
+        "背乘法口訣"
       ],
       "en": [
-        "Because the score is wrong",
-        "Because rank compares you with others while the total describes you",
-        "Because negatives do not exist",
-        "Because rank is always wrong"
+        "Comparing apples and pears",
+        "Computing 23 + 45",
+        "Drawing a triangle",
+        "Reciting times tables"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "别人也在进步。总分是你的绝对值，排名是你的相对位置，两者可以一个升一个降。",
-      "zh-TW": "別人也在進步。總分是你的絕對值，排名是你的相對位置，兩者可以一個升一個降。",
-      "en": "Others improve too. The total is your absolute value, the rank your relative position, so one can rise while the other falls."
+      "zh-CN": "比多少正是配对最擅长的场景。",
+      "zh-TW": "比多少正是配對最擅長的場景。",
+      "en": "Comparing counts is exactly what pairing does best."
     }
   }
 ];

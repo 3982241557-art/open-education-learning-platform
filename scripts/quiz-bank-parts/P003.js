@@ -1,342 +1,343 @@
+/* P003 · 藏起来的鱼：整体减去已知 */
 module.exports = [
   {
     "id": "P003-q1",
     "stem": {
-      "zh-CN": "数轴上的点越靠右，数怎么样？",
-      "zh-TW": "數軸上的點越靠右，數怎麼樣？",
-      "en": "On the number line, points further right are?"
+      "zh-CN": "一共 7 条鱼，左手 3 条，右手几条？",
+      "zh-TW": "一共 7 條魚，左手 3 條，右手幾條？",
+      "en": "7 fish, 3 in the left hand: how many in the right?"
     },
     "options": {
       "zh-CN": [
-        "越大",
-        "越小",
-        "不变",
-        "都是负数"
+        "4",
+        "3",
+        "7",
+        "10"
       ],
       "zh-TW": [
-        "越大",
-        "越小",
-        "不變",
-        "都是負數"
+        "4",
+        "3",
+        "7",
+        "10"
       ],
       "en": [
-        "Larger",
-        "Smaller",
-        "Unchanged",
-        "Always negative"
+        "4",
+        "3",
+        "7",
+        "10"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "数轴从左到右数字变大。",
-      "zh-TW": "數軸從左到右數字變大。",
-      "en": "Numbers grow from left to right on the line."
+      "zh-CN": "7 − 3 = 4。",
+      "zh-TW": "7 − 3 = 4。",
+      "en": "7 − 3 = 4."
     }
   },
   {
     "id": "P003-q2",
     "stem": {
-      "zh-CN": "−2 和 1 哪个在数轴上更靠左？",
-      "zh-TW": "−2 和 1 哪個在數軸上更靠左？",
-      "en": "Which is further left on the number line, −2 or 1?"
+      "zh-CN": "总数 10，已知 6，未知是多少？",
+      "zh-TW": "總數 10，已知 6，未知是多少？",
+      "en": "Total 10, known 6: unknown is?"
     },
     "options": {
       "zh-CN": [
-        "−2",
-        "1",
-        "一样",
-        "重叠"
+        "4",
+        "6",
+        "16",
+        "10"
       ],
       "zh-TW": [
-        "−2",
-        "1",
-        "一樣",
-        "重疊"
+        "4",
+        "6",
+        "16",
+        "10"
       ],
       "en": [
-        "−2",
-        "1",
-        "Same place",
-        "They overlap"
+        "4",
+        "6",
+        "16",
+        "10"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "−2 比 1 小，所以更靠左。",
-      "zh-TW": "−2 比 1 小，所以更靠左。",
-      "en": "−2 is smaller than 1, so it sits further left."
+      "zh-CN": "未知 = 整体 − 已知 = 10 − 6 = 4。",
+      "zh-TW": "未知 = 整體 − 已知 = 10 − 6 = 4。",
+      "en": "Unknown = 10 − 6 = 4."
     }
   },
   {
     "id": "P003-q3",
     "stem": {
-      "zh-CN": "一段 30 分钟的作业，在时间轴上是多长一段？",
-      "zh-TW": "一段 30 分鐘的作業，在時間軸上是多長一段？",
-      "en": "A 30-minute task is how long on a time line?"
+      "zh-CN": "为什么不能直接打开拳头数？",
+      "zh-TW": "為什麼不能直接打開拳頭數？",
+      "en": "Why can't you just open the fist?"
     },
     "options": {
       "zh-CN": [
-        "一个点",
-        "30 个单位的一小段",
-        "无穷长",
-        "没有长度"
+        "拳头是隐藏的未知，要靠推理",
+        "拳头太小",
+        "鱼会跑",
+        "没有原因"
       ],
       "zh-TW": [
-        "一個點",
-        "30 個單位的一小段",
-        "無窮長",
-        "沒有長度"
+        "拳頭是隱藏的未知，要靠推理",
+        "拳頭太小",
+        "魚會跑",
+        "沒有原因"
       ],
       "en": [
-        "A single point",
-        "A short span of 30 units",
-        "Infinitely long",
-        "No length"
+        "It hides the unknown, so you reason it out",
+        "It's too small",
+        "Fish escape",
+        "No reason"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "时间有先后也有长短，30 分钟就是 30 个单位的一段。",
-      "zh-TW": "時間有先後也有長短，30 分鐘就是 30 個單位的一段。",
-      "en": "Time has order and length: 30 minutes is a span of 30 units."
+      "zh-CN": "看不见的部分要用总数推算，这正是未知数的意义。",
+      "zh-TW": "看不見的部分要用總數推算，這正是未知數的意義。",
+      "en": "The hidden part is deduced from the total, which is what an unknown is for."
     }
   },
   {
     "id": "P003-q4",
     "stem": {
-      "zh-CN": "为什么把事情排成一条线更能专心？",
-      "zh-TW": "為什麼把事情排成一條線更能專心？",
-      "en": "Why does lining things up help you focus?"
+      "zh-CN": "整体、已知、未知三者的关系是？",
+      "zh-TW": "整體、已知、未知三者的關係是？",
+      "en": "How do whole, known and unknown relate?"
     },
     "options": {
       "zh-CN": [
-        "因为线更好看",
-        "因为一次只需看一个点",
-        "因为事情变少了",
-        "因为时间变长了"
+        "整体 = 已知 + 未知",
+        "整体 = 已知 − 未知",
+        "已知 = 整体 + 未知",
+        "未知 = 整体 + 已知"
       ],
       "zh-TW": [
-        "因為線更好看",
-        "因為一次只需看一個點",
-        "因為事情變少了",
-        "因為時間變長了"
+        "整體 = 已知 + 未知",
+        "整體 = 已知 − 未知",
+        "已知 = 整體 + 未知",
+        "未知 = 整體 + 已知"
       ],
       "en": [
-        "Because lines look nicer",
-        "Because you only look at one point at a time",
-        "Because there are fewer tasks",
-        "Because time gets longer"
+        "Whole = known + unknown",
+        "Whole = known − unknown",
+        "Known = whole + unknown",
+        "Unknown = whole + known"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "同时处理所有事才会卡住；一次一个刻度，脑子就轻松了。",
-      "zh-TW": "同時處理所有事才會卡住；一次一個刻度，腦子就輕鬆了。",
-      "en": "Handling everything at once is what jams you; one mark at a time is easy."
+      "zh-CN": "两部分合起来才是整体。",
+      "zh-TW": "兩部分合起來才是整體。",
+      "en": "The two parts together make the whole."
     }
   },
   {
     "id": "P003-q5",
     "stem": {
-      "zh-CN": "数轴上 0 右边的数都是？",
-      "zh-TW": "數軸上 0 右邊的數都是？",
-      "en": "On the number line, numbers to the right of 0 are all?"
+      "zh-CN": "一共有 12 颗糖，盘子里有 5 颗，袋子里几颗？",
+      "zh-TW": "一共有 12 顆糖，盤子裡有 5 顆，袋子裡幾顆？",
+      "en": "12 sweets, 5 on the plate: how many in the bag?"
     },
     "options": {
       "zh-CN": [
-        "负数",
-        "正数",
-        "0",
-        "混合正负"
+        "7",
+        "5",
+        "12",
+        "17"
       ],
       "zh-TW": [
-        "負數",
-        "正數",
-        "0",
-        "混合正負"
+        "7",
+        "5",
+        "12",
+        "17"
       ],
       "en": [
-        "Negative",
-        "Positive",
-        "0",
-        "Mixed signs"
+        "7",
+        "5",
+        "12",
+        "17"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "0 右侧是正方向，都是正数。",
-      "zh-TW": "0 右側是正方向，都是正數。",
-      "en": "To the right of 0 is the positive direction, so all positive."
+      "zh-CN": "12 − 5 = 7。",
+      "zh-TW": "12 − 5 = 7。",
+      "en": "12 − 5 = 7."
     }
   },
   {
     "id": "P003-q6",
     "stem": {
-      "zh-CN": "−5 和 2 之间相隔多少格？",
-      "zh-TW": "−5 和 2 之間相隔多少格？",
-      "en": "How many steps between −5 and 2?"
+      "zh-CN": "如果总数变成 9，左手还是 3，右手会变成？",
+      "zh-TW": "如果總數變成 9，左手還是 3，右手會變成？",
+      "en": "If the total is 9 and the left hand still 3, the right becomes?"
     },
     "options": {
       "zh-CN": [
-        "3",
-        "5",
-        "7",
-        "9"
+        "6",
+        "4",
+        "9",
+        "3"
       ],
       "zh-TW": [
-        "3",
-        "5",
-        "7",
-        "9"
+        "6",
+        "4",
+        "9",
+        "3"
       ],
       "en": [
-        "3",
-        "5",
-        "7",
-        "9"
+        "6",
+        "4",
+        "9",
+        "3"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "距离看差：2 − (−5) = 7。",
-      "zh-TW": "距離看差：2 − (−5) = 7。",
-      "en": "Distance is the difference: 2 − (−5) = 7."
+      "zh-CN": "9 − 3 = 6，总数变了，未知也跟着变。",
+      "zh-TW": "9 − 3 = 6，總數變了，未知也跟著變。",
+      "en": "9 − 3 = 6: changing the total changes the unknown."
     }
   },
   {
     "id": "P003-q7",
     "stem": {
-      "zh-CN": "哪个数在 −1 和 0 之间？",
-      "zh-TW": "哪個數在 −1 和 0 之間？",
-      "en": "Which number lies between −1 and 0?"
+      "zh-CN": "这种「用减法求未知」的方法叫？",
+      "zh-TW": "這種「用減法求未知」的方法叫？",
+      "en": "Using subtraction to find the unknown is called?"
     },
     "options": {
       "zh-CN": [
-        "−2",
-        "−0.5",
-        "1",
-        "0.5"
+        "逆运算",
+        "加法",
+        "乘法",
+        "估算"
       ],
       "zh-TW": [
-        "−2",
-        "−0.5",
-        "1",
-        "0.5"
+        "逆運算",
+        "加法",
+        "乘法",
+        "估算"
       ],
       "en": [
-        "−2",
-        "−0.5",
-        "1",
-        "0.5"
+        "Inverse operation",
+        "Addition",
+        "Multiplication",
+        "Estimation"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "−0.5 在 −1 和 0 中间，离两边都是 0.5。",
-      "zh-TW": "−0.5 在 −1 和 0 中間，離兩邊都是 0.5。",
-      "en": "−0.5 sits halfway, 0.5 from each end."
+      "zh-CN": "加法拼起来，减法拆回去，互为逆运算。",
+      "zh-TW": "加法拼起來，減法拆回去，互為逆運算。",
+      "en": "Addition builds up and subtraction takes apart: they are inverses."
     }
   },
   {
     "id": "P003-q8",
     "stem": {
-      "zh-CN": "把任务按时间排到数轴上，最先做的是？",
-      "zh-TW": "把任務按時間排到數軸上，最先做的是？",
-      "en": "Placing tasks on a time line, which comes first?"
+      "zh-CN": "总数 8，已知 8，未知是多少？",
+      "zh-TW": "總數 8，已知 8，未知是多少？",
+      "en": "Total 8, known 8: unknown is?"
     },
     "options": {
       "zh-CN": [
-        "最靠右的",
-        "最靠左的",
-        "最长的",
-        "最短的"
+        "0",
+        "8",
+        "16",
+        "1"
       ],
       "zh-TW": [
-        "最靠右的",
-        "最靠左的",
-        "最長的",
-        "最短的"
+        "0",
+        "8",
+        "16",
+        "1"
       ],
       "en": [
-        "The rightmost",
-        "The leftmost",
-        "The longest",
-        "The shortest"
+        "0",
+        "8",
+        "16",
+        "1"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "数轴左端代表更早的时间，所以最靠左的先做。",
-      "zh-TW": "數軸左端代表更早的時間，所以最靠左的先做。",
-      "en": "The left end is earlier in time, so the leftmost comes first."
+      "zh-CN": "8 − 8 = 0，全都已知，就没有未知了。",
+      "zh-TW": "8 − 8 = 0，全都已知，就沒有未知了。",
+      "en": "8 − 8 = 0: if all is known, nothing is unknown."
     }
   },
   {
     "id": "P003-q9",
     "stem": {
-      "zh-CN": "「一维」在这里的意思是？",
-      "zh-TW": "「一維」在這裡的意思是？",
-      "en": "What does \"one-dimensional\" mean here?"
+      "zh-CN": "算式 5 + ? = 11 中，? 是多少？",
+      "zh-TW": "算式 5 + ? = 11 中，? 是多少？",
+      "en": "In 5 + ? = 11, what is ?"
     },
     "options": {
       "zh-CN": [
-        "只有长度没有顺序",
-        "只有一个方向上的先后",
-        "只有一条颜色",
-        "只有一个任务"
+        "6",
+        "5",
+        "11",
+        "16"
       ],
       "zh-TW": [
-        "只有長度沒有順序",
-        "只有一個方向上的先後",
-        "只有一條顏色",
-        "只有一個任務"
+        "6",
+        "5",
+        "11",
+        "16"
       ],
       "en": [
-        "Only length, no order",
-        "Order along a single direction",
-        "Only one colour",
-        "Only one task"
+        "6",
+        "5",
+        "11",
+        "16"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "一维就是一条线：只有一个方向可以排先后。",
-      "zh-TW": "一維就是一條線：只有一個方向可以排先後。",
-      "en": "One dimension is a line: a single direction in which to order things."
+      "zh-CN": "? = 11 − 5 = 6。",
+      "zh-TW": "? = 11 − 5 = 6。",
+      "en": "? = 11 − 5 = 6."
     }
   },
   {
     "id": "P003-q10",
     "stem": {
-      "zh-CN": "如果两件事都要 20 分钟，总共需要多久？",
-      "zh-TW": "如果兩件事都要 20 分鐘，總共需要多久？",
-      "en": "If two tasks each take 20 minutes, how long in total?"
+      "zh-CN": "为什么说这像「看穿底牌」？",
+      "zh-TW": "為什麼說這像「看穿底牌」？",
+      "en": "Why does this feel like seeing the hidden card?"
     },
     "options": {
       "zh-CN": [
-        "20 分钟",
-        "40 分钟",
-        "10 分钟",
-        "0 分钟"
+        "用总数就能推出看不见的",
+        "因为鱼会发光",
+        "因为拳头透明",
+        "靠运气猜"
       ],
       "zh-TW": [
-        "20 分鐘",
-        "40 分鐘",
-        "10 分鐘",
-        "0 分鐘"
+        "用總數就能推出看不見的",
+        "因為魚會發光",
+        "因為拳頭透明",
+        "靠運氣猜"
       ],
       "en": [
-        "20 min",
-        "40 min",
-        "10 min",
-        "0 min"
+        "The total reveals what's hidden",
+        "Fish glow",
+        "Fists are clear",
+        "Lucky guessing"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "时间不能重叠做同一件脑子的事，20 + 20 = 40 分钟。",
-      "zh-TW": "時間不能重疊做同一件腦子的事，20 + 20 = 40 分鐘。",
-      "en": "You can't do both at once, so 20 + 20 = 40 minutes."
+      "zh-CN": "不必看见，推理就能确定未知。",
+      "zh-TW": "不必看見，推理就能確定未知。",
+      "en": "You need not see it; reasoning pins it down."
     }
   }
 ];

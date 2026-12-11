@@ -16,232 +16,260 @@ import {
  * 每个实验都真正可操作，没有空壳。
  */
 
-/* ══════════════════ P001 正负数 ══════════════════ */
+/* ══════════════════ P001 一一对应 ══════════════════ */
 
 export function ScoreLadderLab() {
-  const [gain, setGain] = useState(3);
-  const [loss, setLoss] = useState(2);
-  const net = gain - loss;
+  const [kids, setKids] = useState(5);
+  const [chairs, setChairs] = useState(7);
+  const pairs = Math.min(kids, chairs);
+  const extraChairs = chairs - pairs;
+  const extraKids = kids - pairs;
 
   const readout: Tri = {
-    "zh-CN": `加分 +${gain}，扣分 −${loss}，净得分 ${net >= 0 ? "+" : ""}${net}。`,
-    "zh-TW": `加分 +${gain}，扣分 −${loss}，淨得分 ${net >= 0 ? "+" : ""}${net}。`,
-    en: `Gained +${gain}, lost −${loss}, net ${net >= 0 ? "+" : ""}${net}.`,
+    "zh-CN": `${kids} 个小朋友、${chairs} 把椅子：配对 ${pairs} 对，剩下 ${
+      extraChairs > 0 ? `${extraChairs} 把椅子` : extraKids > 0 ? `${extraKids} 个小朋友` : "没有剩余"
+    }。`,
+    "zh-TW": `${kids} 個小朋友、${chairs} 把椅子：配對 ${pairs} 對，剩下 ${
+      extraChairs > 0 ? `${extraChairs} 把椅子` : extraKids > 0 ? `${extraKids} 個小朋友` : "沒有剩餘"
+    }。`,
+    en: `${kids} kids, ${chairs} chairs: ${pairs} pairs, leaving ${
+      extraChairs > 0 ? `${extraChairs} chairs` : extraKids > 0 ? `${extraKids} kids` : "nothing"
+    }.`,
   };
 
-  const pos = 100 + net * 10;
   return (
     <LabShell
       intro={{
-        "zh-CN": "拖动加分与扣分，看小球在数轴上往两边走、最后停在哪里。",
-        "zh-TW": "拖動加分與扣分，看小球在數軸上往兩邊走、最後停在哪裡。",
-        en: "Drag gains and losses and watch the ball move both ways and settle.",
+        "zh-CN": "让每个小朋友坐一把椅子，拖动人数与椅数，看谁先没得配。",
+        "zh-TW": "讓每個小朋友坐一把椅子，拖動人數與椅數，看誰先沒得配。",
+        en: "Give each kid a chair; drag the counts and see who runs out first.",
       }}
       readout={readout}
-      reached={net === 0}
+      reached={kids === chairs}
       epiphany={{
-        "zh-CN": "方向相反的两个数相加会互相抵消；净得分是它们合起来的结果。",
-        "zh-TW": "方向相反的兩個數相加會互相抵消；淨得分是它們合起來的結果。",
-        en: "Numbers pointing opposite ways partly cancel; the net is what remains.",
+        "zh-CN": "落单的那一方更多，不用报出任何数字。",
+        "zh-TW": "落單的那一方更多，不用報出任何數字。",
+        en: "The leftover side is bigger, without saying any number.",
       }}
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
-          <svg viewBox="0 0 200 80" className="w-full max-w-[240px]">
-            <line x1="20" y1="45" x2="180" y2="45" stroke="var(--foreground)" strokeWidth="1.4" />
-            <line x1="100" y1="38" x2="100" y2="52" stroke="var(--foreground)" strokeWidth="1.4" />
-            <text x="97" y="66" className="fill-[var(--muted-foreground)] text-[9px]">0</text>
-            <line x1="100" y1="45" x2={100 + gain * 10} y2="45" stroke="#1D4ED8" strokeWidth="3" />
-            <line x1="100" y1="45" x2={100 - loss * 10} y2="45" stroke="#DC2626" strokeWidth="3" />
-            <circle cx={pos} cy="45" r="6" fill="#1D4ED8" />
-          </svg>
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <div className="flex items-end gap-1">
+            {Array.from({ length: Math.max(kids, chairs) }).map((_, i) => {
+              const hasKid = i < kids;
+              const hasChair = i < chairs;
+              const paired = i < pairs;
+              return (
+                <div key={i} className="flex flex-col items-center gap-0.5">
+                  <div
+                    className="h-3 w-3 rounded-full border"
+                    style={{
+                      background: hasKid ? (paired ? "#1D4ED8" : "transparent") : "none",
+                      borderColor: hasKid ? "#1D4ED8" : "transparent",
+                    }}
+                  />
+                  <div
+                    className="h-3 w-4 rounded-sm border"
+                    style={{
+                      background: hasChair ? (paired ? "#1D4ED8" : "transparent") : "none",
+                      borderColor: hasChair ? "#1D4ED8" : "transparent",
+                      opacity: hasChair ? 1 : 0,
+                    }}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <LabSlider spec={{ id: "gain", label: { "zh-CN": "加分", "zh-TW": "加分", en: "Gain" }, min: 0, max: 8, step: 1, initial: 3 }} value={gain} onChange={setGain} />
-        <LabSlider spec={{ id: "loss", label: { "zh-CN": "扣分", "zh-TW": "扣分", en: "Loss" }, min: 0, max: 8, step: 1, initial: 2 }} value={loss} onChange={setLoss} />
+        <LabSlider spec={{ id: "kids", label: { "zh-CN": "小朋友", "zh-TW": "小朋友", en: "Kids" }, min: 1, max: 8, step: 1, initial: 5 }} value={kids} onChange={setKids} />
+        <LabSlider spec={{ id: "chairs", label: { "zh-CN": "椅子", "zh-TW": "椅子", en: "Chairs" }, min: 1, max: 8, step: 1, initial: 7 }} value={chairs} onChange={setChairs} />
       </div>
     </LabShell>
   );
 }
 
-/* ══════════════════ P002 绝对值 ══════════════════ */
+/* ══════════════════ P002 零的两层魔法 ══════════════════ */
 
 export function EffortDistanceLab() {
-  const [east, setEast] = useState(4);
-  const [west, setWest] = useState(6);
-  const net = east - west;
-  const total = east + west;
+  const [digit, setDigit] = useState(3);
+  const [zeros, setZeros] = useState(2);
+  const value = digit * Math.pow(10, zeros);
 
   const readout: Tri = {
-    "zh-CN": `向东 ${east} 米、向西 ${west} 米：净位置 ${net} 米，总路程 ${total} 米（只看大小）。`,
-    "zh-TW": `向東 ${east} 米、向西 ${west} 米：淨位置 ${net} 米，總路程 ${total} 米（只看大小）。`,
-    en: `East ${east} m, west ${west} m: net position ${net} m, total distance ${total} m (size only).`,
+    "zh-CN": `${digit} 后面加 ${zeros} 个 0：${digit} 被推到${zeros === 0 ? "个位" : zeros === 1 ? "十位" : zeros === 2 ? "百位" : "千位"}，变成 ${value}。`,
+    "zh-TW": `${digit} 後面加 ${zeros} 個 0：${digit} 被推到${zeros === 0 ? "個位" : zeros === 1 ? "十位" : zeros === 2 ? "百位" : "千位"}，變成 ${value}。`,
+    en: `${digit} with ${zeros} trailing zero(s): it lands in the ${["ones", "tens", "hundreds", "thousands"][zeros]} place, giving ${value}.`,
   };
 
   return (
     <LabShell
       intro={{
-        "zh-CN": "设定两段路的方向与长度，比较「净位置」与「总路程」。",
-        "zh-TW": "設定兩段路的方向與長度，比較「淨位置」與「總路程」。",
-        en: "Set the direction and length of two legs, and compare net position with total distance.",
+        "zh-CN": "拖动数字与 0 的个数，看零如何占位并把数字一路放大。",
+        "zh-TW": "拖動數字與 0 的個數，看零如何占位並把數字一路放大。",
+        en: "Drag the digit and the number of zeros and watch zero placeholder and amplify.",
       }}
       readout={readout}
-      reached={net === 0}
+      reached={zeros === 3}
       epiphany={{
-        "zh-CN": "净位置可以抵消到 0，总路程却一直是正数——绝对值只看走了多远。",
-        "zh-TW": "淨位置可以抵消到 0，總路程卻一直是正數——絕對值只看走了多遠。",
-        en: "Net position can cancel to zero, but total distance stays positive: absolute value only cares how far.",
+        "zh-CN": "零自己空无一物，却稳稳托住了整数的底盘。",
+        "zh-TW": "零自己空無一物，卻穩穩托住了整數的底盤。",
+        en: "Zero holds nothing, yet it steadies the whole number.",
       }}
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
-          <svg viewBox="0 0 200 90" className="w-full max-w-[240px]">
-            <line x1="20" y1="70" x2="180" y2="70" stroke="var(--foreground)" strokeWidth="1.2" />
-            <line x1={100 + net * 8} y1="70" x2={100 + net * 8} y2="58" stroke="#1D4ED8" strokeWidth="2" strokeDasharray="3 2" />
-            <text x={100 + net * 8 - 4} y="54" className="fill-[#1D4ED8] text-[9px]">净</text>
-            <line x1="100" y1="34" x2="180" y2="34" stroke="#1D4ED8" strokeWidth="2.5" />
-            <line x1="100" y1="22" x2="20" y2="22" stroke="#DC2626" strokeWidth="2.5" />
-            <text x="120" y="30" className="fill-[#1D4ED8] text-[9px]">东</text>
-            <text x="40" y="18" className="fill-[#DC2626] text-[9px]">西</text>
-          </svg>
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4 font-mono text-[20px] text-[var(--foreground)]">
+          <span className="text-[#1D4ED8]">{digit}</span>
+          {Array.from({ length: zeros }).map((_, i) => (
+            <span key={i} className="text-[var(--muted-foreground)]">0</span>
+          ))}
         </div>
-        <LabSlider spec={{ id: "east", label: { "zh-CN": "向东（米）", "zh-TW": "向東（米）", en: "East (m)" }, min: 0, max: 8, step: 1, initial: 4 }} value={east} onChange={setEast} />
-        <LabSlider spec={{ id: "west", label: { "zh-CN": "向西（米）", "zh-TW": "向西（米）", en: "West (m)" }, min: 0, max: 8, step: 1, initial: 6 }} value={west} onChange={setWest} />
+        <LabSlider spec={{ id: "digit", label: { "zh-CN": "数字", "zh-TW": "數字", en: "Digit" }, min: 1, max: 9, step: 1, initial: 3 }} value={digit} onChange={setDigit} />
+        <LabSlider spec={{ id: "zeros", label: { "zh-CN": "0 的个数", "zh-TW": "0 的個數", en: "Zeros" }, min: 0, max: 3, step: 1, initial: 2 }} value={zeros} onChange={setZeros} />
       </div>
     </LabShell>
   );
 }
 
-/* ══════════════════ P003 数轴与时间 ══════════════════ */
+/* ══════════════════ P003 整体减已知 ══════════════════ */
 
 export function TaskTimelineLab() {
-  const [minutes, setMinutes] = useState(20);
-  const [tasks, setTasks] = useState(3);
-  const total = minutes * tasks;
+  const [total, setTotal] = useState(7);
+  const [left, setLeft] = useState(3);
+  const right = total - left;
 
   const readout: Tri = {
-    "zh-CN": `${tasks} 件事，每件 ${minutes} 分钟：当前只做第 1 件，全部需要 ${total} 分钟。`,
-    "zh-TW": `${tasks} 件事，每件 ${minutes} 分鐘：當前只做第 1 件，全部需要 ${total} 分鐘。`,
-    en: `${tasks} tasks of ${minutes} min each: only the first is active, ${total} min in total.`,
+    "zh-CN": `一共 ${total} 条鱼，左手 ${left} 条，右手 = ${total} − ${left} = ${right} 条。`,
+    "zh-TW": `一共 ${total} 條魚，左手 ${left} 條，右手 = ${total} − ${left} = ${right} 條。`,
+    en: `${total} fish, ${left} in the left hand: right = ${total} − ${left} = ${right}.`,
   };
 
+  const safeLeft = Math.min(left, total);
   return (
     <LabShell
       intro={{
-        "zh-CN": "把事情排到时间轴上，一次只处理一个刻度。",
-        "zh-TW": "把事情排到時間軸上，一次只處理一個刻度。",
-        en: "Line tasks up on a time axis and handle one mark at a time.",
+        "zh-CN": "拖动总数与左手条数，右手会被自动推算出来。",
+        "zh-TW": "拖動總數與左手條數，右手會被自動推算出來。",
+        en: "Drag the total and the left-hand count; the right hand is deduced.",
       }}
       readout={readout}
-      reached={tasks <= 1}
+      reached={right === 0}
       epiphany={{
-        "zh-CN": "时间是一维的：事情只能一件一件做，盯着当前刻度，压力就小多了。",
-        "zh-TW": "時間是一維的：事情只能一件一件做，盯著當前刻度，壓力就小多了。",
-        en: "Time is one-dimensional: tasks happen one by one, and watching the current mark shrinks the pressure.",
+        "zh-CN": "整体减去已知，必然等于未知。",
+        "zh-TW": "整體減去已知，必然等於未知。",
+        en: "Whole minus known always equals unknown.",
       }}
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
-          <svg viewBox="0 0 240 60" className="w-full max-w-[280px]">
-            <line x1="20" y1="35" x2="220" y2="35" stroke="var(--foreground)" strokeWidth="1.4" />
-            {Array.from({ length: tasks }).map((_, i) => (
-              <g key={i}>
-                <rect x={20 + i * (minutes * 1.6 + 4)} y="22" width={minutes * 1.6} height="14" rx="2" fill={i === 0 ? "#1D4ED8" : "none"} stroke="#1D4ED8" strokeWidth="1.2" />
-                <text x={24 + i * (minutes * 1.6 + 4)} y="32" className={i === 0 ? "fill-white text-[8px]" : "fill-[#1D4ED8] text-[8px]"}>
-                  {minutes}′
-                </text>
-              </g>
-            ))}
-          </svg>
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <div className="flex items-center gap-3 text-[12px]">
+            <span className="rounded border border-[#1D4ED8] px-2 py-1 text-[#1D4ED8]">已知 {safeLeft}</span>
+            <span className="text-[var(--muted-foreground)]">+</span>
+            <span className="rounded bg-[#1D4ED8] px-2 py-1 text-white">未知 {right}</span>
+            <span className="text-[var(--muted-foreground)]">=</span>
+            <span className="rounded border border-[var(--border)] px-2 py-1 text-[var(--foreground)]">整体 {total}</span>
+          </div>
         </div>
-        <LabSlider spec={{ id: "minutes", label: { "zh-CN": "每件分钟", "zh-TW": "每件分鐘", en: "Minutes each" }, min: 5, max: 40, step: 5, initial: 20 }} value={minutes} onChange={setMinutes} />
-        <LabSlider spec={{ id: "tasks", label: { "zh-CN": "几件事", "zh-TW": "幾件事", en: "How many tasks" }, min: 1, max: 6, step: 1, initial: 3 }} value={tasks} onChange={setTasks} />
+        <LabSlider spec={{ id: "total", label: { "zh-CN": "总数", "zh-TW": "總數", en: "Total" }, min: 1, max: 12, step: 1, initial: 7 }} value={total} onChange={setTotal} />
+        <LabSlider spec={{ id: "left", label: { "zh-CN": "左手（已知）", "zh-TW": "左手（已知）", en: "Left (known)" }, min: 0, max: 12, step: 1, initial: 3 }} value={left} onChange={setLeft} />
       </div>
     </LabShell>
   );
 }
 
-/* ══════════════════ P004 分数 ══════════════════ */
+/* ══════════════════ P004 传递性 ══════════════════ */
 
 export function FairShareLab() {
-  const [parts, setParts] = useState(4);
-  const [people, setPeople] = useState(2);
-  const each = parts / people;
+  const [a, setA] = useState(8);
+  const [b, setB] = useState(6);
+  const [c, setC] = useState(3);
+  const chain = a > b && b > c;
 
   const readout: Tri = {
-    "zh-CN": `一块分成 ${parts} 份，${people} 人平分，每人 ${each.toFixed(2)} 份，即 ${(1 / people).toFixed(2)} 整个。`,
-    "zh-TW": `一塊分成 ${parts} 份，${people} 人平分，每人 ${each.toFixed(2)} 份，即 ${(1 / people).toFixed(2)} 整個。`,
-    en: `One whole cut into ${parts} parts, shared by ${people}: ${each.toFixed(2)} parts each, i.e. ${(1 / people).toFixed(2)} of the whole.`,
+    "zh-CN": `${a} > ${b}？${a > b ? "是" : "否"}；${b} > ${c}？${b > c ? "是" : "否"}；所以 ${a} 与 ${c}：${
+      a > c ? `${a} > ${c}` : a < c ? `${a} < ${c}` : `${a} = ${c}`
+    }${chain ? "（靠传递推得）" : "（需直接比较）"}。`,
+    "zh-TW": `${a} > ${b}？${a > b ? "是" : "否"}；${b} > ${c}？${b > c ? "是" : "否"}；所以 ${a} 與 ${c}：${
+      a > c ? `${a} > ${c}` : a < c ? `${a} < ${c}` : `${a} = ${c}`
+    }${chain ? "（靠傳遞推得）" : "（需直接比較）"}。`,
+    en: `${a} > ${b}? ${a > b ? "yes" : "no"}; ${b} > ${c}? ${b > c ? "yes" : "no"}; so ${a} vs ${c}: ${
+      a > c ? `${a} > ${c}` : a < c ? `${a} < ${c}` : `${a} = ${c}`
+    }${chain ? " (carried through)" : " (compare directly)"}.`,
   };
 
   return (
     <LabShell
       intro={{
-        "zh-CN": "调整分成几份、几个人分，观察「单位一」怎么对齐。",
-        "zh-TW": "調整分成幾份、幾個人分，觀察「單位一」怎麼對齊。",
-        en: "Adjust the number of parts and people and watch the \"unit\" line up.",
+        "zh-CN": "拖动三个数，看中间人如何把两端的比较传下去。",
+        "zh-TW": "拖動三個數，看中間人如何把兩端的比較傳下去。",
+        en: "Drag three numbers and watch the middle carry the comparison.",
       }}
       readout={readout}
-      reached={parts % people === 0}
+      reached={chain}
       epiphany={{
-        "zh-CN": "份数能被人数整除时每人才一样多；不能整除时，就要先对齐「单位一」再谈公平。",
-        "zh-TW": "份數能被人數整除時每人才一樣多；不能整除時，就要先對齊「單位一」再談公平。",
-        en: "Equal shares need the parts divisible by the people; otherwise align the unit first before talking fairness.",
+        "zh-CN": "中间人一抵消，两端的顺序自动确定。",
+        "zh-TW": "中間人一抵消，兩端的順序自動確定。",
+        en: "Cancel the middle and the ends are ordered automatically.",
       }}
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
-          <svg viewBox="0 0 200 60" className="w-full max-w-[240px]">
-            {Array.from({ length: parts }).map((_, i) => (
-              <rect key={i} x={20 + (i * 160) / parts} y="20" width={160 / parts - 2} height="24" fill={i % people === 0 ? "#1D4ED8" : "none"} stroke="#1D4ED8" strokeWidth="1.2" />
-            ))}
-          </svg>
+        <div className="flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] py-4 font-mono text-[14px]">
+          <span className={a > b ? "text-[#1D4ED8]" : "text-[var(--foreground)]"}>{a}</span>
+          <span className="text-[var(--muted-foreground)]">{a > b ? ">" : a < b ? "<" : "="}</span>
+          <span className={a > b && b > c ? "text-[#1D4ED8]" : "text-[var(--foreground)]"}>{b}</span>
+          <span className="text-[var(--muted-foreground)]">{b > c ? ">" : b < c ? "<" : "="}</span>
+          <span className="text-[var(--foreground)]">{c}</span>
+          <span className="ml-2 text-[11px] text-[var(--muted-foreground)]">→ {a > c ? ">" : a < c ? "<" : "="}</span>
         </div>
-        <LabSlider spec={{ id: "parts", label: { "zh-CN": "分成几份", "zh-TW": "分成幾份", en: "Parts" }, min: 2, max: 12, step: 1, initial: 4 }} value={parts} onChange={setParts} />
-        <LabSlider spec={{ id: "people", label: { "zh-CN": "几个人", "zh-TW": "幾個人", en: "People" }, min: 1, max: 6, step: 1, initial: 2 }} value={people} onChange={setPeople} />
+        <LabSlider spec={{ id: "a", label: { "zh-CN": "a", "zh-TW": "a", en: "a" }, min: 1, max: 10, step: 1, initial: 8 }} value={a} onChange={setA} />
+        <LabSlider spec={{ id: "b", label: { "zh-CN": "b（中间人）", "zh-TW": "b（中間人）", en: "b (middle)" }, min: 1, max: 10, step: 1, initial: 6 }} value={b} onChange={setB} />
+        <LabSlider spec={{ id: "c", label: { "zh-CN": "c", "zh-TW": "c", en: "c" }, min: 1, max: 10, step: 1, initial: 3 }} value={c} onChange={setC} />
       </div>
     </LabShell>
   );
 }
 
-/* ══════════════════ P005 根号 ══════════════════ */
+/* ══════════════════ P005 加减互逆 ══════════════════ */
 
 export function AreaSideLab() {
-  const [area, setArea] = useState(16);
-  const side = Math.sqrt(area);
-  const lower = Math.floor(side);
-  const upper = Math.ceil(side);
+  const [leg1, setLeg1] = useState(814);
+  const [leg2, setLeg2] = useState(1142);
+  const total = leg1 + leg2;
+  const check = total - leg2 === leg1;
 
   const readout: Tri = {
-    "zh-CN": `面积 ${area}：边长 √${area} ≈ ${side.toFixed(2)}，夹在 ${lower} 与 ${upper} 之间。`,
-    "zh-TW": `面積 ${area}：邊長 √${area} ≈ ${side.toFixed(2)}，夾在 ${lower} 與 ${upper} 之間。`,
-    en: `Area ${area}: side √${area} ≈ ${side.toFixed(2)}, squeezed between ${lower} and ${upper}.`,
+    "zh-CN": `拼：${leg1} + ${leg2} = ${total}；拆：${total} − ${leg2} = ${total - leg2}；回拼校验 ${check ? "✓ 严丝合缝" : "✗"}。`,
+    "zh-TW": `拼：${leg1} + ${leg2} = ${total}；拆：${total} − ${leg2} = ${total - leg2}；回拼校驗 ${check ? "✓ 嚴絲合縫" : "✗"}。`,
+    en: `Join: ${leg1} + ${leg2} = ${total}; split: ${total} − ${leg2} = ${total - leg2}; rejoin check ${check ? "✓ exact" : "✗"}.`,
   };
 
   return (
     <LabShell
       intro={{
-        "zh-CN": "拖动正方形面积，看边长如何变化，以及它被哪两个整数夹住。",
-        "zh-TW": "拖動正方形面積，看邊長如何變化，以及它被哪兩個整數夾住。",
-        en: "Drag the square's area and watch the side change and which two integers bracket it.",
+        "zh-CN": "拖动两段铁路长度，先拼起来，再倒着拆开，看能不能拼回原样。",
+        "zh-TW": "拖動兩段鐵路長度，先拼起來，再倒著拆開，看能不能拼回原樣。",
+        en: "Drag the two railway legs: join them, then undo, and see if it rebuilds.",
       }}
       readout={readout}
-      reached={Number.isInteger(side)}
+      reached={leg1 === leg2}
       epiphany={{
-        "zh-CN": "边长不一定是整数，但我们可以把它夹得越来越准：不完美并不等于不确定。",
-        "zh-TW": "邊長不一定是整數，但我們可以把它夾得越來越準：不完美並不等於不確定。",
-        en: "The side need not be a whole number, yet we can pin it ever more tightly: imperfect is not uncertain.",
+        "zh-CN": "顺着拼、倒着拆，答案能互相验证。",
+        "zh-TW": "順著拼、倒著拆，答案能互相驗證。",
+        en: "Forward join and backward split verify each other.",
       }}
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
-          <svg viewBox="0 0 160 160" className="w-full max-w-[170px]">
-            <rect x={20} y={20} width={120} height={120} fill="none" stroke="var(--foreground)" strokeWidth="1.2" strokeDasharray="3 2" />
-            <rect x={20} y={20} width={side * 12} height={side * 12} fill="#1D4ED8" fillOpacity="0.16" stroke="#1D4ED8" strokeWidth="1.6" />
-            <text x={24} y={14} className="fill-[var(--muted-foreground)] text-[9px]">面积 {area}</text>
-            <text x={24 + (side * 12) / 2 - 8} y={150} className="fill-[#1D4ED8] text-[9px]">√{area}</text>
-          </svg>
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <div className="flex">
+            <div className="flex h-6 items-center justify-center rounded-l bg-[#1D4ED8] text-[9px] text-white" style={{ width: 40 + (leg1 / 1200) * 80 }}>
+              {leg1}
+            </div>
+            <div className="flex h-6 items-center justify-center rounded-r bg-[#60A5FA] text-[9px] text-white" style={{ width: 40 + (leg2 / 1200) * 80 }}>
+              {leg2}
+            </div>
+          </div>
         </div>
-        <LabSlider spec={{ id: "area", label: { "zh-CN": "正方形面积", "zh-TW": "正方形面積", en: "Square area" }, min: 1, max: 64, step: 1, initial: 16 }} value={area} onChange={setArea} />
+        <LabSlider spec={{ id: "leg1", label: { "zh-CN": "第一段（千米）", "zh-TW": "第一段（千米）", en: "First leg (km)" }, min: 100, max: 1200, step: 4, initial: 814 }} value={leg1} onChange={setLeg1} />
+        <LabSlider spec={{ id: "leg2", label: { "zh-CN": "第二段（千米）", "zh-TW": "第二段（千米）", en: "Second leg (km)" }, min: 100, max: 1200, step: 2, initial: 1142 }} value={leg2} onChange={setLeg2} />
       </div>
     </LabShell>
   );

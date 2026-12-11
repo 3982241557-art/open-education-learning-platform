@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T01:03:47.731Z",
+  "generatedAt": "2026-12-11T01:20:58.304Z",
   "trimTailSeconds": 3,
   "totalCourses": 69,
   "courses": [
@@ -462,69 +462,69 @@
       "sourceNo": "001",
       "rawTitle": "",
       "title": {
-        "zh-CN": "正负数：努力常常像在退步",
-        "zh-TW": "正負數：努力常常像在退步",
-        "en": "Positive and Negative: Why Effort Feels Like Falling Behind"
+        "zh-CN": "一一对应：不用数数也能比多少",
+        "zh-TW": "一一對應：不用數數也能比多少",
+        "en": "One-to-One Matching: Comparing Without Counting"
       },
       "summary": {
-        "zh-CN": "总分变高了，排名却掉了，你觉得自己白努力了。用正负数，把「涨了」和「掉了」放在同一把尺子上看清楚。",
-        "zh-TW": "總分變高了，排名卻掉了，你覺得自己白努力了。用正負數，把「漲了」和「掉了」放在同一把尺子上看清楚。",
-        "en": "Your score went up but your rank went down, and it feels like wasted effort. Positive and negative numbers put \"gained\" and \"lost\" on the same ruler so you can see clearly."
+        "zh-CN": "一群乱跑的小朋友和一堆椅子，谁多谁少？不用一个个数，让每个小朋友坐一把椅子，看谁先没得配。",
+        "zh-TW": "一群亂跑的小朋友和一堆椅子，誰多誰少？不用一個個數，讓每個小朋友坐一把椅子，看誰先沒得配。",
+        "en": "A crowd of kids and a pile of chairs: which is more? Instead of counting, give each kid one chair and see who runs out first."
       },
       "tags": [
         {
-          "zh-CN": "正负数",
-          "zh-TW": "正負數",
-          "en": "Positive & negative"
+          "zh-CN": "一一对应",
+          "zh-TW": "一一對應",
+          "en": "One-to-one"
         },
         {
-          "zh-CN": "数轴",
-          "zh-TW": "數軸",
-          "en": "Number line"
+          "zh-CN": "比较多少",
+          "zh-TW": "比較多少",
+          "en": "Comparing"
         },
         {
-          "zh-CN": "方向与大小",
-          "zh-TW": "方向與大小",
-          "en": "Direction & size"
+          "zh-CN": "集合大小",
+          "zh-TW": "集合大小",
+          "en": "Set size"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "正数是往一个方向走，负数是往反方向走；数字的大小表示走了多远。",
-          "zh-TW": "正數是往一個方向走，負數是往反方向走；數字的大小表示走了多遠。",
-          "en": "A positive number goes one way, a negative number goes the other way, and the size says how far."
+          "zh-CN": "把两样东西一个对一个配起来，配不上的那一边就更多。",
+          "zh-TW": "把兩樣東西一個對一個配起來，配不上的那一邊就更多。",
+          "en": "Pair things up one to one; the side with leftovers is bigger."
         },
         "rule": {
-          "zh-CN": "同号相加、异号相减：先看方向，再看距离。",
-          "zh-TW": "同號相加、異號相減：先看方向，再看距離。",
-          "en": "Same signs add, different signs subtract: first look at the direction, then the distance."
+          "zh-CN": "配对到不能再配，落单的一方数量更多。",
+          "zh-TW": "配對到不能再配，落單的一方數量更多。",
+          "en": "Match until nothing else fits; the side left over has more."
         },
         "insight": {
-          "zh-CN": "排名是「你相对别人」，总分是「你自己」。两种数，两种感受。",
-          "zh-TW": "排名是「你相對別人」，總分是「你自己」。兩種數，兩種感受。",
-          "en": "Rank compares you with others; total score describes you alone. Two numbers, two feelings."
+          "zh-CN": "比大小不一定要数数，看「谁先没得配」就够了。",
+          "zh-TW": "比大小不一定要數數，看「誰先沒得配」就夠了。",
+          "en": "You need not count to compare: just see who runs out first."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "每项得失的分数与方向。",
-          "zh-TW": "每項得失的分數與方向。",
-          "en": "Each gain or loss, with its size and direction."
+          "zh-CN": "小朋友的人数和椅子的把数。",
+          "zh-TW": "小朋友的人數和椅子的把數。",
+          "en": "How many kids and how many chairs."
         },
         "action": {
-          "zh-CN": "把「加分」「扣分」拖到数轴的不同方向。",
-          "zh-TW": "把「加分」「扣分」拖到數軸的不同方向。",
-          "en": "Drag gains and losses to opposite sides of the number line."
+          "zh-CN": "让每个小朋友配一把椅子，拖动人数与椅数。",
+          "zh-TW": "讓每個小朋友配一把椅子，拖動人數與椅數。",
+          "en": "Pair each kid with a chair; drag the counts."
         },
         "feedback": {
-          "zh-CN": "数轴上的小球随每一步移动，并显示最终位置。",
-          "zh-TW": "數軸上的小球隨每一步移動，並顯示最終位置。",
-          "en": "A ball moves along the number line with each step and shows the final position."
+          "zh-CN": "画面显示配对成功几对、谁落单。",
+          "zh-TW": "畫面顯示配對成功幾對、誰落單。",
+          "en": "The canvas shows how many pairs match and who is left over."
         },
         "epiphany": {
-          "zh-CN": "方向相反的数相加，会互相抵消一部分。",
-          "zh-TW": "方向相反的數相加，會互相抵消一部分。",
-          "en": "Numbers pointing opposite ways partly cancel each other."
+          "zh-CN": "落单的那一方更多，不用报出任何数字。",
+          "zh-TW": "落單的那一方更多，不用報出任何數字。",
+          "en": "The leftover side is bigger, without saying any number."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -536,103 +536,103 @@
         {
           "id": "P001-q1",
           "stem": {
-            "zh-CN": "向东走 3 米记作 +3，那么向西走 5 米应该记作什么？",
-            "zh-TW": "向東走 3 米記作 +3，那麼向西走 5 米應該記作什麼？",
-            "en": "Walking 3 m east is +3. What is walking 5 m west?"
+            "zh-CN": "每个人坐一把椅子后，多出 2 把椅子，说明什么？",
+            "zh-TW": "每個人坐一把椅子後，多出 2 把椅子，說明什麼？",
+            "en": "After each kid sits, 2 chairs remain. What does that mean?"
           },
           "options": {
             "zh-CN": [
-              "+5",
-              "−5",
-              "+3",
-              "−3"
+              "椅子比人多",
+              "人比椅子多",
+              "一样多",
+              "无法判断"
             ],
             "zh-TW": [
-              "+5",
-              "−5",
-              "+3",
-              "−3"
+              "椅子比人多",
+              "人比椅子多",
+              "一樣多",
+              "無法判斷"
             ],
             "en": [
-              "+5",
-              "−5",
-              "+3",
-              "−3"
+              "More chairs than kids",
+              "More kids than chairs",
+              "Equal",
+              "Cannot tell"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "相反的方向用相反的符号，向西就是负，走 5 米就是 −5。",
-            "zh-TW": "相反的方向用相反的符號，向西就是負，走 5 米就是 −5。",
-            "en": "The opposite direction takes the opposite sign, so 5 m west is −5."
+            "zh-CN": "椅子还有剩余，说明椅子更多。",
+            "zh-TW": "椅子還有剩餘，說明椅子更多。",
+            "en": "Chairs are left over, so there are more chairs."
           }
         },
         {
           "id": "P001-q2",
           "stem": {
-            "zh-CN": "(−2) + (+5) 等于多少？",
-            "zh-TW": "(−2) + (+5) 等於多少？",
-            "en": "What is (−2) + (+5)?"
+            "zh-CN": "一一对应的最大好处是？",
+            "zh-TW": "一一對應的最大好處是？",
+            "en": "The biggest benefit of one-to-one matching?"
           },
           "options": {
             "zh-CN": [
-              "−7",
-              "+7",
-              "+3",
-              "−3"
+              "不用数数也能比多少",
+              "算得更快",
+              "更整齐",
+              "更容易记"
             ],
             "zh-TW": [
-              "−7",
-              "+7",
-              "+3",
-              "−3"
+              "不用數數也能比多少",
+              "算得更快",
+              "更整齊",
+              "更容易記"
             ],
             "en": [
-              "−7",
-              "+7",
-              "+3",
-              "−3"
+              "Compare without counting",
+              "Faster arithmetic",
+              "Neater",
+              "Easier to remember"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "一正一负先抵消：5 − 2 = 3，剩下的方向是正的，所以是 +3。",
-            "zh-TW": "一正一負先抵消：5 − 2 = 3，剩下的方向是正的，所以是 +3。",
-            "en": "Opposite signs partly cancel: 5 − 2 = 3, and the leftover points positive, so +3."
+            "zh-CN": "直接把两样东西配对，绕开抽象的计算。",
+            "zh-TW": "直接把兩樣東西配對，繞開抽象的計算。",
+            "en": "Pairing directly skips abstract calculation."
           }
         },
         {
           "id": "P001-q3",
           "stem": {
-            "zh-CN": "在数轴上，−4 和 +4 哪个离 0 更近？",
-            "zh-TW": "在數軸上，−4 和 +4 哪個離 0 更近？",
-            "en": "On the number line, which is closer to 0: −4 or +4?"
+            "zh-CN": "5 个小朋友、5 把椅子，配对后会怎样？",
+            "zh-TW": "5 個小朋友、5 把椅子，配對後會怎樣？",
+            "en": "5 kids and 5 chairs: what happens after pairing?"
           },
           "options": {
             "zh-CN": [
-              "−4",
-              "+4",
-              "一样近",
-              "无法比较"
+              "刚好配完，一样多",
+              "剩椅子",
+              "剩人",
+              "配不上"
             ],
             "zh-TW": [
-              "−4",
-              "+4",
-              "一樣近",
-              "無法比較"
+              "剛好配完，一樣多",
+              "剩椅子",
+              "剩人",
+              "配不上"
             ],
             "en": [
-              "−4",
-              "+4",
-              "They are equally close",
-              "Cannot tell"
+              "All matched, equal",
+              "Chairs left",
+              "Kids left",
+              "Nothing matches"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "距离只看大小不看方向，两个数都离 0 有 4 格，所以一样近。",
-            "zh-TW": "距離只看大小不看方向，兩個數都離 0 有 4 格，所以一樣近。",
-            "en": "Distance ignores direction: both are 4 steps from 0, so equally close."
+            "zh-CN": "一个对一个正好配完，说明一样多。",
+            "zh-TW": "一個對一個正好配完，說明一樣多。",
+            "en": "They pair exactly, so the counts are equal."
           }
         }
       ],
@@ -1246,69 +1246,69 @@
       "sourceNo": "002",
       "rawTitle": "",
       "title": {
-        "zh-CN": "绝对值：真实世界从不看方向",
-        "zh-TW": "絕對值：真實世界從不看方向",
-        "en": "Absolute Value: The Real World Ignores Direction"
+        "zh-CN": "零的两层魔法：占位与放大",
+        "zh-TW": "零的兩層魔法：占位與放大",
+        "en": "The Two Powers of Zero: Empty and Amplify"
       },
       "summary": {
-        "zh-CN": "往东跑 50 米、往西跑 50 米，累不累是一样的。绝对值只问「花了多少力气」，不问往哪走。",
-        "zh-TW": "往東跑 50 米、往西跑 50 米，累不累是一樣的。絕對值只問「花了多少力氣」，不問往哪走。",
-        "en": "Running 50 m east or 50 m west tires you the same. Absolute value asks only how much effort, not which way."
+        "zh-CN": "零代表什么都没有，可放在 1 后面就变成了 10。它自己不占数值，却把前面的数字一路推到十位、百位。",
+        "zh-TW": "零代表什麼都沒有，可放在 1 後面就變成了 10。它自己不占數值，卻把前面的數字一路推到十位、百位。",
+        "en": "Zero stands for nothing, yet after 1 it makes 10. It holds an empty place while pushing the digits before it into tens and hundreds."
       },
       "tags": [
         {
-          "zh-CN": "绝对值",
-          "zh-TW": "絕對值",
-          "en": "Absolute value"
+          "zh-CN": "零",
+          "zh-TW": "零",
+          "en": "Zero"
         },
         {
-          "zh-CN": "距离",
-          "zh-TW": "距離",
-          "en": "Distance"
+          "zh-CN": "占位",
+          "zh-TW": "占位",
+          "en": "Placeholder"
         },
         {
-          "zh-CN": "正负号",
-          "zh-TW": "正負號",
-          "en": "Sign"
+          "zh-CN": "十进位置制",
+          "zh-TW": "十進位置制",
+          "en": "Place value"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "绝对值是一个数离 0 有多远，永远不是负数。",
-          "zh-TW": "絕對值是一個數離 0 有多遠，永遠不是負數。",
-          "en": "Absolute value is how far a number is from 0, and it is never negative."
+          "zh-CN": "零既是「空」，也是「占位」：占住一个位置，让前面的数放大十倍。",
+          "zh-TW": "零既是「空」，也是「占位」：占住一個位置，讓前面的數放大十倍。",
+          "en": "Zero is both empty and a placeholder: it holds a spot so earlier digits grow ten times."
         },
         "rule": {
-          "zh-CN": "|a| 表示 a 到 0 的距离：|−5| = |+5| = 5。",
-          "zh-TW": "|a| 表示 a 到 0 的距離：|−5| = |+5| = 5。",
-          "en": "|a| is the distance from a to 0: |−5| = |+5| = 5."
+          "zh-CN": "每多一个 0，前面的数字就被推到更高一位。",
+          "zh-TW": "每多一個 0，前面的數字就被推到更高一位。",
+          "en": "Each extra 0 pushes the earlier digits one place higher."
         },
         "insight": {
-          "zh-CN": "力气有大小，方向各不相同。先分离这两件事，问题就简单了。",
-          "zh-TW": "力氣有大小，方向各不相同。先分離這兩件事，問題就簡單了。",
-          "en": "Effort has a size and a direction. Separate them and the problem gets simpler."
+          "zh-CN": "价签后面的一长串 0 藏着真实的放大作用，它们把价值推得更高。",
+          "zh-TW": "價籤後面的一長串 0 藏著真實的放大作用，它們把價值推得更高。",
+          "en": "The trailing zeros on a price tag do real amplification, pushing value higher."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "每一步的方向与长度。",
-          "zh-TW": "每一步的方向與長度。",
-          "en": "Direction and length of each step."
+          "zh-CN": "零的个数与前面的数字。",
+          "zh-TW": "零的個數與前面的數字。",
+          "en": "How many zeros and the leading digit."
         },
         "action": {
-          "zh-CN": "给几条腿设置不同的方向和长度。",
-          "zh-TW": "給幾條腿設置不同的方向和長度。",
-          "en": "Give several legs different directions and lengths."
+          "zh-CN": "在数字后添加 0，观察它被推到哪一位。",
+          "zh-TW": "在數字後添加 0，觀察它被推到哪一位。",
+          "en": "Add zeros and watch the digit move to higher places."
         },
         "feedback": {
-          "zh-CN": "画面显示净位置，同时显示走过的总路程。",
-          "zh-TW": "畫面顯示淨位置，同時顯示走過的總路程。",
-          "en": "The canvas shows net position alongside total distance walked."
+          "zh-CN": "画面显示每位上的数字与最终数值。",
+          "zh-TW": "畫面顯示每位上的數字與最終數值。",
+          "en": "The canvas shows each place and the final value."
         },
         "epiphany": {
-          "zh-CN": "净位置可以抵消，路程（绝对值之积）却一直累加。",
-          "zh-TW": "淨位置可以抵消，路程（絕對值之積）卻一直累加。",
-          "en": "Net position can cancel, but distance travelled keeps adding up."
+          "zh-CN": "零自己空无一物，却稳稳托住了整数的底盘。",
+          "zh-TW": "零自己空無一物，卻穩穩托住了整數的底盤。",
+          "en": "Zero holds nothing, yet it steadies the whole number."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -1320,103 +1320,103 @@
         {
           "id": "P002-q1",
           "stem": {
-            "zh-CN": "|−7| 等于多少？",
-            "zh-TW": "|−7| 等於多少？",
-            "en": "What is |−7|?"
+            "zh-CN": "在 1 后面加一个 0，变成多少？",
+            "zh-TW": "在 1 後面加一個 0，變成多少？",
+            "en": "Add one 0 after 1:"
           },
           "options": {
             "zh-CN": [
-              "−7",
-              "0",
-              "7",
-              "±7"
+              "10",
+              "1",
+              "2",
+              "100"
             ],
             "zh-TW": [
-              "−7",
-              "0",
-              "7",
-              "±7"
+              "10",
+              "1",
+              "2",
+              "100"
             ],
             "en": [
-              "−7",
-              "0",
-              "7",
-              "±7"
+              "10",
+              "1",
+              "2",
+              "100"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "−7 离 0 有 7 格，距离不带符号，所以是 7。",
-            "zh-TW": "−7 離 0 有 7 格，距離不帶符號，所以是 7。",
-            "en": "−7 is 7 steps from 0, and distance has no sign, so 7."
+            "zh-CN": "0 占住个位，把 1 推到十位，变成 10。",
+            "zh-TW": "0 占住個位，把 1 推到十位，變成 10。",
+            "en": "The 0 holds the ones place and pushes 1 to tens, making 10."
           }
         },
         {
           "id": "P002-q2",
           "stem": {
-            "zh-CN": "|3 − 8| 等于多少？",
-            "zh-TW": "|3 − 8| 等於多少？",
-            "en": "What is |3 − 8|?"
+            "zh-CN": "在 1 后面加两个 0，变成多少？",
+            "zh-TW": "在 1 後面加兩個 0，變成多少？",
+            "en": "Add two 0s after 1:"
           },
           "options": {
             "zh-CN": [
-              "11",
-              "−5",
-              "5",
-              "3"
+              "100",
+              "10",
+              "110",
+              "20"
             ],
             "zh-TW": [
-              "11",
-              "−5",
-              "5",
-              "3"
+              "100",
+              "10",
+              "110",
+              "20"
             ],
             "en": [
-              "11",
-              "−5",
-              "5",
-              "3"
+              "100",
+              "10",
+              "110",
+              "20"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "先算括号里：3 − 8 = −5，再取绝对值 |−5| = 5。",
-            "zh-TW": "先算括號裡：3 − 8 = −5，再取絕對值 |−5| = 5。",
-            "en": "First 3 − 8 = −5, then |−5| = 5."
+            "zh-CN": "1 被推到百位，就是 100。",
+            "zh-TW": "1 被推到百位，就是 100。",
+            "en": "1 moves to hundreds, giving 100."
           }
         },
         {
           "id": "P002-q3",
           "stem": {
-            "zh-CN": "下面哪个说法正确？",
-            "zh-TW": "下面哪個說法正確？",
-            "en": "Which statement is correct?"
+            "zh-CN": "零自己有没有数值？",
+            "zh-TW": "零自己有沒有數值？",
+            "en": "Does zero itself carry a value?"
           },
           "options": {
             "zh-CN": [
-              "绝对值可以是负数",
-              "绝对值一定不是负数",
-              "只有正数有绝对值",
-              "绝对值等于原数"
+              "没有，它只占位",
+              "有，等于 1",
+              "有，等于 10",
+              "有时有有时没有"
             ],
             "zh-TW": [
-              "絕對值可以是負數",
-              "絕對值一定不是負數",
-              "只有正數有絕對值",
-              "絕對值等於原數"
+              "沒有，它只占位",
+              "有，等於 1",
+              "有，等於 10",
+              "有時有有時沒有"
             ],
             "en": [
-              "Absolute value can be negative",
-              "Absolute value is never negative",
-              "Only positive numbers have it",
-              "It always equals the number"
+              "No, it only holds a place",
+              "Yes, it's 1",
+              "Yes, it's 10",
+              "Sometimes"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "绝对值是距离，距离最小是 0，不会是负数。",
-            "zh-TW": "絕對值是距離，距離最小是 0，不會是負數。",
-            "en": "Absolute value is a distance, at least 0, never negative."
+            "zh-CN": "零是空，但空出一个位置给别的数字。",
+            "zh-TW": "零是空，但空出一個位置給別的數字。",
+            "en": "Zero is empty, but it reserves a place for others."
           }
         }
       ],
@@ -1838,69 +1838,69 @@
       "sourceNo": "003",
       "rawTitle": "",
       "title": {
-        "zh-CN": "数轴与时间：一次只采一个刻度",
-        "zh-TW": "數軸與時間：一次只採一個刻度",
-        "en": "The Number Line and Time: One Beat at a Time"
+        "zh-CN": "藏起来的鱼：整体减去已知",
+        "zh-TW": "藏起來的魚：整體減去已知",
+        "en": "Hidden Fish: Whole Minus Known"
       },
       "summary": {
-        "zh-CN": "脑子卡住，是因为它想在同一个平面上处理所有事情。数轴把乱糟糟的事情排成一条线，一次只看一个点。",
-        "zh-TW": "腦子卡住，是因為它想在同一個平面上處理所有事情。數軸把亂糟糟的事情排成一條線，一次只看一個點。",
-        "en": "Your mind freezes because it tries to handle everything at once. The number line lays it out in a row so you look at one point at a time."
+        "zh-CN": "桌上一共 7 条鱼，左手有 3 条，右手握着看不见。不用打开拳头，7 − 3 = 4，就知道右手有 4 条。",
+        "zh-TW": "桌上一共 7 條魚，左手有 3 條，右手握著看不見。不用打開拳頭，7 − 3 = 4，就知道右手有 4 條。",
+        "en": "Seven fish in all, three in the left hand, the right hand closed. Without opening it, 7 − 3 = 4 tells you the right hand holds four."
       },
       "tags": [
         {
-          "zh-CN": "数轴",
-          "zh-TW": "數軸",
-          "en": "Number line"
+          "zh-CN": "整体与部分",
+          "zh-TW": "整體與部分",
+          "en": "Whole & part"
         },
         {
-          "zh-CN": "时间管理",
-          "zh-TW": "時間管理",
-          "en": "Time"
+          "zh-CN": "减法",
+          "zh-TW": "減法",
+          "en": "Subtraction"
         },
         {
-          "zh-CN": "排序",
-          "zh-TW": "排序",
-          "en": "Ordering"
+          "zh-CN": "未知数",
+          "zh-TW": "未知數",
+          "en": "Unknown"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "数轴是一条有起点、有方向、有刻度的直线，每个点都有一个数。",
-          "zh-TW": "數軸是一條有起點、有方向、有刻度的直線，每個點都有一個數。",
-          "en": "A number line is a straight line with an origin, a direction, and marks, where every point has a number."
+          "zh-CN": "整体 = 已知部分 + 未知部分，所以未知 = 整体 − 已知。",
+          "zh-TW": "整體 = 已知部分 + 未知部分，所以未知 = 整體 − 已知。",
+          "en": "Whole = known + unknown, so unknown = whole − known."
         },
         "rule": {
-          "zh-CN": "先排序，再逐个处理：把任务放到数轴上，只处理当前刻度。",
-          "zh-TW": "先排序，再逐個處理：把任務放到數軸上，只處理當前刻度。",
-          "en": "Order first, then process one at a time: place tasks on the line and handle only the current mark."
+          "zh-CN": "总数不变时，藏起来的数量一定能被推算出来。",
+          "zh-TW": "總數不變時，藏起來的數量一定能被推算出來。",
+          "en": "If the total is fixed, the hidden amount can always be deduced."
         },
         "insight": {
-          "zh-CN": "时间是「一维」的，事情也只能一件一件做。把压力从平面压回一条线。",
-          "zh-TW": "時間是「一維」的，事情也只能一件一件做。把壓力從平面壓回一條線。",
-          "en": "Time is one-dimensional and tasks happen one at a time. Flatten the pressure back onto a single line."
+          "zh-CN": "未知数就像紧握的拳头，用总数一减就能看穿底牌。",
+          "zh-TW": "未知數就像緊握的拳頭，用總數一減就能看穿底牌。",
+          "en": "An unknown is a closed fist: subtracting from the total reveals it."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "每件事需要多少分钟。",
-          "zh-TW": "每件事需要多少分鐘。",
-          "en": "How many minutes each task takes."
+          "zh-CN": "总数、左手可见条数。",
+          "zh-TW": "總數、左手可見條數。",
+          "en": "Total and the visible left-hand fish."
         },
         "action": {
-          "zh-CN": "把任务拖到时间轴的不同位置。",
-          "zh-TW": "把任務拖到時間軸的不同位置。",
-          "en": "Drag tasks to different spots on the time line."
+          "zh-CN": "拖动总数与左手条数，观察右手被推算出来。",
+          "zh-TW": "拖動總數與左手條數，觀察右手被推算出來。",
+          "en": "Drag the total and left count and watch the right hand be deduced."
         },
         "feedback": {
-          "zh-CN": "时间轴高亮当前任务，后面的任务依次排开。",
-          "zh-TW": "時間軸高亮當前任務，後面的任務依次排開。",
-          "en": "The timeline highlights the current task and lines up the rest in order."
+          "zh-CN": "画面显示三条小鱼：总数、已知、未知。",
+          "zh-TW": "畫面顯示三條小魚：總數、已知、未知。",
+          "en": "The canvas shows total, known and unknown."
         },
         "epiphany": {
-          "zh-CN": "只看当前那一个刻度，焦虑就没了落脚点。",
-          "zh-TW": "只看當前那一個刻度，焦慮就沒了落腳點。",
-          "en": "Looking only at the current mark leaves anxiety nowhere to stand."
+          "zh-CN": "整体减去已知，必然等于未知。",
+          "zh-TW": "整體減去已知，必然等於未知。",
+          "en": "Whole minus known always equals unknown."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -1912,103 +1912,103 @@
         {
           "id": "P003-q1",
           "stem": {
-            "zh-CN": "数轴上的点越靠右，数怎么样？",
-            "zh-TW": "數軸上的點越靠右，數怎麼樣？",
-            "en": "On the number line, points further right are?"
+            "zh-CN": "一共 7 条鱼，左手 3 条，右手几条？",
+            "zh-TW": "一共 7 條魚，左手 3 條，右手幾條？",
+            "en": "7 fish, 3 in the left hand: how many in the right?"
           },
           "options": {
             "zh-CN": [
-              "越大",
-              "越小",
-              "不变",
-              "都是负数"
+              "4",
+              "3",
+              "7",
+              "10"
             ],
             "zh-TW": [
-              "越大",
-              "越小",
-              "不變",
-              "都是負數"
+              "4",
+              "3",
+              "7",
+              "10"
             ],
             "en": [
-              "Larger",
-              "Smaller",
-              "Unchanged",
-              "Always negative"
+              "4",
+              "3",
+              "7",
+              "10"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "数轴从左到右数字变大。",
-            "zh-TW": "數軸從左到右數字變大。",
-            "en": "Numbers grow from left to right on the line."
+            "zh-CN": "7 − 3 = 4。",
+            "zh-TW": "7 − 3 = 4。",
+            "en": "7 − 3 = 4."
           }
         },
         {
           "id": "P003-q2",
           "stem": {
-            "zh-CN": "−2 和 1 哪个在数轴上更靠左？",
-            "zh-TW": "−2 和 1 哪個在數軸上更靠左？",
-            "en": "Which is further left on the number line, −2 or 1?"
+            "zh-CN": "总数 10，已知 6，未知是多少？",
+            "zh-TW": "總數 10，已知 6，未知是多少？",
+            "en": "Total 10, known 6: unknown is?"
           },
           "options": {
             "zh-CN": [
-              "−2",
-              "1",
-              "一样",
-              "重叠"
+              "4",
+              "6",
+              "16",
+              "10"
             ],
             "zh-TW": [
-              "−2",
-              "1",
-              "一樣",
-              "重疊"
+              "4",
+              "6",
+              "16",
+              "10"
             ],
             "en": [
-              "−2",
-              "1",
-              "Same place",
-              "They overlap"
+              "4",
+              "6",
+              "16",
+              "10"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "−2 比 1 小，所以更靠左。",
-            "zh-TW": "−2 比 1 小，所以更靠左。",
-            "en": "−2 is smaller than 1, so it sits further left."
+            "zh-CN": "未知 = 整体 − 已知 = 10 − 6 = 4。",
+            "zh-TW": "未知 = 整體 − 已知 = 10 − 6 = 4。",
+            "en": "Unknown = 10 − 6 = 4."
           }
         },
         {
           "id": "P003-q3",
           "stem": {
-            "zh-CN": "一段 30 分钟的作业，在时间轴上是多长一段？",
-            "zh-TW": "一段 30 分鐘的作業，在時間軸上是多長一段？",
-            "en": "A 30-minute task is how long on a time line?"
+            "zh-CN": "为什么不能直接打开拳头数？",
+            "zh-TW": "為什麼不能直接打開拳頭數？",
+            "en": "Why can't you just open the fist?"
           },
           "options": {
             "zh-CN": [
-              "一个点",
-              "30 个单位的一小段",
-              "无穷长",
-              "没有长度"
+              "拳头是隐藏的未知，要靠推理",
+              "拳头太小",
+              "鱼会跑",
+              "没有原因"
             ],
             "zh-TW": [
-              "一個點",
-              "30 個單位的一小段",
-              "無窮長",
-              "沒有長度"
+              "拳頭是隱藏的未知，要靠推理",
+              "拳頭太小",
+              "魚會跑",
+              "沒有原因"
             ],
             "en": [
-              "A single point",
-              "A short span of 30 units",
-              "Infinitely long",
-              "No length"
+              "It hides the unknown, so you reason it out",
+              "It's too small",
+              "Fish escape",
+              "No reason"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "时间有先后也有长短，30 分钟就是 30 个单位的一段。",
-            "zh-TW": "時間有先後也有長短，30 分鐘就是 30 個單位的一段。",
-            "en": "Time has order and length: 30 minutes is a span of 30 units."
+            "zh-CN": "看不见的部分要用总数推算，这正是未知数的意义。",
+            "zh-TW": "看不見的部分要用總數推算，這正是未知數的意義。",
+            "en": "The hidden part is deduced from the total, which is what an unknown is for."
           }
         }
       ],
@@ -2430,69 +2430,69 @@
       "sourceNo": "004",
       "rawTitle": "",
       "title": {
-        "zh-CN": "分数与分工：重新定义「单位一」",
-        "zh-TW": "分數與分工：重新定義「單位一」",
-        "en": "Fractions and Sharing: Redefining \"One Unit\""
+        "zh-CN": "传递性：借中间人比大小",
+        "zh-TW": "傳遞性：借中間人比大小",
+        "en": "Transitivity: Comparing Through a Middle"
       },
       "summary": {
-        "zh-CN": "小组做作业总有人吃亏，因为大家默认每份一样大。分数提醒你：先问「一」是谁，再谈分几份。",
-        "zh-TW": "小組做作業總有人吃虧，因為大家默認每份一樣大。分數提醒你：先問「一」是誰，再談分幾份。",
-        "en": "In group work someone always feels short-changed because we assume equal shares. Fractions remind you: first ask what \"one\" is, then how many parts."
+        "zh-CN": "哥哥比弟弟高，可两人没法站在一起。只要你和他们都比过：哥哥 > 你 > 弟弟，中间的你一抵消，结论就传下来了。",
+        "zh-TW": "哥哥比弟弟高，可兩人都沒法站在一起。只要你和他們都比過：哥哥 > 你 > 弟弟，中間的你一抵消，結論就傳下來了。",
+        "en": "The elder brother is taller than the younger, yet they can't stand side by side. Once you compare with both, elder > you > younger, and cancelling you carries the result down."
       },
       "tags": [
         {
-          "zh-CN": "分数",
-          "zh-TW": "分數",
-          "en": "Fractions"
+          "zh-CN": "传递性",
+          "zh-TW": "傳遞性",
+          "en": "Transitivity"
         },
         {
-          "zh-CN": "单位一",
-          "zh-TW": "單位一",
-          "en": "Unit whole"
+          "zh-CN": "比大小",
+          "zh-TW": "比大小",
+          "en": "Comparing"
         },
         {
-          "zh-CN": "公平分工",
-          "zh-TW": "公平分工",
-          "en": "Fair sharing"
+          "zh-CN": "逻辑推理",
+          "zh-TW": "邏輯推理",
+          "en": "Reasoning"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "分数 a/b 表示把「一个整体」平均分成 b 份，取其中 a 份。",
-          "zh-TW": "分數 a/b 表示把「一個整體」平均分成 b 份，取其中 a 份。",
-          "en": "A fraction a/b means splitting one whole into b equal parts and taking a of them."
+          "zh-CN": "若 a > b 且 b > c，就能推出 a > c。",
+          "zh-TW": "若 a > b 且 b > c，就能推出 a > c。",
+          "en": "If a > b and b > c, then a > c."
         },
         "rule": {
-          "zh-CN": "先确定「单位一」是什么，分母才说得清。",
-          "zh-TW": "先確定「單位一」是什麼，分母才說得清。",
-          "en": "Fix what the \"one unit\" is before the denominator means anything."
+          "zh-CN": "中间的 b 像桥梁，两边一抵消，大小关系就传下去。",
+          "zh-TW": "中間的 b 像橋樑，兩邊一抵消，大小關係就傳下去。",
+          "en": "The middle b is a bridge; cancelling it passes the relation along."
         },
         "insight": {
-          "zh-CN": "公平的关键在于每人的「单位一」先对齐，再谈分多少。",
-          "zh-TW": "公平的關鍵在於每人的「單位一」先對齊，再談分多少。",
-          "en": "Fairness starts by aligning everyone's unit, then dividing."
+          "zh-CN": "两人没见面，也能靠逻辑给它们排好高低。",
+          "zh-TW": "兩人沒見面，也能靠邏輯給它們排好高低。",
+          "en": "Even without meeting, logic can rank them."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "整体的长度与要分成几份。",
-          "zh-TW": "整體的長度與要分成幾份。",
-          "en": "The size of the whole and the number of parts."
+          "zh-CN": "三个数的相对大小。",
+          "zh-TW": "三個數的相對大小。",
+          "en": "The relative sizes of three numbers."
         },
         "action": {
-          "zh-CN": "拖动份数，观察每份如何变化。",
-          "zh-TW": "拖動份數，觀察每份如何變化。",
-          "en": "Drag the number of parts and watch each share change."
+          "zh-CN": "拖动三个数，观察 a > b、b > c 时 a 与 c 的关系。",
+          "zh-TW": "拖動三個數，觀察 a > b、b > c 時 a 與 c 的關係。",
+          "en": "Drag three numbers and watch a vs c when a > b and b > c."
         },
         "feedback": {
-          "zh-CN": "整条被切成等份，并显示每份的分数与小数。",
-          "zh-TW": "整條被切成等份，並顯示每份的分數與小數。",
-          "en": "The bar splits into equal parts showing each as a fraction and decimal."
+          "zh-CN": "画面显示三段比较与传递出的结论。",
+          "zh-TW": "畫面顯示三段比較與傳遞出的結論。",
+          "en": "The canvas shows the two links and the carried conclusion."
         },
         "epiphany": {
-          "zh-CN": "分母越大，每份越小；同样的「一」，能被切得很不一样。",
-          "zh-TW": "分母越大，每份越小；同樣的「一」，能被切得很不一樣。",
-          "en": "A bigger denominator means smaller shares: the same \"one\" can be split very differently."
+          "zh-CN": "中间人一抵消，两端的顺序自动确定。",
+          "zh-TW": "中間人一抵消，兩端的順序自動確定。",
+          "en": "Cancel the middle and the ends are ordered automatically."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -2504,103 +2504,103 @@
         {
           "id": "P004-q1",
           "stem": {
-            "zh-CN": "把一块披萨平均分成 4 份，吃 1 份，吃了多少？",
-            "zh-TW": "把一塊披薩平均分成 4 份，吃 1 份，吃了多少？",
-            "en": "A pizza is cut into 4 equal slices and you eat 1. How much did you eat?"
+            "zh-CN": "8 块 > 6 块，6 块 > 3 块，所以？",
+            "zh-TW": "8 塊 > 6 塊，6 塊 > 3 塊，所以？",
+            "en": "8 > 6 and 6 > 3, so?"
           },
           "options": {
             "zh-CN": [
-              "1/4",
-              "4/1",
-              "1/2",
-              "3/4"
+              "8 > 3",
+              "8 < 3",
+              "8 = 3",
+              "无法判断"
             ],
             "zh-TW": [
-              "1/4",
-              "4/1",
-              "1/2",
-              "3/4"
+              "8 > 3",
+              "8 < 3",
+              "8 = 3",
+              "無法判斷"
             ],
             "en": [
-              "1/4",
-              "4/1",
-              "1/2",
-              "3/4"
+              "8 > 3",
+              "8 < 3",
+              "8 = 3",
+              "Cannot tell"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "平均分 4 份取 1 份，就是 1/4。",
-            "zh-TW": "平均分 4 份取 1 份，就是 1/4。",
-            "en": "Four equal parts, one taken, gives 1/4."
+            "zh-CN": "借中间的 6 传递：8 > 3。",
+            "zh-TW": "借中間的 6 傳遞：8 > 3。",
+            "en": "Through the middle 6: 8 > 3."
           }
         },
         {
           "id": "P004-q2",
           "stem": {
-            "zh-CN": "1/2 和 2/4 哪个更大？",
-            "zh-TW": "1/2 和 2/4 哪個更大？",
-            "en": "Which is larger, 1/2 or 2/4?"
+            "zh-CN": "传递性需要的两个条件是？",
+            "zh-TW": "傳遞性需要的兩個條件是？",
+            "en": "What two conditions does transitivity need?"
           },
           "options": {
             "zh-CN": [
-              "1/2",
-              "2/4",
-              "一样大",
-              "无法比较"
+              "a > b 且 b > c",
+              "a = b 且 b = c",
+              "a > b 且 a > c",
+              "a < b 且 b > c"
             ],
             "zh-TW": [
-              "1/2",
-              "2/4",
-              "一樣大",
-              "無法比較"
+              "a > b 且 b > c",
+              "a = b 且 b = c",
+              "a > b 且 a > c",
+              "a < b 且 b > c"
             ],
             "en": [
-              "1/2",
-              "2/4",
-              "They are equal",
-              "Cannot compare"
+              "a > b and b > c",
+              "a = b and b = c",
+              "a > b and a > c",
+              "a < b and b > c"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "2/4 约分就是 1/2，两者相等。",
-            "zh-TW": "2/4 約分就是 1/2，兩者相等。",
-            "en": "2/4 reduces to 1/2, so they are equal."
+            "zh-CN": "两段首尾相扣，才能传递。",
+            "zh-TW": "兩段首尾相扣，才能傳遞。",
+            "en": "The two links must chain: end to start."
           }
         },
         {
           "id": "P004-q3",
           "stem": {
-            "zh-CN": "分母 8 表示什么？",
-            "zh-TW": "分母 8 表示什麼？",
-            "en": "What does the denominator 8 mean?"
+            "zh-CN": "哥哥 > 你，你 > 弟弟，那么哥哥和弟弟？",
+            "zh-TW": "哥哥 > 你，你 > 弟弟，那麼哥哥和弟弟？",
+            "en": "Brother > you > little brother, so brother vs little brother?"
           },
           "options": {
             "zh-CN": [
-              "取了 8 份",
-              "整体分成 8 份",
-              "有 8 个整体",
-              "结果是 8"
+              "哥哥 > 弟弟",
+              "哥哥 < 弟弟",
+              "一样高",
+              "不知道"
             ],
             "zh-TW": [
-              "取了 8 份",
-              "整體分成 8 份",
-              "有 8 個整體",
-              "結果是 8"
+              "哥哥 > 弟弟",
+              "哥哥 < 弟弟",
+              "一樣高",
+              "不知道"
             ],
             "en": [
-              "8 parts taken",
-              "The whole is split into 8 parts",
-              "There are 8 wholes",
-              "The result is 8"
+              "Brother > little brother",
+              "Brother < little brother",
+              "Equal",
+              "Unknown"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "分母是「平均分成几份」，分子才是「取了几份」。",
-            "zh-TW": "分母是「平均分成幾份」，分子才是「取了幾份」。",
-            "en": "The denominator is how many parts the whole splits into; the numerator is how many you take."
+            "zh-CN": "你是桥梁，中间的你不比了，哥哥一定更高。",
+            "zh-TW": "你是橋樑，中間的你不比了，哥哥一定更高。",
+            "en": "You are the bridge; removing you, the elder is taller."
           }
         }
       ],
@@ -3022,69 +3022,69 @@
       "sourceNo": "005",
       "rawTitle": "",
       "title": {
-        "zh-CN": "根号：给不可避免的毛刺一个确定值",
-        "zh-TW": "根號：給不可避免的毛刺一個確定值",
-        "en": "Square Roots: Giving the Inevitable Wobble a Fixed Value"
+        "zh-CN": "加减互逆：顺着拼，倒着拆",
+        "zh-TW": "加減互逆：順著拼，倒著拆",
+        "en": "Inverse Operations: Build Forward, Undo Backward"
       },
       "summary": {
-        "zh-CN": "写错一个字就想撕掉整页纸？完美的图形也自带抹不掉的误差。根号告诉我们：有些答案不是整数，但它依然是确定的。",
-        "zh-TW": "寫錯一個字就想撕掉整頁紙？完美的圖形也自帶抹不掉的誤差。根號告訴我們：有些答案不是整數，但它依然是確定的。",
-        "en": "One typo and you want to tear up the page? Even perfect shapes carry unavoidable error. The square root says: some answers are not whole numbers, yet still exact."
+        "zh-CN": "西宁到格尔木 814 千米，格尔木到拉萨 1142 千米。拼起来是加法得 1956；知道总长求其中一段，就是倒着拆的减法。",
+        "zh-TW": "西寧到格爾木 814 千米，格爾木到拉薩 1142 千米。拼起來是加法得 1956；知道總長求其中一段，就是倒著拆的減法。",
+        "en": "Xining–Golmud is 814 km and Golmud–Lhasa 1142 km. Joining them is addition (1956); finding one leg from the total is subtraction, the backward undo."
       },
       "tags": [
         {
-          "zh-CN": "根号",
-          "zh-TW": "根號",
-          "en": "Square root"
+          "zh-CN": "加法",
+          "zh-TW": "加法",
+          "en": "Addition"
         },
         {
-          "zh-CN": "面积与边长",
-          "zh-TW": "面積與邊長",
-          "en": "Area & side"
+          "zh-CN": "减法",
+          "zh-TW": "減法",
+          "en": "Subtraction"
         },
         {
-          "zh-CN": "近似值",
-          "zh-TW": "近似值",
-          "en": "Approximation"
+          "zh-CN": "逆运算",
+          "zh-TW": "逆運算",
+          "en": "Inverse"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "√a 是「平方之后等于 a 的数」：面积是 a 的正方形，边长就是 √a。",
-          "zh-TW": "√a 是「平方之後等於 a 的數」：面積是 a 的正方形，邊長就是 √a。",
-          "en": "√a is the number that squares to a: a square of area a has side √a."
+          "zh-CN": "加法把部分拼成整体，减法把整体拆回部分，两者互为逆运算。",
+          "zh-TW": "加法把部分拼成整體，減法把整體拆回部分，兩者互為逆運算。",
+          "en": "Addition joins parts into a whole; subtraction splits it back; they are inverses."
         },
         "rule": {
-          "zh-CN": "√(b²) = b（b ≥ 0）；√a 夹在两个整数之间时可以让误差越来越小。",
-          "zh-TW": "√(b²) = b（b ≥ 0）；√a 夾在兩個整數之間時可以讓誤差越來越小。",
-          "en": "√(b²) = b for b ≥ 0; when √a lies between two integers you can shrink the error step by step."
+          "zh-CN": "拼起来用加，拆开用减；算完可以顺着拼一次来检查。",
+          "zh-TW": "拼起來用加，拆開用減；算完可以順著拼一次來檢查。",
+          "en": "Join with addition, split with subtraction, and re-join to check."
         },
         "insight": {
-          "zh-CN": "不完美不代表不确定。接受误差存在，并把它的范围说清楚，反而更可靠。",
-          "zh-TW": "不完美不代表不確定。接受誤差存在，並把它的範圍說清楚，反而更可靠。",
-          "en": "Imperfect is not the same as uncertain. Accepting error and stating its range makes things more reliable, not less."
+          "zh-CN": "只要没有凭空消失或增加，总数守恒，加减就永远能互相校对。",
+          "zh-TW": "只要沒有憑空消失或增加，總數守恆，加減就永遠能互相校對。",
+          "en": "With nothing lost or gained, the total is conserved, so the two operations check each other."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "正方形的面积。",
-          "zh-TW": "正方形的面積。",
-          "en": "The area of the square."
+          "zh-CN": "两段长度与总长。",
+          "zh-TW": "兩段長度與總長。",
+          "en": "Two legs and the total."
         },
         "action": {
-          "zh-CN": "拖动面积，观察边长如何变化。",
-          "zh-TW": "拖動面積，觀察邊長如何變化。",
-          "en": "Drag the area and watch the side length change."
+          "zh-CN": "拖动两段，观察拼起来与拆开。",
+          "zh-TW": "拖動兩段，觀察拼起來與拆開。",
+          "en": "Drag the two legs and watch join versus split."
         },
         "feedback": {
-          "zh-CN": "显示面积的平方根、最接近的两个整数以及误差区间。",
-          "zh-TW": "顯示面積的平方根、最接近的兩個整數以及誤差區間。",
-          "en": "Shows the square root, the two nearest integers, and the error range."
+          "zh-CN": "画面同时显示加法拼接与减法倒放。",
+          "zh-TW": "畫面同時顯示加法拼接與減法倒放。",
+          "en": "The canvas shows both the join and the reverse."
         },
         "epiphany": {
-          "zh-CN": "边长不是整数时，我们仍能把它夹得越来越准。",
-          "zh-TW": "邊長不是整數時，我們仍能把它夾得越來越準。",
-          "en": "Even when the side is not a whole number, we can pin it down ever more tightly."
+          "zh-CN": "顺着拼、倒着拆，答案能互相验证。",
+          "zh-TW": "順著拼、倒著拆，答案能互相驗證。",
+          "en": "Forward join and backward split verify each other."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -3096,103 +3096,103 @@
         {
           "id": "P005-q1",
           "stem": {
-            "zh-CN": "√9 等于多少？",
-            "zh-TW": "√9 等於多少？",
-            "en": "What is √9?"
+            "zh-CN": "814 + 1142 = ?",
+            "zh-TW": "814 + 1142 = ?",
+            "en": "814 + 1142 = ?"
           },
           "options": {
             "zh-CN": [
-              "3",
-              "9",
-              "81",
-              "1.5"
+              "1956",
+              "1856",
+              "2056",
+              "1966"
             ],
             "zh-TW": [
-              "3",
-              "9",
-              "81",
-              "1.5"
+              "1956",
+              "1856",
+              "2056",
+              "1966"
             ],
             "en": [
-              "3",
-              "9",
-              "81",
-              "1.5"
+              "1956",
+              "1856",
+              "2056",
+              "1966"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "3 × 3 = 9，所以 √9 = 3。",
-            "zh-TW": "3 × 3 = 9, so √9 = 3。",
-            "en": "Since 3 × 3 = 9, √9 = 3."
+            "zh-CN": "814 + 1142 = 1956。",
+            "zh-TW": "814 + 1142 = 1956。",
+            "en": "814 + 1142 = 1956."
           }
         },
         {
           "id": "P005-q2",
           "stem": {
-            "zh-CN": "面积是 16 的正方形，边长是多少？",
-            "zh-TW": "面積是 16 的正方形，邊長是多少？",
-            "en": "A square has area 16. What is its side?"
+            "zh-CN": "总长 1956，第一段 814，第二段是多少？",
+            "zh-TW": "總長 1956，第一段 814，第二段是多少？",
+            "en": "Total 1956, first leg 814: the second is?"
           },
           "options": {
             "zh-CN": [
-              "4",
-              "8",
-              "16",
-              "2"
+              "1142",
+              "814",
+              "1956",
+              "1042"
             ],
             "zh-TW": [
-              "4",
-              "8",
-              "16",
-              "2"
+              "1142",
+              "814",
+              "1956",
+              "1042"
             ],
             "en": [
-              "4",
-              "8",
-              "16",
-              "2"
+              "1142",
+              "814",
+              "1956",
+              "1042"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "边长 × 边长 = 面积，边长 = √16 = 4。",
-            "zh-TW": "邊長 × 邊長 = 面積，邊長 = √16 = 4。",
-            "en": "Side × side = area, so side = √16 = 4."
+            "zh-CN": "1956 − 814 = 1142。",
+            "zh-TW": "1956 − 814 = 1142。",
+            "en": "1956 − 814 = 1142."
           }
         },
         {
           "id": "P005-q3",
           "stem": {
-            "zh-CN": "√2 大约在什么范围？",
-            "zh-TW": "√2 大約在什麼範圍？",
-            "en": "√2 is roughly in what range?"
+            "zh-CN": "加法和减法是什么关系？",
+            "zh-TW": "加法和減法是什麼關係？",
+            "en": "How do addition and subtraction relate?"
           },
           "options": {
             "zh-CN": [
-              "0 到 1",
-              "1 到 2",
-              "2 到 3",
-              "等于 2"
+              "互为逆运算",
+              "完全无关",
+              "是一样的",
+              "只能相加"
             ],
             "zh-TW": [
-              "0 到 1",
-              "1 到 2",
-              "2 到 3",
-              "等於 2"
+              "互為逆運算",
+              "完全無關",
+              "是一樣的",
+              "只能相加"
             ],
             "en": [
-              "0 to 1",
-              "1 to 2",
-              "2 to 3",
-              "Exactly 2"
+              "Inverse operations",
+              "Unrelated",
+              "The same",
+              "Only add"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "1² = 1，2² = 4，2 在 1 和 4 之间，所以 √2 在 1 和 2 之间。",
-            "zh-TW": "1² = 1，2² = 4，2 在 1 和 4 之間，所以 √2 在 1 和 2 之間。",
-            "en": "1² = 1 and 2² = 4; since 2 lies between, √2 lies between 1 and 2."
+            "zh-CN": "拼起来与拆回去，正好相反。",
+            "zh-TW": "拼起來與拆回去，正好相反。",
+            "en": "Joining and splitting are opposites."
           }
         }
       ],

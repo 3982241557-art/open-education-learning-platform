@@ -414,6 +414,23 @@ function scanBand(band, publishedIndex) {
       );
     });
 
+    /*
+     * ⛔ **显式刷新**：``--force`` 时已上架的课也重新进入流程，
+     *    只为把最新文案写进清单；素材已存在，不会重做裁剪与封面。
+     */
+    if (alreadyPublished && FORCE) {
+      fresh.push({
+        ...item,
+        band: band.id,
+        bandLabel: band.label,
+        siteNo: alreadyPublished.course.no,
+        siteOrder: Number(String(alreadyPublished.course.no).replace(/^[A-Za-z]/, "")),
+        reuseNo: true,
+        reuseAssets: true,
+      });
+      continue;
+    }
+
     if (alreadyPublished && repairing && needsRepair(alreadyPublished.course.no)) {
       fresh.push({
         ...item,
@@ -796,6 +813,16 @@ async function main() {
     for (const video of candidates) {
       if (!inRange(video.siteOrder)) {
         console.log(`── ${video.siteNo} ${video.sourceName}  · 区间外，跳过`);
+        continue;
+      }
+
+      /*
+       * ⛔ **素材与清单条目都已齐备的课，一字不动**——
+       *    重新生成会拿当前文案覆盖已上架的数据；
+       *    文案更新必须走显式的补做 / 全量模式。
+       */
+      if (video.reuseAssets && !FORCE && !REPAIR && STAGE !== "repair") {
+        console.log(`── ${video.siteNo} ${video.sourceName}  · 素材与清单已齐，保持原样`);
         continue;
       }
 

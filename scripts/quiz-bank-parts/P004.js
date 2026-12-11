@@ -1,342 +1,343 @@
+/* P004 · 传递性：借中间人比大小 */
 module.exports = [
   {
     "id": "P004-q1",
     "stem": {
-      "zh-CN": "把一块披萨平均分成 4 份，吃 1 份，吃了多少？",
-      "zh-TW": "把一塊披薩平均分成 4 份，吃 1 份，吃了多少？",
-      "en": "A pizza is cut into 4 equal slices and you eat 1. How much did you eat?"
+      "zh-CN": "8 块 > 6 块，6 块 > 3 块，所以？",
+      "zh-TW": "8 塊 > 6 塊，6 塊 > 3 塊，所以？",
+      "en": "8 > 6 and 6 > 3, so?"
     },
     "options": {
       "zh-CN": [
-        "1/4",
-        "4/1",
-        "1/2",
-        "3/4"
+        "8 > 3",
+        "8 < 3",
+        "8 = 3",
+        "无法判断"
       ],
       "zh-TW": [
-        "1/4",
-        "4/1",
-        "1/2",
-        "3/4"
+        "8 > 3",
+        "8 < 3",
+        "8 = 3",
+        "無法判斷"
       ],
       "en": [
-        "1/4",
-        "4/1",
-        "1/2",
-        "3/4"
+        "8 > 3",
+        "8 < 3",
+        "8 = 3",
+        "Cannot tell"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "平均分 4 份取 1 份，就是 1/4。",
-      "zh-TW": "平均分 4 份取 1 份，就是 1/4。",
-      "en": "Four equal parts, one taken, gives 1/4."
+      "zh-CN": "借中间的 6 传递：8 > 3。",
+      "zh-TW": "借中間的 6 傳遞：8 > 3。",
+      "en": "Through the middle 6: 8 > 3."
     }
   },
   {
     "id": "P004-q2",
     "stem": {
-      "zh-CN": "1/2 和 2/4 哪个更大？",
-      "zh-TW": "1/2 和 2/4 哪個更大？",
-      "en": "Which is larger, 1/2 or 2/4?"
+      "zh-CN": "传递性需要的两个条件是？",
+      "zh-TW": "傳遞性需要的兩個條件是？",
+      "en": "What two conditions does transitivity need?"
     },
     "options": {
       "zh-CN": [
-        "1/2",
-        "2/4",
-        "一样大",
-        "无法比较"
+        "a > b 且 b > c",
+        "a = b 且 b = c",
+        "a > b 且 a > c",
+        "a < b 且 b > c"
       ],
       "zh-TW": [
-        "1/2",
-        "2/4",
-        "一樣大",
-        "無法比較"
+        "a > b 且 b > c",
+        "a = b 且 b = c",
+        "a > b 且 a > c",
+        "a < b 且 b > c"
       ],
       "en": [
-        "1/2",
-        "2/4",
-        "They are equal",
-        "Cannot compare"
+        "a > b and b > c",
+        "a = b and b = c",
+        "a > b and a > c",
+        "a < b and b > c"
       ]
     },
-    "answer": 2,
+    "answer": 0,
     "explain": {
-      "zh-CN": "2/4 约分就是 1/2，两者相等。",
-      "zh-TW": "2/4 約分就是 1/2，兩者相等。",
-      "en": "2/4 reduces to 1/2, so they are equal."
+      "zh-CN": "两段首尾相扣，才能传递。",
+      "zh-TW": "兩段首尾相扣，才能傳遞。",
+      "en": "The two links must chain: end to start."
     }
   },
   {
     "id": "P004-q3",
     "stem": {
-      "zh-CN": "分母 8 表示什么？",
-      "zh-TW": "分母 8 表示什麼？",
-      "en": "What does the denominator 8 mean?"
+      "zh-CN": "哥哥 > 你，你 > 弟弟，那么哥哥和弟弟？",
+      "zh-TW": "哥哥 > 你，你 > 弟弟，那麼哥哥和弟弟？",
+      "en": "Brother > you > little brother, so brother vs little brother?"
     },
     "options": {
       "zh-CN": [
-        "取了 8 份",
-        "整体分成 8 份",
-        "有 8 个整体",
-        "结果是 8"
+        "哥哥 > 弟弟",
+        "哥哥 < 弟弟",
+        "一样高",
+        "不知道"
       ],
       "zh-TW": [
-        "取了 8 份",
-        "整體分成 8 份",
-        "有 8 個整體",
-        "結果是 8"
+        "哥哥 > 弟弟",
+        "哥哥 < 弟弟",
+        "一樣高",
+        "不知道"
       ],
       "en": [
-        "8 parts taken",
-        "The whole is split into 8 parts",
-        "There are 8 wholes",
-        "The result is 8"
+        "Brother > little brother",
+        "Brother < little brother",
+        "Equal",
+        "Unknown"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "分母是「平均分成几份」，分子才是「取了几份」。",
-      "zh-TW": "分母是「平均分成幾份」，分子才是「取了幾份」。",
-      "en": "The denominator is how many parts the whole splits into; the numerator is how many you take."
+      "zh-CN": "你是桥梁，中间的你不比了，哥哥一定更高。",
+      "zh-TW": "你是橋樑，中間的你不比了，哥哥一定更高。",
+      "en": "You are the bridge; removing you, the elder is taller."
     }
   },
   {
     "id": "P004-q4",
     "stem": {
-      "zh-CN": "三个人分一块蛋糕，若每人都想拿到 1/3，蛋糕必须？",
-      "zh-TW": "三個人分一塊蛋糕，若每人都想拿到 1/3，蛋糕必須？",
-      "en": "Three people each want 1/3 of a cake. The cake must be?"
+      "zh-CN": "a > b 且 b > c 且 c > d，能推出 a > d 吗？",
+      "zh-TW": "a > b 且 b > c 且 c > d，能推出 a > d 嗎？",
+      "en": "a > b, b > c, c > d: can we conclude a > d?"
     },
     "options": {
       "zh-CN": [
-        "切成 3 等份",
-        "切成 2 份",
-        "不给任何人",
-        "切成 6 份但每人拿 3 份"
+        "能",
+        "不能",
+        "只能推出 a = d",
+        "只能推出 a < d"
       ],
       "zh-TW": [
-        "切成 3 等份",
-        "切成 2 份",
-        "不給任何人",
-        "切成 6 份但每人拿 3 份"
+        "能",
+        "不能",
+        "只能推出 a = d",
+        "只能推出 a < d"
       ],
       "en": [
-        "Cut into 3 equal parts",
-        "Cut into 2 parts",
-        "Given to no one",
-        "Cut into 6 parts with 3 each"
+        "Yes",
+        "No",
+        "Only a = d",
+        "Only a < d"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "每人 1/3，三人正好 3 份，所以要 3 等份；切成 6 份每人拿 2 份也行，但至少要能分成 3 等份。",
-      "zh-TW": "每人 1/3，三人正好 3 份，所以要 3 等份；切成 6 份每人拿 2 份也行，但至少要能分成 3 等份。",
-      "en": "1/3 each for three people is exactly 3 parts; 6 parts with 2 each also works, but it must be divisible into 3 equal shares."
+      "zh-CN": "一段一段传下去，链条不断就能得出结论。",
+      "zh-TW": "一段一段傳下去，鏈條不斷就能得出結論。",
+      "en": "Chain the links and the conclusion follows."
     }
   },
   {
     "id": "P004-q5",
     "stem": {
-      "zh-CN": "「单位一」不对齐时，最容易出现什么问题？",
-      "zh-TW": "「單位一」不對齊時，最容易出現什麼問題？",
-      "en": "What goes wrong when the \"unit\" is not aligned?"
+      "zh-CN": "下面哪种关系不能传递？",
+      "zh-TW": "下面哪種關係不能傳遞？",
+      "en": "Which relation does NOT carry over?"
     },
     "options": {
       "zh-CN": [
-        "算得慢",
-        "分得不公平",
-        "数字变负",
-        "没有影响"
+        "是朋友",
+        "大于",
+        "小于",
+        "高于"
       ],
       "zh-TW": [
-        "算得慢",
-        "分得不公平",
-        "數字變負",
-        "沒有影響"
+        "是朋友",
+        "大於",
+        "小於",
+        "高於"
       ],
       "en": [
-        "You are slower",
-        "Unfair shares",
-        "Numbers go negative",
-        "No effect"
+        "Is a friend of",
+        "Greater than",
+        "Less than",
+        "Taller than"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "各人拿的「整体」大小不同，同样的分数其实不一样多。",
-      "zh-TW": "各人拿的「整體」大小不同，同樣的分數其實不一樣多。",
-      "en": "If each person's whole differs, the same fraction yields different amounts."
+      "zh-CN": "你俩都是朋友，不代表他们的朋友也彼此是朋友。",
+      "zh-TW": "你倆都是朋友，不代表他們的朋友也彼此是朋友。",
+      "en": "Two friends of yours need not be friends with each other."
     }
   },
   {
     "id": "P004-q6",
     "stem": {
-      "zh-CN": "3/3 等于多少？",
-      "zh-TW": "3/3 等於多少？",
-      "en": "What is 3/3?"
+      "zh-CN": "50 > 40，40 > 30，中间人是谁？",
+      "zh-TW": "50 > 40，40 > 30，中間人是誰？",
+      "en": "50 > 40 and 40 > 30: who is the middle?"
     },
     "options": {
       "zh-CN": [
-        "0",
-        "1",
-        "3",
-        "1/3"
+        "40",
+        "50",
+        "30",
+        "没有"
       ],
       "zh-TW": [
-        "0",
-        "1",
-        "3",
-        "1/3"
+        "40",
+        "50",
+        "30",
+        "沒有"
       ],
       "en": [
-        "0",
-        "1",
-        "3",
-        "1/3"
+        "40",
+        "50",
+        "30",
+        "None"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "取了全部 3 份，就是完整的一个整体，等于 1。",
-      "zh-TW": "取了全部 3 份，就是完整的一個整體，等於 1。",
-      "en": "Taking all 3 parts is the whole, which is 1."
+      "zh-CN": "两段共用的那个数就是中间人。",
+      "zh-TW": "兩段共用的那個數就是中間人。",
+      "en": "The number shared by both links is the middle."
     }
   },
   {
     "id": "P004-q7",
     "stem": {
-      "zh-CN": "4 个人平分 3 块饼，每人拿多少块？",
-      "zh-TW": "4 個人平分 3 塊餅，每人拿多少塊？",
-      "en": "4 people share 3 pancakes equally. How much each?"
+      "zh-CN": "小明比小红跑得快，小红比小刚快，谁最快？",
+      "zh-TW": "小明比小紅跑得快，小紅比小剛快，誰最快？",
+      "en": "Ming beats Hong, Hong beats Gang: who is fastest?"
     },
     "options": {
       "zh-CN": [
-        "3/4",
-        "4/3",
-        "1/4",
-        "3"
+        "小明",
+        "小红",
+        "小刚",
+        "一样快"
       ],
       "zh-TW": [
-        "3/4",
-        "4/3",
-        "1/4",
-        "3"
+        "小明",
+        "小紅",
+        "小剛",
+        "一樣快"
       ],
       "en": [
-        "3/4",
-        "4/3",
-        "1/4",
-        "3"
+        "Ming",
+        "Hong",
+        "Gang",
+        "Equal"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "3 块分给 4 人，每人 3 ÷ 4 = 3/4 块。",
-      "zh-TW": "3 塊分給 4 人，每人 3 ÷ 4 = 3/4 塊。",
-      "en": "3 shared by 4 is 3 ÷ 4 = 3/4 each."
+      "zh-CN": "小明 > 小红 > 小刚，小明最快。",
+      "zh-TW": "小明 > 小紅 > 小剛，小明最快。",
+      "en": "Ming > Hong > Gang, so Ming is fastest."
     }
   },
   {
     "id": "P004-q8",
     "stem": {
-      "zh-CN": "下面哪个分数最大？",
-      "zh-TW": "下面哪個分數最大？",
-      "en": "Which fraction is the largest?"
+      "zh-CN": "传递性最大的用处是？",
+      "zh-TW": "傳遞性最大的用處是？",
+      "en": "The biggest use of transitivity?"
     },
     "options": {
       "zh-CN": [
-        "1/2",
-        "1/4",
-        "1/8",
-        "1/10"
+        "靠间接比较得出结论",
+        "直接测量",
+        "数数",
+        "画图"
       ],
       "zh-TW": [
-        "1/2",
-        "1/4",
-        "1/8",
-        "1/10"
+        "靠間接比較得出結論",
+        "直接測量",
+        "數數",
+        "畫圖"
       ],
       "en": [
-        "1/2",
-        "1/4",
-        "1/8",
-        "1/10"
+        "Concluding from indirect comparisons",
+        "Direct measuring",
+        "Counting",
+        "Drawing"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "分子同为 1 时，分母越小每份越大，所以 1/2 最大。",
-      "zh-TW": "分子同為 1 時，分母越小每份越大，所以 1/2 最大。",
-      "en": "With numerator 1, a smaller denominator gives a larger share, so 1/2 wins."
+      "zh-CN": "两样东西放不到一起时，仍能靠中间物比较。",
+      "zh-TW": "兩樣東西放不到一起時，仍能靠中間物比較。",
+      "en": "When two things can't be compared directly, a middle object still works."
     }
   },
   {
     "id": "P004-q9",
     "stem": {
-      "zh-CN": "2/5 + 1/5 等于多少？",
-      "zh-TW": "2/5 + 1/5 等於多少？",
-      "en": "What is 2/5 + 1/5?"
+      "zh-CN": "如果 a > b 但 b < c，能推出 a 与 c 的大小吗？",
+      "zh-TW": "如果 a > b 但 b < c，能推出 a 與 c 的大小嗎？",
+      "en": "If a > b but b < c, can you tell a vs c?"
     },
     "options": {
       "zh-CN": [
-        "3/10",
-        "3/5",
-        "2/10",
-        "1/5"
+        "不能确定",
+        "一定 a > c",
+        "一定 a < c",
+        "一定 a = c"
       ],
       "zh-TW": [
-        "3/10",
-        "3/5",
-        "2/10",
-        "1/5"
+        "不能確定",
+        "一定 a > c",
+        "一定 a < c",
+        "一定 a = c"
       ],
       "en": [
-        "3/10",
-        "3/5",
-        "2/10",
-        "1/5"
+        "Not determined",
+        "Definitely a > c",
+        "Definitely a < c",
+        "Definitely a = c"
       ]
     },
-    "answer": 1,
+    "answer": 0,
     "explain": {
-      "zh-CN": "分母相同，直接把分子相加：2 + 1 = 3，得到 3/5。",
-      "zh-TW": "分母相同，直接把分子相加：2 + 1 = 3，得到 3/5。",
-      "en": "Same denominator, add numerators: 2 + 1 = 3, giving 3/5."
+      "zh-CN": "两段没有首尾相接，传递不起来。",
+      "zh-TW": "兩段沒有首尾相接，傳遞不起來。",
+      "en": "The links don't chain, so nothing carries over."
     }
   },
   {
     "id": "P004-q10",
     "stem": {
-      "zh-CN": "为什么「每人一样多」不一定公平？",
-      "zh-TW": "為什麼「每人一樣多」不一定公平？",
-      "en": "Why is \"the same amount each\" not always fair?"
+      "zh-CN": "排队时，8 块 > 6 块 > 3 块，中间人 6 的作用是？",
+      "zh-TW": "排隊時，8 塊 > 6 塊 > 3 塊，中間人 6 的作用是？",
+      "en": "In 8 > 6 > 3, what role does 6 play?"
     },
     "options": {
       "zh-CN": [
-        "因为有人更累、付出更多",
-        "因为数字不吉利",
-        "因为分数不存在",
-        "因为大家都想要"
+        "桥梁，连接两端",
+        "最大的数",
+        "最小的数",
+        "没有作用"
       ],
       "zh-TW": [
-        "因為有人更累、付出更多",
-        "因為數字不吉利",
-        "因為分數不存在",
-        "因為大家都想要"
+        "橋樑，連接兩端",
+        "最大的數",
+        "最小的數",
+        "沒有作用"
       ],
       "en": [
-        "Because some did more work",
-        "Because the numbers are unlucky",
-        "Because fractions don't exist",
-        "Because everyone wants one"
+        "A bridge linking the ends",
+        "The largest",
+        "The smallest",
+        "No role"
       ]
     },
     "answer": 0,
     "explain": {
-      "zh-CN": "公平看的是付出与需要是否被照顾，不是数量是否相等。",
-      "zh-TW": "公平看的是付出與需要是否被照顧，不是數量是否相等。",
-      "en": "Fairness is about matching effort and needs, not equal amounts."
+      "zh-CN": "6 一头连着 8、一头连着 3，把关系串起来。",
+      "zh-TW": "6 一頭連著 8、一頭連著 3，把關係串起來。",
+      "en": "6 links 8 on one side and 3 on the other."
     }
   }
 ];
