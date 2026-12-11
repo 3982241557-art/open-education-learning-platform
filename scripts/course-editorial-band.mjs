@@ -804,6 +804,8 @@ const FALLBACK_TOPICS = {
   M049: ["为什么乘法公式总容易漏项", "Why We Keep Missing Terms in Multiplication Formulas", "乘法公式", "平方差", "面积"],
   M050: ["因式分解：如何把加减拆回乘法", "Factoring: Turning Sums Back into Products", "因式分解", "十字相乘", "面积"],
   M051: ["分式基本性质：为什么分母绝对不能等于零", "Fractions with Variables: Why the Denominator Can Never Be Zero", "分式", "分母为零", "约分"],
+  M052: ["为什么解分式方程会算出假解", "Why Fraction Equations Produce False Solutions", "增根", "检验", "分式方程"],
+  M053: ["二次根式：从面积倒推长度的随身尺", "Square Roots: A Ruler That Recovers Length from Area", "二次根式", "面积倒推", "估算"],
 };
 
 function fallbackEditorial(no) {

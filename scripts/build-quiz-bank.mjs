@@ -152,7 +152,7 @@ writeFileSync(OUT_FILE, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 
 // 新增学段课程的内嵌测验与完整题库保持同源，历史课程条目保持原样。
 for (const course of manifest.courses) {
-  if (/^[MH]\d+$/.test(course.no)) {
+  if (/^[MPHU]\d+$/.test(course.no)) {
     course.quiz = merged.get(course.id).slice(0, 3);
   }
 }

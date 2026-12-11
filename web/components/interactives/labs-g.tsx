@@ -660,6 +660,95 @@ export function FactorPairLab() {
   );
 }
 
+/* ══════════════════ M052 增根 ══════════════════ */
+
+export function ExtraneousRootLab() {
+  const [x, setX] = useState(3);
+  const numerator = x + 1;
+  const denominator = x - 1;
+  const defined = denominator !== 0;
+  const lhs = defined ? numerator / denominator : null;
+
+  const readout: Tri = {
+    "zh-CN": defined
+      ? `x = ${x}：(x + 1)/(x − 1) = ${lhs?.toFixed(2)}，分母 ${denominator} 不为零，解有效。`
+      : `x = ${x}：分母为 0，这个「解」必须舍去（增根）。`,
+    "zh-TW": defined
+      ? `x = ${x}：(x + 1)/(x − 1) = ${lhs?.toFixed(2)}，分母 ${denominator} 不為零，解有效。`
+      : `x = ${x}：分母為 0，這個「解」必須捨去（增根）。`,
+    en: defined
+      ? `x = ${x}: (x + 1)/(x − 1) = ${lhs?.toFixed(2)}, denominator ${denominator} is non-zero, valid.`
+      : `x = ${x}: the denominator is 0, so this "solution" must be discarded (extraneous).`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动 x，特别停在 x = 1：这里算出来的值看似正常，其实无意义。",
+        "zh-TW": "拖動 x，特別停在 x = 1：這裡算出來的值看似正常，其實無意義。",
+        en: "Drag x and pause at x = 1: the computed value looks fine but is meaningless.",
+      }}
+      readout={readout}
+      reached={!defined}
+      epiphany={{
+        "zh-CN": "去分母时乘了可能为零的式子，所以解完必须代回原式检验。",
+        "zh-TW": "去分母時乘了可能為零的式子，所以解完必須代回原式檢驗。",
+        en: "Clearing denominators multiplies by something possibly zero, so always substitute back.",
+      }}
+    >
+      <div className="space-y-4">
+        <LabSlider spec={{ id: "x", label: { "zh-CN": "x", "zh-TW": "x", en: "x" }, min: -4, max: 6, step: 1, initial: 3 }} value={x} onChange={setX} />
+      </div>
+    </LabShell>
+  );
+}
+
+/* ══════════════════ M053 二次根式 ══════════════════ */
+
+export function RadicalEstimateLab() {
+  const [area, setArea] = useState(20);
+  const side = Math.sqrt(area);
+  const lower = Math.floor(side);
+  const upper = lower + 1;
+  const lowerGap = area - lower * lower;
+  const upperGap = upper * upper - area;
+
+  const readout: Tri = {
+    "zh-CN": `面积 ${area}：√${area} ≈ ${side.toFixed(2)}，距 ${lower}² 差 ${lowerGap}，距 ${upper}² 差 ${upperGap}，所以更靠近 ${lowerGap <= upperGap ? lower : upper}。`,
+    "zh-TW": `面積 ${area}：√${area} ≈ ${side.toFixed(2)}，距 ${lower}² 差 ${lowerGap}，距 ${upper}² 差 ${upperGap}，所以更靠近 ${lowerGap <= upperGap ? lower : upper}。`,
+    en: `Area ${area}: √${area} ≈ ${side.toFixed(2)}, ${lowerGap} from ${lower}² and ${upperGap} from ${upper}², so closer to ${lowerGap <= upperGap ? lower : upper}.`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动面积，看平方根如何被两个相邻整数夹住，并判断更靠近谁。",
+        "zh-TW": "拖動面積，看平方根如何被兩個相鄰整數夾住，並判斷更靠近誰。",
+        en: "Drag the area and watch the root get squeezed between consecutive integers, then decide which is nearer.",
+      }}
+      readout={readout}
+      reached={Number.isInteger(side)}
+      epiphany={{
+        "zh-CN": "比较「差的平方」就能估出根的大小，不需要计算器。",
+        "zh-TW": "比較「差的平方」就能估出根的大小，不需要計算器。",
+        en: "Comparing squared gaps estimates the root without a calculator.",
+      }}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-3">
+          <svg viewBox="0 0 200 120" className="w-full max-w-[230px]">
+            <rect x="30" y="20" width={side * 6} height={side * 6} fill="#1D4ED8" fillOpacity="0.14" stroke="#1D4ED8" strokeWidth="1.4" />
+            <rect x="30" y="20" width={lower * 6} height={lower * 6} fill="none" stroke="var(--foreground)" strokeWidth="1" strokeDasharray="3 2" />
+            <rect x="30" y="20" width={upper * 6} height={upper * 6} fill="none" stroke="var(--foreground)" strokeWidth="1" strokeDasharray="3 2" />
+            <text x="34" y="112" className="fill-[#1D4ED8] text-[9px]">√{area} ≈ {side.toFixed(2)}</text>
+          </svg>
+        </div>
+        <LabSlider spec={{ id: "area", label: { "zh-CN": "面积", "zh-TW": "面積", en: "Area" }, min: 2, max: 60, step: 1, initial: 20 }} value={area} onChange={setArea} />
+      </div>
+    </LabShell>
+  );
+}
+
 /* ══════════════════ M051 分式 ══════════════════ */
 
 export function FractionDomainLab() {

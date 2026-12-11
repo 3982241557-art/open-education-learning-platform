@@ -161,7 +161,7 @@ export default function ReportPage() {
         no: entry.no,
         band: entry.band,
         subject: entry.subject,
-        order: Number(entry.no.replace(/^[MH]/, "")) || 0,
+        order: Number(entry.no.replace(/^[MPHU]/, "")) || 0,
         title: entry.title,
         summary: entry.topic,
         tags: [entry.topic],

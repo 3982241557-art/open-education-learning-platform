@@ -974,5 +974,37 @@
       "zh-TW": "分式",
       "en": "约分"
     }
+  },
+  {
+    "id": "course-M052",
+    "no": "M052",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "为什么解分式方程会算出假解",
+      "zh-TW": "增根",
+      "en": "Why Fraction Equations Produce False Solutions"
+    },
+    "topic": {
+      "zh-CN": "增根",
+      "zh-TW": "增根",
+      "en": "分式方程"
+    }
+  },
+  {
+    "id": "course-M053",
+    "no": "M053",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "二次根式：从面积倒推长度的随身尺",
+      "zh-TW": "二次根式",
+      "en": "Square Roots: A Ruler That Recovers Length from Area"
+    },
+    "topic": {
+      "zh-CN": "二次根式",
+      "zh-TW": "二次根式",
+      "en": "估算"
+    }
   }
 ]

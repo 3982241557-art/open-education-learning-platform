@@ -32,8 +32,10 @@ const REPO = path.resolve(HERE, "..");
 
 const SOURCE_DIRS = [
   path.join(os.homedir(), "Desktop", "openeducation课程视频"),
+  path.join(os.homedir(), "Desktop", "cla小学数学视频"),
   path.join(os.homedir(), "Desktop", "cla初中数学视频"),
   path.join(os.homedir(), "Desktop", "cla高中数学视频"),
+  path.join(os.homedir(), "Desktop", "cla大学数学视频"),
 ];
 const VIDEO_DIR = path.join(REPO, "web", "public", "videos");
 const MANIFEST = path.join(REPO, "web", "data", "courses-manifest.json");
@@ -67,7 +69,13 @@ function scanSource() {
   const sources = [];
   for (const sourceDir of SOURCE_DIRS) {
     if (!fs.existsSync(sourceDir)) continue;
-    const band = sourceDir.includes("高中") ? "high" : "middle";
+    const band = sourceDir.includes("小学")
+      ? "primary"
+      : sourceDir.includes("高中")
+        ? "high"
+        : sourceDir.includes("大学")
+          ? "university"
+          : "middle";
     for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
       if (!entry.isFile() || !VIDEO_EXT.has(path.extname(entry.name).toLowerCase())) continue;
       const match = entry.name.match(/^(\d{1,3})/);
@@ -187,7 +195,7 @@ function main() {
 
   const courses = Array.isArray(manifest.courses) ? manifest.courses : [];
 
-  const newBandCourses = courses.filter((course) => /^[MH]/.test(course.no));
+  const newBandCourses = courses.filter((course) => /^[MPHU]/.test(course.no));
   const matchedSources = new Set();
   for (const course of newBandCourses) {
     const band = course.band;

@@ -30,7 +30,7 @@ export interface CertificateIndexCourse {
   id: string;
   /** 三位编号。 */
   no: string;
-  band: "middle" | "high" | "university";
+  band: "primary" | "middle" | "high" | "university";
   /** 学科归属（缺省即数学）。 */
   subject?: "math" | "language";
   /** 课程原名（三语）。 */

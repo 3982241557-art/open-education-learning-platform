@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T06:50:31.563Z",
+  "generatedAt": "2026-12-10T07:08:08.997Z",
   "courses": {
     "course-001": [
       {
@@ -17786,6 +17786,690 @@
         }
       }
     ],
+    "course-M052": [
+      {
+        "id": "M052-q1",
+        "stem": {
+          "zh-CN": "解分式方程时为什么可能算出「假解」？",
+          "zh-TW": "解分式方程時為什麼可能算出「假解」？",
+          "en": "Why can solving a fraction equation give a false solution?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为两边同乘了含未知数的式子",
+            "因为算错了",
+            "因为分母一定为零",
+            "因为方程没有解"
+          ],
+          "zh-TW": [
+            "因為兩邊同乘了含未知數的式子",
+            "因為算錯了",
+            "因為分母一定為零",
+            "因為方程沒有解"
+          ],
+          "en": [
+            "Because both sides were multiplied by an expression containing the unknown",
+            "Because of arithmetic mistakes",
+            "Because the denominator is always zero",
+            "Because the equation has no solution"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "去分母时同乘一个可能为零的式子，会引入原方程不成立的解，这类解叫增根。",
+          "zh-TW": "去分母時同乘一個可能為零的式子，會引入原方程不成立的解，這類解叫增根。",
+          "en": "Clearing denominators multiplies by something that may be zero, introducing roots the original equation never allowed: extraneous roots."
+        }
+      },
+      {
+        "id": "M052-q2",
+        "stem": {
+          "zh-CN": "解完分式方程后必须做什么？",
+          "zh-TW": "解完分式方程後必須做什麼？",
+          "en": "What must you always do after solving a fraction equation?"
+        },
+        "options": {
+          "zh-CN": [
+            "代回原方程检验",
+            "再算一遍",
+            "取绝对值",
+            "直接写答案"
+          ],
+          "zh-TW": [
+            "代回原方程檢驗",
+            "再算一遍",
+            "取絕對值",
+            "直接寫答案"
+          ],
+          "en": [
+            "Substitute back into the original equation",
+            "Compute again",
+            "Take absolute values",
+            "Write the answer directly"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "只有代回原方程仍然成立，解才有效；使分母为零的解必须舍去。",
+          "zh-TW": "只有代回原方程仍然成立，解才有效；使分母為零的解必須捨去。",
+          "en": "A solution counts only if it still satisfies the original; any that makes a denominator zero must be discarded."
+        }
+      },
+      {
+        "id": "M052-q3",
+        "stem": {
+          "zh-CN": "1/(x − 1) = 2/(x − 1) 的解是什么？",
+          "zh-TW": "1/(x − 1) = 2/(x − 1) 的解是什麼？",
+          "en": "What is the solution of 1/(x − 1) = 2/(x − 1)?"
+        },
+        "options": {
+          "zh-CN": [
+            "x = 1",
+            "无解",
+            "x = 0",
+            "x = 2"
+          ],
+          "zh-TW": [
+            "x = 1",
+            "無解",
+            "x = 0",
+            "x = 2"
+          ],
+          "en": [
+            "x = 1",
+            "No solution",
+            "x = 0",
+            "x = 2"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "去分母得 1 = 2，矛盾，所以方程无解；若只盯分子会误以为 x = 1 是解，但它让分母为零。",
+          "zh-TW": "去分母得 1 = 2，矛盾，所以方程無解；若只盯分子會誤以為 x = 1 是解，但它讓分母為零。",
+          "en": "Clearing gives 1 = 2, a contradiction, so there is no solution; watching only the numerator might suggest x = 1, but it zeroes the denominator."
+        }
+      },
+      {
+        "id": "M052-q4",
+        "stem": {
+          "zh-CN": "增根是怎么产生的？",
+          "zh-TW": "增根是怎麼產生的？",
+          "en": "How do extraneous roots arise?"
+        },
+        "options": {
+          "zh-CN": [
+            "乘以了值为零的式子",
+            "加减出错",
+            "分母太大",
+            "未知数太多"
+          ],
+          "zh-TW": [
+            "乘以了值為零的式子",
+            "加減出錯",
+            "分母太大",
+            "未知數太多"
+          ],
+          "en": [
+            "By multiplying by an expression equal to zero",
+            "Arithmetic errors",
+            "Denominators too large",
+            "Too many unknowns"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "等式两边同乘 0 会变成 0 = 0，任何数都「成立」，于是混进假解。",
+          "zh-TW": "等式兩邊同乘 0 會變成 0 = 0，任何數都「成立」，於是混進假解。",
+          "en": "Multiplying by zero turns any equation into 0 = 0, which every number satisfies, so false roots sneak in."
+        }
+      },
+      {
+        "id": "M052-q5",
+        "stem": {
+          "zh-CN": "分式方程 (x + 1)/(x − 1) = 2 的解是？",
+          "zh-TW": "分式方程 (x + 1)/(x − 1) = 2 的解是？",
+          "en": "Solve (x + 1)/(x − 1) = 2."
+        },
+        "options": {
+          "zh-CN": [
+            "x = 3",
+            "x = 1",
+            "x = −1",
+            "x = 2"
+          ],
+          "zh-TW": [
+            "x = 3",
+            "x = 1",
+            "x = −1",
+            "x = 2"
+          ],
+          "en": [
+            "x = 3",
+            "x = 1",
+            "x = −1",
+            "x = 2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "去分母：x + 1 = 2x − 2，得 x = 3；代回 x − 1 = 2 ≠ 0，故有效。",
+          "zh-TW": "去分母：x + 1 = 2x − 2，得 x = 3；代回 x − 1 = 2 ≠ 0，故有效。",
+          "en": "Clearing: x + 1 = 2x − 2, so x = 3; back-substitution gives x − 1 = 2 ≠ 0, so it is valid."
+        }
+      },
+      {
+        "id": "M052-q6",
+        "stem": {
+          "zh-CN": "什么样的解必须舍去？",
+          "zh-TW": "什麼樣的解必須捨去？",
+          "en": "Which solutions must be discarded?"
+        },
+        "options": {
+          "zh-CN": [
+            "使原方程某个分母为零的",
+            "负数的",
+            "分数的",
+            "大于 10 的"
+          ],
+          "zh-TW": [
+            "使原方程某個分母為零的",
+            "負數的",
+            "分數的",
+            "大於 10 的"
+          ],
+          "en": [
+            "Those making some original denominator zero",
+            "Negative ones",
+            "Fractional ones",
+            "Those above 10"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "原方程在这些点没有意义，所以即使算出来也要舍去。",
+          "zh-TW": "原方程在這些點沒有意義，所以即使算出來也要捨去。",
+          "en": "The original equation is undefined there, so even a computed root must go."
+        }
+      },
+      {
+        "id": "M052-q7",
+        "stem": {
+          "zh-CN": "解方程时「只盯分子」最容易漏掉什么？",
+          "zh-TW": "解方程時「只盯分子」最容易漏掉什麼？",
+          "en": "What does watching only the numerator miss?"
+        },
+        "options": {
+          "zh-CN": [
+            "分母是否为零",
+            "符号",
+            "题目条件",
+            "单位"
+          ],
+          "zh-TW": [
+            "分母是否為零",
+            "符號",
+            "題目條件",
+            "單位"
+          ],
+          "en": [
+            "Whether the denominator is zero",
+            "Signs",
+            "Given conditions",
+            "Units"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分子为零不等于式子为零，分母同时为零时它其实无意义。",
+          "zh-TW": "分子為零不等於式子為零，分母同時為零時它其實無意義。",
+          "en": "A zero numerator alone is not enough; if the denominator vanishes too, the expression is undefined."
+        }
+      },
+      {
+        "id": "M052-q8",
+        "stem": {
+          "zh-CN": "检验时最该优先检查什么？",
+          "zh-TW": "檢驗時最該優先檢查什麼？",
+          "en": "What should checking prioritise?"
+        },
+        "options": {
+          "zh-CN": [
+            "各分母是否为零",
+            "计算是否快",
+            "答案是否漂亮",
+            "是否整数"
+          ],
+          "zh-TW": [
+            "各分母是否為零",
+            "計算是否快",
+            "答案是否漂亮",
+            "是否整數"
+          ],
+          "en": [
+            "Whether any denominator is zero",
+            "Speed",
+            "Whether the answer is pretty",
+            "Whether it is an integer"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "增根几乎都来自分母为零，先查这一点最关键。",
+          "zh-TW": "增根幾乎都來自分母為零，先查這一點最關鍵。",
+          "en": "Extraneous roots almost always come from a zero denominator, so check that first."
+        }
+      },
+      {
+        "id": "M052-q9",
+        "stem": {
+          "zh-CN": "方程 1/x = 0 有解吗？",
+          "zh-TW": "方程 1/x = 0 有解嗎？",
+          "en": "Does 1/x = 0 have a solution?"
+        },
+        "options": {
+          "zh-CN": [
+            "x = 0",
+            "没有解",
+            "x = 1",
+            "x = ∞"
+          ],
+          "zh-TW": [
+            "x = 0",
+            "沒有解",
+            "x = 1",
+            "x = ∞"
+          ],
+          "en": [
+            "x = 0",
+            "No solution",
+            "x = 1",
+            "x = ∞"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "分子恒为 1，不可能等于 0；x = 0 又让分母为零，所以无解。",
+          "zh-TW": "分子恆為 1，不可能等於 0；x = 0 又讓分母為零，所以無解。",
+          "en": "The numerator is always 1, never 0, and x = 0 zeroes the denominator, so there is no solution."
+        }
+      },
+      {
+        "id": "M052-q10",
+        "stem": {
+          "zh-CN": "两道方程去分母后相同，是否解也一定相同？",
+          "zh-TW": "兩道方程去分母後相同，是否解也一定相同？",
+          "en": "If two equations share a cleared form, do they share solutions?"
+        },
+        "options": {
+          "zh-CN": [
+            "不一定，还要看原方程的定义域",
+            "一定相同",
+            "一定不同",
+            "无法判断"
+          ],
+          "zh-TW": [
+            "不一定，還要看原方程的定義域",
+            "一定相同",
+            "一定不同",
+            "無法判斷"
+          ],
+          "en": [
+            "Not necessarily, the original domains matter",
+            "Always the same",
+            "Always different",
+            "Undecidable"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "去分母会扩大定义域，原方程排除了哪些点，要一一还原。",
+          "zh-TW": "去分母會擴大定義域，原方程排除了哪些點，要一一還原。",
+          "en": "Clearing widens the domain; points the original excluded must be restored one by one."
+        }
+      }
+    ],
+    "course-M053": [
+      {
+        "id": "M053-q1",
+        "stem": {
+          "zh-CN": "√a 表示什么？",
+          "zh-TW": "√a 表示什麼？",
+          "en": "What does √a mean?"
+        },
+        "options": {
+          "zh-CN": [
+            "平方等于 a 的非负数",
+            "a 的一半",
+            "a 的平方",
+            "a 的倒数"
+          ],
+          "zh-TW": [
+            "平方等於 a 的非負數",
+            "a 的一半",
+            "a 的平方",
+            "a 的倒數"
+          ],
+          "en": [
+            "The non-negative number whose square is a",
+            "Half of a",
+            "a squared",
+            "The reciprocal of a"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "√a 是「平方后得到 a」的那个非负数，比如 √9 = 3。",
+          "zh-TW": "√a 是「平方後得到 a」的那個非負數，比如 √9 = 3。",
+          "en": "√a is the non-negative number that squares to a, e.g. √9 = 3."
+        }
+      },
+      {
+        "id": "M053-q2",
+        "stem": {
+          "zh-CN": "面积 49 的正方形，边长是多少？",
+          "zh-TW": "面積 49 的正方形，邊長是多少？",
+          "en": "A square of area 49 has side?"
+        },
+        "options": {
+          "zh-CN": [
+            "7",
+            "24.5",
+            "49",
+            "14"
+          ],
+          "zh-TW": [
+            "7",
+            "24.5",
+            "49",
+            "14"
+          ],
+          "en": [
+            "7",
+            "24.5",
+            "49",
+            "14"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "边长² = 面积，所以边长 = √49 = 7。",
+          "zh-TW": "邊長² = 面積，所以邊長 = √49 = 7。",
+          "en": "Side² = area, so side = √49 = 7."
+        }
+      },
+      {
+        "id": "M053-q3",
+        "stem": {
+          "zh-CN": "√12 最简形式是？",
+          "zh-TW": "√12 最簡形式是？",
+          "en": "Simplify √12."
+        },
+        "options": {
+          "zh-CN": [
+            "2√3",
+            "3√2",
+            "6√2",
+            "√6"
+          ],
+          "zh-TW": [
+            "2√3",
+            "3√2",
+            "6√2",
+            "√6"
+          ],
+          "en": [
+            "2√3",
+            "3√2",
+            "6√2",
+            "√6"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "12 = 4 × 3，所以 √12 = √4 × √3 = 2√3。",
+          "zh-TW": "12 = 4 × 3，所以 √12 = √4 × √3 = 2√3。",
+          "en": "12 = 4 × 3, so √12 = √4 · √3 = 2√3."
+        }
+      },
+      {
+        "id": "M053-q4",
+        "stem": {
+          "zh-CN": "√2 大约等于多少？",
+          "zh-TW": "√2 大約等於多少？",
+          "en": "√2 is approximately?"
+        },
+        "options": {
+          "zh-CN": [
+            "1.41",
+            "2",
+            "0.71",
+            "4"
+          ],
+          "zh-TW": [
+            "1.41",
+            "2",
+            "0.71",
+            "4"
+          ],
+          "en": [
+            "1.41",
+            "2",
+            "0.71",
+            "4"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "1.4² = 1.96，1.5² = 2.25，所以 √2 ≈ 1.41。",
+          "zh-TW": "1.4² = 1.96，1.5² = 2.25，所以 √2 ≈ 1.41。",
+          "en": "1.4² = 1.96 and 1.5² = 2.25, so √2 ≈ 1.41."
+        }
+      },
+      {
+        "id": "M053-q5",
+        "stem": {
+          "zh-CN": "√8 夹在哪两个相邻整数之间？",
+          "zh-TW": "√8 夾在哪兩個相鄰整數之間？",
+          "en": "√8 lies between which consecutive integers?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 和 3",
+            "3 和 4",
+            "1 和 2",
+            "4 和 5"
+          ],
+          "zh-TW": [
+            "2 和 3",
+            "3 和 4",
+            "1 和 2",
+            "4 和 5"
+          ],
+          "en": [
+            "2 and 3",
+            "3 and 4",
+            "1 and 2",
+            "4 and 5"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "2² = 4 < 8 < 9 = 3²，所以 2 < √8 < 3。",
+          "zh-TW": "2² = 4 < 8 < 9 = 3²，所以 2 < √8 < 3。",
+          "en": "2² = 4 < 8 < 9 = 3², so 2 < √8 < 3."
+        }
+      },
+      {
+        "id": "M053-q6",
+        "stem": {
+          "zh-CN": "√a 在什么情况下有意义？",
+          "zh-TW": "√a 在什麼情況下有意義？",
+          "en": "When is √a defined?"
+        },
+        "options": {
+          "zh-CN": [
+            "a ≥ 0",
+            "a > 0",
+            "a 为任意数",
+            "a 为整数"
+          ],
+          "zh-TW": [
+            "a ≥ 0",
+            "a > 0",
+            "a 為任意數",
+            "a 為整數"
+          ],
+          "en": [
+            "a ≥ 0",
+            "a > 0",
+            "Any a",
+            "Integer a"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "任何数的平方都不为负，所以 a 不能小于 0；a = 0 时 √0 = 0 是可以的。",
+          "zh-TW": "任何數的平方都不為負，所以 a 不能小於 0；a = 0 時 √0 = 0 是可以的。",
+          "en": "No square is negative, so a cannot be below 0; a = 0 is fine because √0 = 0."
+        }
+      },
+      {
+        "id": "M053-q7",
+        "stem": {
+          "zh-CN": "(√5)² 等于多少？",
+          "zh-TW": "(√5)² 等於多少？",
+          "en": "What is (√5)²?"
+        },
+        "options": {
+          "zh-CN": [
+            "5",
+            "√5",
+            "25",
+            "10"
+          ],
+          "zh-TW": [
+            "5",
+            "√5",
+            "25",
+            "10"
+          ],
+          "en": [
+            "5",
+            "√5",
+            "25",
+            "10"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "√5 的平方按定义就是 5。",
+          "zh-TW": "√5 的平方按定義就是 5。",
+          "en": "By definition the square of √5 is 5."
+        }
+      },
+      {
+        "id": "M053-q8",
+        "stem": {
+          "zh-CN": "√4 + √9 等于？",
+          "zh-TW": "√4 + √9 等於？",
+          "en": "What is √4 + √9?"
+        },
+        "options": {
+          "zh-CN": [
+            "5",
+            "√13",
+            "13",
+            "6"
+          ],
+          "zh-TW": [
+            "5",
+            "√13",
+            "13",
+            "6"
+          ],
+          "en": [
+            "5",
+            "√13",
+            "13",
+            "6"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "√4 = 2，√9 = 3，相加得 5；注意 √4 + √9 ≠ √13。",
+          "zh-TW": "√4 = 2，√9 = 3，相加得 5；注意 √4 + √9 ≠ √13。",
+          "en": "√4 = 2 and √9 = 3, giving 5; note √4 + √9 ≠ √13."
+        }
+      },
+      {
+        "id": "M053-q9",
+        "stem": {
+          "zh-CN": "面积变为 4 倍，边长变为几倍？",
+          "zh-TW": "面積變為 4 倍，邊長變為幾倍？",
+          "en": "If the area quadruples, the side becomes?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 倍",
+            "4 倍",
+            "16 倍",
+            "不变"
+          ],
+          "zh-TW": [
+            "2 倍",
+            "4 倍",
+            "16 倍",
+            "不變"
+          ],
+          "en": [
+            "2×",
+            "4×",
+            "16×",
+            "Unchanged"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "边长是面积的平方根，面积 ×4 时边长 ×√4 = ×2。",
+          "zh-TW": "邊長是面積的平方根，面積 ×4 時邊長 ×√4 = ×2。",
+          "en": "Side is the square root of area, so ×4 area gives ×√4 = ×2 side."
+        }
+      },
+      {
+        "id": "M053-q10",
+        "stem": {
+          "zh-CN": "为什么说 √ 像「随身尺」？",
+          "zh-TW": "為什麼說 √ 像「隨身尺」？",
+          "en": "Why call the square root a portable ruler?"
+        },
+        "options": {
+          "zh-CN": [
+            "知道面积就能倒推出长度",
+            "因为它很长",
+            "因为可以画直线",
+            "因为一定得整数"
+          ],
+          "zh-TW": [
+            "知道面積就能倒推出長度",
+            "因為它很長",
+            "因為可以畫直線",
+            "因為一定得整數"
+          ],
+          "en": [
+            "From an area you can recover a length",
+            "Because it is long",
+            "Because it draws lines",
+            "Because it is always whole"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "面积好量、长度难量时，用平方根从面积倒推长度，随手就能估算。",
+          "zh-TW": "面積好量、長度難量時，用平方根從面積倒推長度，隨手就能估算。",
+          "en": "When area is easy to measure but length is not, the square root recovers length from area for a quick estimate."
+        }
+      }
+    ],
     "course-P001": [
       {
         "id": "P001-q1",
@@ -19936,8 +20620,8 @@
         },
         "answer": 0,
         "explain": {
-          "zh-CN": "前提是 0/0 或 ∞/∞，然后 lim f/g = lim f′/g′，分子分母各自求导。",
-          "zh-TW": "前提是 0/0 或 ∞/∞，然後 lim f/g = lim f′/g′，分子分母各自求導。",
+          "zh-CN": "前提是 0/0 或 ∞/∞，此时商的极限等于导数之商，分子分母各自求导。",
+          "zh-TW": "前提是 0/0 或 ∞/∞，此時商的極限等於導數之商，分子分母各自求導。",
           "en": "Under 0/0 or ∞/∞, lim f/g = lim f′/g′, differentiating each separately."
         }
       },

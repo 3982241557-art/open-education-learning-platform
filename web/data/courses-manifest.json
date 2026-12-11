@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T06:48:24.557Z",
+  "generatedAt": "2026-12-10T07:06:11.217Z",
   "trimTailSeconds": 3,
-  "totalCourses": 61,
+  "totalCourses": 63,
   "courses": [
     {
       "id": "course-001",
@@ -471,6 +471,7 @@
       },
       "quiz": [
         {
+          "id": "P001-q1",
           "stem": {
             "zh-CN": "向东走 3 米记作 +3，那么向西走 5 米应该记作什么？",
             "zh-TW": "向東走 3 米記作 +3，那麼向西走 5 米應該記作什麼？",
@@ -504,6 +505,7 @@
           }
         },
         {
+          "id": "P001-q2",
           "stem": {
             "zh-CN": "(−2) + (+5) 等于多少？",
             "zh-TW": "(−2) + (+5) 等於多少？",
@@ -537,6 +539,7 @@
           }
         },
         {
+          "id": "P001-q3",
           "stem": {
             "zh-CN": "在数轴上，−4 和 +4 哪个离 0 更近？",
             "zh-TW": "在數軸上，−4 和 +4 哪個離 0 更近？",
@@ -567,237 +570,6 @@
             "zh-CN": "距离只看大小不看方向，两个数都离 0 有 4 格，所以一样近。",
             "zh-TW": "距離只看大小不看方向，兩個數都離 0 有 4 格，所以一樣近。",
             "en": "Distance ignores direction: both are 4 steps from 0, so equally close."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "温度从 −3°C 升到 +2°C，一共升高了多少度？",
-            "zh-TW": "溫度從 −3°C 升到 +2°C，一共升高了多少度？",
-            "en": "The temperature rises from −3°C to +2°C. How many degrees did it rise?"
-          },
-          "options": {
-            "zh-CN": [
-              "1 度",
-              "3 度",
-              "5 度",
-              "2 度"
-            ],
-            "zh-TW": [
-              "1 度",
-              "3 度",
-              "5 度",
-              "2 度"
-            ],
-            "en": [
-              "1 degree",
-              "3 degrees",
-              "5 degrees",
-              "2 degrees"
-            ]
-          },
-          "answer": 2,
-          "explain": {
-            "zh-CN": "从 −3 到 0 是 3 度，再从 0 到 2 是 2 度，一共 5 度。",
-            "zh-TW": "從 −3 到 0 是 3 度，再從 0 到 2 是 2 度，一共 5 度。",
-            "en": "From −3 to 0 is 3, then 0 to 2 is 2, for 5 degrees total."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "如果两项成绩一项 −7、一项 +7，合起来是多少？",
-            "zh-TW": "如果兩項成績一項 −7、一項 +7，合起來是多少？",
-            "en": "If one result is −7 and another +7, what do they combine to?"
-          },
-          "options": {
-            "zh-CN": [
-              "−14",
-              "14",
-              "0",
-              "7"
-            ],
-            "zh-TW": [
-              "−14",
-              "14",
-              "0",
-              "7"
-            ],
-            "en": [
-              "−14",
-              "14",
-              "0",
-              "7"
-            ]
-          },
-          "answer": 2,
-          "explain": {
-            "zh-CN": "方向相反、大小相同，正好全部抵消，等于 0。",
-            "zh-TW": "方向相反、大小相同，正好全部抵消，等於 0。",
-            "en": "Opposite directions of equal size cancel completely, giving 0."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "「排名下降 2 名」用哪个数表示最合适？",
-            "zh-TW": "「排名下降 2 名」用哪個數表示最合適？",
-            "en": "Which number best represents \"rank dropped by 2\"?"
-          },
-          "options": {
-            "zh-CN": [
-              "+2",
-              "−2",
-              "2 名",
-              "0"
-            ],
-            "zh-TW": [
-              "+2",
-              "−2",
-              "2 名",
-              "0"
-            ],
-            "en": [
-              "+2",
-              "−2",
-              "2 places",
-              "0"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "下降是反方向，用负数表示：−2。",
-            "zh-TW": "下降是反方向，用負數表示：−2。",
-            "en": "Dropping is the opposite direction, so use −2."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "(−1) + (−1) + (−1) 等于多少？",
-            "zh-TW": "(−1) + (−1) + (−1) 等於多少？",
-            "en": "What is (−1) + (−1) + (−1)?"
-          },
-          "options": {
-            "zh-CN": [
-              "−3",
-              "+3",
-              "−1",
-              "0"
-            ],
-            "zh-TW": [
-              "−3",
-              "+3",
-              "−1",
-              "0"
-            ],
-            "en": [
-              "−3",
-              "+3",
-              "−1",
-              "0"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "三个都朝同一方向，大小相加：1 + 1 + 1 = 3，方向是负的，所以 −3。",
-            "zh-TW": "三個都朝同一方向，大小相加：1 + 1 + 1 = 3，方向是負的，所以 −3。",
-            "en": "All three point the same way: 1 + 1 + 1 = 3, negative direction, so −3."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "哪一对数是「相反数」？",
-            "zh-TW": "哪一對數是「相反數」？",
-            "en": "Which pair are opposites?"
-          },
-          "options": {
-            "zh-CN": [
-              "2 和 4",
-              "−2 和 +2",
-              "−2 和 −2",
-              "0 和 2"
-            ],
-            "zh-TW": [
-              "2 和 4",
-              "−2 和 +2",
-              "−2 和 −2",
-              "0 和 2"
-            ],
-            "en": [
-              "2 and 4",
-              "−2 and +2",
-              "−2 and −2",
-              "0 and 2"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "相反数大小相同、方向相反，相加等于 0：−2 + 2 = 0。",
-            "zh-TW": "相反數大小相同、方向相反，相加等於 0：−2 + 2 = 0。",
-            "en": "Opposites have the same size but opposite direction and add to 0: −2 + 2 = 0."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "数轴上越往左的数，有什么特点？",
-            "zh-TW": "數軸上越往左的數，有什麼特點？",
-            "en": "What is true of numbers further left on the number line?"
-          },
-          "options": {
-            "zh-CN": [
-              "越大",
-              "越小",
-              "都是正数",
-              "离 0 越远"
-            ],
-            "zh-TW": [
-              "越大",
-              "越小",
-              "都是正數",
-              "離 0 越遠"
-            ],
-            "en": [
-              "They are larger",
-              "They are smaller",
-              "They are all positive",
-              "They are farther from 0"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "数轴从左到右由小变大，所以越往左越小。",
-            "zh-TW": "數軸從左到右由小變大，所以越往左越小。",
-            "en": "The number line grows left to right, so further left is smaller."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "为什么「总分更高、排名更低」不矛盾？",
-            "zh-TW": "為什麼「總分更高、排名更低」不矛盾？",
-            "en": "Why is \"higher score, lower rank\" not a contradiction?"
-          },
-          "options": {
-            "zh-CN": [
-              "因为分数算错了",
-              "因为排名看的是相对别人，总分看的是自己",
-              "因为负数不存在",
-              "因为排名总是错的"
-            ],
-            "zh-TW": [
-              "因為分數算錯了",
-              "因為排名看的是相對別人，總分看的是自己",
-              "因為負數不存在",
-              "因為排名總是錯的"
-            ],
-            "en": [
-              "Because the score is wrong",
-              "Because rank compares you with others while the total describes you",
-              "Because negatives do not exist",
-              "Because rank is always wrong"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "别人也在进步。总分是你的绝对值，排名是你的相对位置，两者可以一个升一个降。",
-            "zh-TW": "別人也在進步。總分是你的絕對值，排名是你的相對位置，兩者可以一個升一個降。",
-            "en": "Others improve too. The total is your absolute value, the rank your relative position, so one can rise while the other falls."
           }
         }
       ],
@@ -897,102 +669,105 @@
       },
       "quiz": [
         {
+          "id": "U001-q1",
           "stem": {
-            "zh-CN": "链式法则的第一步是什么？",
-            "zh-TW": "鏈式法則的第一步是什麼？",
-            "en": "What is the first step of the chain rule?"
+            "zh-CN": "面对指数复合函数，莱布尼茨法则（链式法则）的第一步是什么？",
+            "zh-TW": "面對指數複合函數，萊布尼茨法則（鏈式法則）的第一步是什麼？",
+            "en": "For an exponential composite, what is the first step of the chain rule?"
           },
           "options": {
             "zh-CN": [
-              "暴力展开整个表达式",
-              "把复合函数拆成外层框架与内层核心",
-              "直接求平均值",
-              "把指数相加"
+              "画函数图像",
+              "降维拆解：把复合函数拆成外层与内层",
+              "先展开所有括号",
+              "直接求极限"
             ],
             "zh-TW": [
-              "暴力展開整個表達式",
-              "把複合函數拆成外層框架與內層核心",
-              "直接求平均值",
-              "把指數相加"
+              "畫函數圖像",
+              "降維拆解：把複合函數拆成外層與內層",
+              "先展開所有括號",
+              "直接求極限"
             ],
             "en": [
-              "Expand the whole expression by brute force",
-              "Split the composite into outer frame and inner core",
-              "Take the average directly",
-              "Add the exponents"
+              "Plot the graph",
+              "Decompose: split the composite into an outer and inner function",
+              "Expand every bracket",
+              "Take a limit directly"
             ]
           },
           "answer": 1,
           "explain": {
-            "zh-CN": "视频说练试法则要做的第一步是降为拆解，把一团混沌的方程剥离成外部框架和内部核心。",
-            "zh-TW": "影片說鏈式法則要做的第一步是降維拆解，把一團混沌的方程剝離成外部框架和內部核心。",
-            "en": "The video says the chain rule first decomposes the tangled equation into an outer frame and an inner core."
+            "zh-CN": "视频说第一步是把一团混池的方程剥离成外部框架和内部核心，而不是蛮力展开。",
+            "zh-TW": "影片說第一步是把一團混池的方程剝離成外部框架和內部核心，而不是蠻力展開。",
+            "en": "The first move is peeling the mess into an outer frame and an inner core rather than brute-force expanding."
           }
         },
         {
+          "id": "U001-q2",
           "stem": {
-            "zh-CN": "视频用什么比喻链式法则？",
-            "zh-TW": "影片用什麼比喻鏈式法則？",
-            "en": "What does the video compare the chain rule to?"
+            "zh-CN": "链式法则的公式是什么？",
+            "zh-TW": "鏈式法則的公式是什麼？",
+            "en": "What is the chain rule formula?"
           },
           "options": {
             "zh-CN": [
-              "一张地图",
-              "精密的齿轮传动",
-              "一场比赛",
-              "一片树叶"
+              "(f∘g)′ = f′ + g′",
+              "(f∘g)′ = f′·g",
+              "(f∘g)′ = f(g′(x))",
+              "(f∘g)′(x) = f′(g(x))·g′(x)"
             ],
             "zh-TW": [
-              "一張地圖",
-              "精密的齒輪傳動",
-              "一場比賽",
-              "一片樹葉"
+              "(f∘g)′ = f′ + g′",
+              "(f∘g)′ = f′·g",
+              "(f∘g)′ = f(g′(x))",
+              "(f∘g)′(x) = f′(g(x))·g′(x)"
             ],
             "en": [
-              "A map",
-              "A precision gear train",
-              "A race",
-              "A leaf"
+              "(f∘g)′ = f′ + g′",
+              "(f∘g)′ = f′·g",
+              "(f∘g)′ = f(g′(x))",
+              "(f∘g)′(x) = f′(g(x))·g′(x)"
             ]
           },
-          "answer": 1,
+          "answer": 3,
           "explain": {
-            "zh-CN": "视频说就像精密的齿轮传动，外层变化率乘以内层变化率等于整体变化率。",
-            "zh-TW": "影片說就像精密的齒輪傳動，外層變化率乘以內層變化率等於整體變化率。",
-            "en": "The video compares it to a precision gear train: outer rate times inner rate equals the total rate."
+            "zh-CN": "外层导数在内层取值，再乘内层导数，即「外部变化率乘以内部变化率」。",
+            "zh-TW": "外層導數在內層取值，再乘內層導數，即「外部變化率乘以內部變化率」。",
+            "en": "The outer derivative evaluated at the inner, times the inner derivative: outer rate times inner rate."
           }
         },
         {
+          "id": "U001-q3",
           "stem": {
-            "zh-CN": "庄子「庖丁解牛」在视频里用来说明什么？",
-            "zh-TW": "莊子「庖丁解牛」在影片裡用來說明什麼？",
-            "en": "What does the cook-carving-an-ox story illustrate?"
+            "zh-CN": "视频用「齿轮传动」作比喻，想说明什么？",
+            "zh-TW": "影片用「齒輪傳動」作比喻，想說明什麼？",
+            "en": "What does the 'gear train' analogy illustrate?"
           },
           "options": {
             "zh-CN": [
-              "数学需要更多练习册",
-              "顺着事物天然的纹理与嵌套结构下手",
-              "应该避免使用工具",
-              "速度比方向更重要"
+              "齿轮是圆的",
+              "齿轮会生热",
+              "整体变化率是各级齿轮变化率的乘积",
+              "所有齿轮转速相同"
             ],
             "zh-TW": [
-              "數學需要更多練習冊",
-              "順著事物天然的紋理與嵌套結構下手",
-              "應該避免使用工具",
-              "速度比方向更重要"
+              "齒輪是圓的",
+              "齒輪會生熱",
+              "整體變化率是各級齒輪變化率的乘積",
+              "所有齒輪轉速相同"
             ],
             "en": [
-              "Math needs more workbooks",
-              "Work along the natural grain and nested structure",
-              "Avoid tools",
-              "Speed matters more than direction"
+              "Gears are round",
+              "Gears heat up",
+              "The overall rate is the product of each gear's rate",
+              "All gears spin equally"
             ]
           },
-          "answer": 1,
+          "answer": 2,
           "explain": {
-            "zh-CN": "视频借此说明数学是洞察嵌套结构的认知艺术，看透传动链条就能找到最省力的路径。",
-            "zh-TW": "影片藉此說明數學是洞察嵌套結構的認知藝術，看透傳動鏈條就能找到最省力的路徑。",
-            "en": "It shows mathematics as the art of seeing nested structure; once you see the chain, the least-effort path appears."
+            "zh-CN": "就像精密齿轮传动，不必死磕整体，只要外部变化率乘内部变化率，就是整体的变化率。",
+            "zh-TW": "就像精密齒輪傳動，不必死磕整體，只要外部變化率乘內部變化率，就是整體的變化率。",
+            "en": "You need not tackle the whole: outer rate times inner rate gives the overall rate, like meshing gears."
           }
         }
       ],
@@ -1480,6 +1255,7 @@
       },
       "quiz": [
         {
+          "id": "P002-q1",
           "stem": {
             "zh-CN": "|−7| 等于多少？",
             "zh-TW": "|−7| 等於多少？",
@@ -1513,6 +1289,7 @@
           }
         },
         {
+          "id": "P002-q2",
           "stem": {
             "zh-CN": "|3 − 8| 等于多少？",
             "zh-TW": "|3 − 8| 等於多少？",
@@ -1546,6 +1323,7 @@
           }
         },
         {
+          "id": "P002-q3",
           "stem": {
             "zh-CN": "下面哪个说法正确？",
             "zh-TW": "下面哪個說法正確？",
@@ -1576,237 +1354,6 @@
             "zh-CN": "绝对值是距离，距离最小是 0，不会是负数。",
             "zh-TW": "絕對值是距離，距離最小是 0，不會是負數。",
             "en": "Absolute value is a distance, at least 0, never negative."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "小红向东走 4 米，再向西走 6 米。她一共走了多少米？",
-            "zh-TW": "小紅向東走 4 米，再向西走 6 米。她一共走了多少米？",
-            "en": "Xiaohong walks 4 m east, then 6 m west. How far did she walk in total?"
-          },
-          "options": {
-            "zh-CN": [
-              "2 米",
-              "10 米",
-              "−2 米",
-              "6 米"
-            ],
-            "zh-TW": [
-              "2 米",
-              "10 米",
-              "−2 米",
-              "6 米"
-            ],
-            "en": [
-              "2 m",
-              "10 m",
-              "−2 m",
-              "6 m"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "总路程看绝对值：|4| + |−6| = 10 米；净位置才是 4 − 6 = −2。",
-            "zh-TW": "總路程看絕對值：|4| + |−6| = 10 米；淨位置才是 4 − 6 = −2。",
-            "en": "Total distance uses absolute values: |4| + |−6| = 10 m; the net position is 4 − 6 = −2."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "如果 |x| = 5，x 可能是几？",
-            "zh-TW": "如果 |x| = 5，x 可能是幾？",
-            "en": "If |x| = 5, what can x be?"
-          },
-          "options": {
-            "zh-CN": [
-              "只有 5",
-              "只有 −5",
-              "5 或 −5",
-              "0"
-            ],
-            "zh-TW": [
-              "只有 5",
-              "只有 −5",
-              "5 或 −5",
-              "0"
-            ],
-            "en": [
-              "Only 5",
-              "Only −5",
-              "5 or −5",
-              "0"
-            ]
-          },
-          "answer": 2,
-          "explain": {
-            "zh-CN": "离 0 有 5 格的数有两个：5 和 −5。",
-            "zh-TW": "離 0 有 5 格的數有兩個：5 和 −5。",
-            "en": "Two numbers are 5 steps from 0: 5 and −5."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "温度 −4°C 和 −9°C，哪个更冷？",
-            "zh-TW": "溫度 −4°C 和 −9°C，哪個更冷？",
-            "en": "Which is colder, −4°C or −9°C?"
-          },
-          "options": {
-            "zh-CN": [
-              "−4°C",
-              "−9°C",
-              "一样冷",
-              "无法判断"
-            ],
-            "zh-TW": [
-              "−4°C",
-              "−9°C",
-              "一樣冷",
-              "無法判斷"
-            ],
-            "en": [
-              "−4°C",
-              "−9°C",
-              "Equally cold",
-              "Cannot tell"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "−9 比 −4 更小，温度更低就更冷。绝对值更大，离 0 更远。",
-            "zh-TW": "−9 比 −4 更小，溫度更低就更冷。絕對值更大，離 0 更遠。",
-            "en": "−9 is smaller than −4, so colder. Its absolute value is larger, farther from 0."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "|−2| + |−3| 等于多少？",
-            "zh-TW": "|−2| + |−3| 等於多少？",
-            "en": "What is |−2| + |−3|?"
-          },
-          "options": {
-            "zh-CN": [
-              "−5",
-              "5",
-              "1",
-              "−1"
-            ],
-            "zh-TW": [
-              "−5",
-              "5",
-              "1",
-              "−1"
-            ],
-            "en": [
-              "−5",
-              "5",
-              "1",
-              "−1"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "先各自取绝对值：2 + 3 = 5。",
-            "zh-TW": "先各自取絕對值：2 + 3 = 5。",
-            "en": "Take absolute values first: 2 + 3 = 5."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "哪两个数的绝对值相等？",
-            "zh-TW": "哪兩個數的絕對值相等？",
-            "en": "Which two numbers have equal absolute values?"
-          },
-          "options": {
-            "zh-CN": [
-              "3 和 6",
-              "−3 和 3",
-              "0 和 3",
-              "−6 和 3"
-            ],
-            "zh-TW": [
-              "3 和 6",
-              "−3 和 3",
-              "0 和 3",
-              "−6 和 3"
-            ],
-            "en": [
-              "3 and 6",
-              "−3 and 3",
-              "0 and 3",
-              "−6 and 3"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "−3 和 3 都离 0 有 3 格，绝对值相等。",
-            "zh-TW": "−3 和 3 都離 0 有 3 格，絕對值相等。",
-            "en": "Both −3 and 3 are 3 steps from 0, so their absolute values are equal."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "「净位置」和「总路程」的区别，最贴切的是？",
-            "zh-TW": "「淨位置」和「總路程」的區別，最貼切的是？",
-            "en": "What best distinguishes net position from total distance?"
-          },
-          "options": {
-            "zh-CN": [
-              "没有区别",
-              "净位置带方向，总路程只看大小",
-              "总路程一定更小",
-              "净位置一定为正"
-            ],
-            "zh-TW": [
-              "沒有區別",
-              "淨位置帶方向，總路程只看大小",
-              "總路程一定更小",
-              "淨位置一定為正"
-            ],
-            "en": [
-              "No difference",
-              "Net position has direction; total distance is just size",
-              "Total distance is always smaller",
-              "Net position is always positive"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "净位置是带符号的和，总路程是绝对值之和。",
-            "zh-TW": "淨位置是帶符號的和，總路程是絕對值之和。",
-            "en": "Net position is the signed sum; total distance is the sum of absolute values."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "在数轴上，一个数到 −1 的距离可以写成？",
-            "zh-TW": "在數軸上，一個數到 −1 的距離可以寫成？",
-            "en": "On the number line, the distance from x to −1 can be written as?"
-          },
-          "options": {
-            "zh-CN": [
-              "x − 1",
-              "x + 1",
-              "|x + 1|",
-              "|x − 1|"
-            ],
-            "zh-TW": [
-              "x − 1",
-              "x + 1",
-              "|x + 1|",
-              "|x − 1|"
-            ],
-            "en": [
-              "x − 1",
-              "x + 1",
-              "|x + 1|",
-              "|x − 1|"
-            ]
-          },
-          "answer": 2,
-          "explain": {
-            "zh-CN": "两点距离是差的绝对值：|x − (−1)| = |x + 1|。",
-            "zh-TW": "兩點距離是差的絕對值：|x − (−1)| = |x + 1|。",
-            "en": "Distance is the absolute value of the difference: |x − (−1)| = |x + 1|."
           }
         }
       ],
@@ -1906,102 +1453,105 @@
       },
       "quiz": [
         {
+          "id": "U002-q1",
           "stem": {
-            "zh-CN": "洛必达法则让你放弃比较什么？",
-            "zh-TW": "洛必達法則讓你放棄比較什麼？",
-            "en": "What does L'Hôpital's rule make you stop comparing?"
+            "zh-CN": "在普通算术里，0/0 是什么？",
+            "zh-TW": "在普通算術裡，0/0 是什麼？",
+            "en": "In ordinary arithmetic, what is 0/0?"
           },
           "options": {
             "zh-CN": [
-              "最终的极限值",
-              "函数的颜色",
-              "时间的先后",
-              "分母的大小"
+              "无定义（未定式）",
+              "等于 0",
+              "等于 1",
+              "等于无穷大"
             ],
             "zh-TW": [
-              "最終的極限值",
-              "函數的顏色",
-              "時間的先後",
-              "分母的大小"
+              "無定義（未定式）",
+              "等於 0",
+              "等於 1",
+              "等於無窮大"
             ],
             "en": [
-              "The final positions",
-              "The colours of the functions",
-              "The order of time",
-              "The size of the denominator"
+              "Undefined (an indeterminate form)",
+              "0",
+              "1",
+              "Infinity"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "视频说它让你放弃比较最终位置，转而把镜头放大，比较两车消失的动态速度。",
-            "zh-TW": "影片說它讓你放棄比較最終位置，轉而把鏡頭放大，比較兩車消失的動態速度。",
-            "en": "The video says it stops you comparing final positions and instead zooms in on the dynamic speeds at which they vanish."
+            "zh-CN": "0/0 没有确定意义，既可以凑近任何值，所以称为未定式，需要另找办法。",
+            "zh-TW": "0/0 沒有確定意義，既可以湊近任何值，所以稱為未定式，需要另找辦法。",
+            "en": "0/0 has no fixed value and can approach anything, so it is indeterminate and needs another tool."
           }
         },
         {
+          "id": "U002-q2",
           "stem": {
-            "zh-CN": "在 0/0 的极限里，洛必达法则比较的是什么？",
-            "zh-TW": "在 0/0 的極限裡，洛必達法則比較的是什麼？",
-            "en": "In a 0/0 limit, what does L'Hôpital's rule compare?"
+            "zh-CN": "洛必达法则适用的典型条件是什么？",
+            "zh-TW": "洛必達法則適用的典型條件是什麼？",
+            "en": "What is the typical condition for L'Hôpital's rule?"
           },
           "options": {
             "zh-CN": [
-              "最终的函数值",
-              "分子分母各自的导数",
-              "时间的先后",
-              "两辆车的颜色"
+              "分母不为零",
+              "极限呈 0/0 或 ∞/∞ 型且函数可导",
+              "函数连续即可",
+              "任何极限"
             ],
             "zh-TW": [
-              "最終的函數值",
-              "分子分母各自的導數",
-              "時間的先後",
-              "兩輛車的顏色"
+              "分母不為零",
+              "極限呈 0/0 或 ∞/∞ 型且函數可導",
+              "函數連續即可",
+              "任何極限"
             ],
             "en": [
-              "The final values",
-              "The derivatives of numerator and denominator",
-              "The order in time",
-              "The cars' colours"
+              "Denominator nonzero",
+              "A 0/0 or ∞/∞ limit with differentiable functions",
+              "Merely continuous",
+              "Any limit"
             ]
           },
           "answer": 1,
           "explain": {
-            "zh-CN": "视频说它让你放弃比较最终位置，转而去比较两车消失的动态速度，也就是导数。",
-            "zh-TW": "影片說它讓你放棄比較最終位置，轉而去比較兩車消失的動態速度，也就是導數。",
-            "en": "The video says it abandons final positions and compares the dynamic speeds, that is, the derivatives."
+            "zh-CN": "洛必达法则专治 0/0 和 ∞/∞ 这两类未定式，且要求在邻域内可导。",
+            "zh-TW": "洛必達法則專治 0/0 和 ∞/∞ 這兩類未定式，且要求在鄰域內可導。",
+            "en": "It targets the 0/0 and ∞/∞ forms, needing differentiability near the point."
           }
         },
         {
+          "id": "U002-q3",
           "stem": {
-            "zh-CN": "视频中红车刹得比蓝车快得多，逼近零时会发生什么？",
-            "zh-TW": "影片中紅車剎得比藍車快得多，逼近零時會發生什麼？",
-            "en": "If the red car brakes far faster than the blue, what happens as they approach zero?"
+            "zh-CN": "洛必达法则的操作是什么？",
+            "zh-TW": "洛必達法則的操作是什麼？",
+            "en": "What does L'Hôpital's rule do?"
           },
           "options": {
             "zh-CN": [
-              "红车剩余距离相对蓝车变得微乎其微",
-              "蓝车先消失",
-              "两车距离保持不变",
-              "比值等于 1"
+              "对分子分母分别求导，再取极限",
+              "把分母乘上去",
+              "对整体求导",
+              "令 x 等于 0"
             ],
             "zh-TW": [
-              "紅車剩餘距離相對藍車變得微乎其微",
-              "藍車先消失",
-              "兩車距離保持不變",
-              "比值等於 1"
+              "對分子分母分別求導，再取極限",
+              "把分母乘上去",
+              "對整體求導",
+              "令 x 等於 0"
             ],
             "en": [
-              "The red car's remaining distance becomes negligible beside the blue's",
-              "The blue car vanishes first",
-              "Their distance stays constant",
-              "The ratio equals one"
+              "Differentiate numerator and denominator separately, then take the limit",
+              "Multiply by the denominator",
+              "Differentiate the whole",
+              "Set x = 0"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "视频说在逼近零的最后一刻，刹得更快的红车剩余距离对蓝车来说就变得微乎其微。",
-            "zh-TW": "影片說在逼近零的最後一刻，剎得更快的紅車剩餘距離對藍車來說就變得微乎其微。",
-            "en": "The video says at the last moment the faster-braking red car's remaining distance becomes negligible beside the blue's."
+            "zh-CN": "前提是 0/0 或 ∞/∞，此时商的极限等于导数之商，分子分母各自求导。",
+            "zh-TW": "前提是 0/0 或 ∞/∞，此時商的極限等於導數之商，分子分母各自求導。",
+            "en": "Under 0/0 or ∞/∞, lim f/g = lim f′/g′, differentiating each separately."
           }
         }
       ],
@@ -2297,6 +1847,7 @@
       },
       "quiz": [
         {
+          "id": "P003-q1",
           "stem": {
             "zh-CN": "数轴上的点越靠右，数怎么样？",
             "zh-TW": "數軸上的點越靠右，數怎麼樣？",
@@ -2330,6 +1881,7 @@
           }
         },
         {
+          "id": "P003-q2",
           "stem": {
             "zh-CN": "−2 和 1 哪个在数轴上更靠左？",
             "zh-TW": "−2 和 1 哪個在數軸上更靠左？",
@@ -2363,6 +1915,7 @@
           }
         },
         {
+          "id": "P003-q3",
           "stem": {
             "zh-CN": "一段 30 分钟的作业，在时间轴上是多长一段？",
             "zh-TW": "一段 30 分鐘的作業，在時間軸上是多長一段？",
@@ -2393,237 +1946,6 @@
             "zh-CN": "时间有先后也有长短，30 分钟就是 30 个单位的一段。",
             "zh-TW": "時間有先後也有長短，30 分鐘就是 30 個單位的一段。",
             "en": "Time has order and length: 30 minutes is a span of 30 units."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "为什么把事情排成一条线更能专心？",
-            "zh-TW": "為什麼把事情排成一條線更能專心？",
-            "en": "Why does lining things up help you focus?"
-          },
-          "options": {
-            "zh-CN": [
-              "因为线更好看",
-              "因为一次只需看一个点",
-              "因为事情变少了",
-              "因为时间变长了"
-            ],
-            "zh-TW": [
-              "因為線更好看",
-              "因為一次只需看一個點",
-              "因為事情變少了",
-              "因為時間變長了"
-            ],
-            "en": [
-              "Because lines look nicer",
-              "Because you only look at one point at a time",
-              "Because there are fewer tasks",
-              "Because time gets longer"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "同时处理所有事才会卡住；一次一个刻度，脑子就轻松了。",
-            "zh-TW": "同時處理所有事才會卡住；一次一個刻度，腦子就輕鬆了。",
-            "en": "Handling everything at once is what jams you; one mark at a time is easy."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "数轴上 0 右边的数都是？",
-            "zh-TW": "數軸上 0 右邊的數都是？",
-            "en": "On the number line, numbers to the right of 0 are all?"
-          },
-          "options": {
-            "zh-CN": [
-              "负数",
-              "正数",
-              "0",
-              "混合正负"
-            ],
-            "zh-TW": [
-              "負數",
-              "正數",
-              "0",
-              "混合正負"
-            ],
-            "en": [
-              "Negative",
-              "Positive",
-              "0",
-              "Mixed signs"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "0 右侧是正方向，都是正数。",
-            "zh-TW": "0 右側是正方向，都是正數。",
-            "en": "To the right of 0 is the positive direction, so all positive."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "−5 和 2 之间相隔多少格？",
-            "zh-TW": "−5 和 2 之間相隔多少格？",
-            "en": "How many steps between −5 and 2?"
-          },
-          "options": {
-            "zh-CN": [
-              "3",
-              "5",
-              "7",
-              "9"
-            ],
-            "zh-TW": [
-              "3",
-              "5",
-              "7",
-              "9"
-            ],
-            "en": [
-              "3",
-              "5",
-              "7",
-              "9"
-            ]
-          },
-          "answer": 2,
-          "explain": {
-            "zh-CN": "距离看差：2 − (−5) = 7。",
-            "zh-TW": "距離看差：2 − (−5) = 7。",
-            "en": "Distance is the difference: 2 − (−5) = 7."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "哪个数在 −1 和 0 之间？",
-            "zh-TW": "哪個數在 −1 和 0 之間？",
-            "en": "Which number lies between −1 and 0?"
-          },
-          "options": {
-            "zh-CN": [
-              "−2",
-              "−0.5",
-              "1",
-              "0.5"
-            ],
-            "zh-TW": [
-              "−2",
-              "−0.5",
-              "1",
-              "0.5"
-            ],
-            "en": [
-              "−2",
-              "−0.5",
-              "1",
-              "0.5"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "−0.5 在 −1 和 0 中间，离两边都是 0.5。",
-            "zh-TW": "−0.5 在 −1 和 0 中間，離兩邊都是 0.5。",
-            "en": "−0.5 sits halfway, 0.5 from each end."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "把任务按时间排到数轴上，最先做的是？",
-            "zh-TW": "把任務按時間排到數軸上，最先做的是？",
-            "en": "Placing tasks on a time line, which comes first?"
-          },
-          "options": {
-            "zh-CN": [
-              "最靠右的",
-              "最靠左的",
-              "最长的",
-              "最短的"
-            ],
-            "zh-TW": [
-              "最靠右的",
-              "最靠左的",
-              "最長的",
-              "最短的"
-            ],
-            "en": [
-              "The rightmost",
-              "The leftmost",
-              "The longest",
-              "The shortest"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "数轴左端代表更早的时间，所以最靠左的先做。",
-            "zh-TW": "數軸左端代表更早的時間，所以最靠左的先做。",
-            "en": "The left end is earlier in time, so the leftmost comes first."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "「一维」在这里的意思是？",
-            "zh-TW": "「一維」在這裡的意思是？",
-            "en": "What does \"one-dimensional\" mean here?"
-          },
-          "options": {
-            "zh-CN": [
-              "只有长度没有顺序",
-              "只有一个方向上的先后",
-              "只有一条颜色",
-              "只有一个任务"
-            ],
-            "zh-TW": [
-              "只有長度沒有順序",
-              "只有一個方向上的先後",
-              "只有一條顏色",
-              "只有一個任務"
-            ],
-            "en": [
-              "Only length, no order",
-              "Order along a single direction",
-              "Only one colour",
-              "Only one task"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "一维就是一条线：只有一个方向可以排先后。",
-            "zh-TW": "一維就是一條線：只有一個方向可以排先後。",
-            "en": "One dimension is a line: a single direction in which to order things."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "如果两件事都要 20 分钟，总共需要多久？",
-            "zh-TW": "如果兩件事都要 20 分鐘，總共需要多久？",
-            "en": "If two tasks each take 20 minutes, how long in total?"
-          },
-          "options": {
-            "zh-CN": [
-              "20 分钟",
-              "40 分钟",
-              "10 分钟",
-              "0 分钟"
-            ],
-            "zh-TW": [
-              "20 分鐘",
-              "40 分鐘",
-              "10 分鐘",
-              "0 分鐘"
-            ],
-            "en": [
-              "20 min",
-              "40 min",
-              "10 min",
-              "0 min"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "时间不能重叠做同一件脑子的事，20 + 20 = 40 分钟。",
-            "zh-TW": "時間不能重疊做同一件腦子的事，20 + 20 = 40 分鐘。",
-            "en": "You can't do both at once, so 20 + 20 = 40 minutes."
           }
         }
       ],
@@ -2723,102 +2045,105 @@
       },
       "quiz": [
         {
+          "id": "U003-q1",
           "stem": {
-            "zh-CN": "视频认为负数要在逻辑上成立，必须指向哪个维度？",
-            "zh-TW": "影片認為負數要在邏輯上成立，必須指向哪個維度？",
-            "en": "Which dimension must negatives point to in order to be logically sound?"
+            "zh-CN": "为什么跨期消费总让人陷入焦虑？",
+            "zh-TW": "為什麼跨期消費總讓人陷入焦慮？",
+            "en": "Why does spending across time breed anxiety?"
           },
           "options": {
             "zh-CN": [
-              "颜色",
-              "温度",
-              "时间",
-              "重量"
+              "因为钱太少",
+              "因为商品太多",
+              "今天的享受与明天的代价不同期，人容易高估当下",
+              "因为不会算数"
             ],
             "zh-TW": [
-              "顏色",
-              "溫度",
-              "時間",
-              "重量"
+              "因為錢太少",
+              "因為商品太多",
+              "今天的享受與明天的代價不同期，人容易高估當下",
+              "因為不會算數"
             ],
             "en": [
-              "Colour",
-              "Temperature",
-              "Time",
-              "Weight"
+              "Too little money",
+              "Too many goods",
+              "Today's pleasure and tomorrow's cost fall in different periods, so people overvalue now",
+              "Bad at maths"
             ]
           },
           "answer": 2,
           "explain": {
-            "zh-CN": "视频说它必须脱离空间，指向一个全新的维度：时间，从而赋予数字方向性。",
-            "zh-TW": "影片說它必須脫離空間，指向一個全新的維度：時間，從而賦予數字方向性。",
-            "en": "The video says it must leave space and point to a brand-new dimension, time, giving numbers direction."
+            "zh-CN": "视频说享受在今天、代价在明天，这种错位让人本能地偏向当下，于是产生透支与焦虑。",
+            "zh-TW": "影片說享受在今天、代價在明天，這種錯位讓人本能地偏向當下，於是產生透支與焦慮。",
+            "en": "Pleasure now, cost later: the mismatch biases us toward the present, producing overspending and anxiety."
           }
         },
         {
+          "id": "U003-q2",
           "stem": {
-            "zh-CN": "红黑算筹里，红色和黑色分别代表什么？",
-            "zh-TW": "紅黑算籌裡，紅色和黑色分別代表什麼？",
-            "en": "In the red-black counting rods, what do red and black represent?"
+            "zh-CN": "「负数」在这节课里用来描述什么？",
+            "zh-TW": "「負數」在這節課裡用來描述什麼？",
+            "en": "What does a negative number describe here?"
           },
           "options": {
             "zh-CN": [
-              "红是亏欠，黑是收入",
-              "红是收入，黑是亏欠",
-              "都代表零",
-              "都代表时间"
+              "温度",
+              "误差",
+              "透支：明天的账被提前到今天花掉",
+              "债务永远无法偿还"
             ],
             "zh-TW": [
-              "紅是虧欠，黑是收入",
-              "紅是收入，黑是虧欠",
-              "都代表零",
-              "都代表時間"
+              "溫度",
+              "誤差",
+              "透支：明天的賬被提前到今天花掉",
+              "債務永遠無法償還"
             ],
             "en": [
-              "Red is debt, black is income",
-              "Red is income, black is debt",
-              "Both mean zero",
-              "Both mean time"
+              "Temperature",
+              "Error",
+              "Overdrawing: tomorrow's account spent today in advance",
+              "Unrepayable debt"
             ]
           },
-          "answer": 1,
+          "answer": 2,
           "explain": {
-            "zh-CN": "视频说红是收入、黑是亏欠，这正是负数在逻辑上成立并指向时间维度的起点。",
-            "zh-TW": "影片說紅是收入、黑是虧欠，這正是負數在邏輯上成立並指向時間維度的起點。",
-            "en": "The video says red is income and black is debt, the starting point for negatives and the time dimension."
+            "zh-CN": "视频用负数形象地表示把未来的钱挪到现在花，账面出现「负」的差额。",
+            "zh-TW": "影片用負數形象地表示把未來的錢挪到現在花，賬面出現「負」的差額。",
+            "en": "A negative models moving future money to the present, leaving a deficit on the books."
           }
         },
         {
+          "id": "U003-q3",
           "stem": {
-            "zh-CN": "视频如何理解那张负 1000 元的账单？",
-            "zh-TW": "影片如何理解那張負 1000 元的帳單？",
-            "en": "How does the video interpret the minus-1,000 bill?"
+            "zh-CN": "「时间透支」的实质是什么？",
+            "zh-TW": "「時間透支」的實質是什麼？",
+            "en": "What is 'time overdraft' really?"
           },
           "options": {
             "zh-CN": [
-              "只是金钱的转移",
-              "是一张把未来的自己提前折价卖掉的时间契约",
-              "毫无意义",
-              "是一次银行错误"
+              "时间变长",
+              "没有代价",
+              "用未来的时间或资源换取当下的满足，未来要偿还",
+              "时钟变慢"
             ],
             "zh-TW": [
-              "只是金錢的轉移",
-              "是一張把未來的自己提前折價賣掉的時間契約",
-              "毫無意義",
-              "是一次銀行錯誤"
+              "時間變長",
+              "沒有代價",
+              "用未來的時間或資源換取當下的滿足，未來要償還",
+              "時鐘變慢"
             ],
             "en": [
-              "Merely a transfer of money",
-              "A time contract that sells your future self at a discount",
-              "Meaningless",
-              "A bank error"
+              "Time lengthens",
+              "No cost",
+              "Trading future time or resources for present satisfaction, repaid later",
+              "Clocks slow"
             ]
           },
-          "answer": 1,
+          "answer": 2,
           "explain": {
-            "zh-CN": "视频说那不只是金钱的转移，更是把未来的自己提前折价卖掉的时间契约。",
-            "zh-TW": "影片說那不只是金錢的轉移，更是把未來的自己提前折價賣掉的時間契約。",
-            "en": "The video says it is more than a transfer of money: a time contract selling your future self at a discount."
+            "zh-CN": "就像信用卡透支，今天的超额享受要靠未来加班、还款或后悔来偿还。",
+            "zh-TW": "就像信用卡透支，今天的超額享受要靠未來加班、還款或後悔來償還。",
+            "en": "Like a credit card, today's excess is repaid by future work, payments or regret."
           }
         }
       ],
@@ -3114,6 +2439,7 @@
       },
       "quiz": [
         {
+          "id": "P004-q1",
           "stem": {
             "zh-CN": "把一块披萨平均分成 4 份，吃 1 份，吃了多少？",
             "zh-TW": "把一塊披薩平均分成 4 份，吃 1 份，吃了多少？",
@@ -3147,6 +2473,7 @@
           }
         },
         {
+          "id": "P004-q2",
           "stem": {
             "zh-CN": "1/2 和 2/4 哪个更大？",
             "zh-TW": "1/2 和 2/4 哪個更大？",
@@ -3180,6 +2507,7 @@
           }
         },
         {
+          "id": "P004-q3",
           "stem": {
             "zh-CN": "分母 8 表示什么？",
             "zh-TW": "分母 8 表示什麼？",
@@ -3210,237 +2538,6 @@
             "zh-CN": "分母是「平均分成几份」，分子才是「取了几份」。",
             "zh-TW": "分母是「平均分成幾份」，分子才是「取了幾份」。",
             "en": "The denominator is how many parts the whole splits into; the numerator is how many you take."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "三个人分一块蛋糕，若每人都想拿到 1/3，蛋糕必须？",
-            "zh-TW": "三個人分一塊蛋糕，若每人都想拿到 1/3，蛋糕必須？",
-            "en": "Three people each want 1/3 of a cake. The cake must be?"
-          },
-          "options": {
-            "zh-CN": [
-              "切成 3 等份",
-              "切成 2 份",
-              "不给任何人",
-              "切成 6 份但每人拿 3 份"
-            ],
-            "zh-TW": [
-              "切成 3 等份",
-              "切成 2 份",
-              "不給任何人",
-              "切成 6 份但每人拿 3 份"
-            ],
-            "en": [
-              "Cut into 3 equal parts",
-              "Cut into 2 parts",
-              "Given to no one",
-              "Cut into 6 parts with 3 each"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "每人 1/3，三人正好 3 份，所以要 3 等份；切成 6 份每人拿 2 份也行，但至少要能分成 3 等份。",
-            "zh-TW": "每人 1/3，三人正好 3 份，所以要 3 等份；切成 6 份每人拿 2 份也行，但至少要能分成 3 等份。",
-            "en": "1/3 each for three people is exactly 3 parts; 6 parts with 2 each also works, but it must be divisible into 3 equal shares."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "「单位一」不对齐时，最容易出现什么问题？",
-            "zh-TW": "「單位一」不對齊時，最容易出現什麼問題？",
-            "en": "What goes wrong when the \"unit\" is not aligned?"
-          },
-          "options": {
-            "zh-CN": [
-              "算得慢",
-              "分得不公平",
-              "数字变负",
-              "没有影响"
-            ],
-            "zh-TW": [
-              "算得慢",
-              "分得不公平",
-              "數字變負",
-              "沒有影響"
-            ],
-            "en": [
-              "You are slower",
-              "Unfair shares",
-              "Numbers go negative",
-              "No effect"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "各人拿的「整体」大小不同，同样的分数其实不一样多。",
-            "zh-TW": "各人拿的「整體」大小不同，同樣的分數其實不一樣多。",
-            "en": "If each person's whole differs, the same fraction yields different amounts."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "3/3 等于多少？",
-            "zh-TW": "3/3 等於多少？",
-            "en": "What is 3/3?"
-          },
-          "options": {
-            "zh-CN": [
-              "0",
-              "1",
-              "3",
-              "1/3"
-            ],
-            "zh-TW": [
-              "0",
-              "1",
-              "3",
-              "1/3"
-            ],
-            "en": [
-              "0",
-              "1",
-              "3",
-              "1/3"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "取了全部 3 份，就是完整的一个整体，等于 1。",
-            "zh-TW": "取了全部 3 份，就是完整的一個整體，等於 1。",
-            "en": "Taking all 3 parts is the whole, which is 1."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "4 个人平分 3 块饼，每人拿多少块？",
-            "zh-TW": "4 個人平分 3 塊餅，每人拿多少塊？",
-            "en": "4 people share 3 pancakes equally. How much each?"
-          },
-          "options": {
-            "zh-CN": [
-              "3/4",
-              "4/3",
-              "1/4",
-              "3"
-            ],
-            "zh-TW": [
-              "3/4",
-              "4/3",
-              "1/4",
-              "3"
-            ],
-            "en": [
-              "3/4",
-              "4/3",
-              "1/4",
-              "3"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "3 块分给 4 人，每人 3 ÷ 4 = 3/4 块。",
-            "zh-TW": "3 塊分給 4 人，每人 3 ÷ 4 = 3/4 塊。",
-            "en": "3 shared by 4 is 3 ÷ 4 = 3/4 each."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "下面哪个分数最大？",
-            "zh-TW": "下面哪個分數最大？",
-            "en": "Which fraction is the largest?"
-          },
-          "options": {
-            "zh-CN": [
-              "1/2",
-              "1/4",
-              "1/8",
-              "1/10"
-            ],
-            "zh-TW": [
-              "1/2",
-              "1/4",
-              "1/8",
-              "1/10"
-            ],
-            "en": [
-              "1/2",
-              "1/4",
-              "1/8",
-              "1/10"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "分子同为 1 时，分母越小每份越大，所以 1/2 最大。",
-            "zh-TW": "分子同為 1 時，分母越小每份越大，所以 1/2 最大。",
-            "en": "With numerator 1, a smaller denominator gives a larger share, so 1/2 wins."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "2/5 + 1/5 等于多少？",
-            "zh-TW": "2/5 + 1/5 等於多少？",
-            "en": "What is 2/5 + 1/5?"
-          },
-          "options": {
-            "zh-CN": [
-              "3/10",
-              "3/5",
-              "2/10",
-              "1/5"
-            ],
-            "zh-TW": [
-              "3/10",
-              "3/5",
-              "2/10",
-              "1/5"
-            ],
-            "en": [
-              "3/10",
-              "3/5",
-              "2/10",
-              "1/5"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "分母相同，直接把分子相加：2 + 1 = 3，得到 3/5。",
-            "zh-TW": "分母相同，直接把分子相加：2 + 1 = 3，得到 3/5。",
-            "en": "Same denominator, add numerators: 2 + 1 = 3, giving 3/5."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "为什么「每人一样多」不一定公平？",
-            "zh-TW": "為什麼「每人一樣多」不一定公平？",
-            "en": "Why is \"the same amount each\" not always fair?"
-          },
-          "options": {
-            "zh-CN": [
-              "因为有人更累、付出更多",
-              "因为数字不吉利",
-              "因为分数不存在",
-              "因为大家都想要"
-            ],
-            "zh-TW": [
-              "因為有人更累、付出更多",
-              "因為數字不吉利",
-              "因為分數不存在",
-              "因為大家都想要"
-            ],
-            "en": [
-              "Because some did more work",
-              "Because the numbers are unlucky",
-              "Because fractions don't exist",
-              "Because everyone wants one"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "公平看的是付出与需要是否被照顾，不是数量是否相等。",
-            "zh-TW": "公平看的是付出與需要是否被照顧，不是數量是否相等。",
-            "en": "Fairness is about matching effort and needs, not equal amounts."
           }
         }
       ],
@@ -3540,102 +2637,105 @@
       },
       "quiz": [
         {
+          "id": "U004-q1",
           "stem": {
-            "zh-CN": "等价无穷小要求两个变量满足什么条件？",
-            "zh-TW": "等價無窮小要求兩個變量滿足什麼條件？",
-            "en": "What condition do two variables need for equivalence as infinitesimals?"
+            "zh-CN": "「刷到同龄人年薪百万」时，最容易出现什么认知偏差？",
+            "zh-TW": "「刷到同齡人年薪百萬」時，最容易出現什麼認知偏差？",
+            "en": "Seeing a peer earn a million, what bias hits hardest?"
           },
           "options": {
             "zh-CN": [
-              "绝对值完全相等",
-              "衰减的比例保持一致",
-              "一个为正一个为负",
-              "都等于零且不再变化"
+              "幸存者偏差：只看到成功的少数，忽略了沉默的大多数",
+              "锚定偏差",
+              "没有偏差",
+              "确认偏差"
             ],
             "zh-TW": [
-              "絕對值完全相等",
-              "衰減的比例保持一致",
-              "一個為正一個為負",
-              "都等於零且不再變化"
+              "倖存者偏差：只看到成功的少數，忽略了沉默的大多數",
+              "錨定偏差",
+              "沒有偏差",
+              "確認偏差"
             ],
             "en": [
-              "Their absolute values are equal",
-              "They decay in the same proportion",
-              "One is positive and one negative",
-              "Both are zero and never change"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "视频说只要两个变量衰减的比例保持一致，把他们放在分市里求极限，就能碰达出等价于一的完美价值。",
-            "zh-TW": "影片說只要兩個變量衰減的比例保持一致，把他們放在分式裡求極限，就能得到等價於一的完美價值。",
-            "en": "The video says that when both decay in the same proportion, their fraction's limit yields a perfect value equivalent to one."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "视频把人生比作分数时，分子和分母分别是什么？",
-            "zh-TW": "影片把人生比作分數時，分子和分母分別是什麼？",
-            "en": "When the video treats life as a fraction, what are the numerator and denominator?"
-          },
-          "options": {
-            "zh-CN": [
-              "分子是欲望，分母是能力",
-              "分子是能力，分母是欲望",
-              "分子是金钱，分母是时间",
-              "两者都是运气"
-            ],
-            "zh-TW": [
-              "分子是慾望，分母是能力",
-              "分子是能力，分母是慾望",
-              "分子是金錢，分母是時間",
-              "兩者都是運氣"
-            ],
-            "en": [
-              "Numerator desire, denominator ability",
-              "Numerator ability, denominator desire",
-              "Numerator money, denominator time",
-              "Both are luck"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "视频说人生的本质也是一个分数，分子是能力，分母是欲望；把内部比例调到最简，人生就是一首名曲。",
-            "zh-TW": "影片說人生的本質也是一個分數，分子是能力，分母是慾望；把內部比例調到最簡，人生就是一首名曲。",
-            "en": "The video says life is a fraction: ability over desire; simplify the inner ratio and life becomes a melody."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "两千多年前的音律方法叫什么？",
-            "zh-TW": "兩千多年前的音律方法叫什麼？",
-            "en": "What was the ancient tuning method called?"
-          },
-          "options": {
-            "zh-CN": [
-              "三分损一法",
-              "勾股定理",
-              "垂径定理",
-              "洛必达法则"
-            ],
-            "zh-TW": [
-              "三分損一法",
-              "勾股定理",
-              "垂徑定理",
-              "洛必達法則"
-            ],
-            "en": [
-              "The three-part-tone method",
-              "The Pythagorean theorem",
-              "The perpendicular-chord theorem",
-              "L'Hôpital's rule"
+              "Survivor bias: you see the few who made it, not the silent majority",
+              "Anchoring",
+              "No bias",
+              "Confirmation bias"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "视频说两千多年前古人发明了三分损一法，只要卡在三分之二的阶段点，就能激发出最和谐的音阶。",
-            "zh-TW": "影片說兩千多年前古人發明了三分損一法，只要卡在三分之二的階段點，就能激發出最和諧的音階。",
-            "en": "The video credits the three-part-tone method: pin the string at two-thirds and the most harmonious note emerges."
+            "zh-CN": "能被刷到的往往是成功的极少数，失败或普通的大多数不会出现在信息流里，于是误判了平均水平。",
+            "zh-TW": "能被刷到的往往是成功的極少數，失敗或普通的大多數不會出現在信息流裡，於是誤判了平均水平。",
+            "en": "The feed shows the rare winners, never the average majority, so you misjudge what normal looks like."
+          }
+        },
+        {
+          "id": "U004-q2",
+          "stem": {
+            "zh-CN": "「年薪百万」这类网络数字为���么不可轻信？",
+            "zh-TW": "「年薪百萬」這類網路數字為什麼不可輕信？",
+            "en": "Why distrust a headline like 'a million a year'?"
+          },
+          "options": {
+            "zh-CN": [
+              "因为一定造假",
+              "因为太常见",
+              "样本经过筛选，且可能存在夸大、税前口径等差异",
+              "因为有具体数字"
+            ],
+            "zh-TW": [
+              "因為一定造假",
+              "因為太常見",
+              "樣本經過篩選，且可能存在誇大、稅前口徑等差異",
+              "因為有具體數字"
+            ],
+            "en": [
+              "It is surely fake",
+              "It is too common",
+              "The sample is filtered and may be inflated or pre-tax",
+              "It has a specific number"
+            ]
+          },
+          "answer": 2,
+          "explain": {
+            "zh-CN": "个别案例被放大展示，还可能有口径（税前/含期权）与夸大，不能当作整体分布。",
+            "zh-TW": "個別案例被放大展示，還可能有口徑（稅前/含期權）與誇大，不能當作整體分布。",
+            "en": "Individual cases are amplified, with differing definitions (pre-tax, equity) and exaggeration, so they are not the distribution."
+          }
+        },
+        {
+          "id": "U004-q3",
+          "stem": {
+            "zh-CN": "用分数与比例看「年薪百万」，它其实是？",
+            "zh-TW": "用分數與比例看「年薪百萬」，它其實是？",
+            "en": "In fraction terms, 'a million a year' is really?"
+          },
+          "options": {
+            "zh-CN": [
+              "中位数",
+              "整体中的一个很小的比例，并不是普遍水平",
+              "最小值",
+              "所有人的平均水平"
+            ],
+            "zh-TW": [
+              "中位數",
+              "整體中一個很小的比例，並不是普遍水平",
+              "最小值",
+              "所有人的平均水平"
+            ],
+            "en": [
+              "The median",
+              "A tiny fraction of the whole, not the norm",
+              "The minimum",
+              "The average"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "把百万收入放到整体人群中是一小撮，比例极低，看到它并不代表自己该对标它。",
+            "zh-TW": "把百萬收入放到整體人群中是一小撮，比例極低，看到它並不代表自己該對標它。",
+            "en": "As a share of the whole it is a sliver; seeing it does not mean it is the benchmark."
           }
         }
       ],
@@ -3931,6 +3031,7 @@
       },
       "quiz": [
         {
+          "id": "P005-q1",
           "stem": {
             "zh-CN": "√9 等于多少？",
             "zh-TW": "√9 等於多少？",
@@ -3964,6 +3065,7 @@
           }
         },
         {
+          "id": "P005-q2",
           "stem": {
             "zh-CN": "面积是 16 的正方形，边长是多少？",
             "zh-TW": "面積是 16 的正方形，邊長是多少？",
@@ -3997,6 +3099,7 @@
           }
         },
         {
+          "id": "P005-q3",
           "stem": {
             "zh-CN": "√2 大约在什么范围？",
             "zh-TW": "√2 大約在什麼範圍？",
@@ -4027,237 +3130,6 @@
             "zh-CN": "1² = 1，2² = 4，2 在 1 和 4 之间，所以 √2 在 1 和 2 之间。",
             "zh-TW": "1² = 1，2² = 4，2 在 1 和 4 之間，所以 √2 在 1 和 2 之間。",
             "en": "1² = 1 and 2² = 4; since 2 lies between, √2 lies between 1 and 2."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "哪个数的平方等于 25？",
-            "zh-TW": "哪個數的平方等於 25？",
-            "en": "Which number squares to 25?"
-          },
-          "options": {
-            "zh-CN": [
-              "只有 5",
-              "只有 −5",
-              "5 和 −5",
-              "0"
-            ],
-            "zh-TW": [
-              "只有 5",
-              "只有 −5",
-              "5 和 −5",
-              "0"
-            ],
-            "en": [
-              "Only 5",
-              "Only −5",
-              "5 and −5",
-              "0"
-            ]
-          },
-          "answer": 2,
-          "explain": {
-            "zh-CN": "5² = 25，(−5)² 也等于 25，所以有两个。",
-            "zh-TW": "5² = 25，(−5)² 也等於 25，所以有兩個。",
-            "en": "5² = 25 and (−5)² = 25, so there are two."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "√10 和 3 哪个大？",
-            "zh-TW": "√10 和 3 哪個大？",
-            "en": "Which is larger, √10 or 3?"
-          },
-          "options": {
-            "zh-CN": [
-              "√10",
-              "3",
-              "一样大",
-              "无法比较"
-            ],
-            "zh-TW": [
-              "√10",
-              "3",
-              "一樣大",
-              "無法比較"
-            ],
-            "en": [
-              "√10",
-              "3",
-              "Equal",
-              "Cannot compare"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "3² = 9 < 10，所以 √10 > 3。",
-            "zh-TW": "3² = 9 < 10，所以 √10 > 3。",
-            "en": "Since 3² = 9 < 10, √10 > 3."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "正方形的面积变成 4 倍，边长变成几倍？",
-            "zh-TW": "正方形的面積變成 4 倍，邊長變成幾倍？",
-            "en": "If a square's area quadruples, its side becomes?"
-          },
-          "options": {
-            "zh-CN": [
-              "4 倍",
-              "2 倍",
-              "不变",
-              "16 倍"
-            ],
-            "zh-TW": [
-              "4 倍",
-              "2 倍",
-              "不變",
-              "16 倍"
-            ],
-            "en": [
-              "4×",
-              "2×",
-              "Unchanged",
-              "16×"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "边长平方是面积：边长 ×2，面积 ×4，所以边长变 2 倍。",
-            "zh-TW": "邊長平方是面積：邊長 ×2，面積 ×4，所以邊長變 2 倍。",
-            "en": "Area is the side squared: doubling the side quadruples the area, so the side doubles."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "下面哪个是整数？",
-            "zh-TW": "下面哪個是整數？",
-            "en": "Which of these is a whole number?"
-          },
-          "options": {
-            "zh-CN": [
-              "√7",
-              "√16",
-              "√20",
-              "√2"
-            ],
-            "zh-TW": [
-              "√7",
-              "√16",
-              "√20",
-              "√2"
-            ],
-            "en": [
-              "√7",
-              "√16",
-              "√20",
-              "√2"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "√16 = 4，正好是整数；其余都不是。",
-            "zh-TW": "√16 = 4，正好是整數；其餘都不是。",
-            "en": "√16 = 4 exactly; the others are not whole."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "把 √5 夹在两个相邻整数之间，正确的是？",
-            "zh-TW": "把 √5 夾在兩個相鄰整數之間，正確的是？",
-            "en": "Squeezing √5 between consecutive integers gives?"
-          },
-          "options": {
-            "zh-CN": [
-              "1 < √5 < 2",
-              "2 < √5 < 3",
-              "3 < √5 < 4",
-              "4 < √5 < 5"
-            ],
-            "zh-TW": [
-              "1 < √5 < 2",
-              "2 < √5 < 3",
-              "3 < √5 < 4",
-              "4 < √5 < 5"
-            ],
-            "en": [
-              "1 < √5 < 2",
-              "2 < √5 < 3",
-              "3 < √5 < 4",
-              "4 < √5 < 5"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "2² = 4 < 5 < 9 = 3²，所以 2 < √5 < 3。",
-            "zh-TW": "2² = 4 < 5 < 9 = 3²，所以 2 < √5 < 3。",
-            "en": "2² = 4 < 5 < 9 = 3², so 2 < √5 < 3."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "「不完美不代表不确定」这句话的意思是？",
-            "zh-TW": "「不完美不代表不確定」這句話的意思是？",
-            "en": "What does \"imperfect is not uncertain\" mean?"
-          },
-          "options": {
-            "zh-CN": [
-              "误差存在时结果就没有意义",
-              "可以用范围把误差说清楚，结论仍然可靠",
-              "必须做到完全精确",
-              "不完美就应该放弃"
-            ],
-            "zh-TW": [
-              "誤差存在時結果就沒有意義",
-              "可以用範圍把誤差說清楚，結論仍然可靠",
-              "必須做到完全精確",
-              "不完美就應該放棄"
-            ],
-            "en": [
-              "With error the result is meaningless",
-              "You can state the error's range and keep a reliable conclusion",
-              "You must be perfectly exact",
-              "If imperfect, give up"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "知道误差有多大、在哪一段，反而比假装精确更可靠。",
-            "zh-TW": "知道誤差有多大、在哪一段，反而比假裝精確更可靠。",
-            "en": "Knowing how big the error is and where it lies is more reliable than pretending to be exact."
-          }
-        },
-        {
-          "stem": {
-            "zh-CN": "如果一个正方形的边长是 √8，面积是多少？",
-            "zh-TW": "如果一個正方形的邊長是 √8，面積是多少？",
-            "en": "A square has side √8. What is its area?"
-          },
-          "options": {
-            "zh-CN": [
-              "8",
-              "4",
-              "16",
-              "√8"
-            ],
-            "zh-TW": [
-              "8",
-              "4",
-              "16",
-              "√8"
-            ],
-            "en": [
-              "8",
-              "4",
-              "16",
-              "√8"
-            ]
-          },
-          "answer": 0,
-          "explain": {
-            "zh-CN": "面积 = 边长² = (√8)² = 8。",
-            "zh-TW": "面積 = 邊長² = (√8)² = 8。",
-            "en": "Area = side² = (√8)² = 8."
           }
         }
       ],
@@ -13075,6 +11947,404 @@
         "但把一田为原事",
         "分母变灵算是直接冒烟",
         "分母绝对不能为灵"
+      ]
+    },
+    {
+      "id": "course-M052",
+      "no": "M052",
+      "order": 52,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "051",
+      "rawTitle": "为什么解分式方程会算出假解",
+      "title": {
+        "zh-CN": "为什么解分式方程会算出假解",
+        "zh-TW": "增根",
+        "en": "Why Fraction Equations Produce False Solutions"
+      },
+      "summary": {
+        "zh-CN": "围绕为什么解分式方程会算出假解，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞增根，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Why Fraction Equations Produce False Solutions through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "增根",
+          "zh-TW": "增根",
+          "en": "分式方程"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "为什么解分式方程会算出假解的核心概念与图形关系。",
+          "zh-TW": "增根的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Why Fraction Equations Produce False Solutions."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M052-q1",
+          "stem": {
+            "zh-CN": "解分式方程时为什么可能算出「假解」？",
+            "zh-TW": "解分式方程時為什麼可能算出「假解」？",
+            "en": "Why can solving a fraction equation give a false solution?"
+          },
+          "options": {
+            "zh-CN": [
+              "因为两边同乘了含未知数的式子",
+              "因为算错了",
+              "因为分母一定为零",
+              "因为方程没有解"
+            ],
+            "zh-TW": [
+              "因為兩邊同乘了含未知數的式子",
+              "因為算錯了",
+              "因為分母一定為零",
+              "因為方程沒有解"
+            ],
+            "en": [
+              "Because both sides were multiplied by an expression containing the unknown",
+              "Because of arithmetic mistakes",
+              "Because the denominator is always zero",
+              "Because the equation has no solution"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "去分母时同乘一个可能为零的式子，会引入原方程不成立的解，这类解叫增根。",
+            "zh-TW": "去分母時同乘一個可能為零的式子，會引入原方程不成立的解，這類解叫增根。",
+            "en": "Clearing denominators multiplies by something that may be zero, introducing roots the original equation never allowed: extraneous roots."
+          }
+        },
+        {
+          "id": "M052-q2",
+          "stem": {
+            "zh-CN": "解完分式方程后必须做什么？",
+            "zh-TW": "解完分式方程後必須做什麼？",
+            "en": "What must you always do after solving a fraction equation?"
+          },
+          "options": {
+            "zh-CN": [
+              "代回原方程检验",
+              "再算一遍",
+              "取绝对值",
+              "直接写答案"
+            ],
+            "zh-TW": [
+              "代回原方程檢驗",
+              "再算一遍",
+              "取絕對值",
+              "直接寫答案"
+            ],
+            "en": [
+              "Substitute back into the original equation",
+              "Compute again",
+              "Take absolute values",
+              "Write the answer directly"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "只有代回原方程仍然成立，解才有效；使分母为零的解必须舍去。",
+            "zh-TW": "只有代回原方程仍然成立，解才有效；使分母為零的解必須捨去。",
+            "en": "A solution counts only if it still satisfies the original; any that makes a denominator zero must be discarded."
+          }
+        },
+        {
+          "id": "M052-q3",
+          "stem": {
+            "zh-CN": "1/(x − 1) = 2/(x − 1) 的解是什么？",
+            "zh-TW": "1/(x − 1) = 2/(x − 1) 的解是什麼？",
+            "en": "What is the solution of 1/(x − 1) = 2/(x − 1)?"
+          },
+          "options": {
+            "zh-CN": [
+              "x = 1",
+              "无解",
+              "x = 0",
+              "x = 2"
+            ],
+            "zh-TW": [
+              "x = 1",
+              "無解",
+              "x = 0",
+              "x = 2"
+            ],
+            "en": [
+              "x = 1",
+              "No solution",
+              "x = 0",
+              "x = 2"
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "去分母得 1 = 2，矛盾，所以方程无解；若只盯分子会误以为 x = 1 是解，但它让分母为零。",
+            "zh-TW": "去分母得 1 = 2，矛盾，所以方程無解；若只盯分子會誤以為 x = 1 是解，但它讓分母為零。",
+            "en": "Clearing gives 1 = 2, a contradiction, so there is no solution; watching only the numerator might suggest x = 1, but it zeroes the denominator."
+          }
+        }
+      ],
+      "duration": 57.999,
+      "sourceDuration": 60.999,
+      "videoPath": "/videos/M052.mp4",
+      "posterPath": "/videos/posters/M052.jpg",
+      "enSubtitlePath": "/videos/subtitles/M052.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "解方程每一步都没错",
+        "算出的答案却大错特错",
+        "比如这道分释方程",
+        "三下乌除二解除等于二",
+        "把二带回原方程",
+        "分母瞬间变灵"
+      ]
+    },
+    {
+      "id": "course-M053",
+      "no": "M053",
+      "order": 53,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "052",
+      "rawTitle": "二次根式：从面积倒推长度的随身尺",
+      "title": {
+        "zh-CN": "二次根式：从面积倒推长度的随身尺",
+        "zh-TW": "二次根式",
+        "en": "Square Roots: A Ruler That Recovers Length from Area"
+      },
+      "summary": {
+        "zh-CN": "围绕二次根式：从面积倒推长度的随身尺，从真实图形与可验证关系出发，建立一条清晰的解题路径。",
+        "zh-TW": "圍繞二次根式，從真實圖形與可驗證關係出發，建立一條清晰的解題路徑。",
+        "en": "Explore Square Roots: A Ruler That Recovers Length from Area through visible figures and verifiable relationships to build a clear solving path."
+      },
+      "tags": [
+        {
+          "zh-CN": "二次根式",
+          "zh-TW": "二次根式",
+          "en": "估算"
+        },
+        {
+          "zh-CN": "几何推理",
+          "zh-TW": "幾何推理",
+          "en": "Geometric reasoning"
+        },
+        {
+          "zh-CN": "动手探究",
+          "zh-TW": "動手探究",
+          "en": "Hands-on exploration"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "二次根式：从面积倒推长度的随身尺的核心概念与图形关系。",
+          "zh-TW": "二次根式的核心概念與圖形關係。",
+          "en": "The core concept and figure relationships of Square Roots: A Ruler That Recovers Length from Area."
+        },
+        "rule": {
+          "zh-CN": "观察条件、建立关系，再用对应的定理验证结论。",
+          "zh-TW": "觀察條件、建立關係，再用對應的定理驗證結論。",
+          "en": "Observe the conditions, establish relationships, and verify the result with the relevant theorem."
+        },
+        "insight": {
+          "zh-CN": "把图形关系变成可检查的条件，复杂问题就有了落点。",
+          "zh-TW": "把圖形關係變成可檢查的條件，複雜問題就有了落點。",
+          "en": "Turning figure relationships into checkable conditions gives a complex problem a concrete foothold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形中的长度、角度或位置参数。",
+          "zh-TW": "圖形中的長度、角度或位置參數。",
+          "en": "Lengths, angles, or positions in the figure."
+        },
+        "action": {
+          "zh-CN": "拖动参数并观察结论何时成立。",
+          "zh-TW": "拖動參數並觀察結論何時成立。",
+          "en": "Adjust the parameters and observe when the conclusion holds."
+        },
+        "feedback": {
+          "zh-CN": "条件变化时，图形与结论同步更新。",
+          "zh-TW": "條件變化時，圖形與結論同步更新。",
+          "en": "The figure and conclusion update together as the conditions change."
+        },
+        "epiphany": {
+          "zh-CN": "先看关系，再算数值，推理会变得更短。",
+          "zh-TW": "先看關係，再算數值，推理會變得更短。",
+          "en": "See the relationship before calculating values, and the reasoning becomes shorter."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M053-q1",
+          "stem": {
+            "zh-CN": "√a 表示什么？",
+            "zh-TW": "√a 表示什麼？",
+            "en": "What does √a mean?"
+          },
+          "options": {
+            "zh-CN": [
+              "平方等于 a 的非负数",
+              "a 的一半",
+              "a 的平方",
+              "a 的倒数"
+            ],
+            "zh-TW": [
+              "平方等於 a 的非負數",
+              "a 的一半",
+              "a 的平方",
+              "a 的倒數"
+            ],
+            "en": [
+              "The non-negative number whose square is a",
+              "Half of a",
+              "a squared",
+              "The reciprocal of a"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "√a 是「平方后得到 a」的那个非负数，比如 √9 = 3。",
+            "zh-TW": "√a 是「平方後得到 a」的那個非負數，比如 √9 = 3。",
+            "en": "√a is the non-negative number that squares to a, e.g. √9 = 3."
+          }
+        },
+        {
+          "id": "M053-q2",
+          "stem": {
+            "zh-CN": "面积 49 的正方形，边长是多少？",
+            "zh-TW": "面積 49 的正方形，邊長是多少？",
+            "en": "A square of area 49 has side?"
+          },
+          "options": {
+            "zh-CN": [
+              "7",
+              "24.5",
+              "49",
+              "14"
+            ],
+            "zh-TW": [
+              "7",
+              "24.5",
+              "49",
+              "14"
+            ],
+            "en": [
+              "7",
+              "24.5",
+              "49",
+              "14"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "边长² = 面积，所以边长 = √49 = 7。",
+            "zh-TW": "邊長² = 面積，所以邊長 = √49 = 7。",
+            "en": "Side² = area, so side = √49 = 7."
+          }
+        },
+        {
+          "id": "M053-q3",
+          "stem": {
+            "zh-CN": "√12 最简形式是？",
+            "zh-TW": "√12 最簡形式是？",
+            "en": "Simplify √12."
+          },
+          "options": {
+            "zh-CN": [
+              "2√3",
+              "3√2",
+              "6√2",
+              "√6"
+            ],
+            "zh-TW": [
+              "2√3",
+              "3√2",
+              "6√2",
+              "√6"
+            ],
+            "en": [
+              "2√3",
+              "3√2",
+              "6√2",
+              "√6"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "12 = 4 × 3，所以 √12 = √4 × √3 = 2√3。",
+            "zh-TW": "12 = 4 × 3，所以 √12 = √4 × √3 = 2√3。",
+            "en": "12 = 4 × 3, so √12 = √4 · √3 = 2√3."
+          }
+        }
+      ],
+      "duration": 70.12,
+      "sourceDuration": 73.12,
+      "videoPath": "/videos/M053.mp4",
+      "posterPath": "/videos/posters/M053.jpg",
+      "enSubtitlePath": "/videos/subtitles/M053.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "解决现实的尺寸测量卡点",
+        "靠的是二次根式",
+        "它的核心是从已知面积倒推真实的边场",
+        "比如网购12平米的正方形地毯",
+        "客厅墙面只有3米5",
+        "到底放不放得下"
       ]
     }
   ]

@@ -70,6 +70,8 @@ import {
   SquareFormulaLab,
   FactorPairLab,
   FractionDomainLab,
+  ExtraneousRootLab,
+  RadicalEstimateLab,
 } from "@/components/interactives/labs-g";
 
 /**
@@ -143,6 +145,8 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-M049": SquareFormulaLab,
   "course-M050": FactorPairLab,
   "course-M051": FractionDomainLab,
+  "course-M052": ExtraneousRootLab,
+  "course-M053": RadicalEstimateLab,
 };
 
 /** 拿到某一课的实验组件。 */

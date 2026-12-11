@@ -30,7 +30,7 @@ module.exports = [
       en: ["Differentiate numerator and denominator separately, then take the limit","Multiply by the denominator","Differentiate the whole","Set x = 0"],
     },
     answer: 0,
-    explain: { "zh-CN": "前提是 0/0 或 ∞/∞，然后 lim f/g = lim f′/g′，分子分母各自求导。", "zh-TW": "前提是 0/0 或 ∞/∞，然後 lim f/g = lim f′/g′，分子分母各自求導。", en: "Under 0/0 or ∞/∞, lim f/g = lim f′/g′, differentiating each separately." },
+    explain: { "zh-CN": "前提是 0/0 或 ∞/∞，此时商的极限等于导数之商，分子分母各自求导。", "zh-TW": "前提是 0/0 或 ∞/∞，此時商的極限等於導數之商，分子分母各自求導。", en: "Under 0/0 or ∞/∞, lim f/g = lim f′/g′, differentiating each separately." },
   },
   {
     id: "U002-q4",
