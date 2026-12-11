@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T07:08:08.997Z",
+  "generatedAt": "2026-12-11T01:03:49.913Z",
   "courses": {
     "course-001": [
       {
@@ -6503,342 +6503,700 @@
     "course-H001": [
       {
         "id": "H001-q1",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，交集表示同时属于两个集合说明什么？",
-          "zh-TW": "關於集合運算，交集表示同时属于两个集合說明什麼？",
-          "en": "What does 交集表示同时属于两个集合 show about set operations?"
+          "zh-CN": "在微信社交圈的数学模型中，若集合 A 代表“喜爱看小众电影的人”，集合 B 代表“在深夜有空聊天的人”。当你想要寻找“深夜能陪你聊小众电影的死党”时，在数学上应当求这两个集合的某种运算。关于这一运算的本质，下列说法正确的是？",
+          "zh-TW": "在微信社交圈的數學模型中，若集合 A 代表「喜愛看小眾電影的人」，集合 B 代表「在深夜有空聊天的人」。當你想要尋找「深夜能陪你聊小眾電影的死黨」時，在數學上應當求這兩個集合的某種運算。關於這一運算的本質，下列說法正確的是？",
+          "en": "In a WeChat social-circle model, set A is “people who love niche films” and set B is “people free to chat late at night”. You want the “late-night friend who watches niche films with you”. Which statement about the operation you need is correct?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "应求 A ∪ (∁_U B)，本质是排除所有深夜没空聊天的人。",
+            "应求补集 ∁_U A，本质是探索自己认知圈子之外的未知好友。",
+            "应求交集 A ∩ B，本质是寻找同时满足两个条件的“共同底线”。",
+            "应求并集 A ∪ B，本质是把所有认识的人加起来拓宽资源总量。"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "應求 A ∪ (∁_U B)，本質是排除所有深夜沒空聊天的人。",
+            "應求補集 ∁_U A，本質是探索自己認知圈子之外的未知好友。",
+            "應求交集 A ∩ B，本質是尋找同時滿足兩個條件的「共同底線」。",
+            "應求並集 A ∪ B，本質是把所有認識的人加起來拓寬資源總量。"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "Use A ∪ (∁_U B) to exclude everyone busy at night.",
+            "Use the complement ∁_U A to explore friends outside your circle.",
+            "Use the intersection A ∩ B to find the “shared baseline” meeting both conditions.",
+            "Use the union A ∪ B to pool everyone and widen your resources."
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "该运算逻辑将所有看小众电影的人与没空聊天的人进行了合并，无法准确过滤出兼具两项特征的交叠对象。",
+            "补集代表除了集合 A 之外的全集其余部分，即不看小众电影的人，与目标诉求背道而驰。",
+            "交集代表“既要……又要……”，用于筛选同时具备两个条件（既看小众电影又深夜有空）的特定人群。",
+            "并集是把两个圈子的人照单全收并去重，包含只看电影没空聊天或只有空聊天不看电影的人，无法满足“既要又要”的筛选要求。"
+          ],
+          "zh-TW": [
+            "該運算邏輯將所有看小眾電影的人與沒空聊天的人進行了合併，無法準確過濾出兼具兩項特徵的交疊對象。",
+            "補集代表除了集合 A 之外的全集其餘部分，即不看小眾電影的人，與目標訴求背道而馳。",
+            "交集代表「既要……又要……」，用於篩選同時具備兩個條件（既看小眾電影又深夜有空）的特定人群。",
+            "並集是把兩個圈子的人照單全收並去重，包含只看電影沒空聊天或只有空聊天不看電影的人，無法滿足「既要又要」的篩選要求。"
+          ],
+          "en": [
+            "This merges film lovers with people busy at night, so it cannot filter for those with both traits.",
+            "The complement is everything outside A, i.e. non-film-lovers, the opposite of what you want.",
+            "Intersection means “both…and…”, selecting people with both traits (film lover and free at night).",
+            "Union takes everyone from both circles and de-duplicates, including people with only one trait, so it fails the “both” filter."
+          ]
+        },
+        "answer": 2,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "“既要看小众电影，又要深夜有空”对应交集 A ∩ B，即同时属于两个集合的部分。",
+          "zh-TW": "「既要看小眾電影，又要深夜有空」對應交集 A ∩ B，即同時屬於兩個集合的部分。",
+          "en": "“Both a film lover and free at night” is the intersection A ∩ B, the part in both sets."
         }
       },
       {
         "id": "H001-q2",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，并集表示至少属于一个集合说明什么？",
-          "zh-TW": "關於集合運算，并集表示至少属于一个集合說明什麼？",
-          "en": "What does 并集表示至少属于一个集合 show about set operations?"
+          "zh-CN": "某班级组织社团活动，已知加入篮球社的同学组成集合 A（共 30 人），加入电竞社的同学组成集合 B（共 25 人），其中既打篮球又打电竞的同学有 10 人。那么该班级至少参加了这两个社团之一的总人数（即 A ∪ B 的元素个数）是多少？",
+          "zh-TW": "某班級組織社團活動，已知加入籃球社的同學組成集合 A（共 30 人），加入電競社的同學組成集合 B（共 25 人），其中既打籃球又打電競的同學有 10 人。那麼該班級至少參加了這兩個社團之一的總人數（即 A ∪ B 的元素個數）是多少？",
+          "en": "A class has 30 students in the basketball club (set A) and 25 in the e-sports club (set B), with 10 in both. How many joined at least one of the two clubs (the size of A ∪ B)?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "15 人",
+            "35 人",
+            "45 人",
+            "55 人"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "15 人",
+            "35 人",
+            "45 人",
+            "55 人"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "15",
+            "35",
+            "45",
+            "55"
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "该选项误将仅参加其中一个社团的人数差额当成了并集元素总数。",
+            "该选项错误地用总人数减去了重叠人数的两倍，导致计算数值偏小。",
+            "根据并集运算的去重原理，|A ∪ B| = |A| + |B| - |A ∩ B| = 30 + 25 - 10 = 45 人。",
+            "该选项直接将两个集合的人数相加（30 + 25），忽略了重叠区域 10 人被重复计算的去重规则。"
+          ],
+          "zh-TW": [
+            "該選項誤將僅參加其中一個社團的人數差額當成了並集元素總數。",
+            "該選項錯誤地用總人數減去了重疊人數的兩倍，導致計算數值偏小。",
+            "根據並集運算的去重原理，|A ∪ B| = |A| + |B| - |A ∩ B| = 30 + 25 - 10 = 45 人。",
+            "該選項直接將兩個集合的人數相加（30 + 25），忽略了重疊區域 10 人被重複計算的去重規則。"
+          ],
+          "en": [
+            "This mistakes the difference of the one-club-only counts for the union size.",
+            "This subtracts twice the overlap, making the result too small.",
+            "By de-duplication, |A ∪ B| = |A| + |B| - |A ∩ B| = 30 + 25 - 10 = 45.",
+            "This simply adds 30 + 25, ignoring that the 10 in both were double-counted."
+          ]
+        },
+        "answer": 2,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "并集去重：30 + 25 - 10 = 45 人。",
+          "zh-TW": "並集去重：30 + 25 - 10 = 45 人。",
+          "en": "Union with de-duplication: 30 + 25 - 10 = 45."
         }
       },
       {
         "id": "H001-q3",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，补集取全集中未被选中的元素说明什么？",
-          "zh-TW": "關於集合運算，补集取全集中未被选中的元素說明什麼？",
-          "en": "What does 补集取全集中未被选中的元素 show about set operations?"
+          "zh-CN": "已知集合 A = {1, 2, 3, 4}，集合 B = {3, 4, 5, 6}。下列关于求并集 A ∪ B 的计算结果与去重逻辑的表述，正确的是哪一项？",
+          "zh-TW": "已知集合 A = {1, 2, 3, 4}，集合 B = {3, 4, 5, 6}。下列關於求並集 A ∪ B 的計算結果與去重邏輯的表述，正確的是哪一項？",
+          "en": "Given A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, which statement about A ∪ B and its de-duplication is correct?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "A ∪ B = {3, 4}，因为并集只保留两个集合都存在的公共元素。",
+            "A ∪ B = {1, 2, 3, 4, 5, 6}，重复元素 3 和 4 在合并时只记录一次。",
+            "A ∪ B = {1, 2, 5, 6}，因为合并时相同的元素会抵消剔除。",
+            "A ∪ B = {1, 2, 3, 3, 4, 4, 5, 6}，因为并集是将两集合所有元素直接拼合。"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "A ∪ B = {3, 4}，因為並集只保留兩個集合都存在的公共元素。",
+            "A ∪ B = {1, 2, 3, 4, 5, 6}，重複元素 3 和 4 在合併時只記錄一次。",
+            "A ∪ B = {1, 2, 5, 6}，因為合併時相同的元素會抵消剔除。",
+            "A ∪ B = {1, 2, 3, 3, 4, 4, 5, 6}，因為並集是將兩集合所有元素直接拼合。"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "A ∪ B = {3, 4}, keeping only shared elements.",
+            "A ∪ B = {1, 2, 3, 4, 5, 6}, with 3 and 4 recorded once.",
+            "A ∪ B = {1, 2, 5, 6}, since equal elements cancel.",
+            "A ∪ B = {1, 2, 3, 3, 4, 4, 5, 6}, simply concatenating both."
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "仅保留公共元素属于“交集（A ∩ B）”的定义，而非“并集（A ∪ B）”。",
+            "并集运算代表“照单全收”，且集合中的元素具有互异性，重复元素必须去重保留一份。",
+            "并集包含所有属于 A 或属于 B 的元素，公共元素去重后依然包含在并集中，不会被完全消除。",
+            "集合的元素具有互异性，集合表达式中绝不能出现重复的相同元素。"
+          ],
+          "zh-TW": [
+            "僅保留公共元素屬於「交集（A ∩ B）」的定義，而非「並集（A ∪ B）」。",
+            "並集運算代表「照單全收」，且集合中的元素具有互異性，重複元素必須去重保留一份。",
+            "並集包含所有屬於 A 或屬於 B 的元素，公共元素去重後依然包含在並集中，不會被完全消除。",
+            "集合的元素具有互異性，集合表達式中絕不能出現重複的相同元素。"
+          ],
+          "en": [
+            "Keeping only shared elements is the intersection (A ∩ B), not the union.",
+            "The union takes everything, and since elements are distinct, duplicates are kept once.",
+            "The union has every element of A or B; shared elements stay after de-duplication.",
+            "Sets have distinct elements, so a set expression never repeats one."
+          ]
+        },
+        "answer": 1,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "并集包含所有元素并去重：{1, 2, 3, 4, 5, 6}。",
+          "zh-TW": "並集包含所有元素並去重：{1, 2, 3, 4, 5, 6}。",
+          "en": "The union holds all elements, de-duplicated: {1, 2, 3, 4, 5, 6}."
         }
       },
       {
         "id": "H001-q4",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，韦恩图能显示重叠区域说明什么？",
-          "zh-TW": "關於集合運算，韦恩图能显示重叠区域說明什麼？",
-          "en": "What does 韦恩图能显示重叠区域 show about set operations?"
+          "zh-CN": "在数轴上，已知集合 A = {x | x < 2}，集合 B = {x | x > -1}。求并集 A ∪ B 的结果为？",
+          "zh-TW": "在數軸上，已知集合 A = {x | x < 2}，集合 B = {x | x > -1}。求並集 A ∪ B 的結果為？",
+          "en": "On the number line, A = {x | x < 2} and B = {x | x > -1}. What is A ∪ B?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "{x | x ≤ -1 或 x ≥ 2}",
+            "R（全体实数）",
+            "{x | -1 < x < 2}",
+            "∅（空集）"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "{x | x ≤ -1 或 x ≥ 2}",
+            "R（全體實數）",
+            "{x | -1 < x < 2}",
+            "∅（空集）"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "{x | x ≤ -1 or x ≥ 2}",
+            "R (all real numbers)",
+            "{x | -1 < x < 2}",
+            "∅ (empty set)"
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "该结果是交集 A ∩ B 在全集 R 下的补集，混淆了并集与补集的运算逻辑。",
+            "区间 (-∞, 2) 与 (-1, +∞) 在数轴上拼接重叠后覆盖了整条实数轴，因此其并集为全体实数。",
+            "该区间是两集合在数轴上重叠的线段，属于交集 A ∩ B 的运算结果，而非并集。",
+            "两个集合在数轴上存在广阔的重叠与拼接区域，并集不可能为空。"
+          ],
+          "zh-TW": [
+            "該結果是交集 A ∩ B 在全集 R 下的補集，混淆了並集與補集的運算邏輯。",
+            "區間 (-∞, 2) 與 (-1, +∞) 在數軸上拼接重疊後覆蓋了整條實數軸，因此其並集為全體實數。",
+            "該區間是兩集合在數軸上重疊的線段，屬於交集 A ∩ B 的運算結果，而非並集。",
+            "兩個集合在數軸上存在廣闊的重疊與拼接區域，並集不可能為空。"
+          ],
+          "en": [
+            "This is the complement of A ∩ B in R, confusing union with complement.",
+            "(-∞, 2) and (-1, +∞) together cover the whole line, so the union is all reals.",
+            "This interval is the overlap, i.e. the intersection A ∩ B, not the union.",
+            "The sets overlap and extend widely, so the union cannot be empty."
+          ]
+        },
+        "answer": 1,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "(-∞, 2) ∪ (-1, +∞) = R。",
+          "zh-TW": "(-∞, 2) ∪ (-1, +∞) = R。",
+          "en": "(-∞, 2) ∪ (-1, +∞) = R."
         }
       },
       {
         "id": "H001-q5",
+        "type": "multiple",
         "stem": {
-          "zh-CN": "关于集合运算，交集小于等于任一集合说明什么？",
-          "zh-TW": "關於集合運算，交集小于等于任一集合說明什麼？",
-          "en": "What does 交集小于等于任一集合 show about set operations?"
+          "zh-CN": "已知数轴上的两个区间集合 A = {x | 1 ≤ x ≤ 5} 与 B = {x | 3 ≤ x ≤ 8}。关于它们的交集 A ∩ B 与并集 A ∪ B，下列说法正确的有哪些？（请选择所有适用选项）",
+          "zh-TW": "已知數軸上的兩個區間集合 A = {x | 1 ≤ x ≤ 5} 與 B = {x | 3 ≤ x ≤ 8}。關於它們的交集 A ∩ B 與並集 A ∪ B，下列說法正確的有哪些？（請選擇所有適用選項）",
+          "en": "For the intervals A = {x | 1 ≤ x ≤ 5} and B = {x | 3 ≤ x ≤ 8}, which statements about A ∩ B and A ∪ B are correct? (Select all that apply)"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "在计算 A ∪ B 时，重叠区间 [3, 5] 被计算了两次，因此实际并集应扣除该区间。",
+            "并集 A ∪ B = {x | 1 ≤ x ≤ 8}，通过拼接两线段拓宽了取值边界。",
+            "交集 A ∩ B 的边界端点 x = 3 和 x = 5 均可取到，因为它们同时属于集合 A 和集合 B。",
+            "交集 A ∩ B = {x | 3 ≤ x ≤ 5}，代表两区间在数轴上重叠的“共同底线”。"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "在計算 A ∪ B 時，重疊區間 [3, 5] 被計算了兩次，因此實際並集應扣除該區間。",
+            "並集 A ∪ B = {x | 1 ≤ x ≤ 8}，通過拼接兩線段拓寬了取值邊界。",
+            "交集 A ∩ B 的邊界端點 x = 3 和 x = 5 均可取到，因為它們同時屬於集合 A 和集合 B。",
+            "交集 A ∩ B = {x | 3 ≤ x ≤ 5}，代表兩區間在數軸上重疊的「共同底線」。"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "When forming A ∪ B, the overlap [3, 5] is counted twice, so it must be subtracted.",
+            "The union A ∪ B = {x | 1 ≤ x ≤ 8}, widening the range by joining the segments.",
+            "The endpoints x = 3 and x = 5 of A ∩ B are included, since they lie in both sets.",
+            "The intersection A ∩ B = {x | 3 ≤ x ≤ 5}, the “shared baseline” where the intervals overlap."
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "错误，并集对重叠区间只需去重保留一次，不能将其扣除。",
+            "正确，两区间拼接覆盖了从 1 到 8 的全部闭区间。",
+            "正确，两个端点均同时满足 1 ≤ x ≤ 5 与 3 ≤ x ≤ 8。",
+            "正确，两区间在数轴上的公共重叠部分即为闭区间 [3, 5]。"
+          ],
+          "zh-TW": [
+            "錯誤，並集對重疊區間只需去重保留一次，不能將其扣除。",
+            "正確，兩區間拼接覆蓋了從 1 到 8 的全部閉區間。",
+            "正確，兩個端點均同時滿足 1 ≤ x ≤ 5 與 3 ≤ x ≤ 8。",
+            "正確，兩區間在數軸上的公共重疊部分即為閉區間 [3, 5]。"
+          ],
+          "en": [
+            "Wrong: the union keeps the overlap once after de-duplication; it is not subtracted.",
+            "Correct: together they cover the whole closed interval from 1 to 8.",
+            "Correct: both endpoints satisfy 1 ≤ x ≤ 5 and 3 ≤ x ≤ 8.",
+            "Correct: the shared part is the closed interval [3, 5]."
+          ]
+        },
+        "answer": [
+          1,
+          2,
+          3
+        ],
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "A ∪ B = [1, 8]，A ∩ B = [3, 5]，端点 3、5 同时属于两集合。",
+          "zh-TW": "A ∪ B = [1, 8]，A ∩ B = [3, 5]，端點 3、5 同時屬於兩集合。",
+          "en": "A ∪ B = [1, 8] and A ∩ B = [3, 5]; endpoints 3 and 5 lie in both sets."
         }
       },
       {
         "id": "H001-q6",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，并集包含两个集合说明什么？",
-          "zh-TW": "關於集合運算，并集包含两个集合說明什麼？",
-          "en": "What does 并集包含两个集合 show about set operations?"
+          "zh-CN": "在“信息茧房”的社会心理学现象中，算法不断向用户推送符合其偏好的内容，这本质上是在无限强化用户的“交集”。若将互联网上所有信息的全集记为 U，用户个人认知舒适区记为集合 A，那么要打破信息茧房，数学上的破局之道是主动探索哪一部分？",
+          "zh-TW": "在「資訊繭房」的社會心理學現象中，演算法不斷向用戶推送符合其偏好的內容，這本質上是在無限強化用戶的「交集」。若將網際網路上所有資訊的全集記為 U，用戶個人認知舒適區記為集合 A，那麼要打破資訊繭房，數學上的破局之道是主動探索哪一部分？",
+          "en": "In the “information cocoon”, algorithms keep pushing content that matches your preferences, endlessly reinforcing your “intersection”. If U is all information online and A is your comfort zone, which part should you explore to break out?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "子集 A ⊆ U，即进一步收缩自己的阅读范围以提高专注度。",
+            "空集 ∅，即清空现有的全部认知标签重新开始。",
+            "补集 ∁_U A，即主动接触并吸收自己认知圈子之外的新知识与新视角。",
+            "交集 A ∩ U，即继续在全集 U 中寻找与自己完全一致的观点。"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "子集 A ⊆ U，即進一步收縮自己的閱讀範圍以提高專注度。",
+            "空集 ∅，即清空現有的全部認知標籤重新開始。",
+            "補集 ∁_U A，即主動接觸並吸收自己認知圈子之外的新知識與新視角。",
+            "交集 A ∩ U，即繼續在全集 U 中尋找與自己完全一致的觀點。"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "The subset A ⊆ U, shrinking your reading range to focus.",
+            "The empty set ∅, wiping all your tags to restart.",
+            "The complement ∁_U A, reaching for knowledge and views outside your circle.",
+            "The intersection A ∩ U, hunting in U for views that match you."
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "进一步收缩认知范围会加剧茧房效应，无法达到“打破茧房”的效果。",
+            "清空现有认知不符合吸收新知识的逻辑，破局关键在于向外拓展而非归零。",
+            "全集 U 挖掉已有认知 A 后剩下的无垠空间即为补集 ∁_U A，探索它才能突破原有舒适区。",
+            "A ∩ U 仍然等于 A 本身，这只会进一步加固原有的信息茧房。"
+          ],
+          "zh-TW": [
+            "進一步收縮認知範圍會加劇繭房效應，無法達到「打破繭房」的效果。",
+            "清空現有認知不符合吸收新知識的邏輯，破局關鍵在於向外拓展而非歸零。",
+            "全集 U 挖掉已有認知 A 後剩下的無垠空間即為補集 ∁_U A，探索它才能突破原有舒適區。",
+            "A ∩ U 仍然等於 A 本身，這只會進一步加固原有的資訊繭房。"
+          ],
+          "en": [
+            "Shrinking further worsens the cocoon; it cannot break it.",
+            "Wiping your knowledge is not how you take in the new; the key is reaching outward, not resetting.",
+            "U minus A is the complement ∁_U A; exploring it breaks the comfort zone.",
+            "A ∩ U is just A, which only reinforces the cocoon."
+          ]
+        },
+        "answer": 2,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "补集 ∁_U A 是全集里你尚未接触的部分，探索它才能突破茧房。",
+          "zh-TW": "補集 ∁_U A 是全集裡你尚未接觸的部分，探索它才能突破繭房。",
+          "en": "The complement ∁_U A is the part of U you have not met; exploring it breaks the cocoon."
         }
       },
       {
         "id": "H001-q7",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，全集决定补集范围说明什么？",
-          "zh-TW": "關於集合運算，全集决定补集范围說明什麼？",
-          "en": "What does 全集决定补集范围 show about set operations?"
+          "zh-CN": "设全集 U = {x ∈ R | -5 ≤ x ≤ 5}，集合 A = {x ∈ R | 1 < x ≤ 4}。则补集 ∁_U A 等于？",
+          "zh-TW": "設全集 U = {x ∈ R | -5 ≤ x ≤ 5}，集合 A = {x ∈ R | 1 < x ≤ 4}。則補集 ∁_U A 等於？",
+          "en": "With U = {x ∈ R | -5 ≤ x ≤ 5} and A = {x ∈ R | 1 < x ≤ 4}, what is ∁_U A?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "{x | -5 ≤ x ≤ 1 或 4 < x ≤ 5}",
+            "{x | -5 < x < 1 或 4 < x < 5}",
+            "{x | 1 ≤ x < 4}",
+            "{x | -5 ≤ x < 1 或 4 ≤ x ≤ 5}"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "{x | -5 ≤ x ≤ 1 或 4 < x ≤ 5}",
+            "{x | -5 < x < 1 或 4 < x < 5}",
+            "{x | 1 ≤ x < 4}",
+            "{x | -5 ≤ x < 1 或 4 ≤ x ≤ 5}"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "{x | -5 ≤ x ≤ 1 or 4 < x ≤ 5}",
+            "{x | -5 < x < 1 or 4 < x < 5}",
+            "{x | 1 ≤ x < 4}",
+            "{x | -5 ≤ x < 1 or 4 ≤ x ≤ 5}"
+          ]
+        },
+        "optionExplains": {
+          "zh-CN": [
+            "求补集时须在全集范围内挖去 A，且开闭边界取反：原开区间端点 1 在补集中变闭，原闭区间端点 4 在补集中变开。",
+            "该选项将全集 U 原本闭合的外边界端点 -5 和 5 错误地变为了开区间。",
+            "该选项仅对集合 A 的内部端点取反，完全忽略了全集 U 的外层边界限制。",
+            "该选项在求补集时忘记颠倒边界端点的开闭状态（误将开端点留为开、闭端点留为闭）。"
+          ],
+          "zh-TW": [
+            "求補集時須在全集範圍內挖去 A，且開閉邊界取反：原開區間端點 1 在補集中變閉，原閉區間端點 4 在補集中變開。",
+            "該選項將全集 U 原本閉合的外邊界端點 -5 和 5 錯誤地變為了開區間。",
+            "該選項僅對集合 A 的內部端點取反，完全忽略了全集 U 的外層邊界限制。",
+            "該選項在求補集時忘記顛倒邊界端點的開閉狀態（誤將開端點留為開、閉端點留為閉）。"
+          ],
+          "en": [
+            "The complement removes A from U and flips open/closed: endpoint 1 becomes closed, endpoint 4 becomes open.",
+            "This wrongly opens U's outer endpoints -5 and 5, which are closed.",
+            "This only flips A's inner endpoints and ignores U's outer bounds.",
+            "This forgets to flip the open/closed state of the endpoints."
           ]
         },
         "answer": 0,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "∁_U A = [-5, 1] ∪ (4, 5]。",
+          "zh-TW": "∁_U A = [-5, 1] ∪ (4, 5]。",
+          "en": "∁_U A = [-5, 1] ∪ (4, 5]."
         }
       },
       {
         "id": "H001-q8",
+        "type": "fill",
         "stem": {
-          "zh-CN": "关于集合运算，空集没有元素说明什么？",
-          "zh-TW": "關於集合運算，空集没有元素說明什麼？",
-          "en": "What does 空集没有元素 show about set operations?"
+          "zh-CN": "在数轴上联立解不等式组：满足条件 2x - 4 > 0 且 x + 1 ≤ 6。将解集表示为集合交集的形式，则 x 的取值范围是 2 < x ≤ ___。",
+          "zh-TW": "在數軸上聯立解不等式組：滿足條件 2x - 4 > 0 且 x + 1 ≤ 6。將解集表示為集合交集的形式，則 x 的取值範圍是 2 < x ≤ ___。",
+          "en": "Solve the system 2x - 4 > 0 and x + 1 ≤ 6. Written as an intersection, the solution is 2 < x ≤ ___."
         },
-        "options": {
-          "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
-          ],
-          "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
-          ],
-          "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
-          ]
-        },
-        "answer": 0,
+        "fillAnswer": "5",
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "由 2x - 4 > 0 解得 x > 2，由 x + 1 ≤ 6 解得 x ≤ 5。取两者的交集即得 2 < x ≤ 5。",
+          "zh-TW": "由 2x - 4 > 0 解得 x > 2，由 x + 1 ≤ 6 解得 x ≤ 5。取兩者的交集即得 2 < x ≤ 5。",
+          "en": "2x - 4 > 0 gives x > 2, and x + 1 ≤ 6 gives x ≤ 5; their intersection is 2 < x ≤ 5."
         }
       },
       {
         "id": "H001-q9",
+        "type": "single",
         "stem": {
-          "zh-CN": "关于集合运算，集合运算需要先明确全集说明什么？",
-          "zh-TW": "關於集合運算，集合运算需要先明确全集說明什麼？",
-          "en": "What does 集合运算需要先明确全集 show about set operations?"
+          "zh-CN": "已知集合 A = {x | x ≥ -2}，集合 B = {x | x < 3}。在数轴上画线寻找两者的重叠线段（交集 A ∩ B），其结果是？",
+          "zh-TW": "已知集合 A = {x | x ≥ -2}，集合 B = {x | x < 3}。在數軸上畫線尋找兩者的重疊線段（交集 A ∩ B），其結果是？",
+          "en": "With A = {x | x ≥ -2} and B = {x | x < 3}, what is the overlap A ∩ B on the number line?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "R（全体实数）",
+            "{x | -2 < x ≤ 3}",
+            "{x | -2 ≤ x < 3}",
+            "{x | x < -2 或 x ≥ 3}"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "R（全體實數）",
+            "{x | -2 < x ≤ 3}",
+            "{x | -2 ≤ x < 3}",
+            "{x | x < -2 或 x ≥ 3}"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "R (all reals)",
+            "{x | -2 < x ≤ 3}",
+            "{x | -2 ≤ x < 3}",
+            "{x | x < -2 or x ≥ 3}"
           ]
         },
-        "answer": 0,
+        "optionExplains": {
+          "zh-CN": [
+            "全体实数是 A ∪ B（并集）的结果，而非交集。",
+            "该选项颠倒了端点 -2 与 3 的开闭状态。",
+            "集合 A 包含端点 -2（实心点），集合 B 不包含端点 3（空心点），重叠区域为 [-2, 3)。",
+            "该选项求的是交集 A ∩ B 的补集，而非交集本身。"
+          ],
+          "zh-TW": [
+            "全體實數是 A ∪ B（並集）的結果，而非交集。",
+            "該選項顛倒了端點 -2 與 3 的開閉狀態。",
+            "集合 A 包含端點 -2（實心點），集合 B 不包含端點 3（空心點），重疊區域為 [-2, 3)。",
+            "該選項求的是交集 A ∩ B 的補集，而非交集本身。"
+          ],
+          "en": [
+            "All reals is the union A ∪ B, not the intersection.",
+            "This swaps the open/closed states of -2 and 3.",
+            "A includes -2 (solid) and B excludes 3 (open), so the overlap is [-2, 3).",
+            "This is the complement of A ∩ B, not the intersection itself."
+          ]
+        },
+        "answer": 2,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "A ∩ B = [-2, 3)。",
+          "zh-TW": "A ∩ B = [-2, 3)。",
+          "en": "A ∩ B = [-2, 3)."
         }
       },
       {
         "id": "H001-q10",
+        "type": "fill",
         "stem": {
-          "zh-CN": "关于集合运算，集合图能显示条件取舍说明什么？",
-          "zh-TW": "關於集合運算，集合图能显示条件取舍說明什麼？",
-          "en": "What does 集合图能显示条件取舍 show about set operations?"
+          "zh-CN": "已知集合 A = {x | x > a}，集合 B = {x | x ≤ 4}。若两个集合的交集不为空集（即 A ∩ B ≠ ∅），则实数 a 必须满足的条件是 a < ___。",
+          "zh-TW": "已知集合 A = {x | x > a}，集合 B = {x | x ≤ 4}。若兩個集合的交集不為空集（即 A ∩ B ≠ ∅），則實數 a 必須滿足的條件是 a < ___。",
+          "en": "With A = {x | x > a} and B = {x | x ≤ 4}, if A ∩ B ≠ ∅ then a must satisfy a < ___."
+        },
+        "fillAnswer": "4",
+        "explain": {
+          "zh-CN": "在数轴上，x > a 向右延伸，x ≤ 4 向左延伸。要使两条射线存在重叠线段，起点 a 必须严格位于 4 的左侧，即 a < 4。",
+          "zh-TW": "在數軸上，x > a 向右延伸，x ≤ 4 向左延伸。要使兩條射線存在重疊線段，起點 a 必須嚴格位於 4 的左側，即 a < 4。",
+          "en": "On the line, x > a goes right and x ≤ 4 goes left; for them to overlap, the start a must be strictly left of 4, so a < 4."
+        }
+      },
+      {
+        "id": "H001-q11",
+        "type": "single",
+        "stem": {
+          "zh-CN": "设全集 U = R，已知集合 A = {x | x² - 4 ≤ 0}，集合 B = {x | x > 1}。则集合 (∁_U B) ∩ A 为？",
+          "zh-TW": "設全集 U = R，已知集合 A = {x | x² - 4 ≤ 0}，集合 B = {x | x > 1}。則集合 (∁_U B) ∩ A 為？",
+          "en": "With U = R, A = {x | x² - 4 ≤ 0}, B = {x | x > 1}, what is (∁_U B) ∩ A?"
         },
         "options": {
           "zh-CN": [
-            "它描述集合之间的范围关系",
-            "它只适用于数字集合",
-            "它与元素无关",
-            "它等同于集合大小相加"
+            "{x | x ≤ -2}",
+            "{x | -2 ≤ x < 1}",
+            "{x | 1 < x ≤ 2}",
+            "{x | -2 ≤ x ≤ 1}"
           ],
           "zh-TW": [
-            "它描述集合之間的範圍關係",
-            "它只適用於數字集合",
-            "它與元素無關",
-            "它等同於集合大小相加"
+            "{x | x ≤ -2}",
+            "{x | -2 ≤ x < 1}",
+            "{x | 1 < x ≤ 2}",
+            "{x | -2 ≤ x ≤ 1}"
           ],
           "en": [
-            "It describes relations between the ranges of sets",
-            "It applies only to numeric sets",
-            "It has nothing to do with elements",
-            "It equals adding set sizes"
+            "{x | x ≤ -2}",
+            "{x | -2 ≤ x < 1}",
+            "{x | 1 < x ≤ 2}",
+            "{x | -2 ≤ x ≤ 1}"
+          ]
+        },
+        "optionExplains": {
+          "zh-CN": [
+            "该选项未正确求解二次不等式 A 的取值区间。",
+            "在求 ∁_U B 时，原开区间 x > 1 取补后应包含端点 1（即 x ≤ 1），该选项漏掉了端点 1。",
+            "该选项误算成了未取补集前的交集 A ∩ B。",
+            "解得 A = [-2, 2]，而 ∁_U B = (-∞, 1]。两者的交集重叠区域为 [-2, 1]。"
+          ],
+          "zh-TW": [
+            "該選項未正確求解二次不等式 A 的取值區間。",
+            "在求 ∁_U B 時，原開區間 x > 1 取補後應包含端點 1（即 x ≤ 1），該選項漏掉了端點 1。",
+            "該選項誤算成了未取補集前的交集 A ∩ B。",
+            "解得 A = [-2, 2]，而 ∁_U B = (-∞, 1]。兩者的交集重疊區域為 [-2, 1]。"
+          ],
+          "en": [
+            "This does not solve the quadratic inequality for A.",
+            "The complement of x > 1 includes 1, i.e. x ≤ 1; this option drops endpoint 1.",
+            "This is A ∩ B before taking the complement.",
+            "A = [-2, 2] and ∁_U B = (-∞, 1], so the overlap is [-2, 1]."
+          ]
+        },
+        "answer": 3,
+        "explain": {
+          "zh-CN": "A = [-2, 2]，∁_U B = (-∞, 1]，交集为 [-2, 1]。",
+          "zh-TW": "A = [-2, 2]，∁_U B = (-∞, 1]，交集為 [-2, 1]。",
+          "en": "A = [-2, 2] and ∁_U B = (-∞, 1], so the intersection is [-2, 1]."
+        }
+      },
+      {
+        "id": "H001-q12",
+        "type": "single",
+        "stem": {
+          "zh-CN": "设全集 U = R，集合 A = {x | 0 < x < 3}，集合 B = {x | x ≥ 2}。则 ∁_U (A ∩ B) 为？",
+          "zh-TW": "設全集 U = R，集合 A = {x | 0 < x < 3}，集合 B = {x | x ≥ 2}。則 ∁_U (A ∩ B) 為？",
+          "en": "With U = R, A = {x | 0 < x < 3}, B = {x | x ≥ 2}, what is ∁_U (A ∩ B)?"
+        },
+        "options": {
+          "zh-CN": [
+            "{x | x < 2 或 x ≥ 3}",
+            "{x | 0 < x < 2}",
+            "{x | 2 ≤ x < 3}",
+            "{x | x ≤ 2 或 x > 3}"
+          ],
+          "zh-TW": [
+            "{x | x < 2 或 x ≥ 3}",
+            "{x | 0 < x < 2}",
+            "{x | 2 ≤ x < 3}",
+            "{x | x ≤ 2 或 x > 3}"
+          ],
+          "en": [
+            "{x | x < 2 or x ≥ 3}",
+            "{x | 0 < x < 2}",
+            "{x | 2 ≤ x < 3}",
+            "{x | x ≤ 2 or x > 3}"
+          ]
+        },
+        "optionExplains": {
+          "zh-CN": [
+            "先求交集 A ∩ B = [2, 3)，再对其求补集，开闭端点反转后得到 (-∞, 2) ∪ [3, +∞)。",
+            "该选项错误地只求了集合 A 内部去除 B 后的剩余部分，未考虑整个实数集 U。",
+            "该选项直接给出了交集 A ∩ B 的结果，忘记了最外层的补集运算 ∁_U。",
+            "在对 [2, 3) 求补集时，端点 2 应该变为开区间（即 x < 2），该选项保留了闭区间。"
+          ],
+          "zh-TW": [
+            "先求交集 A ∩ B = [2, 3)，再對其求補集，開閉端點反轉後得到 (-∞, 2) ∪ [3, +∞)。",
+            "該選項錯誤地只求了集合 A 內部去除 B 後的剩餘部分，未考慮整個實數集 U。",
+            "該選項直接給出了交集 A ∩ B 的結果，忘記了最外層的補集運算 ∁_U。",
+            "在對 [2, 3) 求補集時，端點 2 應該變為開區間（即 x < 2），該選項保留了閉區間。"
+          ],
+          "en": [
+            "First A ∩ B = [2, 3), then its complement flips the endpoints to (-∞, 2) ∪ [3, +∞).",
+            "This only takes the rest of A after removing B, ignoring all of U.",
+            "This is A ∩ B itself, forgetting the outer complement.",
+            "Complementing [2, 3) makes 2 open (x < 2); this option keeps it closed."
           ]
         },
         "answer": 0,
         "explain": {
-          "zh-CN": "交并补分别描述共同、合并和剩余范围，先确认定义才能正确运算。",
-          "zh-TW": "交並補分別描述共同、合併和剩餘範圍，先確認定義才能正確運算。",
-          "en": "Intersection, union and complement describe shared, merged and remaining ranges; define them first to calculate correctly."
+          "zh-CN": "A ∩ B = [2, 3)，∁_U (A ∩ B) = (-∞, 2) ∪ [3, +∞)。",
+          "zh-TW": "A ∩ B = [2, 3)，∁_U (A ∩ B) = (-∞, 2) ∪ [3, +∞)。",
+          "en": "A ∩ B = [2, 3), so ∁_U (A ∩ B) = (-∞, 2) ∪ [3, +∞)."
+        }
+      },
+      {
+        "id": "H001-q13",
+        "type": "multiple",
+        "stem": {
+          "zh-CN": "设全集 U = R，集合 A = {x | x < 1 或 x > 4}，集合 B = {x | 2 ≤ x ≤ 5}。下列结论正确的有哪些？（请选择所有适用选项）",
+          "zh-TW": "設全集 U = R，集合 A = {x | x < 1 或 x > 4}，集合 B = {x | 2 ≤ x ≤ 5}。下列結論正確的有哪些？（請選擇所有適用選項）",
+          "en": "With U = R, A = {x | x < 1 or x > 4}, B = {x | 2 ≤ x ≤ 5}, which conclusions are correct? (Select all that apply)"
+        },
+        "options": {
+          "zh-CN": [
+            "∁_U A = {x | 1 ≤ x ≤ 4}",
+            "A ∪ B = R",
+            "(∁_U A) ∩ B = {x | 2 ≤ x ≤ 4}",
+            "A ∩ B = {x | 4 < x ≤ 5}"
+          ],
+          "zh-TW": [
+            "∁_U A = {x | 1 ≤ x ≤ 4}",
+            "A ∪ B = R",
+            "(∁_U A) ∩ B = {x | 2 ≤ x ≤ 4}",
+            "A ∩ B = {x | 4 < x ≤ 5}"
+          ],
+          "en": [
+            "∁_U A = {x | 1 ≤ x ≤ 4}",
+            "A ∪ B = R",
+            "(∁_U A) ∩ B = {x | 2 ≤ x ≤ 4}",
+            "A ∩ B = {x | 4 < x ≤ 5}"
+          ]
+        },
+        "optionExplains": {
+          "zh-CN": [
+            "正确，挖去 x < 1 和 x > 4 后，剩余中间闭区间 [1, 4]。",
+            "不正确，区间 [1, 2) 既不属于集合 A 也不属于集合 B，因此并集未覆盖全体实数。",
+            "正确，补集 [1, 4] 与集合 B = [2, 5] 的重叠线段即为 [2, 4]。",
+            "正确，集合 A 中只有 x > 4 的区域与 B = [2, 5] 产生交集，重叠部分为 (4, 5]。"
+          ],
+          "zh-TW": [
+            "正確，挖去 x < 1 和 x > 4 後，剩餘中間閉區間 [1, 4]。",
+            "不正確，區間 [1, 2) 既不屬於集合 A 也不屬於集合 B，因此並集未覆蓋全體實數。",
+            "正確，補集 [1, 4] 與集合 B = [2, 5] 的重疊線段即為 [2, 4]。",
+            "正確，集合 A 中只有 x > 4 的區域與 B = [2, 5] 產生交集，重疊部分為 (4, 5]。"
+          ],
+          "en": [
+            "Correct: removing x < 1 and x > 4 leaves the middle [1, 4].",
+            "Incorrect: [1, 2) is in neither A nor B, so the union is not all of R.",
+            "Correct: [1, 4] overlapped with B = [2, 5] is [2, 4].",
+            "Correct: only the x > 4 part of A meets B = [2, 5], giving (4, 5]."
+          ]
+        },
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "explain": {
+          "zh-CN": "∁_U A = [1, 4]，(∁_U A) ∩ B = [2, 4]，A ∩ B = (4, 5]；而 A ∪ B 缺 [1, 2)，不等于 R。",
+          "zh-TW": "∁_U A = [1, 4]，(∁_U A) ∩ B = [2, 4]，A ∩ B = (4, 5]；而 A ∪ B 缺 [1, 2)，不等於 R。",
+          "en": "∁_U A = [1, 4], (∁_U A) ∩ B = [2, 4], A ∩ B = (4, 5]; A ∪ B misses [1, 2), so it is not R."
+        }
+      },
+      {
+        "id": "H001-q14",
+        "type": "single",
+        "stem": {
+          "zh-CN": "根据高一数学人教A版大纲的理解，“解不等式本质上是在玩交并补的游戏”。关于第一性原理在集合运算中的映射，下列说法正确的是？",
+          "zh-TW": "根據高一數學人教A版大綱的理解，「解不等式本質上是在玩交並補的遊戲」。關於第一性原理在集合運算中的映射，下列說法正確的是？",
+          "en": "Following the senior-high syllabus idea that “solving inequalities is a game of intersection, union and complement”, which mapping of first principles to set operations is correct?"
+        },
+        "options": {
+          "zh-CN": [
+            "补集运算是在已知集合内部寻找子集，代表在已有知识库中深入精研。",
+            "解带有绝对值的不等式通常求交集，而联立不等式组求解集通常求并集。",
+            "交集运算对应联立条件（“且”），用于寻找共同底线；并集运算对应分类拼接（“或”），用于拓宽边界。",
+            "交集运算对应逻辑词“或”，用于合并所有可能性；并集运算对应逻辑词“且”，用于筛选严格条件。"
+          ],
+          "zh-TW": [
+            "補集運算是在已知集合內部尋找子集，代表在已有知識庫中深入精研。",
+            "解帶有絕對值的不等式通常求交集，而聯立不等式組求解集通常求並集。",
+            "交集運算對應聯立條件（「且」），用於尋找共同底線；並集運算對應分類拼接（「或」），用於拓寬邊界。",
+            "交集運算對應邏輯詞「或」，用於合併所有可能性；並集運算對應邏輯詞「且」，用於篩選嚴格條件。"
+          ],
+          "en": [
+            "The complement searches for a subset inside a known set, like deepening existing knowledge.",
+            "Absolute-value inequalities usually use intersection, while systems use union.",
+            "Intersection matches combined conditions (“and”) to find a shared baseline; union matches case-splitting (“or”) to widen the range.",
+            "Intersection matches “or” to merge possibilities; union matches “and” to filter strict conditions."
+          ]
+        },
+        "optionExplains": {
+          "zh-CN": [
+            "补集是在全集中“挖掉已知集合”，代表探索已知认知之外的无垠空间，而非在已有集合内部做文章。",
+            "联立不等式组求共同解是找“交集”，而带有绝对值的不等式（如 |x| > 1 分解为 x > 1 或 x < -1）往往求“并集”。",
+            "第一性原理指出：交集是在多重约束下找共同重叠（共同底线），并集是在多种可能中拼接资源（拓宽边界）。",
+            "该选项颠倒了交集（既要……又要…… / 且）与并集（或者……或者…… / 或）对应的逻辑词。"
+          ],
+          "zh-TW": [
+            "補集是在全集中「挖掉已知集合」，代表探索已知認知之外的無垠空間，而非在已有集合內部做文章。",
+            "聯立不等式組求共同解是找「交集」，而帶有絕對值的不等式（如 |x| > 1 分解為 x > 1 或 x < -1）往往求「並集」。",
+            "第一性原理指出：交集是在多重約束下找共同重疊（共同底線），並集是在多種可能中拼接資源（拓寬邊界）。",
+            "該選項顛倒了交集（既要……又要…… / 且）與並集（或者……或者…… / 或）對應的邏輯詞。"
+          ],
+          "en": [
+            "The complement removes the known set from U, exploring beyond it, not within it.",
+            "Systems seek shared solutions via intersection, while absolute-value ones (|x| > 1 → x > 1 or x < -1) use union.",
+            "First principles: intersection finds the shared overlap under constraints; union combines possibilities to widen.",
+            "This swaps the logical words: intersection is “and”, union is “or”."
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "交集对应“且”（共同底线），并集对应“或”（分类拼接）。",
+          "zh-TW": "交集對應「且」（共同底線），並集對應「或」（分類拼接）。",
+          "en": "Intersection is “and” (shared baseline); union is “or” (case-splitting)."
         }
       }
     ],
@@ -18470,6 +18828,348 @@
         }
       }
     ],
+    "course-M054": [
+      {
+        "id": "M054-q1",
+        "stem": {
+          "zh-CN": "一块长方形菜地面积 48 平方米，宽 6 米，长是多少？",
+          "zh-TW": "一塊長方形菜地面積 48 平方公尺，寬 6 米，長是多少？",
+          "en": "A rectangular plot is 48 m² with width 6 m. Its length is?"
+        },
+        "options": {
+          "zh-CN": [
+            "8 米",
+            "6 米",
+            "42 米",
+            "54 米"
+          ],
+          "zh-TW": [
+            "8 米",
+            "6 米",
+            "42 米",
+            "54 米"
+          ],
+          "en": [
+            "8 m",
+            "6 m",
+            "42 m",
+            "54 m"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "面积 = 长 × 宽，48 ÷ 6 = 8。",
+          "zh-TW": "面積 = 長 × 寬，48 ÷ 6 = 8。",
+          "en": "Area = length × width, so 48 ÷ 6 = 8."
+        }
+      },
+      {
+        "id": "M054-q2",
+        "stem": {
+          "zh-CN": "解一元二次方程常用的“降次”是指？",
+          "zh-TW": "解一元二次方程常用的「降次」是指？",
+          "en": "The usual “reducing degree” means?"
+        },
+        "options": {
+          "zh-CN": [
+            "把二次变回一次",
+            "把数字变小",
+            "去掉常数项",
+            "把答案减半"
+          ],
+          "zh-TW": [
+            "把二次變回一次",
+            "把數字變小",
+            "去掉常數項",
+            "把答案減半"
+          ],
+          "en": [
+            "Turning a quadratic into a linear",
+            "Making numbers smaller",
+            "Dropping the constant",
+            "Halving the answer"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "配方或因式分解后，二次方程化为可解的一次关系。",
+          "zh-TW": "配方或因式分解後，二次方程化為可解的一次關係。",
+          "en": "After completing the square or factoring, the quadratic becomes a solvable linear relation."
+        }
+      },
+      {
+        "id": "M054-q3",
+        "stem": {
+          "zh-CN": "求根公式中的“±”表示什么？",
+          "zh-TW": "求根公式中的「±」表示什麼？",
+          "en": "What does the ± in the quadratic formula mean?"
+        },
+        "options": {
+          "zh-CN": [
+            "正负两种可能都要算",
+            "只取正数",
+            "只取负数",
+            "随便选一个"
+          ],
+          "zh-TW": [
+            "正負兩種可能都要算",
+            "只取正數",
+            "只取負數",
+            "隨便選一個"
+          ],
+          "en": [
+            "Both the plus and minus cases",
+            "Only the positive",
+            "Only the negative",
+            "Pick either one"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "± 穷尽了两种理论解，最后再由现实条件取舍。",
+          "zh-TW": "± 窮盡了兩種理論解，最後再由現實條件取捨。",
+          "en": "The ± covers both theoretical roots; reality then decides."
+        }
+      },
+      {
+        "id": "M054-q4",
+        "stem": {
+          "zh-CN": "算出两个解后，为什么还要检验？",
+          "zh-TW": "算出兩個解後，為什麼還要檢驗？",
+          "en": "Why check after finding two roots?"
+        },
+        "options": {
+          "zh-CN": [
+            "现实条件可能排除一个",
+            "公式一定算错",
+            "必须多留一个",
+            "没有原因"
+          ],
+          "zh-TW": [
+            "現實條件可能排除一個",
+            "公式一定算錯",
+            "必須多留一個",
+            "沒有原因"
+          ],
+          "en": [
+            "Reality may exclude one",
+            "The formula must be wrong",
+            "You must keep both",
+            "No reason"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "长宽不能为负，也可能超出院墙，荒谬解要划掉。",
+          "zh-TW": "長寬不能為負，也可能超出院牆，荒謬解要劃掉。",
+          "en": "A length can't be negative and may exceed the yard, so the absurd root is discarded."
+        }
+      },
+      {
+        "id": "M054-q5",
+        "stem": {
+          "zh-CN": "方程 x² = 49 的正数解是？",
+          "zh-TW": "方程 x² = 49 的正數解是？",
+          "en": "The positive root of x² = 49 is?"
+        },
+        "options": {
+          "zh-CN": [
+            "7",
+            "14",
+            "24.5",
+            "49"
+          ],
+          "zh-TW": [
+            "7",
+            "14",
+            "24.5",
+            "49"
+          ],
+          "en": [
+            "7",
+            "14",
+            "24.5",
+            "49"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "7 × 7 = 49，所以正数解是 7（另有 -7）。",
+          "zh-TW": "7 × 7 = 49，所以正數解是 7（另有 -7）。",
+          "en": "7 × 7 = 49, so the positive root is 7 (the other is -7)."
+        }
+      },
+      {
+        "id": "M054-q6",
+        "stem": {
+          "zh-CN": "围成 48 平方米，长 12 米时宽是？",
+          "zh-TW": "圍成 48 平方公尺，長 12 米時寬是？",
+          "en": "For 48 m² with length 12 m, the width is?"
+        },
+        "options": {
+          "zh-CN": [
+            "4 米",
+            "6 米",
+            "36 米",
+            "60 米"
+          ],
+          "zh-TW": [
+            "4 米",
+            "6 米",
+            "36 米",
+            "60 米"
+          ],
+          "en": [
+            "4 m",
+            "6 m",
+            "36 m",
+            "60 m"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "48 ÷ 12 = 4 米。",
+          "zh-TW": "48 ÷ 12 = 4 米。",
+          "en": "48 ÷ 12 = 4 m."
+        }
+      },
+      {
+        "id": "M054-q7",
+        "stem": {
+          "zh-CN": "理论解漂亮但穿破了院墙，该怎么办？",
+          "zh-TW": "理論解漂亮但穿破了院牆，該怎麼辦？",
+          "en": "A neat root breaks through the yard wall. What now?"
+        },
+        "options": {
+          "zh-CN": [
+            "划掉这个解",
+            "加宽院墙",
+            "保留两个解",
+            "忽略院墙"
+          ],
+          "zh-TW": [
+            "劃掉這個解",
+            "加寬院牆",
+            "保留兩個解",
+            "忽略院牆"
+          ],
+          "en": [
+            "Discard that root",
+            "Widen the yard",
+            "Keep both roots",
+            "Ignore the wall"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "现实边界优先，荒谬解必须舍去。",
+          "zh-TW": "現實邊界優先，荒謬解必須捨去。",
+          "en": "Real limits win; the absurd root must go."
+        }
+      },
+      {
+        "id": "M054-q8",
+        "stem": {
+          "zh-CN": "方程 x² - 5x + 6 = 0 的两个解是？",
+          "zh-TW": "方程 x² - 5x + 6 = 0 的兩個解是？",
+          "en": "The two roots of x² - 5x + 6 = 0 are?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 和 3",
+            "1 和 6",
+            "-2 和 -3",
+            "5 和 6"
+          ],
+          "zh-TW": [
+            "2 和 3",
+            "1 和 6",
+            "-2 和 -3",
+            "5 和 6"
+          ],
+          "en": [
+            "2 and 3",
+            "1 and 6",
+            "-2 and -3",
+            "5 and 6"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "(x - 2)(x - 3) = 0，所以 x = 2 或 3。",
+          "zh-TW": "(x - 2)(x - 3) = 0，所以 x = 2 或 3。",
+          "en": "(x - 2)(x - 3) = 0, so x = 2 or 3."
+        }
+      },
+      {
+        "id": "M054-q9",
+        "stem": {
+          "zh-CN": "长和宽为什么不能取负数解？",
+          "zh-TW": "長和寬為什麼不能取負數解？",
+          "en": "Why can't length or width be negative?"
+        },
+        "options": {
+          "zh-CN": [
+            "长度本身没有负值",
+            "负数算不出",
+            "公式不允许",
+            "院墙太小"
+          ],
+          "zh-TW": [
+            "長度本身沒有負值",
+            "負數算不出",
+            "公式不允許",
+            "院牆太小"
+          ],
+          "en": [
+            "Length has no negative value",
+            "Negatives can't be computed",
+            "The formula forbids it",
+            "The yard is too small"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "实际长度必须为正，负解没有现实意义。",
+          "zh-TW": "實際長度必須為正，負解沒有現實意義。",
+          "en": "A real length must be positive; a negative root is meaningless."
+        }
+      },
+      {
+        "id": "M054-q10",
+        "stem": {
+          "zh-CN": "“算出所有可能，靠现实筛出唯一”最贴切的总结是？",
+          "zh-TW": "「算出所有可能，靠現實篩出唯一」最貼切的總結是？",
+          "en": "The best summary of “compute all, let reality keep one” is?"
+        },
+        "options": {
+          "zh-CN": [
+            "先求全解，再用条件检验",
+            "直接猜答案",
+            "只算一个解",
+            "跳过检验"
+          ],
+          "zh-TW": [
+            "先求全解，再用條件檢驗",
+            "直接猜答案",
+            "只算一個解",
+            "跳過檢驗"
+          ],
+          "en": [
+            "Solve fully, then check conditions",
+            "Just guess",
+            "Compute one root only",
+            "Skip the check"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "数学给出可能性，现实负责取舍。",
+          "zh-TW": "數學給出可能性，現實負責取捨。",
+          "en": "Math gives possibilities; reality chooses."
+        }
+      }
+    ],
     "course-P001": [
       {
         "id": "P001-q1",
@@ -20177,6 +20877,1716 @@
           "zh-CN": "面积 = 边长² = (√8)² = 8。",
           "zh-TW": "面積 = 邊長² = (√8)² = 8。",
           "en": "Area = side² = (√8)² = 8."
+        }
+      }
+    ],
+    "course-P006": [
+      {
+        "id": "P006-q1",
+        "stem": {
+          "zh-CN": "在 235 中，数字 3 表示多少？",
+          "zh-TW": "在 235 中，數字 3 表示多少？",
+          "en": "In 235, what does the digit 3 stand for?"
+        },
+        "options": {
+          "zh-CN": [
+            "3",
+            "30",
+            "300",
+            "0.3"
+          ],
+          "zh-TW": [
+            "3",
+            "30",
+            "300",
+            "0.3"
+          ],
+          "en": [
+            "3",
+            "30",
+            "300",
+            "0.3"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "3 在十位，表示 3 个十，也就是 30。",
+          "zh-TW": "3 在十位，表示 3 個十，也就是 30。",
+          "en": "The 3 sits in the tens place, so it means 30."
+        }
+      },
+      {
+        "id": "P006-q2",
+        "stem": {
+          "zh-CN": "10 个「1」可以打包成什么？",
+          "zh-TW": "10 個「1」可以打包成什麼？",
+          "en": "Ten ones pack into what?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 个十",
+            "1 个百",
+            "10 个百",
+            "100 个十"
+          ],
+          "zh-TW": [
+            "1 個十",
+            "1 個百",
+            "10 個百",
+            "100 個十"
+          ],
+          "en": [
+            "One ten",
+            "One hundred",
+            "Ten hundreds",
+            "A hundred tens"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "满十进一：10 个一正好是 1 个十。",
+          "zh-TW": "滿十進一：10 個一正好是 1 個十。",
+          "en": "Ten ones make exactly one ten."
+        }
+      },
+      {
+        "id": "P006-q3",
+        "stem": {
+          "zh-CN": "同样的数字往左挪一位，代表的数量变成几倍？",
+          "zh-TW": "同樣的數字往左挪一位，代表的數量變成幾倍？",
+          "en": "Moving a digit one place left multiplies its value by?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 倍",
+            "10 倍",
+            "100 倍",
+            "不变"
+          ],
+          "zh-TW": [
+            "2 倍",
+            "10 倍",
+            "100 倍",
+            "不變"
+          ],
+          "en": [
+            "2×",
+            "10×",
+            "100×",
+            "Unchanged"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "十进制每挪一位差 10 倍。",
+          "zh-TW": "十進制每挪一位差 10 倍。",
+          "en": "In base ten each place is ten times the last."
+        }
+      },
+      {
+        "id": "P006-q4",
+        "stem": {
+          "zh-CN": "2 个百加 3 个十加 5 个一是多少？",
+          "zh-TW": "2 個百加 3 個十加 5 個一是多少？",
+          "en": "Two hundreds + three tens + five ones equals?"
+        },
+        "options": {
+          "zh-CN": [
+            "235",
+            "253",
+            "325",
+            "523"
+          ],
+          "zh-TW": [
+            "235",
+            "253",
+            "325",
+            "523"
+          ],
+          "en": [
+            "235",
+            "253",
+            "325",
+            "523"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "200 + 30 + 5 = 235。",
+          "zh-TW": "200 + 30 + 5 = 235。",
+          "en": "200 + 30 + 5 = 235."
+        }
+      },
+      {
+        "id": "P006-q5",
+        "stem": {
+          "zh-CN": "为什么只需要 10 个数字符号？",
+          "zh-TW": "為什麼只需要 10 個數字符號？",
+          "en": "Why are ten digit symbols enough?"
+        },
+        "options": {
+          "zh-CN": [
+            "因为位置可以区分大小",
+            "因为手指有十根",
+            "因为数字很小",
+            "因为只能数到十"
+          ],
+          "zh-TW": [
+            "因為位置可以區分大小",
+            "因為手指有十根",
+            "因為數字很小",
+            "因為只能數到十"
+          ],
+          "en": [
+            "Because position distinguishes values",
+            "Because we have ten fingers",
+            "Because numbers are small",
+            "Because we can only count to ten"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "符号加上位置，就能组合出任意大的数，手指只是巧合的来历。",
+          "zh-TW": "符號加上位置，就能組合出任意大的數，手指只是巧合的來歷。",
+          "en": "Symbols plus position give any number; fingers are just the origin story."
+        }
+      },
+      {
+        "id": "P006-q6",
+        "stem": {
+          "zh-CN": "在 808 中，两个 8 表示的一样多吗？",
+          "zh-TW": "在 808 中，兩個 8 表示的一樣多嗎？",
+          "en": "In 808, do the two 8s mean the same?"
+        },
+        "options": {
+          "zh-CN": [
+            "一样",
+            "不一样，左边的更大",
+            "不一样，右边的更大",
+            "都是 0"
+          ],
+          "zh-TW": [
+            "一樣",
+            "不一樣，左邊的更大",
+            "不一樣，右邊的更大",
+            "都是 0"
+          ],
+          "en": [
+            "Same",
+            "No, the left one is bigger",
+            "No, the right one is bigger",
+            "Both zero"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "左边的 8 在百位是 800，右边的 8 在个位只是 8。",
+          "zh-TW": "左邊的 8 在百位是 800，右邊的 8 在個位只是 8。",
+          "en": "The left 8 is 800, the right 8 is only 8."
+        }
+      },
+      {
+        "id": "P006-q7",
+        "stem": {
+          "zh-CN": "个位上的「盒子」里最多放几颗？",
+          "zh-TW": "個位上的「盒子」裡最多放幾顆？",
+          "en": "How many fit in the ones box before packing?"
+        },
+        "options": {
+          "zh-CN": [
+            "9",
+            "10",
+            "1",
+            "100"
+          ],
+          "zh-TW": [
+            "9",
+            "10",
+            "1",
+            "100"
+          ],
+          "en": [
+            "9",
+            "10",
+            "1",
+            "100"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "满 10 就要打包进十位，所以个位最多留 9。",
+          "zh-TW": "滿 10 就要打包進十位，所以個位最多留 9。",
+          "en": "At ten you regroup, so the ones place keeps at most 9."
+        }
+      },
+      {
+        "id": "P006-q8",
+        "stem": {
+          "zh-CN": "1000 里有几个百？",
+          "zh-TW": "1000 裡有幾個百？",
+          "en": "How many hundreds are in 1000?"
+        },
+        "options": {
+          "zh-CN": [
+            "10",
+            "100",
+            "1",
+            "1000"
+          ],
+          "zh-TW": [
+            "10",
+            "100",
+            "1",
+            "1000"
+          ],
+          "en": [
+            "10",
+            "100",
+            "1",
+            "1000"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "1000 ÷ 100 = 10，即 10 个百。",
+          "zh-TW": "1000 ÷ 100 = 10，即 10 個百。",
+          "en": "1000 ÷ 100 = 10 hundreds."
+        }
+      },
+      {
+        "id": "P006-q9",
+        "stem": {
+          "zh-CN": "位置制最大的好处是？",
+          "zh-TW": "位置制最大的好處是？",
+          "en": "The biggest benefit of place value?"
+        },
+        "options": {
+          "zh-CN": [
+            "符号少也能写大数",
+            "数起来更快",
+            "数字更好看",
+            "没有好处"
+          ],
+          "zh-TW": [
+            "符號少也能寫大數",
+            "數起來更快",
+            "數字更好看",
+            "沒有好處"
+          ],
+          "en": [
+            "Few symbols write huge numbers",
+            "Counting is faster",
+            "Numbers look nicer",
+            "No benefit"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "重复使用 10 个符号，靠位置表达大小。",
+          "zh-TW": "重複使用 10 個符號，靠位置表達大小。",
+          "en": "Ten symbols are reused and position carries the size."
+        }
+      },
+      {
+        "id": "P006-q10",
+        "stem": {
+          "zh-CN": "50 是 5 个什么？",
+          "zh-TW": "50 是 5 個什麼？",
+          "en": "50 is five of what?"
+        },
+        "options": {
+          "zh-CN": [
+            "5 个十",
+            "5 个百",
+            "5 个一",
+            "5 个千"
+          ],
+          "zh-TW": [
+            "5 個十",
+            "5 個百",
+            "5 個一",
+            "5 個千"
+          ],
+          "en": [
+            "Five tens",
+            "Five hundreds",
+            "Five ones",
+            "Five thousands"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "5 在十位，就是 5 个十，等于 50。",
+          "zh-TW": "5 在十位，就是 5 個十，等於 50。",
+          "en": "The 5 in the tens place is five tens, which is 50."
+        }
+      }
+    ],
+    "course-P007": [
+      {
+        "id": "P007-q1",
+        "stem": {
+          "zh-CN": "1 元等于多少角？",
+          "zh-TW": "1 元等於多少角？",
+          "en": "How many jiao in one yuan?"
+        },
+        "options": {
+          "zh-CN": [
+            "10 角",
+            "100 角",
+            "1 角",
+            "5 角"
+          ],
+          "zh-TW": [
+            "10 角",
+            "100 角",
+            "1 角",
+            "5 角"
+          ],
+          "en": [
+            "10 jiao",
+            "100 jiao",
+            "1 jiao",
+            "5 jiao"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "1 元 = 10 角，这是人民币的换算关系。",
+          "zh-TW": "1 元 = 10 角，這是人民幣的換算關係。",
+          "en": "One yuan is ten jiao."
+        }
+      },
+      {
+        "id": "P007-q2",
+        "stem": {
+          "zh-CN": "买 6 元 5 角的玩具，付 10 元，找零多少？",
+          "zh-TW": "買 6 元 5 角的玩具，付 10 元，找零多少？",
+          "en": "A 6.5-yuan toy paid with 10 yuan gives change of?"
+        },
+        "options": {
+          "zh-CN": [
+            "3 元 5 角",
+            "4 元 5 角",
+            "3 元 15 角",
+            "5 元 3 角"
+          ],
+          "zh-TW": [
+            "3 元 5 角",
+            "4 元 5 角",
+            "3 元 15 角",
+            "5 元 3 角"
+          ],
+          "en": [
+            "3 yuan 5 jiao",
+            "4 yuan 5 jiao",
+            "3 yuan 15 jiao",
+            "5 yuan 3 jiao"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "10 元 = 9 元 10 角，减去 6 元 5 角，得 3 元 5 角。",
+          "zh-TW": "10 元 = 9 元 10 角，減去 6 元 5 角，得 3 元 5 角。",
+          "en": "10 yuan is 9 yuan 10 jiao; minus 6 yuan 5 jiao leaves 3 yuan 5 jiao."
+        }
+      },
+      {
+        "id": "P007-q3",
+        "stem": {
+          "zh-CN": "为什么要把 10 元拆成 9 元 10 角？",
+          "zh-TW": "為什麼要把 10 元拆成 9 元 10 角？",
+          "en": "Why break 10 yuan into 9 yuan 10 jiao?"
+        },
+        "options": {
+          "zh-CN": [
+            "为了同单位相减",
+            "为了变多",
+            "为了好看",
+            "没有原因"
+          ],
+          "zh-TW": [
+            "為了同單位相減",
+            "為了變多",
+            "為了好看",
+            "沒有原因"
+          ],
+          "en": [
+            "To subtract in matching units",
+            "To get more money",
+            "To look nicer",
+            "No reason"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "角位不够减，就向元位借 1 元当 10 角。",
+          "zh-TW": "角位不夠減，就向元位借 1 元當 10 角。",
+          "en": "The jiao place is too small, so borrow one yuan as ten jiao."
+        }
+      },
+      {
+        "id": "P007-q4",
+        "stem": {
+          "zh-CN": "9 元 10 角 一共是多少元？",
+          "zh-TW": "9 元 10 角 一共是多少元？",
+          "en": "9 yuan 10 jiao equals how many yuan?"
+        },
+        "options": {
+          "zh-CN": [
+            "10 元",
+            "9 元",
+            "19 元",
+            "9.1 元"
+          ],
+          "zh-TW": [
+            "10 元",
+            "9 元",
+            "19 元",
+            "9.1 元"
+          ],
+          "en": [
+            "10 yuan",
+            "9 yuan",
+            "19 yuan",
+            "9.1 yuan"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "10 角就是 1 元，9 + 1 = 10 元，价值没变。",
+          "zh-TW": "10 角就是 1 元，9 + 1 = 10 元，價值沒變。",
+          "en": "10 jiao is 1 yuan, so 9 + 1 = 10 yuan: the value is unchanged."
+        }
+      },
+      {
+        "id": "P007-q5",
+        "stem": {
+          "zh-CN": "找零的本质是什么？",
+          "zh-TW": "找零的本質是什麼？",
+          "en": "What is making change, really?"
+        },
+        "options": {
+          "zh-CN": [
+            "多拿的退回去",
+            "商家送钱",
+            "你多付一些",
+            "没有意义"
+          ],
+          "zh-TW": [
+            "多拿的退回去",
+            "商家送錢",
+            "你多付一些",
+            "沒有意義"
+          ],
+          "en": [
+            "Returning what was over-taken",
+            "The shop giving money",
+            "Paying extra",
+            "Meaningless"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "钱与货价值相等，天平才平衡。",
+          "zh-TW": "錢與貨價值相等，天平才平衡。",
+          "en": "Money and goods must balance for the trade to be fair."
+        }
+      },
+      {
+        "id": "P007-q6",
+        "stem": {
+          "zh-CN": "5 元 3 角加 2 元 8 角，一共多少？",
+          "zh-TW": "5 元 3 角加 2 元 8 角，一共多少？",
+          "en": "5 yuan 3 jiao plus 2 yuan 8 jiao is?"
+        },
+        "options": {
+          "zh-CN": [
+            "8 元 1 角",
+            "7 元 11 角",
+            "8 元 11 角",
+            "7 元 1 角"
+          ],
+          "zh-TW": [
+            "8 元 1 角",
+            "7 元 11 角",
+            "8 元 11 角",
+            "7 元 1 角"
+          ],
+          "en": [
+            "8 yuan 1 jiao",
+            "7 yuan 11 jiao",
+            "8 yuan 11 jiao",
+            "7 yuan 1 jiao"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "3 角 + 8 角 = 11 角 = 1 元 1 角，5 + 2 + 1 = 8 元，合计 8 元 1 角。",
+          "zh-TW": "3 角 + 8 角 = 11 角 = 1 元 1 角，5 + 2 + 1 = 8 元，合計 8 元 1 角。",
+          "en": "3 + 8 = 11 jiao = 1 yuan 1 jiao; 5 + 2 + 1 = 8 yuan, giving 8 yuan 1 jiao."
+        }
+      },
+      {
+        "id": "P007-q7",
+        "stem": {
+          "zh-CN": "如果老板不找零，会发生什么？",
+          "zh-TW": "如果老闆不找零，會發生什麼？",
+          "en": "If the shop kept the change, what happens?"
+        },
+        "options": {
+          "zh-CN": [
+            "你多付了，不公平",
+            "没有影响",
+            "你赚了",
+            "价格变低"
+          ],
+          "zh-TW": [
+            "你多付了，不公平",
+            "沒有影響",
+            "你賺了",
+            "價格變低"
+          ],
+          "en": [
+            "You overpaid: unfair",
+            "No effect",
+            "You gained",
+            "Prices drop"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "交易不等价，一方吃亏。",
+          "zh-TW": "交易不等價，一方吃虧。",
+          "en": "The trade stops being equal and one side loses."
+        }
+      },
+      {
+        "id": "P007-q8",
+        "stem": {
+          "zh-CN": "10 角可以换成几枚 5 角硬币？",
+          "zh-TW": "10 角可以換成幾枚 5 角硬幣？",
+          "en": "How many 5-jiao coins make 10 jiao?"
+        },
+        "options": {
+          "zh-CN": [
+            "2 枚",
+            "5 枚",
+            "10 枚",
+            "1 枚"
+          ],
+          "zh-TW": [
+            "2 枚",
+            "5 枚",
+            "10 枚",
+            "1 枚"
+          ],
+          "en": [
+            "2",
+            "5",
+            "10",
+            "1"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "10 ÷ 5 = 2，两枚 5 角就是 10 角。",
+          "zh-TW": "10 ÷ 5 = 2，兩枚 5 角就是 10 角。",
+          "en": "10 ÷ 5 = 2, so two 5-jiao coins make 10 jiao."
+        }
+      },
+      {
+        "id": "P007-q9",
+        "stem": {
+          "zh-CN": "同单位相减的好处是？",
+          "zh-TW": "同單位相減的好處是？",
+          "en": "Why subtract in matching units?"
+        },
+        "options": {
+          "zh-CN": [
+            "不会算错单位",
+            "数字更小",
+            "更快",
+            "更好看"
+          ],
+          "zh-TW": [
+            "不會算錯單位",
+            "數字更小",
+            "更快",
+            "更好看"
+          ],
+          "en": [
+            "You can't mix up units",
+            "Smaller numbers",
+            "Faster",
+            "Nicer looking"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "元对元、角对角，才不会把 1 元当成 1 角。",
+          "zh-TW": "元對元、角對角，才不會把 1 元當成 1 角。",
+          "en": "Yuan against yuan and jiao against jiao keeps you from mixing them."
+        }
+      },
+      {
+        "id": "P007-q10",
+        "stem": {
+          "zh-CN": "用 5 元买 3 元 2 角的铅笔，找零？",
+          "zh-TW": "用 5 元買 3 元 2 角的鉛筆，找零？",
+          "en": "5 yuan for a 3.2-yuan pencil gives change of?"
+        },
+        "options": {
+          "zh-CN": [
+            "1 元 8 角",
+            "2 元 8 角",
+            "1 元 2 角",
+            "2 元 2 角"
+          ],
+          "zh-TW": [
+            "1 元 8 角",
+            "2 元 8 角",
+            "1 元 2 角",
+            "2 元 2 角"
+          ],
+          "en": [
+            "1 yuan 8 jiao",
+            "2 yuan 8 jiao",
+            "1 yuan 2 jiao",
+            "2 yuan 2 jiao"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "5 元 = 4 元 10 角，减 3 元 2 角得 1 元 8 角。",
+          "zh-TW": "5 元 = 4 元 10 角，減 3 元 2 角得 1 元 8 角。",
+          "en": "5 yuan is 4 yuan 10 jiao; minus 3 yuan 2 jiao leaves 1 yuan 8 jiao."
+        }
+      }
+    ],
+    "course-P008": [
+      {
+        "id": "P008-q1",
+        "stem": {
+          "zh-CN": "平移之后，图形的大小和形状会怎样？",
+          "zh-TW": "平移之後，圖形的大小和形狀會怎樣？",
+          "en": "After a translation, size and shape?"
+        },
+        "options": {
+          "zh-CN": [
+            "都不变",
+            "变大",
+            "变小",
+            "变形"
+          ],
+          "zh-TW": [
+            "都不變",
+            "變大",
+            "變小",
+            "變形"
+          ],
+          "en": [
+            "Both unchanged",
+            "Bigger",
+            "Smaller",
+            "Distorted"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "平移只挪位置，大小与形状一字不动。",
+          "zh-TW": "平移只挪位置，大小與形狀一字不動。",
+          "en": "Translation only moves it; size and shape stay."
+        }
+      },
+      {
+        "id": "P008-q2",
+        "stem": {
+          "zh-CN": "割补前后，面积有什么关系？",
+          "zh-TW": "割補前後，面積有什麼關係？",
+          "en": "Before and after cut-and-fill, the area is?"
+        },
+        "options": {
+          "zh-CN": [
+            "相等",
+            "变大",
+            "变小",
+            "不确定"
+          ],
+          "zh-TW": [
+            "相等",
+            "變大",
+            "變小",
+            "不確定"
+          ],
+          "en": [
+            "Equal",
+            "Larger",
+            "Smaller",
+            "Uncertain"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "切下的块正好填入缺口，总面积不变。",
+          "zh-TW": "切下的塊正好填入缺口，總面積不變。",
+          "en": "The cut piece exactly fills the gap, so the total is unchanged."
+        }
+      },
+      {
+        "id": "P008-q3",
+        "stem": {
+          "zh-CN": "拼成长 6、宽 4 的长方形，面积是多少？",
+          "zh-TW": "拼成長 6、寬 4 的長方形，面積是多少？",
+          "en": "A 6-by-4 rectangle has area?"
+        },
+        "options": {
+          "zh-CN": [
+            "10",
+            "20",
+            "24",
+            "12"
+          ],
+          "zh-TW": [
+            "10",
+            "20",
+            "24",
+            "12"
+          ],
+          "en": [
+            "10",
+            "20",
+            "24",
+            "12"
+          ]
+        },
+        "answer": 2,
+        "explain": {
+          "zh-CN": "长方形面积 = 长 × 宽 = 6 × 4 = 24。",
+          "zh-TW": "長方形面積 = 長 × 寬 = 6 × 4 = 24。",
+          "en": "Area = length × width = 6 × 4 = 24."
+        }
+      },
+      {
+        "id": "P008-q4",
+        "stem": {
+          "zh-CN": "为什么要沿网格线切？",
+          "zh-TW": "為什麼要沿網格線切？",
+          "en": "Why cut along grid lines?"
+        },
+        "options": {
+          "zh-CN": [
+            "好对齐、好拼合",
+            "更好看",
+            "更有挑战",
+            "没有原因"
+          ],
+          "zh-TW": [
+            "好對齊、好拼合",
+            "更好看",
+            "更有挑戰",
+            "沒有原因"
+          ],
+          "en": [
+            "Easy to align and fit",
+            "Looks nicer",
+            "More challenging",
+            "No reason"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "网格线让切下的块与缺口边对边吻合。",
+          "zh-TW": "網格線讓切下的塊與缺口邊對邊吻合。",
+          "en": "Grid lines make the cut piece match the gap edge to edge."
+        }
+      },
+      {
+        "id": "P008-q5",
+        "stem": {
+          "zh-CN": "不规则图形的面积，最聪明的思路是？",
+          "zh-TW": "不規則圖形的面積，最聰明的思路是？",
+          "en": "The smartest route for an irregular area?"
+        },
+        "options": {
+          "zh-CN": [
+            "转化成规则图形",
+            "硬数格子",
+            "猜一个数",
+            "放弃"
+          ],
+          "zh-TW": [
+            "轉化成規則圖形",
+            "硬數格子",
+            "猜一個數",
+            "放棄"
+          ],
+          "en": [
+            "Convert to a regular shape",
+            "Count every square",
+            "Guess",
+            "Give up"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "转化后直接用公式，又快又准。",
+          "zh-TW": "轉化後直接用公式，又快又準。",
+          "en": "After conversion a formula gives it quickly and exactly."
+        }
+      },
+      {
+        "id": "P008-q6",
+        "stem": {
+          "zh-CN": "拼合时长方形长 8、宽 5，面积是？",
+          "zh-TW": "拼合時長方形長 8、寬 5，面積是？",
+          "en": "If the rectangle is 8 by 5, its area is?"
+        },
+        "options": {
+          "zh-CN": [
+            "13",
+            "40",
+            "26",
+            "16"
+          ],
+          "zh-TW": [
+            "13",
+            "40",
+            "26",
+            "16"
+          ],
+          "en": [
+            "13",
+            "40",
+            "26",
+            "16"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "8 × 5 = 40。",
+          "zh-TW": "8 × 5 = 40。",
+          "en": "8 × 5 = 40."
+        }
+      },
+      {
+        "id": "P008-q7",
+        "stem": {
+          "zh-CN": "平移时把图形翻转了，行不行？",
+          "zh-TW": "平移時把圖形翻轉了，行不行？",
+          "en": "Is flipping during a slide allowed?"
+        },
+        "options": {
+          "zh-CN": [
+            "不行，要保持不翻转",
+            "可以",
+            "必须翻转",
+            "都可以"
+          ],
+          "zh-TW": [
+            "不行，要保持不翻轉",
+            "可以",
+            "必須翻轉",
+            "都可以"
+          ],
+          "en": [
+            "No, keep it unflipped",
+            "Yes",
+            "Must flip",
+            "Either"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "平移保持原样，翻转是另一种变换。",
+          "zh-TW": "平移保持原樣，翻轉是另一種變換。",
+          "en": "Translation keeps it as is; flipping is a different move."
+        }
+      },
+      {
+        "id": "P008-q8",
+        "stem": {
+          "zh-CN": "一个 24 平方厘米的图形，割补后还是多少？",
+          "zh-TW": "一個 24 平方厘米的圖形，割補後還是多少？",
+          "en": "A 24 cm² shape after cut-and-fill is?"
+        },
+        "options": {
+          "zh-CN": [
+            "24",
+            "12",
+            "48",
+            "不确定"
+          ],
+          "zh-TW": [
+            "24",
+            "12",
+            "48",
+            "不確定"
+          ],
+          "en": [
+            "24",
+            "12",
+            "48",
+            "Uncertain"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "面积守恒，仍是 24 平方厘米。",
+          "zh-TW": "面積守恆，仍是 24 平方厘米。",
+          "en": "Area is conserved: still 24 cm²."
+        }
+      },
+      {
+        "id": "P008-q9",
+        "stem": {
+          "zh-CN": "数格子估算曲线图形，问题在哪？",
+          "zh-TW": "數格子估算曲線圖形，問題在哪？",
+          "en": "What is wrong with counting squares on a curved shape?"
+        },
+        "options": {
+          "zh-CN": [
+            "边界残缺难数清",
+            "格子太小",
+            "颜色不对",
+            "没有格子"
+          ],
+          "zh-TW": [
+            "邊界殘缺難數清",
+            "格子太小",
+            "顏色不對",
+            "沒有格子"
+          ],
+          "en": [
+            "Broken edges are hard to count",
+            "Squares too small",
+            "Wrong colour",
+            "No squares"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "边缘的半格、残格很难数准，容易出错。",
+          "zh-TW": "邊緣的半格、殘格很難數準，容易出錯。",
+          "en": "Half and partial squares at the edge are easy to miscount."
+        }
+      },
+      {
+        "id": "P008-q10",
+        "stem": {
+          "zh-CN": "转化的核心思想是？",
+          "zh-TW": "轉化的核心思想是？",
+          "en": "The core idea of conversion?"
+        },
+        "options": {
+          "zh-CN": [
+            "把不会的变成会的",
+            "把会的变难",
+            "多算几遍",
+            "换一道题"
+          ],
+          "zh-TW": [
+            "把不會的變成會的",
+            "把會的變難",
+            "多算幾遍",
+            "換一道題"
+          ],
+          "en": [
+            "Turn the unknown into the known",
+            "Make easy things hard",
+            "Compute more times",
+            "Switch problems"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "把陌生问题变形成熟悉的形状。",
+          "zh-TW": "把陌生問題變形成熟悉的形狀。",
+          "en": "Reshape an unfamiliar problem into a familiar one."
+        }
+      }
+    ],
+    "course-P009": [
+      {
+        "id": "P009-q1",
+        "stem": {
+          "zh-CN": "0.5 的小数点向右移一位是？",
+          "zh-TW": "0.5 的小數點向右移一位是？",
+          "en": "Move the point in 0.5 one place right:"
+        },
+        "options": {
+          "zh-CN": [
+            "5",
+            "0.05",
+            "50",
+            "0.5"
+          ],
+          "zh-TW": [
+            "5",
+            "0.05",
+            "50",
+            "0.5"
+          ],
+          "en": [
+            "5",
+            "0.05",
+            "50",
+            "0.5"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "向右一位乘 10：0.5 × 10 = 5。",
+          "zh-TW": "向右一位乘 10：0.5 × 10 = 5。",
+          "en": "One place right multiplies by ten: 5."
+        }
+      },
+      {
+        "id": "P009-q2",
+        "stem": {
+          "zh-CN": "小数点向右移两位，数值变成几倍？",
+          "zh-TW": "小數點向右移兩位，數值變成幾倍？",
+          "en": "Two places right multiplies by?"
+        },
+        "options": {
+          "zh-CN": [
+            "10 倍",
+            "100 倍",
+            "20 倍",
+            "2 倍"
+          ],
+          "zh-TW": [
+            "10 倍",
+            "100 倍",
+            "20 倍",
+            "2 倍"
+          ],
+          "en": [
+            "10×",
+            "100×",
+            "20×",
+            "2×"
+          ]
+        },
+        "answer": 1,
+        "explain": {
+          "zh-CN": "每移一位乘 10，两位就是 ×100。",
+          "zh-TW": "每移一位乘 10，兩位就是 ×100。",
+          "en": "Each place is ×10, so two places is ×100."
+        }
+      },
+      {
+        "id": "P009-q3",
+        "stem": {
+          "zh-CN": "0.009 米等于多少毫米？",
+          "zh-TW": "0.009 米等於多少毫米？",
+          "en": "0.009 m equals how many mm?"
+        },
+        "options": {
+          "zh-CN": [
+            "9",
+            "0.9",
+            "90",
+            "900"
+          ],
+          "zh-TW": [
+            "9",
+            "0.9",
+            "90",
+            "900"
+          ],
+          "en": [
+            "9",
+            "0.9",
+            "90",
+            "900"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "1 米 = 1000 毫米，0.009 × 1000 = 9。",
+          "zh-TW": "1 米 = 1000 毫米，0.009 × 1000 = 9。",
+          "en": "1 m = 1000 mm, so 0.009 × 1000 = 9."
+        }
+      },
+      {
+        "id": "P009-q4",
+        "stem": {
+          "zh-CN": "3.2 的小数点向左移一位是？",
+          "zh-TW": "3.2 的小數點向左移一位是？",
+          "en": "Move the point in 3.2 one place left:"
+        },
+        "options": {
+          "zh-CN": [
+            "0.32",
+            "32",
+            "0.032",
+            "3.2"
+          ],
+          "zh-TW": [
+            "0.32",
+            "32",
+            "0.032",
+            "3.2"
+          ],
+          "en": [
+            "0.32",
+            "32",
+            "0.032",
+            "3.2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "向左一位除以 10：3.2 ÷ 10 = 0.32。",
+          "zh-TW": "向左一位除以 10：3.2 ÷ 10 = 0.32。",
+          "en": "One place left divides by ten: 0.32."
+        }
+      },
+      {
+        "id": "P009-q5",
+        "stem": {
+          "zh-CN": "小数点和单位换算有什么关系？",
+          "zh-TW": "小數點和單位換算有什麼關係？",
+          "en": "How do decimals relate to units?"
+        },
+        "options": {
+          "zh-CN": [
+            "换单位就是移小数点",
+            "没有关系",
+            "只能相加",
+            "只能相减"
+          ],
+          "zh-TW": [
+            "換單位就是移小數點",
+            "沒有關係",
+            "只能相加",
+            "只能相減"
+          ],
+          "en": [
+            "Changing units shifts the point",
+            "No relation",
+            "Only add",
+            "Only subtract"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "米→毫米乘 1000，就是小数点右移三位。",
+          "zh-TW": "米→毫米乘 1000，就是小數點右移三位。",
+          "en": "Metres to millimetres is ×1000, i.e. three places right."
+        }
+      },
+      {
+        "id": "P009-q6",
+        "stem": {
+          "zh-CN": "0.07 × 100 等于？",
+          "zh-TW": "0.07 × 100 等於？",
+          "en": "0.07 × 100 equals?"
+        },
+        "options": {
+          "zh-CN": [
+            "7",
+            "0.7",
+            "70",
+            "0.007"
+          ],
+          "zh-TW": [
+            "7",
+            "0.7",
+            "70",
+            "0.007"
+          ],
+          "en": [
+            "7",
+            "0.7",
+            "70",
+            "0.007"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "乘 100 就是右移两位：0.07 → 7。",
+          "zh-TW": "乘 100 就是右移兩位：0.07 → 7。",
+          "en": "×100 shifts two places right: 0.07 → 7."
+        }
+      },
+      {
+        "id": "P009-q7",
+        "stem": {
+          "zh-CN": "0.009 米连跳三位小数点后是？",
+          "zh-TW": "0.009 米連跳三位小數點後是？",
+          "en": "Three hops right from 0.009 m gives?"
+        },
+        "options": {
+          "zh-CN": [
+            "9 米",
+            "0.9 米",
+            "90 米",
+            "0.009 米"
+          ],
+          "zh-TW": [
+            "9 米",
+            "0.9 米",
+            "90 米",
+            "0.009 米"
+          ],
+          "en": [
+            "9 m",
+            "0.9 m",
+            "90 m",
+            "0.009 m"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "0.009 × 1000 = 9。",
+          "zh-TW": "0.009 × 1000 = 9。",
+          "en": "0.009 × 1000 = 9."
+        }
+      },
+      {
+        "id": "P009-q8",
+        "stem": {
+          "zh-CN": "小数点向左移三位，相当于除以多少？",
+          "zh-TW": "小數點向左移三位，相當於除以多少？",
+          "en": "Three places left divides by?"
+        },
+        "options": {
+          "zh-CN": [
+            "1000",
+            "100",
+            "10",
+            "3"
+          ],
+          "zh-TW": [
+            "1000",
+            "100",
+            "10",
+            "3"
+          ],
+          "en": [
+            "1000",
+            "100",
+            "10",
+            "3"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "每左移一位除以 10，三位就是 ÷1000。",
+          "zh-TW": "每左移一位除以 10，三位就是 ÷1000。",
+          "en": "Each left place is ÷10, so three is ÷1000."
+        }
+      },
+      {
+        "id": "P009-q9",
+        "stem": {
+          "zh-CN": "2.5 米等于多少厘米？",
+          "zh-TW": "2.5 米等於多少厘米？",
+          "en": "2.5 m equals how many cm?"
+        },
+        "options": {
+          "zh-CN": [
+            "250",
+            "25",
+            "2500",
+            "0.025"
+          ],
+          "zh-TW": [
+            "250",
+            "25",
+            "2500",
+            "0.025"
+          ],
+          "en": [
+            "250",
+            "25",
+            "2500",
+            "0.025"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "1 米 = 100 厘米，2.5 × 100 = 250。",
+          "zh-TW": "1 米 = 100 厘米，2.5 × 100 = 250。",
+          "en": "1 m = 100 cm, so 2.5 × 100 = 250."
+        }
+      },
+      {
+        "id": "P009-q10",
+        "stem": {
+          "zh-CN": "移动小数点会改变长度本身吗？",
+          "zh-TW": "移動小數點會改變長度本身嗎？",
+          "en": "Does moving the point change the length itself?"
+        },
+        "options": {
+          "zh-CN": [
+            "不会，只是换单位表达",
+            "会变长",
+            "会变短",
+            "无法确定"
+          ],
+          "zh-TW": [
+            "不會，只是換單位表達",
+            "會變長",
+            "會變短",
+            "無法確定"
+          ],
+          "en": [
+            "No, only the unit changes",
+            "It gets longer",
+            "It gets shorter",
+            "Uncertain"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "9 毫米和 0.009 米是同一长度，只是说法不同。",
+          "zh-TW": "9 毫米和 0.009 米是同一長度，只是說法不同。",
+          "en": "9 mm and 0.009 m are the same length described differently."
+        }
+      }
+    ],
+    "course-P010": [
+      {
+        "id": "P010-q1",
+        "stem": {
+          "zh-CN": "一个披萨平均分给 4 人，每人得到几分之几？",
+          "zh-TW": "一個披薩平均分給 4 人，每人得到幾分之幾？",
+          "en": "A pizza shared by 4 equally gives each?"
+        },
+        "options": {
+          "zh-CN": [
+            "1/4",
+            "4",
+            "1/2",
+            "3/4"
+          ],
+          "zh-TW": [
+            "1/4",
+            "4",
+            "1/2",
+            "3/4"
+          ],
+          "en": [
+            "1/4",
+            "4",
+            "1/2",
+            "3/4"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "整体分成 4 份，取 1 份，就是 1/4。",
+          "zh-TW": "整體分成 4 份，取 1 份，就是 1/4。",
+          "en": "Four equal parts, one taken, is 1/4."
+        }
+      },
+      {
+        "id": "P010-q2",
+        "stem": {
+          "zh-CN": "大象半个大蛋糕和河马半个小蛋糕，一样多吗？",
+          "zh-TW": "大象半個大蛋糕和河馬半個小蛋糕，一樣多嗎？",
+          "en": "Half a big cake vs half a small cake: equal?"
+        },
+        "options": {
+          "zh-CN": [
+            "不一样，大蛋糕的一半更大",
+            "一样",
+            "河马更多",
+            "无法比较"
+          ],
+          "zh-TW": [
+            "不一樣，大蛋糕的一半更大",
+            "一樣",
+            "河馬更多",
+            "無法比較"
+          ],
+          "en": [
+            "No, half the big cake is bigger",
+            "Equal",
+            "The hippo gets more",
+            "Cannot compare"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分数相同但整体不同，实际量就不同。",
+          "zh-TW": "分數相同但整體不同，實際量就不同。",
+          "en": "Same fraction, different whole, different amount."
+        }
+      },
+      {
+        "id": "P010-q3",
+        "stem": {
+          "zh-CN": "分数 1/2 里的「2」表示什么？",
+          "zh-TW": "分數 1/2 裡的「2」表示什麼？",
+          "en": "In 1/2, what does the 2 mean?"
+        },
+        "options": {
+          "zh-CN": [
+            "整体分成 2 份",
+            "取了 2 份",
+            "有 2 个整体",
+            "结果是 2"
+          ],
+          "zh-TW": [
+            "整體分成 2 份",
+            "取了 2 份",
+            "有 2 個整體",
+            "結果是 2"
+          ],
+          "en": [
+            "The whole is split into 2",
+            "2 parts taken",
+            "There are 2 wholes",
+            "The result is 2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分母是「分成几份」，分子才是「取了几份」。",
+          "zh-TW": "分母是「分成幾份」，分子才是「取了幾份」。",
+          "en": "The denominator is how many parts; the numerator is how many taken."
+        }
+      },
+      {
+        "id": "P010-q4",
+        "stem": {
+          "zh-CN": "同一个 1/2，整体越大，实际量怎么样？",
+          "zh-TW": "同一個 1/2，整體越大，實際量怎麼樣？",
+          "en": "For the same 1/2, a larger whole gives?"
+        },
+        "options": {
+          "zh-CN": [
+            "越大",
+            "越小",
+            "不变",
+            "为零"
+          ],
+          "zh-TW": [
+            "越大",
+            "越小",
+            "不變",
+            "為零"
+          ],
+          "en": [
+            "Larger",
+            "Smaller",
+            "Unchanged",
+            "Zero"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "一半的大小跟着整体走。",
+          "zh-TW": "一半的大小跟著整體走。",
+          "en": "Half scales with the whole."
+        }
+      },
+      {
+        "id": "P010-q5",
+        "stem": {
+          "zh-CN": "比较两个分数大小前，最该先确认什么？",
+          "zh-TW": "比較兩個分數大小前，最該先確認什麼？",
+          "en": "Before comparing two fractions, confirm what first?"
+        },
+        "options": {
+          "zh-CN": [
+            "整体是不是同一个",
+            "分子大不大",
+            "颜色",
+            "顺序"
+          ],
+          "zh-TW": [
+            "整體是不是同一個",
+            "分子大不大",
+            "顏色",
+            "順序"
+          ],
+          "en": [
+            "Whether the wholes match",
+            "Whether the numerator is big",
+            "Colour",
+            "Order"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "整体不同，分数大小比较就没有意义。",
+          "zh-TW": "整體不同，分數大小比較就沒有意義。",
+          "en": "With different wholes, comparing fractions is meaningless."
+        }
+      },
+      {
+        "id": "P010-q6",
+        "stem": {
+          "zh-CN": "3/4 表示整体分成几份？",
+          "zh-TW": "3/4 表示整體分成幾份？",
+          "en": "3/4 splits the whole into how many?"
+        },
+        "options": {
+          "zh-CN": [
+            "4 份",
+            "3 份",
+            "7 份",
+            "1 份"
+          ],
+          "zh-TW": [
+            "4 份",
+            "3 份",
+            "7 份",
+            "1 份"
+          ],
+          "en": [
+            "4 parts",
+            "3 parts",
+            "7 parts",
+            "1 part"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "分母 4 表示分成 4 份，分子 3 表示取了 3 份。",
+          "zh-TW": "分母 4 表示分成 4 份，分子 3 表示取了 3 份。",
+          "en": "Denominator 4 splits into four; numerator 3 takes three."
+        }
+      },
+      {
+        "id": "P010-q7",
+        "stem": {
+          "zh-CN": "一张饼的 1/2 和半张饼的 1/2，哪个大？",
+          "zh-TW": "一張餅的 1/2 和半張餅的 1/2，哪個大？",
+          "en": "Half of a pancake vs half of half a pancake?"
+        },
+        "options": {
+          "zh-CN": [
+            "一张饼的 1/2 大",
+            "半张饼的 1/2 大",
+            "一样大",
+            "无法比较"
+          ],
+          "zh-TW": [
+            "一張餅的 1/2 大",
+            "半張餅的 1/2 大",
+            "一樣大",
+            "無法比較"
+          ],
+          "en": [
+            "Half of the whole pancake",
+            "Half of the half",
+            "Equal",
+            "Cannot compare"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "整体是整张饼时，一半更大。",
+          "zh-TW": "整體是整張餅時，一半更大。",
+          "en": "With the whole pancake as the unit, its half is bigger."
+        }
+      },
+      {
+        "id": "P010-q8",
+        "stem": {
+          "zh-CN": "2/2 等于多少？",
+          "zh-TW": "2/2 等於多少？",
+          "en": "2/2 equals?"
+        },
+        "options": {
+          "zh-CN": [
+            "1",
+            "0",
+            "2",
+            "1/2"
+          ],
+          "zh-TW": [
+            "1",
+            "0",
+            "2",
+            "1/2"
+          ],
+          "en": [
+            "1",
+            "0",
+            "2",
+            "1/2"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "取了全部 2 份，就是完整的一个整体。",
+          "zh-TW": "取了全部 2 份，就是完整的一個整體。",
+          "en": "Taking both parts is the whole, one."
+        }
+      },
+      {
+        "id": "P010-q9",
+        "stem": {
+          "zh-CN": "为什么孩子常在这里绕晕？",
+          "zh-TW": "為什麼孩子常在這裡繞暈？",
+          "en": "Why do children get confused here?"
+        },
+        "options": {
+          "zh-CN": [
+            "忽略了「单位一」不同",
+            "因为分数太难",
+            "因为不会加法",
+            "因为没有格子"
+          ],
+          "zh-TW": [
+            "忽略了「單位一」不同",
+            "因為分數太難",
+            "因為不會加法",
+            "因為沒有格子"
+          ],
+          "en": [
+            "They ignore that the wholes differ",
+            "Fractions are too hard",
+            "They can't add",
+            "There are no squares"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "只盯分子分母，忘了整体可能不一样。",
+          "zh-TW": "只盯分子分母，忘了整體可能不一樣。",
+          "en": "Watching only numerator and denominator, they forget the wholes may differ."
+        }
+      },
+      {
+        "id": "P010-q10",
+        "stem": {
+          "zh-CN": "1/3 和 1/3，整体一大一小，哪个实际更大？",
+          "zh-TW": "1/3 和 1/3，整體一大一小，哪個實際更大？",
+          "en": "Two 1/3s with different wholes: which is bigger?"
+        },
+        "options": {
+          "zh-CN": [
+            "整体大的那个",
+            "整体小的那个",
+            "一样",
+            "无法判断"
+          ],
+          "zh-TW": [
+            "整體大的那個",
+            "整體小的那個",
+            "一樣",
+            "無法判斷"
+          ],
+          "en": [
+            "The one with the bigger whole",
+            "The smaller whole",
+            "Equal",
+            "Cannot tell"
+          ]
+        },
+        "answer": 0,
+        "explain": {
+          "zh-CN": "同分母同分子，整体越大，对应的量越大。",
+          "zh-TW": "同分母同分子，整體越大，對應的量越大。",
+          "en": "Same fraction, bigger whole, bigger amount."
         }
       }
     ],

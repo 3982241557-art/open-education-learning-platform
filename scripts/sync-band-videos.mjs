@@ -390,15 +390,29 @@ function scanBand(band, publishedIndex) {
     const itemCore = item.rawTitle.split(/[：:]/)[0].trim();
     const itemFp = fingerprint({ "zh-CN": item.rawTitle });
 
-    const alreadyPublished = publishedIndex.find(
-      (entry) =>
+    /*
+     * ⛔ **空标题绝不参与查重**——桌面文件只叫 ``006.mp4`` 时，
+     *    rawTitle 会被剥成空串；若拿空串去比对，任何空标题的旧课
+     *    都会匹配上，导致新视频被误判为「已上架」。
+     * ⛔ **裸编号只归属无前缀的历史资产**——带学段前缀的课
+     *    （P001 / M021 / H001 …）各有独立编号空间，不能按裸号互认。
+     */
+    const alreadyPublished = publishedIndex.find((entry) => {
+      /* 同号且同标题（两边都为空也算同）才算同一课。 */
+      const sameSource =
+        entry.course.sourceNo === item.sourceNo &&
+        (entry.course.rawTitle ?? "") === item.rawTitle;
+      const sameTitle =
+        item.rawTitle.length > 0 &&
+        (entry.course.rawTitle === item.rawTitle || entry.core === itemCore);
+      return (
         entry.band === band.id &&
-        ((entry.course.sourceNo === item.sourceNo && entry.course.rawTitle === item.rawTitle) ||
-          (!/^[MH]/.test(entry.course.no) && entry.bareNo === item.sourceNo) ||
-          entry.course.rawTitle === item.rawTitle ||
-          entry.core === itemCore ||
-          entry.fp === itemFp),
-    );
+        (sameSource ||
+          (!/^[A-Za-z]/.test(entry.course.no) && entry.bareNo === item.sourceNo) ||
+          sameTitle ||
+          (item.rawTitle.length > 0 && entry.fp === itemFp))
+      );
+    });
 
     if (alreadyPublished && repairing && needsRepair(alreadyPublished.course.no)) {
       fresh.push({

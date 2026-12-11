@@ -272,6 +272,22 @@
     }
   },
   {
+    "id": "course-P006",
+    "no": "P006",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "十进制：位置一变，大小十倍",
+      "zh-TW": "十進制：位置一變，大小十倍",
+      "en": "Place Value: Move One Spot, Grow Ten Times"
+    },
+    "topic": {
+      "zh-CN": "十进制",
+      "zh-TW": "十進制",
+      "en": "Base ten"
+    }
+  },
+  {
     "id": "course-007",
     "no": "007",
     "band": "middle",
@@ -285,6 +301,38 @@
       "zh-CN": "质因数分解",
       "zh-TW": "質因數分解",
       "en": "Prime Factorization"
+    }
+  },
+  {
+    "id": "course-P007",
+    "no": "P007",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "找零：把大钱拆小的公平交换",
+      "zh-TW": "找零：把大錢拆小的公平交換",
+      "en": "Change: Breaking Big Money Fairly"
+    },
+    "topic": {
+      "zh-CN": "找零",
+      "zh-TW": "找零",
+      "en": "Making change"
+    }
+  },
+  {
+    "id": "course-P008",
+    "no": "P008",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "割补平移：把怪图形变成长方形",
+      "zh-TW": "割補平移：把怪圖形變成長方形",
+      "en": "Cut, Slide, and Solve: Turning Odd Shapes into Rectangles"
+    },
+    "topic": {
+      "zh-CN": "割补",
+      "zh-TW": "割補",
+      "en": "Cut & fill"
     }
   },
   {
@@ -304,6 +352,22 @@
     }
   },
   {
+    "id": "course-P009",
+    "no": "P009",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "小数点：往右跳一位，放大十倍",
+      "zh-TW": "小數點：往右跳一位，放大十倍",
+      "en": "The Decimal Point: One Hop Right, Ten Times Bigger"
+    },
+    "topic": {
+      "zh-CN": "小数点",
+      "zh-TW": "小數點",
+      "en": "Decimal point"
+    }
+  },
+  {
     "id": "course-010",
     "no": "010",
     "band": "middle",
@@ -317,6 +381,22 @@
       "zh-CN": "纳什均衡",
       "zh-TW": "納什均衡",
       "en": "Nash Equilibrium"
+    }
+  },
+  {
+    "id": "course-P010",
+    "no": "P010",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "分数：先看清楚「一」是谁",
+      "zh-TW": "分數：先看清楚「一」是誰",
+      "en": "Fractions: First Ask What \"One\" Is"
+    },
+    "topic": {
+      "zh-CN": "分数",
+      "zh-TW": "分數",
+      "en": "Fractions"
     }
   },
   {
@@ -1005,6 +1085,22 @@
       "zh-CN": "二次根式",
       "zh-TW": "二次根式",
       "en": "估算"
+    }
+  },
+  {
+    "id": "course-M054",
+    "no": "M054",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "一元二次方程：两个答案，现实只留一个",
+      "zh-TW": "一元二次方程：兩個答案，現實只留一個",
+      "en": "Quadratic Equations: Two Answers, Reality Keeps One"
+    },
+    "topic": {
+      "zh-CN": "一元二次方程",
+      "zh-TW": "一元二次方程",
+      "en": "Quadratic equations"
     }
   }
 ]

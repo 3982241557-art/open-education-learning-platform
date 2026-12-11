@@ -12,7 +12,14 @@ import {
   readSeenQuestionIds,
   recordQuiz,
 } from "@/lib/course-progress";
-import { getQuizBank, type BankQuestion } from "@/lib/quiz-bank";
+import {
+  getQuizBank,
+  isQuestionCorrect,
+  multipleAnswerSet,
+  questionType,
+  singleAnswerIndex,
+  type BankQuestion,
+} from "@/lib/quiz-bank";
 
 /**
  * 随堂能力测验
@@ -79,8 +86,16 @@ export default function CourseQuizPanel({
   /** 本轮抽到的题目。 */
   const [questions, setQuestions] = useState<BankQuestion[]>([]);
 
-  /** 作答。 */
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  /**
+   * 作答。
+   *
+   * - 单选：选项下标；
+   * - 多选：选项下标数组；
+   * - 填空：输入字符串。
+   */
+  const [answers, setAnswers] = useState<
+    Record<number, number | number[] | string>
+  >({});
 
   /** 是否已提交。 */
   const [submitted, setSubmitted] = useState(false);
@@ -136,16 +151,38 @@ export default function CourseQuizPanel({
         : tw("视频完播至 85% 后即可锁定满星精通"),
       newRound: isEn ? "3 fresh questions drawn" : tw("已换 3 道全新题目"),
       poolLeft: isEn ? "questions left" : tw("道新题可抽"),
+      multiple: isEn ? "Multiple" : tw("多选"),
+      fill: isEn ? "Fill" : tw("填空"),
+      confirm: isEn ? "Confirm submit" : tw("确认提交"),
+      fillPlaceholder: isEn ? "Type your answer" : tw("在此填写答案"),
+      needConfirm: isEn
+        ? "Pick every correct option, then confirm."
+        : tw("勾选全部正确选项后点击「确认提交」。"),
     };
   }, [isEn, tw]);
 
-  const answeredCount = Object.keys(answers).length;
+  /** 是否已作答（单选选了一项、多选至少一项、填空非空）。 */
+  const hasAnswered = useCallback(
+    (index: number, item: BankQuestion): boolean => {
+      const value = answers[index];
+      const type = questionType(item);
+      if (type === "fill") return typeof value === "string" && value.trim().length > 0;
+      if (type === "multiple") return Array.isArray(value) && value.length > 0;
+      return typeof value === "number";
+    },
+    [answers],
+  );
+
+  const answeredCount = useMemo(
+    () => questions.reduce((n, item, i) => n + (hasAnswered(i, item) ? 1 : 0), 0),
+    [hasAnswered, questions],
+  );
 
   const correctCount = useMemo(
     () =>
       questions.reduce(
         (sum, item, index) =>
-          sum + (answers[index] === item.answer ? 1 : 0),
+          sum + (isQuestionCorrect(item, answers[index]) ? 1 : 0),
         0,
       ),
     [answers, questions],
@@ -162,7 +199,7 @@ export default function CourseQuizPanel({
   const submit = useCallback(() => {
     if (answeredCount < questions.length || questions.length === 0) return;
     const correct = questions.reduce(
-      (sum, item, index) => sum + (answers[index] === item.answer ? 1 : 0),
+      (sum, item, index) => sum + (isQuestionCorrect(item, answers[index]) ? 1 : 0),
       0,
     );
     // ⛔ 记下本轮抽过的题 + 成绩 + 星数。
@@ -264,76 +301,139 @@ export default function CourseQuizPanel({
       {/* 题目 */}
       <ol className="mt-4 space-y-4">
         {questions.map((item, index) => {
-          const options = item.options[locale] ?? item.options["zh-CN"];
+          const type = questionType(item);
+          const optionList = item.options?.[locale] ?? item.options?.["zh-CN"] ?? [];
+          const optionExplains =
+            item.optionExplains?.[locale] ?? item.optionExplains?.["zh-CN"] ?? [];
           const stem = item.stem[locale] ?? item.stem["zh-CN"];
           const explain = item.explain[locale] ?? item.explain["zh-CN"];
           const chosen = answers[index];
-          const isCorrect = chosen === item.answer;
+          const isCorrect = isQuestionCorrect(item, chosen);
+          const rightSet = type === "multiple" ? multipleAnswerSet(item) : [];
+          const rightIndex = type === "single" ? singleAnswerIndex(item) : -1;
+          const pickedSet =
+            type === "multiple" && Array.isArray(chosen) ? chosen : [];
           return (
             <li key={item.id}>
               <div className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[var(--ink-inverse)] font-mono text-[10.5px] font-semibold text-[var(--ink-inverse-foreground)]">
                   {index + 1}
                 </span>
-                <p className="text-[13px] leading-relaxed font-medium text-[var(--foreground)]">
-                  {stem}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <p className="text-[13px] leading-relaxed font-medium text-[var(--foreground)]">
+                      {stem}
+                    </p>
+                    {type !== "single" ? (
+                      <span className="shrink-0 rounded-full border border-[var(--border)] px-1.5 py-0.5 text-[9.5px] font-medium text-[var(--muted-foreground)]">
+                        {type === "multiple" ? labels.multiple : labels.fill}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-2 space-y-1.5 pl-[30px]">
-                {options.map((option, optionIndex) => {
-                  const selected = chosen === optionIndex;
-                  const reveal = submitted;
-                  const right = reveal && optionIndex === item.answer;
-                  const wrong = reveal && selected && optionIndex !== item.answer;
-                  return (
-                    <button
-                      key={optionIndex}
-                      type="button"
-                      disabled={submitted}
-                      onClick={() =>
-                        setAnswers((prev) => ({
-                          ...prev,
-                          [index]: optionIndex,
-                        }))
-                      }
-                      className={cn(
-                        "flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[12px] break-words transition-colors",
-                        right
-                          ? "border-[var(--primary)] bg-[var(--primary)]/8 text-[var(--foreground)]"
-                          : wrong
-                            ? "border-[var(--gold-deep)] bg-[var(--gold)]/12 text-[var(--foreground)]"
-                            : selected
-                              ? "border-[var(--ink-inverse)] bg-[var(--background)] text-[var(--foreground)]"
-                              : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--muted-foreground)]",
-                        !submitted && "cursor-pointer",
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[9px]",
-                          right
-                            ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
-                            : wrong
-                              ? "border-[var(--gold-deep)] bg-[var(--gold)] text-[#1a1305]"
-                              : selected
-                                ? "border-[#0B162C] bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]"
-                                : "border-[var(--border)]",
-                        )}
-                      >
-                        {right ? (
-                          <Check size={9} strokeWidth={3.5} />
-                        ) : wrong ? (
-                          <X size={9} strokeWidth={3.5} />
-                        ) : selected ? (
-                          <Check size={9} strokeWidth={3.5} />
-                        ) : null}
+              {type === "fill" ? (
+                <div className="mt-2 space-y-2 pl-[30px]">
+                  <input
+                    type="text"
+                    inputMode="text"
+                    value={typeof chosen === "string" ? chosen : ""}
+                    disabled={submitted}
+                    onChange={(event) =>
+                      setAnswers((prev) => ({ ...prev, [index]: event.target.value }))
+                    }
+                    placeholder={labels.fillPlaceholder}
+                    className="w-full max-w-[240px] rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--ink-inverse)]"
+                  />
+                  {submitted ? (
+                    <p className="text-[11.5px] text-[var(--muted-foreground)]">
+                      {isEn ? "Answer" : tw("正确答案")}:{" "}
+                      <span className="font-mono text-[var(--foreground)]">
+                        {item.fillAnswer}
                       </span>
-                      <span className="min-w-0 flex-1 break-words">{option}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="mt-2 space-y-1.5 pl-[30px]">
+                  {optionList.map((option, optionIndex) => {
+                    const selected =
+                      type === "multiple"
+                        ? pickedSet.includes(optionIndex)
+                        : chosen === optionIndex;
+                    const reveal = submitted;
+                    const right =
+                      reveal &&
+                      (type === "multiple"
+                        ? rightSet.includes(optionIndex)
+                        : optionIndex === rightIndex);
+                    const wrong = reveal && selected && !right;
+                    const optionExplain = optionExplains[optionIndex];
+                    return (
+                      <div key={optionIndex}>
+                        <button
+                          type="button"
+                          disabled={submitted}
+                          onClick={() =>
+                            setAnswers((prev) => {
+                              if (type === "multiple") {
+                                const current = Array.isArray(prev[index])
+                                  ? (prev[index] as number[])
+                                  : [];
+                                const next = current.includes(optionIndex)
+                                  ? current.filter((v) => v !== optionIndex)
+                                  : [...current, optionIndex];
+                                return { ...prev, [index]: next };
+                              }
+                              return { ...prev, [index]: optionIndex };
+                            })
+                          }
+                          className={cn(
+                            "flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[12px] break-words transition-colors",
+                            right
+                              ? "border-[var(--primary)] bg-[var(--primary)]/8 text-[var(--foreground)]"
+                              : wrong
+                                ? "border-[var(--gold-deep)] bg-[var(--gold)]/12 text-[var(--foreground)]"
+                                : selected
+                                  ? "border-[var(--ink-inverse)] bg-[var(--background)] text-[var(--foreground)]"
+                                  : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--muted-foreground)]",
+                            !submitted && "cursor-pointer",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "flex h-4 w-4 shrink-0 items-center justify-center border text-[9px]",
+                              type === "multiple" ? "rounded-[3px]" : "rounded-full",
+                              right
+                                ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                : wrong
+                                  ? "border-[var(--gold-deep)] bg-[var(--gold)] text-[#1a1305]"
+                                  : selected
+                                    ? "border-[#0B162C] bg-[var(--ink-inverse)] text-[var(--ink-inverse-foreground)]"
+                                    : "border-[var(--border)]",
+                            )}
+                          >
+                            {right ? (
+                              <Check size={9} strokeWidth={3.5} />
+                            ) : wrong ? (
+                              <X size={9} strokeWidth={3.5} />
+                            ) : selected ? (
+                              <Check size={9} strokeWidth={3.5} />
+                            ) : null}
+                          </span>
+                          <span className="min-w-0 flex-1 break-words">{option}</span>
+                        </button>
+                        {submitted && optionExplain ? (
+                          <p className="mt-0.5 mb-1 pl-6 text-[10.5px] leading-relaxed break-words text-[var(--muted-foreground)]">
+                            {optionExplain}
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
               {submitted ? (
                 <div className="mt-2 ml-[30px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">

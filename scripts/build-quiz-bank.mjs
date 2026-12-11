@@ -83,6 +83,10 @@ for (const [courseId, questions] of merged) {
       problems.push(`${courseId} 第 ${index + 1} 题 id 重复：${q.id}`);
     }
     ids.add(q.id);
+    const type = q.type ?? "single";
+    if (!["single", "multiple", "fill"].includes(type)) {
+      problems.push(`${courseId} / ${q.id} 的 type 非法：${type}`);
+    }
     for (const locale of ["zh-CN", "zh-TW", "en"]) {
       if (!q.stem?.[locale]) {
         problems.push(`${courseId} / ${q.id} 缺少 stem.${locale}`);
@@ -90,12 +94,30 @@ for (const [courseId, questions] of merged) {
       if (!q.explain?.[locale]) {
         problems.push(`${courseId} / ${q.id} 缺少 explain.${locale}`);
       }
-      const options = q.options?.[locale];
-      if (!Array.isArray(options) || options.length !== 4) {
-        problems.push(`${courseId} / ${q.id} 的 options.${locale} 不是 4 个选项`);
+      if (type !== "fill") {
+        const options = q.options?.[locale];
+        if (!Array.isArray(options) || options.length !== 4) {
+          problems.push(`${courseId} / ${q.id} 的 options.${locale} 不是 4 个选项`);
+        }
+        const explains = q.optionExplains?.[locale];
+        if (q.optionExplains && (!Array.isArray(explains) || explains.length !== 4)) {
+          problems.push(`${courseId} / ${q.id} 的 optionExplains.${locale} 不是 4 条`);
+        }
       }
     }
-    if (typeof q.answer !== "number" || q.answer < 0 || q.answer > 3) {
+    if (type === "fill") {
+      if (typeof q.fillAnswer !== "string" || q.fillAnswer.trim() === "") {
+        problems.push(`${courseId} / ${q.id} 填空题缺少 fillAnswer`);
+      }
+    } else if (type === "multiple") {
+      if (
+        !Array.isArray(q.answer) ||
+        q.answer.length < 2 ||
+        q.answer.some((a) => !Number.isInteger(a) || a < 0 || a > 3)
+      ) {
+        problems.push(`${courseId} / ${q.id} 的多选 answer 非法`);
+      }
+    } else if (typeof q.answer !== "number" || q.answer < 0 || q.answer > 3) {
       problems.push(`${courseId} / ${q.id} 的 answer 越界`);
     }
     // 严禁 AI 排比句式。

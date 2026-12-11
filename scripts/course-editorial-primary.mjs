@@ -503,4 +503,449 @@ export const EDITORIAL_PRIMARY = {
       },
     ],
   },
+
+  /* ══════════════ P006 · 十进制位置制 ══════════════ */
+  P006: {
+    title: t("十进制：位置一变，大小十倍", "十進制：位置一變，大小十倍", "Place Value: Move One Spot, Grow Ten Times"),
+    summary: t(
+      "只有一个「2」，放在个位是 2 颗蓝莓，放在十位就是 2 盒、20 颗。位置一变，同样的数字代表的数量就放大了 10 倍。",
+      "只有一個「2」，放在個位是 2 顆藍莓，放在十位就是 2 盒、20 顆。位置一變，同樣的數字代表的數量就放大了 10 倍。",
+      "The same digit 2 means 2 berries in the ones place, but 2 boxes (20 berries) in the tens place. Change the position and the value grows ten times.",
+    ),
+    tags: [
+      t("十进制", "十進制", "Base ten"),
+      t("位置制", "位置制", "Place value"),
+      t("满十进一", "滿十進一", "Regrouping"),
+    ],
+    concept: {
+      topic: t("同一个数字，站在不同的位置，代表的数量差 10 倍。", "同一個數字，站在不同的位置，代表的數量差 10 倍。", "The same digit stands for ten times more each place to the left."),
+      rule: t("满十进一：10 颗打包成 1 盒，挪到左边一位。", "滿十進一：10 顆打包成 1 盒，挪到左邊一位。", "Ten ones pack into one box and move one place left."),
+      insight: t("只要 10 个符号加上位置，就能写下任意大的数。", "只要 10 個符號加上位置，就能寫下任意大的數。", "Ten symbols plus position can write any number, however large."),
+    },
+    blueprint: {
+      variable: t("每个数位上的数字。", "每個數位上的數字。", "The digit in each place."),
+      action: t("把数字 2 放到个位、十位、百位。", "把數字 2 放到個位、十位、百位。", "Put the digit 2 in ones, tens, or hundreds."),
+      feedback: t("画面显示每位的「盒子」数量与总数。", "畫面顯示每位的「盒子」數量與總數。", "The canvas shows the boxes per place and the total."),
+      epiphany: t("数字没变，位置变了，代表的数量就变了。", "數字沒變，位置變了，代表的數量就變了。", "The digit is unchanged; its place changes what it means."),
+      status: t("交互蓝图 · 已开发", "互動藍圖 · 已開發", "Interaction blueprint · ready"),
+    },
+    quiz: [
+      {
+        stem: t("在 235 中，数字 3 表示多少？", "在 235 中，數字 3 表示多少？", "In 235, what does the digit 3 stand for?"),
+        options: l(["3", "30", "300", "0.3"], ["3", "30", "300", "0.3"], ["3", "30", "300", "0.3"]),
+        answer: 1,
+        explain: t("3 在十位，表示 3 个十，也就是 30。", "3 在十位，表示 3 個十，也就是 30。", "The 3 sits in the tens place, so it means 30."),
+      },
+      {
+        stem: t("10 个「1」可以打包成什么？", "10 個「1」可以打包成什麼？", "Ten ones pack into what?"),
+        options: l(["1 个十", "1 个百", "10 个百", "100 个十"], ["1 個十", "1 個百", "10 個百", "100 個十"], ["One ten", "One hundred", "Ten hundreds", "A hundred tens"]),
+        answer: 0,
+        explain: t("满十进一：10 个一正好是 1 个十。", "滿十進一：10 個一正好是 1 個十。", "Ten ones make exactly one ten."),
+      },
+      {
+        stem: t("同样的数字往左挪一位，代表的数量变成几倍？", "同樣的數字往左挪一位，代表的數量變成幾倍？", "Moving a digit one place left multiplies its value by?"),
+        options: l(["2 倍", "10 倍", "100 倍", "不变"], ["2 倍", "10 倍", "100 倍", "不變"], ["2×", "10×", "100×", "Unchanged"]),
+        answer: 1,
+        explain: t("十进制每挪一位差 10 倍。", "十進制每挪一位差 10 倍。", "In base ten each place is ten times the last."),
+      },
+      {
+        stem: t("2 个百加 3 个十加 5 个一是多少？", "2 個百加 3 個十加 5 個一是多少？", "Two hundreds + three tens + five ones equals?"),
+        options: l(["235", "253", "325", "523"], ["235", "253", "325", "523"], ["235", "253", "325", "523"]),
+        answer: 0,
+        explain: t("200 + 30 + 5 = 235。", "200 + 30 + 5 = 235。", "200 + 30 + 5 = 235."),
+      },
+      {
+        stem: t("为什么只需要 10 个数字符号？", "為什麼只需要 10 個數字符號？", "Why are ten digit symbols enough?"),
+        options: l(["因为位置可以区分大小", "因为手指有十根", "因为数字很小", "因为只能数到十"], ["因為位置可以區分大小", "因為手指有十根", "因為數字很小", "因為只能數到十"], ["Because position distinguishes values", "Because we have ten fingers", "Because numbers are small", "Because we can only count to ten"]),
+        answer: 0,
+        explain: t("符号加上位置，就能组合出任意大的数，手指只是巧合的来历。", "符號加上位置，就能組合出任意大的數，手指只是巧合的來歷。", "Symbols plus position give any number; fingers are just the origin story."),
+      },
+      {
+        stem: t("在 808 中，两个 8 表示的一样多吗？", "在 808 中，兩個 8 表示的一樣多嗎？", "In 808, do the two 8s mean the same?"),
+        options: l(["一样", "不一样，左边的更大", "不一样，右边的更大", "都是 0"], ["一樣", "不一樣，左邊的更大", "不一樣，右邊的更大", "都是 0"], ["Same", "No, the left one is bigger", "No, the right one is bigger", "Both zero"]),
+        answer: 1,
+        explain: t("左边的 8 在百位是 800，右边的 8 在个位只是 8。", "左邊的 8 在百位是 800，右邊的 8 在個位只是 8。", "The left 8 is 800, the right 8 is only 8."),
+      },
+      {
+        stem: t("个位上的「盒子」里最多放几颗？", "個位上的「盒子」裡最多放幾顆？", "How many fit in the ones box before packing?"),
+        options: l(["9", "10", "1", "100"], ["9", "10", "1", "100"], ["9", "10", "1", "100"]),
+        answer: 0,
+        explain: t("满 10 就要打包进十位，所以个位最多留 9。", "滿 10 就要打包進十位，所以個位最多留 9。", "At ten you regroup, so the ones place keeps at most 9."),
+      },
+      {
+        stem: t("1000 里有几个百？", "1000 裡有幾個百？", "How many hundreds are in 1000?"),
+        options: l(["10", "100", "1", "1000"], ["10", "100", "1", "1000"], ["10", "100", "1", "1000"]),
+        answer: 0,
+        explain: t("1000 ÷ 100 = 10，即 10 个百。", "1000 ÷ 100 = 10，即 10 個百。", "1000 ÷ 100 = 10 hundreds."),
+      },
+      {
+        stem: t("位置制最大的好处是？", "位置制最大的好處是？", "The biggest benefit of place value?"),
+        options: l(["符号少也能写大数", "数起来更快", "数字更好看", "没有好处"], ["符號少也能寫大數", "數起來更快", "數字更好看", "沒有好處"], ["Few symbols write huge numbers", "Counting is faster", "Numbers look nicer", "No benefit"]),
+        answer: 0,
+        explain: t("重复使用 10 个符号，靠位置表达大小。", "重複使用 10 個符號，靠位置表達大小。", "Ten symbols are reused and position carries the size."),
+      },
+      {
+        stem: t("50 是 5 个什么？", "50 是 5 個什麼？", "50 is five of what?"),
+        options: l(["5 个十", "5 个百", "5 个一", "5 个千"], ["5 個十", "5 個百", "5 個一", "5 個千"], ["Five tens", "Five hundreds", "Five ones", "Five thousands"]),
+        answer: 0,
+        explain: t("5 在十位，就是 5 个十，等于 50。", "5 在十位，就是 5 個十，等於 50。", "The 5 in the tens place is five tens, which is 50."),
+      },
+    ],
+  },
+
+  /* ══════════════ P007 · 找零与等价交换 ══════════════ */
+  P007: {
+    title: t("找零：把大钱拆小的公平交换", "找零：把大錢拆小的公平交換", "Change: Breaking Big Money Fairly"),
+    summary: t(
+      "10 元纸币买 6 元 5 角，不能撕开，又不能多收。老板把它拆成 9 元 10 角，再同单位相减，找你 3 元 5 角。",
+      "10 元紙幣買 6 元 5 角，不能撕開，又不能多收。老闆把它拆成 9 元 10 角，再同單位相減，找你 3 元 5 角。",
+      "A 10-yuan note for a 6.5-yuan toy: it can't be torn, and the shop can't overcharge. So it becomes 9 yuan and 10 jiao, then same units subtract, giving 3 yuan 5 jiao change.",
+    ),
+    tags: [
+      t("找零", "找零", "Making change"),
+      t("单位换算", "單位換算", "Units"),
+      t("等价交换", "等價交換", "Fair trade"),
+    ],
+    concept: {
+      topic: t("1 元 = 10 角，不同单位的钱可以先换算再相减。", "1 元 = 10 角，不同單位的錢可以先換算再相減。", "1 yuan = 10 jiao, so convert units before subtracting."),
+      rule: t("借 1 元当 10 角，同单位对齐再算。", "借 1 元當 10 角，同單位對齊再算。", "Borrow one yuan as ten jiao, align units, then calculate."),
+      insight: t("公平交换的意思是：多拿多少，就退多少。", "公平交換的意思是：多拿多少，就退多少。", "Fair trade means returning exactly what was over-taken."),
+    },
+    blueprint: {
+      variable: t("商品价格与你付的钱。", "商品價格與你付的錢。", "The price and what you paid."),
+      action: t("拖动价格，看需要怎么拆钱。", "拖動價格，看需要怎麼拆錢。", "Drag the price and watch the note break apart."),
+      feedback: t("画面显示换算后的单位与找零。", "畫面顯示換算後的單位與找零。", "The canvas shows converted units and the change."),
+      epiphany: t("拆分不改变总价值，只改变表达方式。", "拆分不改變總價值，只改變表達方式。", "Breaking a note changes its form, not its total value."),
+      status: t("交互蓝图 · 已开发", "互動藍圖 · 已開發", "Interaction blueprint · ready"),
+    },
+    quiz: [
+      {
+        stem: t("1 元等于多少角？", "1 元等於多少角？", "How many jiao in one yuan?"),
+        options: l(["10 角", "100 角", "1 角", "5 角"], ["10 角", "100 角", "1 角", "5 角"], ["10 jiao", "100 jiao", "1 jiao", "5 jiao"]),
+        answer: 0,
+        explain: t("1 元 = 10 角，这是人民币的换算关系。", "1 元 = 10 角，這是人民幣的換算關係。", "One yuan is ten jiao."),
+      },
+      {
+        stem: t("买 6 元 5 角的玩具，付 10 元，找零多少？", "買 6 元 5 角的玩具，付 10 元，找零多少？", "A 6.5-yuan toy paid with 10 yuan gives change of?"),
+        options: l(["3 元 5 角", "4 元 5 角", "3 元 15 角", "5 元 3 角"], ["3 元 5 角", "4 元 5 角", "3 元 15 角", "5 元 3 角"], ["3 yuan 5 jiao", "4 yuan 5 jiao", "3 yuan 15 jiao", "5 yuan 3 jiao"]),
+        answer: 0,
+        explain: t("10 元 = 9 元 10 角，减去 6 元 5 角，得 3 元 5 角。", "10 元 = 9 元 10 角，減去 6 元 5 角，得 3 元 5 角。", "10 yuan is 9 yuan 10 jiao; minus 6 yuan 5 jiao leaves 3 yuan 5 jiao."),
+      },
+      {
+        stem: t("为什么要把 10 元拆成 9 元 10 角？", "為什麼要把 10 元拆成 9 元 10 角？", "Why break 10 yuan into 9 yuan 10 jiao?"),
+        options: l(["为了同单位相减", "为了变多", "为了好看", "没有原因"], ["為了同單位相減", "為了變多", "為了好看", "沒有原因"], ["To subtract in matching units", "To get more money", "To look nicer", "No reason"]),
+        answer: 0,
+        explain: t("角位不够减，就向元位借 1 元当 10 角。", "角位不夠減，就向元位借 1 元當 10 角。", "The jiao place is too small, so borrow one yuan as ten jiao."),
+      },
+      {
+        stem: t("9 元 10 角 一共是多少元？", "9 元 10 角 一共是多少元？", "9 yuan 10 jiao equals how many yuan?"),
+        options: l(["10 元", "9 元", "19 元", "9.1 元"], ["10 元", "9 元", "19 元", "9.1 元"], ["10 yuan", "9 yuan", "19 yuan", "9.1 yuan"]),
+        answer: 0,
+        explain: t("10 角就是 1 元，9 + 1 = 10 元，价值没变。", "10 角就是 1 元，9 + 1 = 10 元，價值沒變。", "10 jiao is 1 yuan, so 9 + 1 = 10 yuan: the value is unchanged."),
+      },
+      {
+        stem: t("找零的本质是什么？", "找零的本質是什麼？", "What is making change, really?"),
+        options: l(["多拿的退回去", "商家送钱", "你多付一些", "没有意义"], ["多拿的退回去", "商家送錢", "你多付一些", "沒有意義"], ["Returning what was over-taken", "The shop giving money", "Paying extra", "Meaningless"]),
+        answer: 0,
+        explain: t("钱与货价值相等，天平才平衡。", "錢與貨價值相等，天平才平衡。", "Money and goods must balance for the trade to be fair."),
+      },
+      {
+        stem: t("5 元 3 角加 2 元 8 角，一共多少？", "5 元 3 角加 2 元 8 角，一共多少？", "5 yuan 3 jiao plus 2 yuan 8 jiao is?"),
+        options: l(["8 元 1 角", "7 元 11 角", "8 元 11 角", "7 元 1 角"], ["8 元 1 角", "7 元 11 角", "8 元 11 角", "7 元 1 角"], ["8 yuan 1 jiao", "7 yuan 11 jiao", "8 yuan 11 jiao", "7 yuan 1 jiao"]),
+        answer: 0,
+        explain: t("3 角 + 8 角 = 11 角 = 1 元 1 角，5 + 2 + 1 = 8 元，合计 8 元 1 角。", "3 角 + 8 角 = 11 角 = 1 元 1 角，5 + 2 + 1 = 8 元，合計 8 元 1 角。", "3 + 8 = 11 jiao = 1 yuan 1 jiao; 5 + 2 + 1 = 8 yuan, giving 8 yuan 1 jiao."),
+      },
+      {
+        stem: t("如果老板不找零，会发生什么？", "如果老闆不找零，會發生什麼？", "If the shop kept the change, what happens?"),
+        options: l(["你多付了，不公平", "没有影响", "你赚了", "价格变低"], ["你多付了，不公平", "沒有影響", "你賺了", "價格變低"], ["You overpaid: unfair", "No effect", "You gained", "Prices drop"]),
+        answer: 0,
+        explain: t("交易不等价，一方吃亏。", "交易不等價，一方吃虧。", "The trade stops being equal and one side loses."),
+      },
+      {
+        stem: t("10 角可以换成几枚 5 角硬币？", "10 角可以換成幾枚 5 角硬幣？", "How many 5-jiao coins make 10 jiao?"),
+        options: l(["2 枚", "5 枚", "10 枚", "1 枚"], ["2 枚", "5 枚", "10 枚", "1 枚"], ["2", "5", "10", "1"]),
+        answer: 0,
+        explain: t("10 ÷ 5 = 2，两枚 5 角就是 10 角。", "10 ÷ 5 = 2，兩枚 5 角就是 10 角。", "10 ÷ 5 = 2, so two 5-jiao coins make 10 jiao."),
+      },
+      {
+        stem: t("同单位相减的好处是？", "同單位相減的好處是？", "Why subtract in matching units?"),
+        options: l(["不会算错单位", "数字更小", "更快", "更好看"], ["不會算錯單位", "數字更小", "更快", "更好看"], ["You can't mix up units", "Smaller numbers", "Faster", "Nicer looking"]),
+        answer: 0,
+        explain: t("元对元、角对角，才不会把 1 元当成 1 角。", "元對元、角對角，才不會把 1 元當成 1 角。", "Yuan against yuan and jiao against jiao keeps you from mixing them."),
+      },
+      {
+        stem: t("用 5 元买 3 元 2 角的铅笔，找零？", "用 5 元買 3 元 2 角的鉛筆，找零？", "5 yuan for a 3.2-yuan pencil gives change of?"),
+        options: l(["1 元 8 角", "2 元 8 角", "1 元 2 角", "2 元 2 角"], ["1 元 8 角", "2 元 8 角", "1 元 2 角", "2 元 2 角"], ["1 yuan 8 jiao", "2 yuan 8 jiao", "1 yuan 2 jiao", "2 yuan 2 jiao"]),
+        answer: 0,
+        explain: t("5 元 = 4 元 10 角，减 3 元 2 角得 1 元 8 角。", "5 元 = 4 元 10 角，減 3 元 2 角得 1 元 8 角。", "5 yuan is 4 yuan 10 jiao; minus 3 yuan 2 jiao leaves 1 yuan 8 jiao."),
+      },
+    ],
+  },
+
+  /* ══════════════ P008 · 割补平移求面积 ══════════════ */
+  P008: {
+    title: t("割补平移：把怪图形变成长方形", "割補平移：把怪圖形變成長方形", "Cut, Slide, and Solve: Turning Odd Shapes into Rectangles"),
+    summary: t(
+      "两边都是曲线的怪图形，没法直接算。沿网格线切下凸出来的部分，平移到缺口里，面积一点没变，却变成了标准长方形。",
+      "兩邊都是曲線的怪圖形，沒法直接算。沿網格線切下凸出來的部分，平移到缺口裡，面積一點沒變，卻變成了標準長方形。",
+      "A curve-edged shape resists direct counting. Cut the bulge along a grid line, slide it into the dent, and the area is unchanged, yet now it is a plain rectangle.",
+    ),
+    tags: [
+      t("割补", "割補", "Cut & fill"),
+      t("平移", "平移", "Translation"),
+      t("面积", "面積", "Area"),
+    ],
+    concept: {
+      topic: t("平移不改变图形的大小和形状，只改变位置。", "平移不改變圖形的大小和形狀，只改變位置。", "Sliding keeps size and shape, changing only position."),
+      rule: t("切下一块补到缺口，总面积不变。", "切下一塊補到缺口，總面積不變。", "Cut a piece into a gap and the total area is unchanged."),
+      insight: t("难算的图形，先转化成好算的图形。", "難算的圖形，先轉化成好算的圖形。", "Turn a hard shape into an easy one before calculating."),
+    },
+    blueprint: {
+      variable: t("图形的凸出与缺口位置。", "圖形的凸出與缺口位置。", "Where the shape bulges and where it dips."),
+      action: t("沿网格线切下凸块并向右平移。", "沿網格線切下凸塊並向右平移。", "Cut the bulge along a grid line and slide it right."),
+      feedback: t("画面同时显示原图形与拼合后的长方形。", "畫面同時顯示原圖形與拼合後的長方形。", "The canvas shows both the original and the resulting rectangle."),
+      epiphany: t("面积守恒：切走的正好补上，一点不多一点不少。", "面積守恆：切走的正好補上，一點不多一點不少。", "Area is conserved: what you cut exactly fills the gap."),
+      status: t("交互蓝图 · 已开发", "互動藍圖 · 已開發", "Interaction blueprint · ready"),
+    },
+    quiz: [
+      {
+        stem: t("平移之后，图形的大小和形状会怎样？", "平移之後，圖形的大小和形狀會怎樣？", "After a translation, size and shape?"),
+        options: l(["都不变", "变大", "变小", "变形"], ["都不變", "變大", "變小", "變形"], ["Both unchanged", "Bigger", "Smaller", "Distorted"]),
+        answer: 0,
+        explain: t("平移只挪位置，大小与形状一字不动。", "平移只挪位置，大小與形狀一字不動。", "Translation only moves it; size and shape stay."),
+      },
+      {
+        stem: t("割补前后，面积有什么关系？", "割補前後，面積有什麼關係？", "Before and after cut-and-fill, the area is?"),
+        options: l(["相等", "变大", "变小", "不确定"], ["相等", "變大", "變小", "不確定"], ["Equal", "Larger", "Smaller", "Uncertain"]),
+        answer: 0,
+        explain: t("切下的块正好填入缺口，总面积不变。", "切下的塊正好填入缺口，總面積不變。", "The cut piece exactly fills the gap, so the total is unchanged."),
+      },
+      {
+        stem: t("拼成长 6、宽 4 的长方形，面积是多少？", "拼成長 6、寬 4 的長方形，面積是多少？", "A 6-by-4 rectangle has area?"),
+        options: l(["10", "20", "24", "12"], ["10", "20", "24", "12"], ["10", "20", "24", "12"]),
+        answer: 2,
+        explain: t("长方形面积 = 长 × 宽 = 6 × 4 = 24。", "長方形面積 = 長 × 寬 = 6 × 4 = 24。", "Area = length × width = 6 × 4 = 24."),
+      },
+      {
+        stem: t("为什么要沿网格线切？", "為什麼要沿網格線切？", "Why cut along grid lines?"),
+        options: l(["好对齐、好拼合", "更好看", "更有挑战", "没有原因"], ["好對齊、好拼合", "更好看", "更有挑戰", "沒有原因"], ["Easy to align and fit", "Looks nicer", "More challenging", "No reason"]),
+        answer: 0,
+        explain: t("网格线让切下的块与缺口边对边吻合。", "網格線讓切下的塊與缺口邊對邊吻合。", "Grid lines make the cut piece match the gap edge to edge."),
+      },
+      {
+        stem: t("不规则图形的面积，最聪明的思路是？", "不規則圖形的面積，最聰明的思路是？", "The smartest route for an irregular area?"),
+        options: l(["转化成规则图形", "硬数格子", "猜一个数", "放弃"], ["轉化成規則圖形", "硬數格子", "猜一個數", "放棄"], ["Convert to a regular shape", "Count every square", "Guess", "Give up"]),
+        answer: 0,
+        explain: t("转化后直接用公式，又快又准。", "轉化後直接用公式，又快又準。", "After conversion a formula gives it quickly and exactly."),
+      },
+      {
+        stem: t("拼合时长方形长 8、宽 5，面积是？", "拼合時長方形長 8、寬 5，面積是？", "If the rectangle is 8 by 5, its area is?"),
+        options: l(["13", "40", "26", "16"], ["13", "40", "26", "16"], ["13", "40", "26", "16"]),
+        answer: 1,
+        explain: t("8 × 5 = 40。", "8 × 5 = 40。", "8 × 5 = 40."),
+      },
+      {
+        stem: t("平移时把图形翻转了，行不行？", "平移時把圖形翻轉了，行不行？", "Is flipping during a slide allowed?"),
+        options: l(["不行，要保持不翻转", "可以", "必须翻转", "都可以"], ["不行，要保持不翻轉", "可以", "必須翻轉", "都可以"], ["No, keep it unflipped", "Yes", "Must flip", "Either"]),
+        answer: 0,
+        explain: t("平移保持原样，翻转是另一种变换。", "平移保持原樣，翻轉是另一種變換。", "Translation keeps it as is; flipping is a different move."),
+      },
+      {
+        stem: t("一个 24 平方厘米的图形，割补后还是多少？", "一個 24 平方厘米的圖形，割補後還是多少？", "A 24 cm² shape after cut-and-fill is?"),
+        options: l(["24", "12", "48", "不确定"], ["24", "12", "48", "不確定"], ["24", "12", "48", "Uncertain"]),
+        answer: 0,
+        explain: t("面积守恒，仍是 24 平方厘米。", "面積守恆，仍是 24 平方厘米。", "Area is conserved: still 24 cm²."),
+      },
+      {
+        stem: t("数格子估算曲线图形，问题在哪？", "數格子估算曲線圖形，問題在哪？", "What is wrong with counting squares on a curved shape?"),
+        options: l(["边界残缺难数清", "格子太小", "颜色不对", "没有格子"], ["邊界殘缺難數清", "格子太小", "顏色不對", "沒有格子"], ["Broken edges are hard to count", "Squares too small", "Wrong colour", "No squares"]),
+        answer: 0,
+        explain: t("边缘的半格、残格很难数准，容易出错。", "邊緣的半格、殘格很難數準，容易出錯。", "Half and partial squares at the edge are easy to miscount."),
+      },
+      {
+        stem: t("转化的核心思想是？", "轉化的核心思想是？", "The core idea of conversion?"),
+        options: l(["把不会的变成会的", "把会的变难", "多算几遍", "换一道题"], ["把不會的變成會的", "把會的變難", "多算幾遍", "換一道題"], ["Turn the unknown into the known", "Make easy things hard", "Compute more times", "Switch problems"]),
+        answer: 0,
+        explain: t("把陌生问题变形成熟悉的形状。", "把陌生問題變形成熟悉的形狀。", "Reshape an unfamiliar problem into a familiar one."),
+      },
+    ],
+  },
+
+  /* ══════════════ P009 · 小数点移动 ══════════════ */
+  P009: {
+    title: t("小数点：往右跳一位，放大十倍", "小數點：往右跳一位，放大十倍", "The Decimal Point: One Hop Right, Ten Times Bigger"),
+    summary: t(
+      "0.009 米只是绣花针大小的 9 毫米。小数点每往右挪一位，数值就乘 10，连跳三位就变成 9 米。",
+      "0.009 米只是繡花針大小的 9 毫米。小數點每往右挪一位，數值就乘 10，連跳三位就變成 9 米。",
+      "0.009 m is a 9 mm needle. Each hop of the decimal point to the right multiplies by ten, so three hops turn it into 9 m.",
+    ),
+    tags: [
+      t("小数点", "小數點", "Decimal point"),
+      t("单位换算", "單位換算", "Units"),
+      t("倍数", "倍數", "Scaling"),
+    ],
+    concept: {
+      topic: t("小数点每向右一位，数值乘 10；向左一位，除以 10。", "小數點每向右一位，數值乘 10；向左一位，除以 10。", "One place right multiplies by ten; one place left divides by ten."),
+      rule: t("0.009 米 = 9 毫米，单位一变，数字也变。", "0.009 米 = 9 毫米，單位一變，數字也變。", "0.009 m is 9 mm: change the unit and the number changes with it."),
+      insight: t("同一个长度，换个单位就像换了把尺子。", "同一個長度，換個單位就像換了把尺子。", "The same length with another unit is like another ruler."),
+    },
+    blueprint: {
+      variable: t("小数点移动的位数。", "小數點移動的位數。", "How many places the point moves."),
+      action: t("拖动小数点向右或向左。", "拖動小數點向右或向左。", "Drag the decimal point right or left."),
+      feedback: t("画面显示新数值与对应单位。", "畫面顯示新數值與對應單位。", "The canvas shows the new value and unit."),
+      epiphany: t("移动小数点等于乘除 10，数值成倍变化。", "移動小數點等於乘除 10，數值成倍變化。", "Moving the point is multiplying or dividing by ten."),
+      status: t("交互蓝图 · 已开发", "互動藍圖 · 已開發", "Interaction blueprint · ready"),
+    },
+    quiz: [
+      {
+        stem: t("0.5 的小数点向右移一位是？", "0.5 的小數點向右移一位是？", "Move the point in 0.5 one place right:"),
+        options: l(["5", "0.05", "50", "0.5"], ["5", "0.05", "50", "0.5"], ["5", "0.05", "50", "0.5"]),
+        answer: 0,
+        explain: t("向右一位乘 10：0.5 × 10 = 5。", "向右一位乘 10：0.5 × 10 = 5。", "One place right multiplies by ten: 5."),
+      },
+      {
+        stem: t("小数点向右移两位，数值变成几倍？", "小數點向右移兩位，數值變成幾倍？", "Two places right multiplies by?"),
+        options: l(["10 倍", "100 倍", "20 倍", "2 倍"], ["10 倍", "100 倍", "20 倍", "2 倍"], ["10×", "100×", "20×", "2×"]),
+        answer: 1,
+        explain: t("每移一位乘 10，两位就是 ×100。", "每移一位乘 10，兩位就是 ×100。", "Each place is ×10, so two places is ×100."),
+      },
+      {
+        stem: t("0.009 米等于多少毫米？", "0.009 米等於多少毫米？", "0.009 m equals how many mm?"),
+        options: l(["9", "0.9", "90", "900"], ["9", "0.9", "90", "900"], ["9", "0.9", "90", "900"]),
+        answer: 0,
+        explain: t("1 米 = 1000 毫米，0.009 × 1000 = 9。", "1 米 = 1000 毫米，0.009 × 1000 = 9。", "1 m = 1000 mm, so 0.009 × 1000 = 9."),
+      },
+      {
+        stem: t("3.2 的小数点向左移一位是？", "3.2 的小數點向左移一位是？", "Move the point in 3.2 one place left:"),
+        options: l(["0.32", "32", "0.032", "3.2"], ["0.32", "32", "0.032", "3.2"], ["0.32", "32", "0.032", "3.2"]),
+        answer: 0,
+        explain: t("向左一位除以 10：3.2 ÷ 10 = 0.32。", "向左一位除以 10：3.2 ÷ 10 = 0.32。", "One place left divides by ten: 0.32."),
+      },
+      {
+        stem: t("小数点和单位换算有什么关系？", "小數點和單位換算有什麼關係？", "How do decimals relate to units?"),
+        options: l(["换单位就是移小数点", "没有关系", "只能相加", "只能相减"], ["換單位就是移小數點", "沒有關係", "只能相加", "只能相減"], ["Changing units shifts the point", "No relation", "Only add", "Only subtract"]),
+        answer: 0,
+        explain: t("米→毫米乘 1000，就是小数点右移三位。", "米→毫米乘 1000，就是小數點右移三位。", "Metres to millimetres is ×1000, i.e. three places right."),
+      },
+      {
+        stem: t("0.07 × 100 等于？", "0.07 × 100 等於？", "0.07 × 100 equals?"),
+        options: l(["7", "0.7", "70", "0.007"], ["7", "0.7", "70", "0.007"], ["7", "0.7", "70", "0.007"]),
+        answer: 0,
+        explain: t("乘 100 就是右移两位：0.07 → 7。", "乘 100 就是右移兩位：0.07 → 7。", "×100 shifts two places right: 0.07 → 7."),
+      },
+      {
+        stem: t("0.009 米连跳三位小数点后是？", "0.009 米連跳三位小數點後是？", "Three hops right from 0.009 m gives?"),
+        options: l(["9 米", "0.9 米", "90 米", "0.009 米"], ["9 米", "0.9 米", "90 米", "0.009 米"], ["9 m", "0.9 m", "90 m", "0.009 m"]),
+        answer: 0,
+        explain: t("0.009 × 1000 = 9。", "0.009 × 1000 = 9。", "0.009 × 1000 = 9."),
+      },
+      {
+        stem: t("小数点向左移三位，相当于除以多少？", "小數點向左移三位，相當於除以多少？", "Three places left divides by?"),
+        options: l(["1000", "100", "10", "3"], ["1000", "100", "10", "3"], ["1000", "100", "10", "3"]),
+        answer: 0,
+        explain: t("每左移一位除以 10，三位就是 ÷1000。", "每左移一位除以 10，三位就是 ÷1000。", "Each left place is ÷10, so three is ÷1000."),
+      },
+      {
+        stem: t("2.5 米等于多少厘米？", "2.5 米等於多少厘米？", "2.5 m equals how many cm?"),
+        options: l(["250", "25", "2500", "0.025"], ["250", "25", "2500", "0.025"], ["250", "25", "2500", "0.025"]),
+        answer: 0,
+        explain: t("1 米 = 100 厘米，2.5 × 100 = 250。", "1 米 = 100 厘米，2.5 × 100 = 250。", "1 m = 100 cm, so 2.5 × 100 = 250."),
+      },
+      {
+        stem: t("移动小数点会改变长度本身吗？", "移動小數點會改變長度本身嗎？", "Does moving the point change the length itself?"),
+        options: l(["不会，只是换单位表达", "会变长", "会变短", "无法确定"], ["不會，只是換單位表達", "會變長", "會變短", "無法確定"], ["No, only the unit changes", "It gets longer", "It gets shorter", "Uncertain"]),
+        answer: 0,
+        explain: t("9 毫米和 0.009 米是同一长度，只是说法不同。", "9 毫米和 0.009 米是同一長度，只是說法不同。", "9 mm and 0.009 m are the same length described differently."),
+      },
+    ],
+  },
+
+  /* ══════════════ P010 · 分数的单位一 ══════════════ */
+  P010: {
+    title: t("分数：先看清楚「一」是谁", "分數：先看清楚「一」是誰", "Fractions: First Ask What \"One\" Is"),
+    summary: t(
+      "大象和河马都拿了一半，可河马的一半小得多。因为分数永远只是「部分」和「单位一」的比，整体不同，一半就不同。",
+      "大象和河馬都拿了一半，可河馬的一半小得多。因為分數永遠只是「部分」和「單位一」的比，整體不同，一半就不同。",
+      "Elephant and hippo each took half, yet the hippo's half is far smaller. A fraction is always a part compared to its whole, so a different whole means a different half.",
+    ),
+    tags: [
+      t("分数", "分數", "Fractions"),
+      t("单位一", "單位一", "Unit whole"),
+      t("整体与部分", "整體與部分", "Whole & part"),
+    ],
+    concept: {
+      topic: t("分数表示「部分」占「单位一」的比例。", "分數表示「部分」占「單位一」的比例。", "A fraction is a part measured against its whole."),
+      rule: t("同一个分数，整体越大，对应的实际量越大。", "同一個分數，整體越大，對應的實際量越大。", "The bigger the whole, the bigger the same fraction."),
+      insight: t("比较分数前，先问「一」是不是同一个。", "比較分數前，先問「一」是不是同一個。", "Before comparing fractions, check the wholes are the same."),
+    },
+    blueprint: {
+      variable: t("整体的大小与分成几份。", "整體的大小與分成幾份。", "The size of the whole and the number of parts."),
+      action: t("拖动整体大小，观察同一分数的变化。", "拖動整體大小，觀察同一分數的變化。", "Drag the whole's size and watch the same fraction change."),
+      feedback: t("画面显示分数与对应的实际大小。", "畫面顯示分數與對應的實際大小。", "The canvas shows the fraction and its actual size."),
+      epiphany: t("分数本身没有绝对大小，必须连着「一」一起看。", "分數本身沒有絕對大小，必須連著「一」一起看。", "A fraction has no absolute size; it must be read with its whole."),
+      status: t("交互蓝图 · 已开发", "互動藍圖 · 已開發", "Interaction blueprint · ready"),
+    },
+    quiz: [
+      {
+        stem: t("一个披萨平均分给 4 人，每人得到几分之几？", "一個披薩平均分給 4 人，每人得到幾分之幾？", "A pizza shared by 4 equally gives each?"),
+        options: l(["1/4", "4", "1/2", "3/4"], ["1/4", "4", "1/2", "3/4"], ["1/4", "4", "1/2", "3/4"]),
+        answer: 0,
+        explain: t("整体分成 4 份，取 1 份，就是 1/4。", "整體分成 4 份，取 1 份，就是 1/4。", "Four equal parts, one taken, is 1/4."),
+      },
+      {
+        stem: t("大象半个大蛋糕和河马半个小蛋糕，一样多吗？", "大象半個大蛋糕和河馬半個小蛋糕，一樣多嗎？", "Half a big cake vs half a small cake: equal?"),
+        options: l(["不一样，大蛋糕的一半更大", "一样", "河马更多", "无法比较"], ["不一樣，大蛋糕的一半更大", "一樣", "河馬更多", "無法比較"], ["No, half the big cake is bigger", "Equal", "The hippo gets more", "Cannot compare"]),
+        answer: 0,
+        explain: t("分数相同但整体不同，实际量就不同。", "分數相同但整體不同，實際量就不同。", "Same fraction, different whole, different amount."),
+      },
+      {
+        stem: t("分数 1/2 里的「2」表示什么？", "分數 1/2 裡的「2」表示什麼？", "In 1/2, what does the 2 mean?"),
+        options: l(["整体分成 2 份", "取了 2 份", "有 2 个整体", "结果是 2"], ["整體分成 2 份", "取了 2 份", "有 2 個整體", "結果是 2"], ["The whole is split into 2", "2 parts taken", "There are 2 wholes", "The result is 2"]),
+        answer: 0,
+        explain: t("分母是「分成几份」，分子才是「取了几份」。", "分母是「分成幾份」，分子才是「取了幾份」。", "The denominator is how many parts; the numerator is how many taken."),
+      },
+      {
+        stem: t("同一个 1/2，整体越大，实际量怎么样？", "同一個 1/2，整體越大，實際量怎麼樣？", "For the same 1/2, a larger whole gives?"),
+        options: l(["越大", "越小", "不变", "为零"], ["越大", "越小", "不變", "為零"], ["Larger", "Smaller", "Unchanged", "Zero"]),
+        answer: 0,
+        explain: t("一半的大小跟着整体走。", "一半的大小跟著整體走。", "Half scales with the whole."),
+      },
+      {
+        stem: t("比较两个分数大小前，最该先确认什么？", "比較兩個分數大小前，最該先確認什麼？", "Before comparing two fractions, confirm what first?"),
+        options: l(["整体是不是同一个", "分子大不大", "颜色", "顺序"], ["整體是不是同一個", "分子大不大", "顏色", "順序"], ["Whether the wholes match", "Whether the numerator is big", "Colour", "Order"]),
+        answer: 0,
+        explain: t("整体不同，分数大小比较就没有意义。", "整體不同，分數大小比較就沒有意義。", "With different wholes, comparing fractions is meaningless."),
+      },
+      {
+        stem: t("3/4 表示整体分成几份？", "3/4 表示整體分成幾份？", "3/4 splits the whole into how many?"),
+        options: l(["4 份", "3 份", "7 份", "1 份"], ["4 份", "3 份", "7 份", "1 份"], ["4 parts", "3 parts", "7 parts", "1 part"]),
+        answer: 0,
+        explain: t("分母 4 表示分成 4 份，分子 3 表示取了 3 份。", "分母 4 表示分成 4 份，分子 3 表示取了 3 份。", "Denominator 4 splits into four; numerator 3 takes three."),
+      },
+      {
+        stem: t("一张饼的 1/2 和半张饼的 1/2，哪个大？", "一張餅的 1/2 和半張餅的 1/2，哪個大？", "Half of a pancake vs half of half a pancake?"),
+        options: l(["一张饼的 1/2 大", "半张饼的 1/2 大", "一样大", "无法比较"], ["一張餅的 1/2 大", "半張餅的 1/2 大", "一樣大", "無法比較"], ["Half of the whole pancake", "Half of the half", "Equal", "Cannot compare"]),
+        answer: 0,
+        explain: t("整体是整张饼时，一半更大。", "整體是整張餅時，一半更大。", "With the whole pancake as the unit, its half is bigger."),
+      },
+      {
+        stem: t("2/2 等于多少？", "2/2 等於多少？", "2/2 equals?"),
+        options: l(["1", "0", "2", "1/2"], ["1", "0", "2", "1/2"], ["1", "0", "2", "1/2"]),
+        answer: 0,
+        explain: t("取了全部 2 份，就是完整的一个整体。", "取了全部 2 份，就是完整的一個整體。", "Taking both parts is the whole, one."),
+      },
+      {
+        stem: t("为什么孩子常在这里绕晕？", "為什麼孩子常在這裡繞暈？", "Why do children get confused here?"),
+        options: l(["忽略了「单位一」不同", "因为分数太难", "因为不会加法", "因为没有格子"], ["忽略了「單位一」不同", "因為分數太難", "因為不會加法", "因為沒有格子"], ["They ignore that the wholes differ", "Fractions are too hard", "They can't add", "There are no squares"]),
+        answer: 0,
+        explain: t("只盯分子分母，忘了整体可能不一样。", "只盯分子分母，忘了整體可能不一樣。", "Watching only numerator and denominator, they forget the wholes may differ."),
+      },
+      {
+        stem: t("1/3 和 1/3，整体一大一小，哪个实际更大？", "1/3 和 1/3，整體一大一小，哪個實際更大？", "Two 1/3s with different wholes: which is bigger?"),
+        options: l(["整体大的那个", "整体小的那个", "一样", "无法判断"], ["整體大的那個", "整體小的那個", "一樣", "無法判斷"], ["The one with the bigger whole", "The smaller whole", "Equal", "Cannot tell"]),
+        answer: 0,
+        explain: t("同分母同分子，整体越大，对应的量越大。", "同分母同分子，整體越大，對應的量越大。", "Same fraction, bigger whole, bigger amount."),
+      },
+    ],
+  },
 };

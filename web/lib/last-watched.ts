@@ -39,7 +39,7 @@ export interface LastWatchedCourse {
   no: string;
   title: Course["title"];
   subject: "math" | "language";
-  band: "middle" | "high" | "university";
+  band: "primary" | "middle" | "high" | "university";
   /** 观看时间（毫秒时间戳）。 */
   watchedAt: number;
 }
@@ -83,7 +83,9 @@ export function recordLastWatched(course: Course): void {
         ? "university"
         : course.band === "high"
           ? "high"
-          : "middle",
+          : course.band === "primary"
+            ? "primary"
+            : "middle",
     watchedAt: Date.now(),
   };
   try {

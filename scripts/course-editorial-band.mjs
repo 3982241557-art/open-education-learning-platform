@@ -782,6 +782,111 @@ export const EDITORIAL_BAND = {
   },
 };
 
+/* ── M054 · 一元二次方程的现实问题 ── */
+EDITORIAL_BAND.M054 = {
+  title: t(
+    "一元二次方程：两个答案，现实只留一个",
+    "一元二次方程：兩個答案，現實只留一個",
+    "Quadratic Equations: Two Answers, Reality Keeps One",
+  ),
+  summary: t(
+    "围一块 48 平方米的菜地，长度和宽度互相制约，展开就冒出平方项。降次解出两个答案后，还得用院墙尺寸筛掉不可能的那一个。",
+    "圍一塊 48 平方公尺的菜地，長度和寬度互相制約，展開就冒出平方項。降次解出兩個答案後，還得用院牆尺寸篩掉不可能的那一個。",
+    "Fencing a 48 m² plot, length and width constrain each other, and expanding brings out a square term. After solving for two roots, the yard's size rules out the impossible one.",
+  ),
+  tags: [
+    t("一元二次方程", "一元二次方程", "Quadratic equations"),
+    t("降次", "降次", "Reducing degree"),
+    t("取舍", "取捨", "Choosing a root"),
+  ],
+  concept: {
+    topic: t(
+      "面积 = 长 × 宽，长宽互相制约，关系展开后出现平方项。",
+      "面積 = 長 × 寬，長寬互相制約，關係展開後出現平方項。",
+      "Area = length × width; because they constrain each other, expanding gives a square term.",
+    ),
+    rule: t(
+      "降次：配方或套公式，把二次变回一次，求出两个根。",
+      "降次：配方或套公式，把二次變回一次，求出兩個根。",
+      "Reduce the degree: complete the square or use the formula to get two roots.",
+    ),
+    insight: t(
+      "公式里的正负号穷尽了理论可能，现实条件再筛掉荒谬解。",
+      "公式裡的正負號窮盡了理論可能，現實條件再篩掉荒謬解。",
+      "The ± in the formula covers every theoretical case; real conditions discard the absurd one.",
+    ),
+  },
+  blueprint: {
+    variable: t("菜地的长、宽与院墙尺寸。", "菜地的長、寬與院牆尺寸。", "The plot's length, width and the yard size."),
+    action: t("拖动长宽，观察面积与是否超出院墙。", "拖動長寬，觀察面積與是否超出院牆。", "Drag length and width and watch the area and the yard limit."),
+    feedback: t("画面显示两个解与哪个被现实划掉。", "畫面顯示兩個解與哪個被現實劃掉。", "The canvas shows both roots and which one reality crosses out."),
+    epiphany: t("算出所有可能，靠现实筛出唯一。", "算出所有可能，靠現實篩出唯一。", "Compute every possibility, then let reality keep the single one."),
+    status: t("交互蓝图 · 已开发", "互動藍圖 · 已開發", "Interaction blueprint · ready"),
+  },
+  quiz: [
+    {
+      stem: t("一块长方形菜地面积 48 平方米，宽 6 米，长是多少？", "一塊長方形菜地面積 48 平方公尺，寬 6 米，長是多少？", "A rectangular plot is 48 m² with width 6 m. Its length is?"),
+      options: l(["8 米", "6 米", "42 米", "54 米"], ["8 米", "6 米", "42 米", "54 米"], ["8 m", "6 m", "42 m", "54 m"]),
+      answer: 0,
+      explain: t("面积 = 长 × 宽，48 ÷ 6 = 8。", "面積 = 長 × 寬，48 ÷ 6 = 8。", "Area = length × width, so 48 ÷ 6 = 8."),
+    },
+    {
+      stem: t("解一元二次方程常用的“降次”是指？", "解一元二次方程常用的「降次」是指？", "The usual “reducing degree” means?"),
+      options: l(["把二次变回一次", "把数字变小", "去掉常数项", "把答案减半"], ["把二次變回一次", "把數字變小", "去掉常數項", "把答案減半"], ["Turning a quadratic into a linear", "Making numbers smaller", "Dropping the constant", "Halving the answer"]),
+      answer: 0,
+      explain: t("配方或因式分解后，二次方程化为可解的一次关系。", "配方或因式分解後，二次方程化為可解的一次關係。", "After completing the square or factoring, the quadratic becomes a solvable linear relation."),
+    },
+    {
+      stem: t("求根公式中的“±”表示什么？", "求根公式中的「±」表示什麼？", "What does the ± in the quadratic formula mean?"),
+      options: l(["正负两种可能都要算", "只取正数", "只取负数", "随便选一个"], ["正負兩種可能都要算", "只取正數", "只取負數", "隨便選一個"], ["Both the plus and minus cases", "Only the positive", "Only the negative", "Pick either one"]),
+      answer: 0,
+      explain: t("± 穷尽了两种理论解，最后再由现实条件取舍。", "± 窮盡了兩種理論解，最後再由現實條件取捨。", "The ± covers both theoretical roots; reality then decides."),
+    },
+    {
+      stem: t("算出两个解后，为什么还要检验？", "算出兩個解後，為什麼還要檢驗？", "Why check after finding two roots?"),
+      options: l(["现实条件可能排除一个", "公式一定算错", "必须多留一个", "没有原因"], ["現實條件可能排除一個", "公式一定算錯", "必須多留一個", "沒有原因"], ["Reality may exclude one", "The formula must be wrong", "You must keep both", "No reason"]),
+      answer: 0,
+      explain: t("长宽不能为负，也可能超出院墙，荒谬解要划掉。", "長寬不能為負，也可能超出院牆，荒謬解要劃掉。", "A length can't be negative and may exceed the yard, so the absurd root is discarded."),
+    },
+    {
+      stem: t("方程 x² = 49 的正数解是？", "方程 x² = 49 的正數解是？", "The positive root of x² = 49 is?"),
+      options: l(["7", "14", "24.5", "49"], ["7", "14", "24.5", "49"], ["7", "14", "24.5", "49"]),
+      answer: 0,
+      explain: t("7 × 7 = 49，所以正数解是 7（另有 -7）。", "7 × 7 = 49，所以正數解是 7（另有 -7）。", "7 × 7 = 49, so the positive root is 7 (the other is -7)."),
+    },
+    {
+      stem: t("围成 48 平方米，长 12 米时宽是？", "圍成 48 平方公尺，長 12 米時寬是？", "For 48 m² with length 12 m, the width is?"),
+      options: l(["4 米", "6 米", "36 米", "60 米"], ["4 米", "6 米", "36 米", "60 米"], ["4 m", "6 m", "36 m", "60 m"]),
+      answer: 0,
+      explain: t("48 ÷ 12 = 4 米。", "48 ÷ 12 = 4 米。", "48 ÷ 12 = 4 m."),
+    },
+    {
+      stem: t("理论解漂亮但穿破了院墙，该怎么办？", "理論解漂亮但穿破了院牆，該怎麼辦？", "A neat root breaks through the yard wall. What now?"),
+      options: l(["划掉这个解", "加宽院墙", "保留两个解", "忽略院墙"], ["劃掉這個解", "加寬院牆", "保留兩個解", "忽略院牆"], ["Discard that root", "Widen the yard", "Keep both roots", "Ignore the wall"]),
+      answer: 0,
+      explain: t("现实边界优先，荒谬解必须舍去。", "現實邊界優先，荒謬解必須捨去。", "Real limits win; the absurd root must go."),
+    },
+    {
+      stem: t("方程 x² - 5x + 6 = 0 的两个解是？", "方程 x² - 5x + 6 = 0 的兩個解是？", "The two roots of x² - 5x + 6 = 0 are?"),
+      options: l(["2 和 3", "1 和 6", "-2 和 -3", "5 和 6"], ["2 和 3", "1 和 6", "-2 和 -3", "5 和 6"], ["2 and 3", "1 and 6", "-2 and -3", "5 and 6"]),
+      answer: 0,
+      explain: t("(x - 2)(x - 3) = 0，所以 x = 2 或 3。", "(x - 2)(x - 3) = 0，所以 x = 2 或 3。", "(x - 2)(x - 3) = 0, so x = 2 or 3."),
+    },
+    {
+      stem: t("长和宽为什么不能取负数解？", "長和寬為什麼不能取負數解？", "Why can't length or width be negative?"),
+      options: l(["长度本身没有负值", "负数算不出", "公式不允许", "院墙太小"], ["長度本身沒有負值", "負數算不出", "公式不允許", "院牆太小"], ["Length has no negative value", "Negatives can't be computed", "The formula forbids it", "The yard is too small"]),
+      answer: 0,
+      explain: t("实际长度必须为正，负解没有现实意义。", "實際長度必須為正，負解沒有現實意義。", "A real length must be positive; a negative root is meaningless."),
+    },
+    {
+      stem: t("“算出所有可能，靠现实筛出唯一”最贴切的总结是？", "「算出所有可能，靠現實篩出唯一」最貼切的總結是？", "The best summary of “compute all, let reality keep one” is?"),
+      options: l(["先求全解，再用条件检验", "直接猜答案", "只算一个解", "跳过检验"], ["先求全解，再用條件檢驗", "直接猜答案", "只算一個解", "跳過檢驗"], ["Solve fully, then check conditions", "Just guess", "Compute one root only", "Skip the check"]),
+      answer: 0,
+      explain: t("数学给出可能性，现实负责取舍。", "數學給出可能性，現實負責取捨。", "Math gives possibilities; reality chooses."),
+    },
+  ],
+};
+
 const FALLBACK_TOPICS = {
   M024: ["将军饮马问题", "Shortest paths and reflection", "最短路径", "对称反射", "几何最值"],
   M025: ["角平分线", "Angle Bisectors", "角平分线", "角度平分", "几何轨迹"],
@@ -806,6 +911,7 @@ const FALLBACK_TOPICS = {
   M051: ["分式基本性质：为什么分母绝对不能等于零", "Fractions with Variables: Why the Denominator Can Never Be Zero", "分式", "分母为零", "约分"],
   M052: ["为什么解分式方程会算出假解", "Why Fraction Equations Produce False Solutions", "增根", "检验", "分式方程"],
   M053: ["二次根式：从面积倒推长度的随身尺", "Square Roots: A Ruler That Recovers Length from Area", "二次根式", "面积倒推", "估算"],
+  M054: ["一元二次方程的现实问题", "Quadratic Equations in Real Life", "一元二次方程", "降次", "取舍"],
 };
 
 function fallbackEditorial(no) {

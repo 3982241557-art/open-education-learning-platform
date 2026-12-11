@@ -789,3 +789,286 @@ export function FractionDomainLab() {
     </LabShell>
   );
 }
+
+/* ══════════════════ P006 十进制位置制 ══════════════════ */
+
+export function PlaceValueLab() {
+  const [digit, setDigit] = useState(2);
+  const [place, setPlace] = useState(1);
+  const value = digit * Math.pow(10, place);
+  const placeName: Tri = {
+    "zh-CN": place === 0 ? "个位" : place === 1 ? "十位" : "百位",
+    "zh-TW": place === 0 ? "個位" : place === 1 ? "十位" : "百位",
+    en: place === 0 ? "ones" : place === 1 ? "tens" : "hundreds",
+  };
+
+  const readout: Tri = {
+    "zh-CN": `数字 ${digit} 放在${placeName["zh-CN"]}：代表 ${value}（${digit} × 10^${place}）。`,
+    "zh-TW": `數字 ${digit} 放在${placeName["zh-TW"]}：代表 ${value}（${digit} × 10^${place}）。`,
+    en: `Digit ${digit} in the ${placeName.en} place: it means ${value} (${digit} × 10^${place}).`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动数字与数位，看同一个数字如何因位置而放大十倍。",
+        "zh-TW": "拖動數字與數位，看同一個數字如何因位置而放大十倍。",
+        en: "Drag the digit and the place to see the same digit grow ten times per place.",
+      }}
+      readout={readout}
+      reached={place === 2}
+      epiphany={{
+        "zh-CN": "数字没变，位置变了，代表的数量就放大 10 倍——这就是位置制。",
+        "zh-TW": "數字沒變，位置變了，代表的數量就放大 10 倍——這就是位置制。",
+        en: "Same digit, new place, ten times the value: that is place value.",
+      }}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <div className="flex items-end gap-3" aria-label="place value blocks">
+            {[2, 1, 0].map((p) => (
+              <div key={p} className="flex flex-col items-center gap-1">
+                <div
+                  className="flex items-center justify-center rounded font-mono text-[16px] font-semibold"
+                  style={{
+                    width: 40 + p * 10,
+                    height: 40 + p * 10,
+                    background: p === place ? "#1D4ED8" : "transparent",
+                    color: p === place ? "#fff" : "var(--foreground)",
+                    border: "1.4px solid #1D4ED8",
+                    opacity: p <= place ? 1 : 0.35,
+                  }}
+                >
+                  {p === place ? digit : "?"}
+                </div>
+                <span className="text-[9px] text-[var(--muted-foreground)]">
+                  {p === 0 ? "个" : p === 1 ? "十" : "百"}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <LabSlider spec={{ id: "digit", label: { "zh-CN": "数字", "zh-TW": "數字", en: "Digit" }, min: 1, max: 9, step: 1, initial: 2 }} value={digit} onChange={setDigit} />
+        <LabSlider spec={{ id: "place", label: { "zh-CN": "数位", "zh-TW": "數位", en: "Place" }, min: 0, max: 2, step: 1, initial: 1 }} value={place} onChange={setPlace} />
+      </div>
+    </LabShell>
+  );
+}
+
+/* ══════════════════ P007 找零与等价交换 ══════════════════ */
+
+export function ChangeMoneyLab() {
+  const [price, setPrice] = useState(65);
+  const paid = 100;
+  const change = paid - price;
+  const yuan = Math.floor(change / 10);
+  const jiao = change % 10;
+  const priceYuan = (price / 10).toFixed(1);
+
+  const readout: Tri = {
+    "zh-CN": `付 10 元买 ${priceYuan} 元：10 元 = 9 元 10 角，找零 ${yuan} 元 ${jiao} 角。`,
+    "zh-TW": `付 10 元買 ${priceYuan} 元：10 元 = 9 元 10 角，找零 ${yuan} 元 ${jiao} 角。`,
+    en: `Pay 10 yuan for ${priceYuan}: 10 yuan = 9 yuan 10 jiao, change ${yuan} yuan ${jiao} jiao.`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动商品价格（单位：角），看老板如何把 10 元拆开找你零钱。",
+        "zh-TW": "拖動商品價格（單位：角），看老闆如何把 10 元拆開找你零錢。",
+        en: "Drag the price (in jiao) and watch the shop break 10 yuan to give change.",
+      }}
+      readout={readout}
+      reached={jiao === 0}
+      epiphany={{
+        "zh-CN": "找零 = 把大钱拆小、同单位相减：价值守恒，天平才平衡。",
+        "zh-TW": "找零 = 把大錢拆小、同單位相減：價值守恆，天平才平衡。",
+        en: "Change is breaking big money into smaller units and subtracting like with like: value is conserved.",
+      }}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-center gap-4 rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <div className="text-center">
+            <div className="rounded border border-[#1D4ED8] px-3 py-2 font-mono text-[13px] text-[var(--foreground)]">10 元</div>
+            <div className="mt-1 text-[9px] text-[var(--muted-foreground)]">付出</div>
+          </div>
+          <div className="text-[16px] text-[var(--muted-foreground)]">−</div>
+          <div className="text-center">
+            <div className="rounded border border-[var(--border)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)]">{priceYuan} 元</div>
+            <div className="mt-1 text-[9px] text-[var(--muted-foreground)]">商品</div>
+          </div>
+          <div className="text-[16px] text-[var(--muted-foreground)]">=</div>
+          <div className="text-center">
+            <div className="rounded bg-[#1D4ED8] px-3 py-2 font-mono text-[13px] text-white">{yuan} 元 {jiao} 角</div>
+            <div className="mt-1 text-[9px] text-[#1D4ED8]">找零</div>
+          </div>
+        </div>
+        <LabSlider spec={{ id: "price", label: { "zh-CN": "商品价格（角）", "zh-TW": "商品價格（角）", en: "Price (jiao)" }, min: 10, max: 99, step: 1, initial: 65 }} value={price} onChange={setPrice} />
+      </div>
+    </LabShell>
+  );
+}
+
+/* ══════════════════ P008 割补平移求面积 ══════════════════ */
+
+export function CutFillAreaLab() {
+  const [length, setLength] = useState(6);
+  const [height, setHeight] = useState(4);
+  const [shift, setShift] = useState(0);
+  const area = length * height;
+
+  const readout: Tri = {
+    "zh-CN": `拼成长方形：长 ${length} × 宽 ${height} = 面积 ${area}；平移 ${shift} 格，面积不变。`,
+    "zh-TW": `拼成長方形：長 ${length} × 寬 ${height} = 面積 ${area}；平移 ${shift} 格，面積不變。`,
+    en: `Rectangle: length ${length} × width ${height} = area ${area}; slid ${shift} squares, area unchanged.`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动平移格数，把凸出的部分补进缺口，看面积始终不变。",
+        "zh-TW": "拖動平移格數，把凸出的部分補進缺口，看面積始終不變。",
+        en: "Drag the slide amount to move the bulge into the gap and watch the area stay the same.",
+      }}
+      readout={readout}
+      reached={shift > 0 && shift % length === 0}
+      epiphany={{
+        "zh-CN": "切走的正好补上，一点不多一点不少：面积守恒，难算变好算。",
+        "zh-TW": "切走的正好補上，一點不多一點不少：面積守恆，難算變好算。",
+        en: "What you cut exactly fills the gap: area is conserved, and hard becomes easy.",
+      }}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <svg viewBox="0 0 260 160" className="w-full max-w-[280px]">
+            {Array.from({ length: length }).map((_, i) =>
+              Array.from({ length: height }).map((__, j) => (
+                <rect key={`${i}-${j}`} x={30 + i * 24} y={30 + j * 24} width="22" height="22" fill="none" stroke="var(--border)" strokeWidth="0.8" />
+              )),
+            )}
+            {Array.from({ length: shift }).map((_, i) => (
+              <rect key={`f-${i}`} x={30 + (length + i) * 24} y={30} width="22" height={height * 24 - 2} fill="#1D4ED8" fillOpacity="0.18" stroke="#1D4ED8" strokeWidth="1" />
+            ))}
+            <text x={30} y={22} className="fill-[var(--muted-foreground)] text-[9px]">
+              长 {length} · 宽 {height}
+            </text>
+            <text x={30 + length * 24 + 2} y={150} className="fill-[#1D4ED8] text-[9px]">
+              平移 {shift}
+            </text>
+          </svg>
+        </div>
+        <LabSlider spec={{ id: "length", label: { "zh-CN": "长", "zh-TW": "長", en: "Length" }, min: 3, max: 8, step: 1, initial: 6 }} value={length} onChange={setLength} />
+        <LabSlider spec={{ id: "height", label: { "zh-CN": "宽", "zh-TW": "寬", en: "Width" }, min: 2, max: 6, step: 1, initial: 4 }} value={height} onChange={setHeight} />
+        <LabSlider spec={{ id: "shift", label: { "zh-CN": "平移格数", "zh-TW": "平移格數", en: "Slide" }, min: 0, max: 12, step: 1, initial: 0 }} value={shift} onChange={setShift} />
+      </div>
+    </LabShell>
+  );
+}
+
+/* ══════════════════ P009 小数点移动 ══════════════════ */
+
+export function DecimalShiftLab() {
+  const [base, setBase] = useState(9);
+  const [hops, setHops] = useState(3);
+  const value = base / Math.pow(10, hops);
+  const mm = value * 1000;
+
+  const readout: Tri = {
+    "zh-CN": `0.00${base} 米（${mm.toFixed(0)} 毫米），小数点右移 ${hops} 位 → ${(value * Math.pow(10, hops)).toFixed(0)} 米，放大 ${Math.pow(10, hops)} 倍。`,
+    "zh-TW": `0.00${base} 米（${mm.toFixed(0)} 毫米），小數點右移 ${hops} 位 → ${(value * Math.pow(10, hops)).toFixed(0)} 米，放大 ${Math.pow(10, hops)} 倍。`,
+    en: `0.00${base} m (${mm.toFixed(0)} mm); moving the point ${hops} right gives ${(value * Math.pow(10, hops)).toFixed(0)} m, ${Math.pow(10, hops)}× larger.`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动小数点移动的位数，看数值如何成倍膨胀，并对应到毫米。",
+        "zh-TW": "拖動小數點移動的位數，看數值如何成倍膨脹，並對應到毫米。",
+        en: "Drag how many places the decimal point moves and watch the value scale, mapped to millimetres.",
+      }}
+      readout={readout}
+      reached={hops === 3}
+      epiphany={{
+        "zh-CN": "移动小数点就是乘除 10：换个单位，同一长度换了种说法。",
+        "zh-TW": "移動小數點就是乘除 10：換個單位，同一長度換了種說法。",
+        en: "Moving the point is multiplying or dividing by ten: same length, another unit.",
+      }}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4 font-mono text-[15px] text-[var(--foreground)]">
+          <span className="text-[#1D4ED8]">
+            {(() => {
+              const digits = (base / Math.pow(10, hops)).toFixed(hops);
+              const [int, dec] = digits.split(".");
+              return (
+                <>
+                  {int}
+                  <span className="mx-0.5 rounded bg-[#1D4ED8]/15 px-0.5">.</span>
+                  {dec}
+                </>
+              );
+            })()}
+          </span>
+          <span className="ml-2 text-[12px] text-[var(--muted-foreground)]">米</span>
+        </div>
+        <LabSlider spec={{ id: "hops", label: { "zh-CN": "小数点右移位数", "zh-TW": "小數點右移位數", en: "Hops right" }, min: 0, max: 3, step: 1, initial: 3 }} value={hops} onChange={setHops} />
+        <LabSlider spec={{ id: "base", label: { "zh-CN": "末尾数字", "zh-TW": "末尾數字", en: "Last digit" }, min: 1, max: 9, step: 1, initial: 9 }} value={base} onChange={setBase} />
+      </div>
+    </LabShell>
+  );
+}
+
+/* ══════════════════ P010 分数的单位一 ══════════════════ */
+
+export function FractionUnitLab() {
+  const [whole, setWhole] = useState(8);
+  const [den, setDen] = useState(2);
+  const part = whole / den;
+
+  const readout: Tri = {
+    "zh-CN": `整体 ${whole}，平均分成 ${den} 份，取 1 份 = ${part.toFixed(1)}（1/${den}）。`,
+    "zh-TW": `整體 ${whole}，平均分成 ${den} 份，取 1 份 = ${part.toFixed(1)}（1/${den}）。`,
+    en: `Whole ${whole} split into ${den} equal parts: one part = ${part.toFixed(1)} (1/${den}).`,
+  };
+
+  return (
+    <LabShell
+      intro={{
+        "zh-CN": "拖动整体大小和份数，看同一个 1/几 对应的实际量怎么变。",
+        "zh-TW": "拖動整體大小和份數，看同一個 1/幾 對應的實際量怎麼變。",
+        en: "Drag the whole's size and the number of parts to see how the same fraction changes.",
+      }}
+      readout={readout}
+      reached={whole % den === 0}
+      epiphany={{
+        "zh-CN": "同一个分数，整体越大，实际量越大——分数永远要连着「一」一起看。",
+        "zh-TW": "同一個分數，整體越大，實際量越大——分數永遠要連著「一」一起看。",
+        en: "Same fraction, bigger whole, bigger amount: a fraction always goes with its whole.",
+      }}
+    >
+      <div className="space-y-4">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] py-4">
+          <svg viewBox="0 0 240 40" className="w-full max-w-[260px]">
+            {Array.from({ length: den }).map((_, i) => (
+              <rect
+                key={i}
+                x={20 + (i * 200) / den}
+                y={10}
+                width={200 / den - 2}
+                height={20}
+                fill={i === 0 ? "#1D4ED8" : "none"}
+                stroke="#1D4ED8"
+                strokeWidth="1.2"
+              />
+            ))}
+            <text x={20} y={6} className="fill-[var(--muted-foreground)] text-[9px]">
+              整体 {whole} · 1/{den} = {part.toFixed(1)}
+            </text>
+          </svg>
+        </div>
+        <LabSlider spec={{ id: "whole", label: { "zh-CN": "整体大小", "zh-TW": "整體大小", en: "Whole" }, min: 2, max: 24, step: 1, initial: 8 }} value={whole} onChange={setWhole} />
+        <LabSlider spec={{ id: "den", label: { "zh-CN": "分成几份", "zh-TW": "分成幾份", en: "Parts" }, min: 2, max: 6, step: 1, initial: 2 }} value={den} onChange={setDen} />
+      </div>
+    </LabShell>
+  );
+}

@@ -72,6 +72,11 @@ import {
   FractionDomainLab,
   ExtraneousRootLab,
   RadicalEstimateLab,
+  PlaceValueLab,
+  ChangeMoneyLab,
+  CutFillAreaLab,
+  DecimalShiftLab,
+  FractionUnitLab,
 } from "@/components/interactives/labs-g";
 
 /**
@@ -135,6 +140,11 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-P003": TaskTimelineLab,
   "course-P004": FairShareLab,
   "course-P005": AreaSideLab,
+  "course-P006": PlaceValueLab,
+  "course-P007": ChangeMoneyLab,
+  "course-P008": CutFillAreaLab,
+  "course-P009": DecimalShiftLab,
+  "course-P010": FractionUnitLab,
   "course-M042": InscribedAngleLab,
   "course-M043": RightAngleCentreLab,
   "course-M044": TangentDistanceLab,
