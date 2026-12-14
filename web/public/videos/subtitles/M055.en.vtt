@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.560
+A friend has 20 metres of timber
+
+2
+00:00:02.560 --> 00:00:04.400
+to fence a 30-square-metre flower bed.
+
+3
+00:00:04.720 --> 00:00:05.840
+Your first instinct
+
+4
+00:00:05.840 --> 00:00:08.480
+is to name the sides and grind out length and width.
+
+5
+00:00:08.840 --> 00:00:10.120
+But no calculation is needed at all.
+
+6
+00:00:10.120 --> 00:00:11.440
+Switch the model,
+
+7
+00:00:11.440 --> 00:00:12.840
+and the whole picture opens at a glance.
+
+8
+00:00:13.460 --> 00:00:14.460
+To break the deadlock,
+
+9
+00:00:14.460 --> 00:00:15.780
+you have to give up brute force
+
+10
+00:00:15.780 --> 00:00:16.860
+and lean on Vieta's formulas,
+
+11
+00:00:16.860 --> 00:00:17.860
+reasoning backwards from the process.
+
+12
+00:00:18.300 --> 00:00:19.580
+A quadratic with two roots
+
+13
+00:00:19.580 --> 00:00:21.980
+must factor into two brackets.
+
+14
+00:00:22.420 --> 00:00:24.420
+Expand those two brackets
+
+15
+00:00:24.420 --> 00:00:26.220
+and the underlying pattern shows itself:
+
+16
+00:00:26.580 --> 00:00:27.740
+the middle coefficient
+
+17
+00:00:27.740 --> 00:00:29.980
+equals the negative of the two numbers' sum,
+
+18
+00:00:30.220 --> 00:00:33.820
+while the constant term is exactly their product.
+
+19
+00:00:33.820 --> 00:00:37.390
+Before using it, though, you must pass one core check:
+
+20
+00:00:37.390 --> 00:00:38.510
+the discriminant.
+
+21
+00:00:38.510 --> 00:00:41.270
+If it is below zero, there is no real solution at all,
+
+22
+00:00:41.270 --> 00:00:42.710
+and grinding is pointless.
+
+23
+00:00:42.710 --> 00:00:44.830
+Back to the flower bed:
+
+24
+00:00:44.830 --> 00:00:48.110
+the sum of length and width is 10, their product 30.
+
+25
+00:00:48.110 --> 00:00:53.550
+Use the river and the chicken to square the square.
+
+26
+00:00:53.550 --> 00:00:57.860
+Put the referee's number in, 100 minus 120, and the result is 20.
+
+27
+00:00:57.860 --> 00:01:00.300
+On the spot, those dimensions are ruled out,
+
+28
+00:01:00.300 --> 00:01:01.900
+saving all the trial-and-error.

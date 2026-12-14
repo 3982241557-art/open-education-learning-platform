@@ -1102,5 +1102,277 @@
       "zh-TW": "一元二次方程",
       "en": "Quadratic equations"
     }
+  },
+  {
+    "id": "course-M055",
+    "no": "M055",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "韦达定理：如何不解具体数值看穿全局",
+      "zh-TW": "韋達定理：如何不解具體數值看穿全局",
+      "en": "Vieta's Formulas: Seeing the Whole Without Solving"
+    },
+    "topic": {
+      "zh-CN": "韦达定理",
+      "zh-TW": "韋達定理",
+      "en": "Vieta's formulas"
+    }
+  },
+  {
+    "id": "course-M056",
+    "no": "M056",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "函数本质：看透变化的底层规律",
+      "zh-TW": "函數本質：看透變化的底層規律",
+      "en": "What a Function Really Is: Reading Change"
+    },
+    "topic": {
+      "zh-CN": "函数定义",
+      "zh-TW": "函數定義",
+      "en": "Definition of a function"
+    }
+  },
+  {
+    "id": "course-M057",
+    "no": "M057",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "一次函数：大脑为何总爱直来直去",
+      "zh-TW": "一次函數：大腦為何總愛直來直去",
+      "en": "Linear Functions: Why the Brain Thinks in Straight Lines"
+    },
+    "topic": {
+      "zh-CN": "一次函数",
+      "zh-TW": "一次函數",
+      "en": "Linear function"
+    }
+  },
+  {
+    "id": "course-M058",
+    "no": "M058",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "反比例函数：为何越拖延压力越大",
+      "zh-TW": "反比例函數：為何越拖延壓力越大",
+      "en": "Inverse Proportion: Why Delay Feels Like Pressure"
+    },
+    "topic": {
+      "zh-CN": "反比例函数",
+      "zh-TW": "反比例函數",
+      "en": "Inverse proportion"
+    }
+  },
+  {
+    "id": "course-M059",
+    "no": "M059",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "二次函数：为什么万物皆有完美的顶点",
+      "zh-TW": "二次函數：為什麼萬物皆有完美的頂點",
+      "en": "Quadratics: Why Everything Has a Perfect Peak"
+    },
+    "topic": {
+      "zh-CN": "二次函数",
+      "zh-TW": "二次函數",
+      "en": "Quadratic function"
+    }
+  },
+  {
+    "id": "course-M060",
+    "no": "M060",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "二次函数顶点式：如何一眼锁定最高点",
+      "zh-TW": "二次函數頂點式：如何一眼鎖定最高點",
+      "en": "Vertex Form: Spotting the Peak at a Glance"
+    },
+    "topic": {
+      "zh-CN": "顶点式",
+      "zh-TW": "頂點式",
+      "en": "Vertex form"
+    }
+  },
+  {
+    "id": "course-M061",
+    "no": "M061",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "抛物线如何划定安全边界",
+      "zh-TW": "拋物線如何劃定安全邊界",
+      "en": "How Parabolas Draw Safety Boundaries"
+    },
+    "topic": {
+      "zh-CN": "交点",
+      "zh-TW": "交點",
+      "en": "Intersections"
+    }
+  },
+  {
+    "id": "course-M062",
+    "no": "M062",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "分段函数：真实世界为什么分段运行",
+      "zh-TW": "分段函數：真實世界為什麼分段運行",
+      "en": "Piecewise Functions: Why Reality Runs in Stages"
+    },
+    "topic": {
+      "zh-CN": "分段函数",
+      "zh-TW": "分段函數",
+      "en": "Piecewise function"
+    }
+  },
+  {
+    "id": "course-M063",
+    "no": "M063",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "函数平移与对称的本质",
+      "zh-TW": "函數平移與對稱的本質",
+      "en": "Shifts and Symmetry of Functions"
+    },
+    "topic": {
+      "zh-CN": "平移",
+      "zh-TW": "平移",
+      "en": "Translation"
+    }
+  },
+  {
+    "id": "course-M064",
+    "no": "M064",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "函数与不等式帮你找准反超门槛",
+      "zh-TW": "函數與不等式幫你找準反超門檻",
+      "en": "Functions and Inequalities: Finding the Crossover"
+    },
+    "topic": {
+      "zh-CN": "不等式",
+      "zh-TW": "不等式",
+      "en": "Inequality"
+    }
+  },
+  {
+    "id": "course-M065",
+    "no": "M065",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "函数最值：如何精准锁定“最省与最大”",
+      "zh-TW": "函數最值：如何精準鎖定「最省與最大」",
+      "en": "Extremes: Pinning Down “Cheapest and Largest”"
+    },
+    "topic": {
+      "zh-CN": "最值",
+      "zh-TW": "最值",
+      "en": "Extremum"
+    }
+  },
+  {
+    "id": "course-M066",
+    "no": "M066",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "连乘与减半：指数为何骗过直觉",
+      "zh-TW": "連乘與減半：指數為何騙過直覺",
+      "en": "Growth and Halving: Why Exponents Fool Us"
+    },
+    "topic": {
+      "zh-CN": "指数增长",
+      "zh-TW": "指數增長",
+      "en": "Exponential growth"
+    }
+  },
+  {
+    "id": "course-M067",
+    "no": "M067",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "乘方压缩尺：如何将万倍差异画进一张图",
+      "zh-TW": "乘方壓縮尺：如何將萬倍差異畫進一張圖",
+      "en": "The Log Ruler: Fitting Million-fold Gaps on One Chart"
+    },
+    "topic": {
+      "zh-CN": "对数刻度",
+      "zh-TW": "對數刻度",
+      "en": "Logarithmic scale"
+    }
+  },
+  {
+    "id": "course-M068",
+    "no": "M068",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "动点函数：用曲线还原世界的隐藏真相",
+      "zh-TW": "動點函數：用曲線還原世界的隱藏真相",
+      "en": "Moving-Point Functions: Curves That Reveal Shape"
+    },
+    "topic": {
+      "zh-CN": "动点",
+      "zh-TW": "動點",
+      "en": "Moving point"
+    }
+  },
+  {
+    "id": "course-M069",
+    "no": "M069",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "散点图与趋势线：别被随机波动骗了",
+      "zh-TW": "散點圖與趨勢線：別被隨機波動騙了",
+      "en": "Scatter Plots and Trend Lines: Don't Be Fooled"
+    },
+    "topic": {
+      "zh-CN": "散点图",
+      "zh-TW": "散點圖",
+      "en": "Scatter plot"
+    }
+  },
+  {
+    "id": "course-M070",
+    "no": "M070",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "识破假因果：找出背后的隐藏变量",
+      "zh-TW": "識破假因果：找出背後的隱藏變量",
+      "en": "Spotting False Cause: The Hidden Variable"
+    },
+    "topic": {
+      "zh-CN": "相关",
+      "zh-TW": "相關",
+      "en": "Correlation"
+    }
+  },
+  {
+    "id": "course-M071",
+    "no": "M071",
+    "band": "middle",
+    "subject": "math",
+    "title": {
+      "zh-CN": "平均数的陷阱与真实世界",
+      "zh-TW": "平均數的陷阱與真實世界",
+      "en": "The Average Trap in the Real World"
+    },
+    "topic": {
+      "zh-CN": "平均数",
+      "zh-TW": "平均數",
+      "en": "Mean"
+    }
   }
 ]

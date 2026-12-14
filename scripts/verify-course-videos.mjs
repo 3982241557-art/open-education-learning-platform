@@ -378,13 +378,19 @@ function main() {
 
     /* 时长 */
     if (!(course.duration > 0)) fail(`${no} 时长非法`);
-    if (
-      course.sourceDuration > 0 &&
-      Math.abs(course.sourceDuration - course.duration - 3) > 0.6
-    ) {
-      fail(
-        `${no} 裁剪秒数不是 3 秒（${course.sourceDuration} → ${course.duration}）`,
-      );
+    /*
+     * ⛔ 现行裁剪只裁底部水印、不裁时长——
+     *    时长必须与源视频一致；旧课仍是「片尾 3 秒」裁剪，两种都接受。
+     */
+    if (course.sourceDuration > 0) {
+      const diff = course.sourceDuration - course.duration;
+      const sameLength = Math.abs(diff) < 0.6;
+      const legacyTrim = Math.abs(diff - 3) < 0.6;
+      if (!sameLength && !legacyTrim) {
+        fail(
+          `${no} 时长与源视频不符（${course.sourceDuration} → ${course.duration}）`,
+        );
+      }
     }
   }
 

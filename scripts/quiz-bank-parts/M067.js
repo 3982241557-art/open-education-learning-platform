@@ -1,0 +1,186 @@
+/* M067 · 乘方压缩尺：如何将万倍差异画进一张图 */
+const t = (a, b, c) => ({ "zh-CN": a, "zh-TW": b, en: c });
+const o = t;
+
+module.exports = [
+  {
+    id: "M067-q1",
+    type: "single",
+    stem: t(
+      "log₁₀1000 等于？",
+      "log₁₀1000 等於？",
+      "log₁₀1000 equals?",
+    ),
+    options: o(["3", "100", "10", "30"], ["3", "100", "10", "30"], ["3", "100", "10", "30"]),
+    optionExplains: o(
+      ["10³=1000，正确。", "100 不是指数。", "10 是底数。", "30 无依据。"],
+      ["10³=1000，正確。", "100 不是指數。", "10 是底數。", "30 無依據。"],
+      ["10³ = 1000, correct.", "100 is not the exponent.", "10 is the base.", "30 has no basis."],
+    ),
+    answer: 0,
+    explain: t("1000=10³ ⇒ log=3。", "1000=10³ ⇒ log=3。", "1000 = 10³, so log = 3."),
+  },
+  {
+    id: "M067-q2",
+    type: "single",
+    stem: t(
+      "对数刻度上每增加 1 格，真实数值？",
+      "對數刻度上每增加 1 格，真實數值？",
+      "On a log scale, one more step multiplies the value by?",
+    ),
+    options: o(["乘以 10（以 10 为底）", "增加 1", "增加 10", "乘以 1"],
+      ["乘以 10（以 10 為底）", "增加 1", "增加 10", "乘以 1"],
+      ["×10 for base 10", "+1", "+10", "×1"]),
+    optionExplains: o(
+      ["每格代表一个数量级，正确。", "是乘法不是加法。", "是十倍不是加上十。", "乘以 1 不变，错。"],
+      ["每格代表一個數量級，正確。", "是乘法不是加法。", "是十倍不是加上十。", "乘以 1 不變，錯。"],
+      ["Each step is one order of magnitude, correct.", "It is multiplicative.", "Ten times, not plus ten.", "×1 would change nothing."],
+    ),
+    answer: 0,
+    explain: t("对数刻度每格 ×10。", "對數刻度每格 ×10。", "Each log step multiplies by 10."),
+  },
+  {
+    id: "M067-q3",
+    type: "single",
+    stem: t(
+      "地震 5 级到 7 级，能量大约？",
+      "地震 5 級到 7 級，能量大約？",
+      "From magnitude 5 to 7, the energy roughly?",
+    ),
+    options: o(["暴增上千倍", "只增 2 倍", "不变", "减半"],
+      ["暴增上千倍", "只增 2 倍", "不變", "減半"],
+      ["Jumped over a thousandfold", "Only doubled", "Unchanged", "Halved"]),
+    optionExplains: o(
+      ["每级能量差约 32 倍，两级上千倍，正确。", "2 只是刻度差。", "能量确实变化。", "是增加不是减半。"],
+      ["每級能量差約 32 倍，兩級上千倍，正確。", "2 只是刻度差。", "能量確實變化。", "是增加不是減半。"],
+      ["Each magnitude is about 32×, so two is over a thousand, correct.", "2 is only the scale difference.", "Energy does change.", "It increases, not halves."],
+    ),
+    answer: 0,
+    explain: t("刻度差 2，能量差约 32²≈1000。", "刻度差 2，能量差約 32²≈1000。", "Two steps is about 32² ≈ 1000×."),
+  },
+  {
+    id: "M067-q4",
+    type: "single",
+    stem: t(
+      "线性刻度画百万倍差异的问题？",
+      "線性刻度畫百萬倍差異的問題？",
+      "The problem with linear scales for million-fold data?",
+    ),
+    options: o(["小的被压没，大的冲出屏幕", "颜色不够", "数字太长", "没有坐标轴"],
+      ["小的被壓沒，大的衝出螢幕", "顏色不夠", "數字太長", "沒有坐標軸"],
+      ["Small values vanish, large ones shoot off-screen", "Not enough colours", "Numbers are too long", "There is no axis"]),
+    optionExplains: o(
+      ["动态范围过大，正确。", "颜色不是问题。", "数字长度可处理。", "有轴也存在问题。"],
+      ["動態範圍過大，正確。", "顏色不是問題。", "數字長度可處理。", "有軸也存在問題。"],
+      ["The dynamic range is too wide, correct.", "Colour is not the issue.", "Number length is manageable.", "The problem persists with axes."],
+    ),
+    answer: 0,
+    explain: t("线性刻度无法容纳极端跨度。", "線性刻度無法容納極端跨度。", "A linear scale cannot span extreme ranges."),
+  },
+  {
+    id: "M067-q5",
+    type: "single",
+    stem: t(
+      "log₁₀100 − log₁₀10 等于？",
+      "log₁₀100 − log₁₀10 等於？",
+      "log₁₀100 − log₁₀10 equals?",
+    ),
+    options: o(["1", "90", "10", "2"], ["1", "90", "10", "2"], ["1", "90", "10", "2"]),
+    optionExplains: o(
+      ["2−1=1，正确。", "90 是数值之差。", "10 是比率本身。", "2 是 log100。"],
+      ["2−1=1，正確。", "90 是數值之差。", "10 是比率本身。", "2 是 log100。"],
+      ["2 − 1 = 1, correct.", "90 is the difference of values.", "10 is the ratio itself.", "2 is log 100."],
+    ),
+    answer: 0,
+    explain: t("对数之差 = 比值 10 的对数 = 1。", "對數之差 = 比值 10 的對數 = 1。", "The difference is the log of the ratio 10, which is 1."),
+  },
+  {
+    id: "M067-q6",
+    type: "single",
+    stem: t(
+      "对数刻度上看似走一小格，真实值？",
+      "對數刻度上看似走一小格，真實值？",
+      "A small step on a log scale means the real value?",
+    ),
+    options: o(["其实翻了整一倍或多倍", "只增加一点点", "不变", "减少"],
+      ["其實翻了整一倍或多倍", "只增加一點點", "不變", "減少"],
+      ["Actually multiplied by a whole factor", "Grew only slightly", "Unchanged", "Decreased"]),
+    optionExplains: o(
+      ["每格是倍数，正确。", "错觉正是如此。", "确有变化。", "通常增加。"],
+      ["每格是倍數，正確。", "錯覺正是如此。", "確有變化。", "通常增加。"],
+      ["Each step is a multiplier, correct.", "That is exactly the illusion.", "It does change.", "Usually it grows."],
+    ),
+    answer: 0,
+    explain: t("小位移对应大倍率。", "小位移對應大倍率。", "A small move hides a large multiplier."),
+  },
+  {
+    id: "M067-q7",
+    type: "single",
+    stem: t(
+      "log₁₀(xy) 等于？",
+      "log₁₀(xy) 等於？",
+      "log₁₀(xy) equals?",
+    ),
+    options: o(["log₁₀x + log₁₀y", "log₁₀x · log₁₀y", "xy", "log₁₀x − log₁₀y"],
+      ["log₁₀x + log₁₀y", "log₁₀x · log₁₀y", "xy", "log₁₀x − log₁₀y"],
+      ["log₁₀x + log₁₀y", "log₁₀x · log₁₀y", "xy", "log₁₀x − log₁₀y"]),
+    optionExplains: o(
+      ["乘积的对数等于对数之和，正确。", "对数不能直接相乘。", "xy 是原数不是对数。", "那是商的对数。"],
+      ["乘積的對數等於對數之和，正確。", "對數不能直接相乘。", "xy 是原數不是對數。", "那是商的對數。"],
+      ["The log of a product is the sum of logs, correct.", "Logs do not multiply that way.", "xy is the raw product.", "That is the log of a quotient."],
+    ),
+    answer: 0,
+    explain: t("log(xy)=log x+log y。", "log(xy)=log x+log y。", "log(xy) = log x + log y."),
+  },
+  {
+    id: "M067-q8",
+    type: "single",
+    stem: t(
+      "电脑存储用 2 的幂，对数刻度上 2ⁿ 表现为？",
+      "電腦存儲用 2 的冪，對數刻度上 2ⁿ 表現為？",
+      "Storage grows as powers of 2; on a log scale 2ⁿ looks like?",
+    ),
+    options: o(["一条直线", "抛物线", "双曲线", "跳变"],
+      ["一條直線", "拋物線", "雙曲線", "跳變"],
+      ["A straight line", "A parabola", "A hyperbola", "A jump"]),
+    optionExplains: o(
+      ["取对数后 n·log2 为线性，正确。", "不是二次。", "不是反比例。", "连续变化。"],
+      ["取對數後 n·log2 為線性，正確。", "不是二次。", "不是反比例。", "連續變化。"],
+      ["Taking logs gives n·log2, which is linear, correct.", "Not quadratic.", "Not inverse.", "It changes continuously."],
+    ),
+    answer: 0,
+    explain: t("指数在对数坐标下变成直线。", "指數在對數坐標下變成直線。", "An exponential becomes a line on a log plot."),
+  },
+  {
+    id: "M067-q9",
+    type: "multiple",
+    stem: t(
+      "关于对数刻度，正确的是？",
+      "關於對數刻度，正確的是？",
+      "For a log scale, which are correct?",
+    ),
+    options: o(
+      ["每格代表倍数", "能把百万倍差异画进同一图", "log₁₀1=0", "能处理 0 和负数"],
+      ["每格代表倍數", "能把百萬倍差異畫進同一圖", "log₁₀1=0", "能處理 0 和負數"],
+      ["Each step is a multiplier", "It fits million-fold ranges on one chart", "log₁₀1 = 0", "It handles 0 and negatives"],
+    ),
+    optionExplains: o(
+      ["乘法的刻度，正确。", "压缩巨大跨度，正确。", "10⁰=1，正确。", "0 和负数无实对数。"],
+      ["乘法的刻度，正確。", "壓縮巨大跨度，正確。", "10⁰=1，正確。", "0 和負數無實對數。"],
+      ["A multiplicative scale, correct.", "It compresses huge ranges, correct.", "10⁰ = 1, correct.", "0 and negatives have no real log."],
+    ),
+    answer: [0, 1, 2],
+    explain: t("对数只对正数有定义。", "對數只對正數有定義。", "Logs are defined only for positive numbers."),
+  },
+  {
+    id: "M067-q10",
+    type: "fill",
+    stem: t(
+      "log₁₀10 等于 ____。",
+      "log₁₀10 等於 ____。",
+      "log₁₀10 equals ____.",
+    ),
+    fillAnswer: "1",
+    explain: t("10¹=10，故为 1。", "10¹=10，故為 1。", "10¹ = 10, so it is 1."),
+  },
+];

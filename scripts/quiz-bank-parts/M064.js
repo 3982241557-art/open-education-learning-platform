@@ -1,0 +1,188 @@
+/* M064 · 函数与不等式帮你找准反超门槛 */
+const t = (a, b, c) => ({ "zh-CN": a, "zh-TW": b, en: c });
+const o = t;
+
+module.exports = [
+  {
+    id: "M064-q1",
+    type: "single",
+    stem: t(
+      "不等式 2x+1>x+4 的解是？",
+      "不等式 2x+1>x+4 的解是？",
+      "The solution of 2x + 1 > x + 4 is?",
+    ),
+    options: o(["x>3", "x<3", "x>1", "x<1"], ["x>3", "x<3", "x>1", "x<1"], ["x > 3", "x < 3", "x > 1", "x < 1"]),
+    optionExplains: o(
+      ["移项得 x>3，正确。", "方向反了。", "1 是截距。", "1 是截距。"],
+      ["移項得 x>3，正確。", "方向反了。", "1 是截距。", "1 是截距。"],
+      ["Rearranging gives x > 3, correct.", "The direction is reversed.", "1 is an intercept.", "1 is an intercept."],
+    ),
+    answer: 0,
+    explain: t("2x−x>4−1 ⇒ x>3。", "2x−x>4−1 ⇒ x>3。", "2x − x > 4 − 1, so x > 3."),
+  },
+  {
+    id: "M064-q2",
+    type: "single",
+    stem: t(
+      "两条线交点 x=10，跨过后电动车（更平缓）线更低，说明？",
+      "兩條線交點 x=10，跨過後電動車（更平緩）線更低，說明？",
+      "Lines cross at x = 10; past it the electric (flatter) line is lower. This means?",
+    ),
+    options: o(["里程超过 10 后电动车更优", "电动车永远更优", "燃油车永远更优", "两者相同"],
+      ["里程超過 10 後電動車更優", "電動車永遠更優", "燃油車永遠更優", "兩者相同"],
+      ["Beyond 10, the electric car is better", "The electric car is always better", "The petrol car is always better", "They are equal"]),
+    optionExplains: o(
+      ["交点定分界，之后下方者更优，正确。", "之前并非如此。", "之后燃油车更差。", "只在交点相等。"],
+      ["交點定分界，之後下方者更優，正確。", "之前並非如此。", "之後燃油車更差。", "只在交點相等。"],
+      ["The crossing sets the boundary; the lower line wins after, correct.", "Not before it.", "The petrol car is worse after.", "They are equal only at the crossing."],
+    ),
+    answer: 0,
+    explain: t("叉点定分界，高低选最优。", "叉點定分界，高低選最優。", "The crossing sets the boundary; height picks the best."),
+  },
+  {
+    id: "M064-q3",
+    type: "single",
+    stem: t(
+      "f(x)>g(x) 的解集，在图像上是？",
+      "f(x)>g(x) 的解集，在圖像上是？",
+      "On a graph, the solution of f(x) > g(x) is?",
+    ),
+    options: o(["f 在 g 上方的 x 区间", "f 与 g 的交点", "f 在 g 下方的区间", "两线的平均"],
+      ["f 在 g 上方的 x 區間", "f 與 g 的交點", "f 在 g 下方的區間", "兩線的平均"],
+      ["The x-range where f is above g", "The intersection of f and g", "The range where f is below g", "The average of the lines"]),
+    optionExplains: o(
+      ["上方即 f 更大，正确。", "交点只是分界。", "下方是 g 更大。", "平均无意义。"],
+      ["上方即 f 更大，正確。", "交點只是分界。", "下方是 g 更大。", "平均無意義。"],
+      ["Above means f is larger, correct.", "The crossing is just the boundary.", "Below is where g is larger.", "An average is meaningless here."],
+    ),
+    answer: 0,
+    explain: t("f>g ⇔ f 的图像在 g 上方。", "f>g ⇔ f 的圖像在 g 上方。", "f > g exactly where f's graph is above g's."),
+  },
+  {
+    id: "M064-q4",
+    type: "single",
+    stem: t(
+      "解 x²−4<0 得？",
+      "解 x²−4<0 得？",
+      "Solve x² − 4 < 0:",
+    ),
+    options: o(["−2<x<2", "x>2", "x<−2", "x>2 或 x<−2"],
+      ["−2<x<2", "x>2", "x<−2", "x>2 或 x<−2"],
+      ["−2 < x < 2", "x > 2", "x < −2", "x > 2 or x < −2"]),
+    optionExplains: o(
+      ["(x−2)(x+2)<0，取两根之间，正确。", "只是外侧之一。", "只是外侧之一。", "那是 >0 的解。"],
+      ["(x−2)(x+2)<0，取兩根之間，正確。", "只是外側之一。", "只是外側之一。", "那是 >0 的解。"],
+      ["(x − 2)(x + 2) < 0 takes the between range, correct.", "That is one outer part.", "That is one outer part.", "That solves > 0."],
+    ),
+    answer: 0,
+    explain: t("开口向上，<0 取两根之间。", "開口向上，<0 取兩根之間。", "Opening up, < 0 takes between the roots."),
+  },
+  {
+    id: "M064-q5",
+    type: "single",
+    stem: t(
+      "燃油车 y=2x+10、电动车 y=x+25，交点？",
+      "燃油車 y=2x+10、電動車 y=x+25，交點？",
+      "Petrol y = 2x + 10, electric y = x + 25 cross at?",
+    ),
+    options: o(["x=15", "x=10", "x=5", "x=35"],
+      ["x=15", "x=10", "x=5", "x=35"],
+      ["x = 15", "x = 10", "x = 5", "x = 35"]),
+    optionExplains: o(
+      ["2x+10=x+25 ⇒ x=15，正确。", "10 是截距。", "5 是差值的一半。", "35 是截距之和。"],
+      ["2x+10=x+25 ⇒ x=15，正確。", "10 是截距。", "5 是差值的一半。", "35 是截距之和。"],
+      ["2x + 10 = x + 25 gives x = 15, correct.", "10 is an intercept.", "5 is half the difference.", "35 is the sum of intercepts."],
+    ),
+    answer: 0,
+    explain: t("解 2x+10=x+25 得 x=15。", "解 2x+10=x+25 得 x=15。", "Solving 2x + 10 = x + 25 gives x = 15."),
+  },
+  {
+    id: "M064-q6",
+    type: "single",
+    stem: t(
+      "门槛之前看什么，门槛之后看什么？",
+      "門檻之前看什麼，門檻之後看什麼？",
+      "Before the threshold look at what, after it at what?",
+    ),
+    options: o(["之前看起点，之后看斜率", "之前看斜率，之后看起点", "都看起点", "都看斜率"],
+      ["之前看起點，之後看斜率", "之前看斜率，之後看起點", "都看起點", "都看斜率"],
+      ["Start before, slope after", "Slope before, start after", "Start throughout", "Slope throughout"]),
+    optionExplains: o(
+      ["短期由起点主导，长期由斜率主导，正确。", "反了。", "长期会变。", "短期会变。"],
+      ["短期由起點主導，長期由斜率主導，正確。", "反了。", "長期會變。", "短期會變。"],
+      ["Short term the start dominates, long term the slope, correct.", "Reversed.", "The long term changes.", "The short term changes."],
+    ),
+    answer: 0,
+    explain: t("短期比起点，长期比斜率。", "短期比起點，長期比斜率。", "Short term compares starts, long term compares slopes."),
+  },
+  {
+    id: "M064-q7",
+    type: "single",
+    stem: t(
+      "不等式两边同乘负数时要？",
+      "不等式兩邊同乘負數時要？",
+      "When multiplying an inequality by a negative number you must?",
+    ),
+    options: o(["变号", "不变", "加 1", "取平方"],
+      ["變號", "不變", "加 1", "取平方"],
+      ["Flip the inequality sign", "Leave it", "Add 1", "Square it"]),
+    optionExplains: o(
+      ["乘负数方向反转，正确。", "不变号是常见错误。", "加 1 无依据。", "平方不总是等价。"],
+      ["乘負數方向反轉，正確。", "不變號是常見錯誤。", "加 1 無依據。", "平方不總是等價。"],
+      ["Multiplying by a negative reverses the direction, correct.", "Not flipping is a common mistake.", "Adding 1 has no basis.", "Squaring is not always equivalent."],
+    ),
+    answer: 0,
+    explain: t("乘除负数，不等号反向。", "乘除負數，不等號反向。", "Multiply or divide by a negative and the sign reverses."),
+  },
+  {
+    id: "M064-q8",
+    type: "single",
+    stem: t(
+      "两线交点处，两个函数值？",
+      "兩線交點處，兩個函數值？",
+      "At the crossing, the two function values are?",
+    ),
+    options: o(["相等", "一个为零", "一个最大", "都不存在"],
+      ["相等", "一個為零", "一個最大", "都不存在"],
+      ["Equal", "One is zero", "One is maximal", "Both undefined"]),
+    optionExplains: o(
+      ["交点即 f(x)=g(x)，正确。", "未必为零。", "未必最大。", "交点处有定义。"],
+      ["交點即 f(x)=g(x)，正確。", "未必為零。", "未必最大。", "交點處有定義。"],
+      ["A crossing means f(x) = g(x), correct.", "Not necessarily zero.", "Not necessarily maximal.", "Both are defined there."],
+    ),
+    answer: 0,
+    explain: t("交点满足 f(x)=g(x)。", "交點滿足 f(x)=g(x)。", "The crossing satisfies f(x) = g(x)."),
+  },
+  {
+    id: "M064-q9",
+    type: "multiple",
+    stem: t(
+      "关于函数与不等式，正确的是？",
+      "關於函數與不等式，正確的是？",
+      "For functions and inequalities, which are correct?",
+    ),
+    options: o(
+      ["f>g 对应 f 在 g 上方", "交点是不等式的分界", "乘负数要变号", "曲线恒在直线上方"],
+      ["f>g 對應 f 在 g 上方", "交點是不等式的分界", "乘負數要變號", "曲線恆在直線上方"],
+      ["f > g means f is above g", "The crossing bounds the inequality", "Multiplying by a negative flips the sign", "A curve is always above a line"],
+    ),
+    optionExplains: o(
+      ["图像化的核心，正确。", "交点两侧大小关系相反，正确。", "基本性质，正确。", "取决于具体函数。"],
+      ["圖像化的核心，正確。", "交點兩側大小關係相反，正確。", "基本性質，正確。", "取決於具體函數。"],
+      ["The core of the picture, correct.", "Either side of the crossing the order flips, correct.", "A basic property, correct.", "It depends on the functions."],
+    ),
+    answer: [0, 1, 2],
+    explain: t("图像比较 + 交点分界 + 变号规则。", "圖像比較 + 交點分界 + 變號規則。", "Compare graphs, split at crossings, flip on negatives."),
+  },
+  {
+    id: "M064-q10",
+    type: "fill",
+    stem: t(
+      "不等式 x+3>7 的解为 x>____。",
+      "不等式 x+3>7 的解為 x>____。",
+      "The solution of x + 3 > 7 is x > ____.",
+    ),
+    fillAnswer: "4",
+    explain: t("移项 x>7−3=4。", "移項 x>7−3=4。", "Rearranging: x > 7 − 3 = 4."),
+  },
+];

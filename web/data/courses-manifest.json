@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-11T01:20:58.304Z",
-  "trimTailSeconds": 3,
-  "totalCourses": 69,
+  "generatedAt": "2026-12-14T03:54:42.182Z",
+  "trimTailSeconds": 0,
+  "bottomCrop": true,
+  "totalCourses": 86,
   "courses": [
     {
       "id": "course-001",
@@ -13602,6 +13603,4460 @@
         "也就是把二次變回一次方",
         "有零頭就直接套球跟公式",
         "其實窮盡了材料的理論極限"
+      ]
+    },
+    {
+      "id": "course-M055",
+      "no": "M055",
+      "order": 55,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "054",
+      "rawTitle": "韦达定理：如何不解具体数值看穿全局",
+      "title": {
+        "zh-CN": "韦达定理：如何不解具体数值看穿全局",
+        "zh-TW": "韋達定理：如何不解具體數值看穿全局",
+        "en": "Vieta's Formulas: Seeing the Whole Without Solving"
+      },
+      "summary": {
+        "zh-CN": "20 米木条围 30 平方米花毯，长宽之和是 10、之积是 30，答案就藏在两个数和与积的符号里。韦达定理把解的过程倒过来，直接读出两根之间的关系。",
+        "zh-TW": "20 公尺木條圍 30 平方公尺花毯，長寬之和是 10、之積是 30，答案就藏在兩個數和與積的符號裡。韋達定理把解的過程倒過來，直接讀出兩根之間的關係。",
+        "en": "Twenty metres of timber for a 30 m² bed: the sides sum to 10 and multiply to 30. Vieta's formulas run the solution backwards and read the roots' sum and product straight off the coefficients."
+      },
+      "tags": [
+        {
+          "zh-CN": "韦达定理",
+          "zh-TW": "韋達定理",
+          "en": "Vieta's formulas"
+        },
+        {
+          "zh-CN": "两根之和与积",
+          "zh-TW": "兩根之和與積",
+          "en": "Sum and product of roots"
+        },
+        {
+          "zh-CN": "判别式",
+          "zh-TW": "判別式",
+          "en": "Discriminant"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "一元二次方程的两根与系数之间，和与积恰好对应中间项与常数项。",
+          "zh-TW": "一元二次方程的兩根與係數之間，和與積恰好對應中間項與常數項。",
+          "en": "For a quadratic, the two roots' sum and product map exactly onto the middle and constant coefficients."
+        },
+        "rule": {
+          "zh-CN": "若 x₁、x₂ 是 ax²+bx+c=0 的两根，则 x₁+x₂=−b/a，x₁x₂=c/a。",
+          "zh-TW": "若 x₁、x₂ 是 ax²+bx+c=0 的兩根，則 x₁+x₂=−b/a，x₁x₂=c/a。",
+          "en": "If x₁, x₂ solve ax² + bx + c = 0, then x₁ + x₂ = −b/a and x₁x₂ = c/a."
+        },
+        "insight": {
+          "zh-CN": "用之前先看判别式：Δ<0 时根本没有实数根，和与积再漂亮也没有意义。",
+          "zh-TW": "用之前先看判別式：Δ<0 時根本沒有實數根，和與積再漂亮也沒有意義。",
+          "en": "Check the discriminant first: when Δ < 0 there are no real roots, however neat the sum and product look."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两根之和、两根之积与判别式。",
+          "zh-TW": "兩根之和、兩根之積與判別式。",
+          "en": "The sum, the product and the discriminant."
+        },
+        "action": {
+          "zh-CN": "拖动两根，观察中间项与常数项如何随之变化。",
+          "zh-TW": "拖動兩根，觀察中間項與常數項如何隨之變化。",
+          "en": "Drag the two roots and watch the middle and constant terms follow."
+        },
+        "feedback": {
+          "zh-CN": "画面同步显示 −(x₁+x₂) 与 x₁x₂，判别式为负时标红。",
+          "zh-TW": "畫面同步顯示 −(x₁+x₂) 與 x₁x₂，判別式為負時標紅。",
+          "en": "The canvas shows −(x₁+x₂) and x₁x₂ live, flagging red when the discriminant is negative."
+        },
+        "epiphany": {
+          "zh-CN": "不用解方程，也能从系数反推出两根的全部信息。",
+          "zh-TW": "不用解方程，也能從係數反推出兩根的全部資訊。",
+          "en": "Without solving, the coefficients already carry everything about the roots."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M055-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "方程 x²−7x+12=0 的两根之和是多少？",
+            "zh-TW": "方程 x²−7x+12=0 的兩根之和是多少？",
+            "en": "What is the sum of the two roots of x² − 7x + 12 = 0?"
+          },
+          "options": {
+            "zh-CN": [
+              "7",
+              "−7",
+              "12",
+              "−12"
+            ],
+            "zh-TW": [
+              "7",
+              "−7",
+              "12",
+              "−12"
+            ],
+            "en": [
+              "7",
+              "−7",
+              "12",
+              "−12"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "由 x₁+x₂=−b/a 得 −(−7)/1=7，正确。",
+              "符号取反多了一次：−b/a 中 b=−7，结果是 +7。",
+              "12 是两根之积 c/a，并非两根之和。",
+              "−12 只是常数项的相反数，与两根之和无关。"
+            ],
+            "zh-TW": [
+              "由 x₁+x₂=−b/a 得 −(−7)/1=7，正確。",
+              "符號取反多了一次：−b/a 中 b=−7，結果是 +7。",
+              "12 是兩根之積 c/a，並非兩根之和。",
+              "−12 只是常數項的相反數，與兩根之和無關。"
+            ],
+            "en": [
+              "From x₁+x₂ = −b/a we get −(−7)/1 = 7, correct.",
+              "You flipped the sign twice: with b = −7, −b/a is +7.",
+              "12 is the product c/a, not the sum.",
+              "−12 is just the opposite of the constant, unrelated to the sum."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "x₁+x₂=−b/a=−(−7)=7。",
+            "zh-TW": "x₁+x₂=−b/a=−(−7)=7。",
+            "en": "x₁ + x₂ = −b/a = −(−7) = 7."
+          }
+        },
+        {
+          "id": "M055-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "方程 2x²−6x+4=0 的两根之积是多少？",
+            "zh-TW": "方程 2x²−6x+4=0 的兩根之積是多少？",
+            "en": "What is the product of the two roots of 2x² − 6x + 4 = 0?"
+          },
+          "options": {
+            "zh-CN": [
+              "2",
+              "3",
+              "4",
+              "−2"
+            ],
+            "zh-TW": [
+              "2",
+              "3",
+              "4",
+              "−2"
+            ],
+            "en": [
+              "2",
+              "3",
+              "4",
+              "−2"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "x₁x₂=c/a=4/2=2，正确。",
+              "3 是两根之和 −b/a=6/2，容易与之混淆。",
+              "4 是常数项本身，忘了除以 a。",
+              "−2 符号错了，c 与 a 同号，积为正。"
+            ],
+            "zh-TW": [
+              "x₁x₂=c/a=4/2=2，正確。",
+              "3 是兩根之和 −b/a=6/2，容易與之混淆。",
+              "4 是常數項本身，忘了除以 a。",
+              "−2 符號錯了，c 與 a 同號，積為正。"
+            ],
+            "en": [
+              "x₁x₂ = c/a = 4/2 = 2, correct.",
+              "3 is the sum −b/a = 6/2, a common mix-up.",
+              "4 is the constant itself; you forgot to divide by a.",
+              "−2 has the wrong sign: c and a share a sign, so the product is positive."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "x₁x₂=c/a=4/2=2。",
+            "zh-TW": "x₁x₂=c/a=4/2=2。",
+            "en": "x₁x₂ = c/a = 4/2 = 2."
+          }
+        },
+        {
+          "id": "M055-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "若方程 x²−5x+k=0 的两根之积为 6，则 k 等于？",
+            "zh-TW": "若方程 x²−5x+k=0 的兩根之積為 6，則 k 等於？",
+            "en": "If the two roots of x² − 5x + k = 0 have product 6, what is k?"
+          },
+          "options": {
+            "zh-CN": [
+              "6",
+              "5",
+              "−6",
+              "11"
+            ],
+            "zh-TW": [
+              "6",
+              "5",
+              "−6",
+              "11"
+            ],
+            "en": [
+              "6",
+              "5",
+              "−6",
+              "11"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "两根之积就是常数项 c/a=k，所以 k=6，正确。",
+              "5 是两根之和（−b/a），并非之积。",
+              "−6 符号错了，积为正说明 k 为正。",
+              "11 是两根之和与积相加的结果，没有依据。"
+            ],
+            "zh-TW": [
+              "兩根之積就是常數項 c/a=k，所以 k=6，正確。",
+              "5 是兩根之和（−b/a），並非之積。",
+              "−6 符號錯了，積為正說明 k 為正。",
+              "11 是兩根之和與積相加的結果，沒有依據。"
+            ],
+            "en": [
+              "The product is the constant c/a = k, so k = 6, correct.",
+              "5 is the sum (−b/a), not the product.",
+              "−6 has the wrong sign: a positive product means k is positive.",
+              "11 has no basis; it just adds sum and product."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "x₁x₂=k=6。",
+            "zh-TW": "x₁x₂=k=6。",
+            "en": "x₁x₂ = k = 6."
+          }
+        }
+      ],
+      "duration": 65.086,
+      "sourceDuration": 65.086,
+      "videoPath": "/videos/M055.mp4",
+      "posterPath": "/videos/posters/M055.jpg",
+      "enSubtitlePath": "/videos/subtitles/M055.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "朋友想用20米长的木条",
+        "是不是赶紧设位之数硬算长后宽",
+        "其实根本不用算",
+        "一眼看穿圈局",
+        "必须放弃死算",
+        "靠伟达定理"
+      ]
+    },
+    {
+      "id": "course-M056",
+      "no": "M056",
+      "order": 56,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "055",
+      "rawTitle": "函数本质：看透变化的底层规律",
+      "title": {
+        "zh-CN": "函数本质：看透变化的底层规律",
+        "zh-TW": "函數本質：看透變化的底層規律",
+        "en": "What a Function Really Is: Reading Change"
+      },
+      "summary": {
+        "zh-CN": "自动售货机一个按键只能出一个结果，这就是函数的铁律：一个输入对应唯一的输出。可现实的关系常常先平后陡，像快满的水杯再滴一滴就崩盘。",
+        "zh-TW": "自動販賣機一個按鍵只能出一個結果，這就是函數的鐵律：一個輸入對應唯一的輸出。可現實的關係常常先平後陡，像快滿的水杯再滴一滴就崩盤。",
+        "en": "One button, one outcome: that is the iron rule of a function, one input to one output. Yet real relations stay flat then jump, like a nearly full glass that spills at one more drop."
+      },
+      "tags": [
+        {
+          "zh-CN": "函数定义",
+          "zh-TW": "函數定義",
+          "en": "Definition of a function"
+        },
+        {
+          "zh-CN": "唯一对应",
+          "zh-TW": "唯一對應",
+          "en": "Single-valued mapping"
+        },
+        {
+          "zh-CN": "临界点",
+          "zh-TW": "臨界點",
+          "en": "Threshold"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "函数是输入与输出之间的对应规则，关键在于一个输入只给一个结果。",
+          "zh-TW": "函數是輸入與輸出之間的對應規則，關鍵在於一個輸入只給一個結果。",
+          "en": "A function is a rule linking input to output, where each input gives exactly one result."
+        },
+        "rule": {
+          "zh-CN": "记作 y=f(x)：x 是自变量，y 随 x 唯一确定。",
+          "zh-TW": "記作 y=f(x)：x 是自變數，y 隨 x 唯一確定。",
+          "en": "Written y = f(x): x is the input and y is uniquely determined by it."
+        },
+        "insight": {
+          "zh-CN": "平缓的曲线里常藏着突然的拐点，函数图像让这些临界点一眼可见。",
+          "zh-TW": "平緩的曲線裡常藏著突然的拐點，函數圖像讓這些臨界點一眼可見。",
+          "en": "Gentle curves hide sudden turns; graphing a function makes those thresholds visible at a glance."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "输入 x 与输出 y 的对应关系。",
+          "zh-TW": "輸入 x 與輸出 y 的對應關係。",
+          "en": "The input x and its output y."
+        },
+        "action": {
+          "zh-CN": "拖动输入，观察输出是否唯一确定。",
+          "zh-TW": "拖動輸入，觀察輸出是否唯一確定。",
+          "en": "Drag the input and check whether the output stays unique."
+        },
+        "feedback": {
+          "zh-CN": "曲线在临界点附近陡增，数值与画面同步。",
+          "zh-TW": "曲線在臨界點附近陡增，數值與畫面同步。",
+          "en": "Near the threshold the curve steepens, numbers and picture in step."
+        },
+        "epiphany": {
+          "zh-CN": "先问“一个输入有没有第二个结果”，就能判断是不是函数。",
+          "zh-TW": "先問「一個輸入有沒有第二個結果」，就能判斷是不是函數。",
+          "en": "Ask first whether one input has a second result; that decides if it is a function."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M056-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "函数的定义要求，一个输入对应几个输出？",
+            "zh-TW": "函數的定義要求，一個輸入對應幾個輸出？",
+            "en": "By definition, how many outputs may one input of a function have?"
+          },
+          "options": {
+            "zh-CN": [
+              "唯一一个",
+              "两个",
+              "任意多个",
+              "零个"
+            ],
+            "zh-TW": [
+              "唯一一個",
+              "兩個",
+              "任意多個",
+              "零個"
+            ],
+            "en": [
+              "Exactly one",
+              "Two",
+              "Any number",
+              "Zero"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "函数的核心就是单值对应：一个输入只给一个结果，正确。",
+              "两个结果就说明它不是函数。",
+              "多值对应违反函数定义。",
+              "定义域内的输入必须有输出。"
+            ],
+            "zh-TW": [
+              "函數的核心就是單值對應：一個輸入只給一個結果，正確。",
+              "兩個結果就說明它不是函數。",
+              "多值對應違反函數定義。",
+              "定義域內的輸入必須有輸出。"
+            ],
+            "en": [
+              "The core of a function is single-valued mapping: one input, one result, correct.",
+              "Two results would disqualify it as a function.",
+              "Multi-valued mapping violates the definition.",
+              "An input in the domain must have an output."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "函数要求一个输入对应唯一的输出。",
+            "zh-TW": "函數要求一個輸入對應唯一的輸出。",
+            "en": "A function maps each input to exactly one output."
+          }
+        },
+        {
+          "id": "M056-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "下列哪种关系不是函数？",
+            "zh-TW": "下列哪種關係不是函數？",
+            "en": "Which relation is NOT a function?"
+          },
+          "options": {
+            "zh-CN": [
+              "每个学号对应唯一的姓名",
+              "同一个 x 对应 y=x² 的两个值",
+              "税率对应唯一收入",
+              "日期对应唯一星期"
+            ],
+            "zh-TW": [
+              "每個學號對應唯一的姓名",
+              "同一個 x 對應 y=x² 的兩個值",
+              "稅率對應唯一收入",
+              "日期對應唯一星期"
+            ],
+            "en": [
+              "Each student ID maps to one name",
+              "The same x maps to two values of y = x²",
+              "Tax rate maps to one income",
+              "A date maps to one weekday"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "学号与姓名一一对应，是函数。",
+              "同一个 x 出现两个 y，违反唯一性，不是函数，正确。",
+              "税率随收入唯一确定，是函数。",
+              "日期唯一对应星期，是函数。"
+            ],
+            "zh-TW": [
+              "學號與姓名一一對應，是函數。",
+              "同一個 x 出現兩個 y，違反唯一性，不是函數，正確。",
+              "稅率隨收入唯一確定，是函數。",
+              "日期唯一對應星期，是函數。"
+            ],
+            "en": [
+              "ID to name is one-to-one, a function.",
+              "One x with two y breaks uniqueness, so it is not a function, correct.",
+              "Tax rate is determined by income, a function.",
+              "A date maps to one weekday, a function."
+            ]
+          },
+          "answer": 1,
+          "explain": {
+            "zh-CN": "一个 x 对应两个 y，违反函数的唯一性。",
+            "zh-TW": "一個 x 對應兩個 y，違反函數的唯一性。",
+            "en": "One x with two y violates the uniqueness of a function."
+          }
+        },
+        {
+          "id": "M056-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "往快满的水杯里滴水，最后一滴导致溢出，这体现了什么？",
+            "zh-TW": "往快滿的水杯裡滴水，最後一滴導致溢出，這體現了什麼？",
+            "en": "A nearly full glass overflows at one more drop. This shows?"
+          },
+          "options": {
+            "zh-CN": [
+              "临界点：超过某值后状态突变",
+              "函数是直线",
+              "输入越多输出越少",
+              "滴水与水杯无关"
+            ],
+            "zh-TW": [
+              "臨界點：超過某值後狀態突變",
+              "函數是直線",
+              "輸入越多輸出越少",
+              "滴水與水杯無關"
+            ],
+            "en": [
+              "A threshold: state jumps once a value is passed",
+              "The function is a straight line",
+              "More input means less output",
+              "Drops are unrelated to the glass"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "越过临界点状态突然改变，正是非线性关系的典型特征，正确。",
+              "溢出的突变更像陡增，而非直线。",
+              "输出随输入突然增大，方向恰恰相反。",
+              "水杯正是这个非线性的直观例子。"
+            ],
+            "zh-TW": [
+              "越過臨界點狀態突然改變，正是非線性關係的典型特徵，正確。",
+              "溢出的突變更像陡增，而非直線。",
+              "輸出並非隨輸入減少，而是突然增大。",
+              "水杯正是這個非線性的直觀例子。"
+            ],
+            "en": [
+              "Past the threshold the state jumps, a hallmark of nonlinear relations, correct.",
+              "The spill is a sharp rise, not a straight line.",
+              "The output suddenly grows rather than shrinks.",
+              "The glass is exactly the vivid example of this nonlinearity."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "数值越过临界点，状态发生突变。",
+            "zh-TW": "數值越過臨界點，狀態發生突變。",
+            "en": "Past the threshold, the state changes abruptly."
+          }
+        }
+      ],
+      "duration": 73.886,
+      "sourceDuration": 73.886,
+      "videoPath": "/videos/M056.mp4",
+      "posterPath": "/videos/posters/M056.jpg",
+      "enSubtitlePath": "/videos/subtitles/M056.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "初中必学的韩束到底揭示了生活里的什么底层规律",
+        "我们的大脑很懒",
+        "总喜欢把所有的变化都想当然地当成直来直去的云素直线",
+        "想象一台自动收获机",
+        "如果按同一个键",
+        "一会儿掉出可乐"
+      ]
+    },
+    {
+      "id": "course-M057",
+      "no": "M057",
+      "order": 57,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "056",
+      "rawTitle": "一次函数：大脑为何总爱直来直去",
+      "title": {
+        "zh-CN": "一次函数：大脑为何总爱直来直去",
+        "zh-TW": "一次函數：大腦為何總愛直來直去",
+        "en": "Linear Functions: Why the Brain Thinks in Straight Lines"
+      },
+      "summary": {
+        "zh-CN": "一公里跑五分钟，就推算全程三小时半——大脑为省力，总把变化当成匀速直线。k 是坡度、b 是起点，两条直线一交叉，长期最优解立刻分明。",
+        "zh-TW": "一公里跑五分鐘，就推算全程三小時半——大腦為省力，總把變化當成勻速直線。k 是坡度、b 是起點，兩條直線一交叉，長期最優解立刻分明。",
+        "en": "Five minutes a kilometre, so three and a half hours for the race: to save energy the brain treats change as a straight line. k is the slope, b the start, and where two lines cross the long-run best is clear."
+      },
+      "tags": [
+        {
+          "zh-CN": "一次函数",
+          "zh-TW": "一次函數",
+          "en": "Linear function"
+        },
+        {
+          "zh-CN": "斜率 k",
+          "zh-TW": "斜率 k",
+          "en": "Slope k"
+        },
+        {
+          "zh-CN": "截距 b",
+          "zh-TW": "截距 b",
+          "en": "Intercept b"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "一次函数 y=kx+b 描述变化率恒定的关系，起点由 b 定、快慢由 k 定。",
+          "zh-TW": "一次函數 y=kx+b 描述變化率恆定的關係，起點由 b 定、快慢由 k 定。",
+          "en": "The linear function y = kx + b describes a constant rate of change: b sets the start, k the pace."
+        },
+        "rule": {
+          "zh-CN": "k>0 上升、k<0 下降，|k| 越大越陡；两线交点满足 k₁x+b₁=k₂x+b₂。",
+          "zh-TW": "k>0 上升、k<0 下降，|k| 越大越陡；兩線交點滿足 k₁x+b₁=k₂x+b₂。",
+          "en": "k > 0 rises, k < 0 falls, larger |k| is steeper; a crossing solves k₁x + b₁ = k₂x + b₂."
+        },
+        "insight": {
+          "zh-CN": "直线只在局部可靠：体力衰减后配速会下垂，现实跑久了必然拐弯。",
+          "zh-TW": "直線只在局部可靠：體力衰減後配速會下垂，現實跑久了必然拐彎。",
+          "en": "Straight lines only hold locally: stamina fades, pace sags, and real patterns bend over distance."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "斜率 k、截距 b 与两条直线的交点。",
+          "zh-TW": "斜率 k、截距 b 與兩條直線的交點。",
+          "en": "Slopes k, intercepts b and the crossing of two lines."
+        },
+        "action": {
+          "zh-CN": "拖动 k 与 b，比较两种方案的长期成本。",
+          "zh-TW": "拖動 k 與 b，比較兩種方案的長期成本。",
+          "en": "Drag k and b to compare two plans' long-run cost."
+        },
+        "feedback": {
+          "zh-CN": "交点坐标实时显示，跨过后哪条线更低一目了然。",
+          "zh-TW": "交點坐標即時顯示，跨過後哪條線更低一目了然。",
+          "en": "The crossing is shown live, making it obvious which line is lower beyond it."
+        },
+        "epiphany": {
+          "zh-CN": "陡与缓的差别，决定短期和长期谁是赢家。",
+          "zh-TW": "陡與緩的差別，決定短期和長期誰是贏家。",
+          "en": "Steep versus gentle decides who wins short term and long term."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M057-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "一次函数 y=3x−2 的斜率是？",
+            "zh-TW": "一次函數 y=3x−2 的斜率是？",
+            "en": "The slope of y = 3x − 2 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "3",
+              "−2",
+              "2",
+              "1/3"
+            ],
+            "zh-TW": [
+              "3",
+              "−2",
+              "2",
+              "1/3"
+            ],
+            "en": [
+              "3",
+              "−2",
+              "2",
+              "1/3"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "y=kx+b 中 k=3，正确。",
+              "−2 是截距 b。",
+              "2 把截距符号看错了，且它是 b 不是 k。",
+              "1/3 是 k 的倒数，混淆了。"
+            ],
+            "zh-TW": [
+              "y=kx+b 中 k=3，正確。",
+              "−2 是截距 b。",
+              "2 把截距符號看錯了，且它是 b 不是 k。",
+              "1/3 是 k 的倒數，混淆了。"
+            ],
+            "en": [
+              "In y = kx + b, k = 3, correct.",
+              "−2 is the intercept b.",
+              "2 mis-signs the intercept, and it is b, not k.",
+              "1/3 is the reciprocal of k, a mix-up."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "k=3 即斜率。",
+            "zh-TW": "k=3 即斜率。",
+            "en": "The slope is k = 3."
+          }
+        },
+        {
+          "id": "M057-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "一次函数 y=−2x+5 的图像？",
+            "zh-TW": "一次函數 y=−2x+5 的圖像？",
+            "en": "The graph of y = −2x + 5?"
+          },
+          "options": {
+            "zh-CN": [
+              "随 x 增大而下降",
+              "随 x 增大而上升",
+              "是水平线",
+              "过原点"
+            ],
+            "zh-TW": [
+              "隨 x 增大而下降",
+              "隨 x 增大而上升",
+              "是水平線",
+              "過原點"
+            ],
+            "en": [
+              "Falls as x grows",
+              "Rises as x grows",
+              "Is horizontal",
+              "Passes the origin"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "k=−2<0，图像下降，正确。",
+              "上升要求 k>0。",
+              "水平线要求 k=0。",
+              "过原点要求 b=0，而 b=5。"
+            ],
+            "zh-TW": [
+              "k=−2<0，圖像下降，正確。",
+              "上升要求 k>0。",
+              "水平線要求 k=0。",
+              "過原點要求 b=0，而 b=5。"
+            ],
+            "en": [
+              "k = −2 < 0, so it falls, correct.",
+              "Rising needs k > 0.",
+              "Horizontal needs k = 0.",
+              "Passing the origin needs b = 0, but b = 5."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "k<0 所以下降。",
+            "zh-TW": "k<0 所以下降。",
+            "en": "Since k < 0 the line falls."
+          }
+        },
+        {
+          "id": "M057-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "出租车起步价 10 元、每公里 2 元，车费 y 与里程 x 的关系为？",
+            "zh-TW": "計程車起跳價 10 元、每公里 2 元，車費 y 與里程 x 的關係為？",
+            "en": "A taxi charges 10 flat plus 2 per km. The fare y against distance x is?"
+          },
+          "options": {
+            "zh-CN": [
+              "y=2x+10",
+              "y=10x+2",
+              "y=2x",
+              "y=12x"
+            ],
+            "zh-TW": [
+              "y=2x+10",
+              "y=10x+2",
+              "y=2x",
+              "y=12x"
+            ],
+            "en": [
+              "y = 2x + 10",
+              "y = 10x + 2",
+              "y = 2x",
+              "y = 12x"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "每公里 2 元是斜率，起步 10 元是截距，正确。",
+              "把斜率与截距对调了。",
+              "漏掉了起步价。",
+              "把两个数相加当成了单价。"
+            ],
+            "zh-TW": [
+              "每公里 2 元是斜率，起跳 10 元是截距，正確。",
+              "把斜率與截距對調了。",
+              "漏掉了起跳價。",
+              "把兩個數相加當成了單價。"
+            ],
+            "en": [
+              "2 per km is the slope, 10 flat is the intercept, correct.",
+              "Slope and intercept are swapped.",
+              "The flat fee is missing.",
+              "The two numbers were added into one rate."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "y=2x+10。",
+            "zh-TW": "y=2x+10。",
+            "en": "y = 2x + 10."
+          }
+        }
+      ],
+      "duration": 67.315,
+      "sourceDuration": 67.315,
+      "videoPath": "/videos/M057.mp4",
+      "posterPath": "/videos/posters/M057.jpg",
+      "enSubtitlePath": "/videos/subtitles/M057.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "大脑爱用伊斯汗树预测未来",
+        "单只扣谱吗?",
+        "我们习惯假设事物匀速发展",
+        "就像一公里跑五分钟",
+        "就推算全程三小时半",
+        "第一个核心是底书B"
+      ]
+    },
+    {
+      "id": "course-M058",
+      "no": "M058",
+      "order": 58,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "057",
+      "rawTitle": "反比例函数：为何越拖延压力越大",
+      "title": {
+        "zh-CN": "反比例函数：为何越拖延压力越大",
+        "zh-TW": "反比例函數：為何越拖延壓力越大",
+        "en": "Inverse Proportion: Why Delay Feels Like Pressure"
+      },
+      "summary": {
+        "zh-CN": "12 小时作业铺开六天很轻松，拖到最后一天就崩溃：剩余天数乘以单日工作量永远是 12。双曲线越往左越陡，拖延的代价在最后一刻才爆发。",
+        "zh-TW": "12 小時作業鋪開六天很輕鬆，拖到最後一天就崩潰：剩餘天數乘以單日工作量永遠是 12。雙曲線越往左越陡，拖延的代價在最後一刻才爆發。",
+        "en": "Twelve hours over six days is easy; crammed into one it breaks you. Days left times daily work is always twelve, and the hyperbola steepens sharply to the left, so procrastination's cost erupts at the end."
+      },
+      "tags": [
+        {
+          "zh-CN": "反比例函数",
+          "zh-TW": "反比例函數",
+          "en": "Inverse proportion"
+        },
+        {
+          "zh-CN": "双曲线",
+          "zh-TW": "雙曲線",
+          "en": "Hyperbola"
+        },
+        {
+          "zh-CN": "永远不归零",
+          "zh-TW": "永遠不歸零",
+          "en": "Never reaching zero"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "两个量的乘积恒定时，一个变大另一个就变小，图像是双曲线。",
+          "zh-TW": "兩個量的乘積恆定時，一個變大另一個就變小，圖像是雙曲線。",
+          "en": "When two quantities have a fixed product, one grows as the other shrinks, graphing as a hyperbola."
+        },
+        "rule": {
+          "zh-CN": "y=k/x（k≠0）：xy 恒等于 k，曲线永远不碰坐标轴。",
+          "zh-TW": "y=k/x（k≠0）：xy 恆等於 k，曲線永遠不碰坐標軸。",
+          "en": "y = k/x (k ≠ 0): xy always equals k, and the curve never touches the axes."
+        },
+        "insight": {
+          "zh-CN": "平滑区让人麻木、陡峭区让人失控，看清曲线就能提前安排节奏。",
+          "zh-TW": "平滑區讓人麻木、陡峭區讓人失控，看清曲線就能提前安排節奏。",
+          "en": "The flat zone lulls you, the steep zone overwhelms you; reading the curve lets you pace things early."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "剩余天数与单日工作量。",
+          "zh-TW": "剩餘天數與單日工作量。",
+          "en": "Days left and daily workload."
+        },
+        "action": {
+          "zh-CN": "拖动剩余天数，观察单日任务如何变化。",
+          "zh-TW": "拖動剩餘天數，觀察單日任務如何變化。",
+          "en": "Drag the days left and watch the daily task change."
+        },
+        "feedback": {
+          "zh-CN": "乘积恒为 12，曲线在左侧急速上升。",
+          "zh-TW": "乘積恆為 12，曲線在左側急速上升。",
+          "en": "The product stays 12, the curve shooting up on the left."
+        },
+        "epiphany": {
+          "zh-CN": "总量固定时，压缩时间就是放大强度。",
+          "zh-TW": "總量固定時，壓縮時間就是放大強度。",
+          "en": "With a fixed total, compressing time amplifies intensity."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M058-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "反比例函数 y=6/x 中，x=2 时 y 等于？",
+            "zh-TW": "反比例函數 y=6/x 中，x=2 時 y 等於？",
+            "en": "For y = 6/x, when x = 2, y equals?"
+          },
+          "options": {
+            "zh-CN": [
+              "3",
+              "12",
+              "4",
+              "1/3"
+            ],
+            "zh-TW": [
+              "3",
+              "12",
+              "4",
+              "1/3"
+            ],
+            "en": [
+              "3",
+              "12",
+              "4",
+              "1/3"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "6÷2=3，正确。",
+              "12 是乘而不是除。",
+              "4 与 6/x 无对应。",
+              "1/3 是倒过来了。"
+            ],
+            "zh-TW": [
+              "6÷2=3，正確。",
+              "12 是乘而不是除。",
+              "4 與 6/x 無對應。",
+              "1/3 是倒過來了。"
+            ],
+            "en": [
+              "6 ÷ 2 = 3, correct.",
+              "12 multiplies instead of dividing.",
+              "4 does not match 6/x.",
+              "1/3 is inverted."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "y=6/2=3。",
+            "zh-TW": "y=6/2=3。",
+            "en": "y = 6/2 = 3."
+          }
+        },
+        {
+          "id": "M058-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "反比例函数 y=k/x 的图像是？",
+            "zh-TW": "反比例函數 y=k/x 的圖像是？",
+            "en": "The graph of y = k/x is?"
+          },
+          "options": {
+            "zh-CN": [
+              "双曲线",
+              "抛物线",
+              "直线",
+              "圆"
+            ],
+            "zh-TW": [
+              "雙曲線",
+              "拋物線",
+              "直線",
+              "圓"
+            ],
+            "en": [
+              "A hyperbola",
+              "A parabola",
+              "A line",
+              "A circle"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "两支对称的双曲线，正确。",
+              "抛物线是二次函数。",
+              "直线是一次函数。",
+              "圆不是函数图像。"
+            ],
+            "zh-TW": [
+              "兩支對稱的雙曲線，正確。",
+              "拋物線是二次函數。",
+              "直線是一次函數。",
+              "圓不是函數圖像。"
+            ],
+            "en": [
+              "Two symmetric branches: a hyperbola, correct.",
+              "A parabola belongs to a quadratic.",
+              "A line belongs to a linear function.",
+              "A circle is not a function graph."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "y=k/x 的图像是双曲线。",
+            "zh-TW": "y=k/x 的圖像是雙曲線。",
+            "en": "y = k/x graphs as a hyperbola."
+          }
+        },
+        {
+          "id": "M058-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "12 小时作业、剩 4 天，单日工作量是？",
+            "zh-TW": "12 小時作業、剩 4 天，單日工作量是？",
+            "en": "Twelve hours of work, 4 days left: the daily load is?"
+          },
+          "options": {
+            "zh-CN": [
+              "3 小时",
+              "8 小时",
+              "4 小时",
+              "48 小时"
+            ],
+            "zh-TW": [
+              "3 小時",
+              "8 小時",
+              "4 小時",
+              "48 小時"
+            ],
+            "en": [
+              "3 hours",
+              "8 hours",
+              "4 hours",
+              "48 hours"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "12÷4=3，正确。",
+              "8 是把 12−4。",
+              "4 是剩余天数。",
+              "48 是相乘。"
+            ],
+            "zh-TW": [
+              "12÷4=3，正確。",
+              "8 是把 12−4。",
+              "4 是剩餘天數。",
+              "48 是相乘。"
+            ],
+            "en": [
+              "12 ÷ 4 = 3, correct.",
+              "8 comes from 12 − 4.",
+              "4 is the days left.",
+              "48 multiplies."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "单日=总量÷天数=12/4=3。",
+            "zh-TW": "單日=總量÷天數=12/4=3。",
+            "en": "Daily = total ÷ days = 12/4 = 3."
+          }
+        }
+      ],
+      "duration": 68.452,
+      "sourceDuration": 68.452,
+      "videoPath": "/videos/M058.mp4",
+      "posterPath": "/videos/posters/M058.jpg",
+      "enSubtitlePath": "/videos/subtitles/M058.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "12小时的作业 如果升六天",
+        "单日硬扛12小时 直接类崩溃",
+        "这种拉鞠战底层是个所死的数学规律",
+        "反比例函数",
+        "横轴是剩余天数 纵轴是单日工作量",
+        "不管怎么分配"
+      ]
+    },
+    {
+      "id": "course-M059",
+      "no": "M059",
+      "order": 59,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "058",
+      "rawTitle": "为什么万物皆有“二次函数”的完美顶点",
+      "title": {
+        "zh-CN": "二次函数：为什么万物皆有完美的顶点",
+        "zh-TW": "二次函數：為什麼萬物皆有完美的頂點",
+        "en": "Quadratics: Why Everything Has a Perfect Peak"
+      },
+      "summary": {
+        "zh-CN": "柠檬水定价太低没利润、太高没人买：总利润是两股对立力量相乘，冒出负号平方项，于是图像先升后降。最高点正是两股力量抵消的平衡位置。",
+        "zh-TW": "檸檬水定價太低沒利潤、太高沒人買：總利潤是兩股對立力量相乘，冒出負號平方項，於是圖像先升後降。最高點正是兩股力量抵消的平衡位置。",
+        "en": "Lemonade priced low earns nothing, priced high sells nothing: profit multiplies two opposing forces, a negative square term appears, and the graph rises then falls. The summit is where the forces balance."
+      },
+      "tags": [
+        {
+          "zh-CN": "二次函数",
+          "zh-TW": "二次函數",
+          "en": "Quadratic function"
+        },
+        {
+          "zh-CN": "抛物线",
+          "zh-TW": "拋物線",
+          "en": "Parabola"
+        },
+        {
+          "zh-CN": "顶点",
+          "zh-TW": "頂點",
+          "en": "Vertex"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "两股对立力量相乘，会得到一条开口向下的抛物线。",
+          "zh-TW": "兩股對立力量相乘，會得到一條開口向下的拋物線。",
+          "en": "Multiplying two opposing forces yields a downward-opening parabola."
+        },
+        "rule": {
+          "zh-CN": "y=ax²+bx+c，a<0 开口向下；顶点在 x=−b/(2a)。",
+          "zh-TW": "y=ax²+bx+c，a<0 開口向下；頂點在 x=−b/(2a)。",
+          "en": "y = ax² + bx + c opens downward when a < 0, with the vertex at x = −b/(2a)."
+        },
+        "insight": {
+          "zh-CN": "开口越窄容错率越低，熬夜刷题也一样：过了顶点，多熬的时间反而拖垮效率。",
+          "zh-TW": "開口越窄容錯率越低，熬夜刷題也一樣：過了頂點，多熬的時間反而拖垮效率。",
+          "en": "A narrower opening means less room for error; past the vertex, extra late-night hours drag efficiency down instead of up."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "定价与利润两股力量。",
+          "zh-TW": "定價與利潤兩股力量。",
+          "en": "Price and profit as two forces."
+        },
+        "action": {
+          "zh-CN": "拖动定价，观察总利润如何先升后降。",
+          "zh-TW": "拖動定價，觀察總利潤如何先升後降。",
+          "en": "Drag the price and watch profit rise then fall."
+        },
+        "feedback": {
+          "zh-CN": "抛物线顶点高亮，显示当前定价离最优有多远。",
+          "zh-TW": "拋物線頂點高亮，顯示當前定價離最優有多遠。",
+          "en": "The vertex is highlighted, showing how far the price is from optimal."
+        },
+        "epiphany": {
+          "zh-CN": "对立力量互相抵消之处，就是收益的最高点。",
+          "zh-TW": "對立力量互相抵消之處，就是收益的最高點。",
+          "en": "Where the opposing forces cancel is the peak payoff."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M059-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "抛物线 y=−x²+6x 的顶点横坐标是？",
+            "zh-TW": "拋物線 y=−x²+6x 的頂點橫坐標是？",
+            "en": "The vertex of y = −x² + 6x has x-coordinate?"
+          },
+          "options": {
+            "zh-CN": [
+              "3",
+              "6",
+              "−3",
+              "0"
+            ],
+            "zh-TW": [
+              "3",
+              "6",
+              "−3",
+              "0"
+            ],
+            "en": [
+              "3",
+              "6",
+              "−3",
+              "0"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "x=−b/(2a)=−6/(−2)=3，正确。",
+              "6 是 b 的绝对值。",
+              "−3 符号错了。",
+              "0 是一根，不是顶点。"
+            ],
+            "zh-TW": [
+              "x=−b/(2a)=−6/(−2)=3，正確。",
+              "6 是 b 的絕對值。",
+              "−3 符號錯了。",
+              "0 是一根，不是頂點。"
+            ],
+            "en": [
+              "x = −b/(2a) = −6/(−2) = 3, correct.",
+              "6 is |b|.",
+              "−3 has the wrong sign.",
+              "0 is a root, not the vertex."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "顶点 x=−b/(2a)=3。",
+            "zh-TW": "頂點 x=−b/(2a)=3。",
+            "en": "Vertex x = −b/(2a) = 3."
+          }
+        },
+        {
+          "id": "M059-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "抛物线 y=−x²+6x 的顶点纵坐标是？",
+            "zh-TW": "拋物線 y=−x²+6x 的頂點縱坐標是？",
+            "en": "The vertex y-coordinate of y = −x² + 6x is?"
+          },
+          "options": {
+            "zh-CN": [
+              "9",
+              "6",
+              "3",
+              "0"
+            ],
+            "zh-TW": [
+              "9",
+              "6",
+              "3",
+              "0"
+            ],
+            "en": [
+              "9",
+              "6",
+              "3",
+              "0"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "代入 x=3：−9+18=9，正确。",
+              "6 是系数。",
+              "3 是横坐标。",
+              "0 是函数的一个零点。"
+            ],
+            "zh-TW": [
+              "代入 x=3：−9+18=9，正確。",
+              "6 是係數。",
+              "3 是橫坐標。",
+              "0 是函數的一個零點。"
+            ],
+            "en": [
+              "Substitute x = 3: −9 + 18 = 9, correct.",
+              "6 is a coefficient.",
+              "3 is the x-coordinate.",
+              "0 is a zero of the function."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "y(3)=−9+18=9。",
+            "zh-TW": "y(3)=−9+18=9。",
+            "en": "y(3) = −9 + 18 = 9."
+          }
+        },
+        {
+          "id": "M059-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=ax²+bx+c 中 a<0，抛物线开口？",
+            "zh-TW": "y=ax²+bx+c 中 a<0，拋物線開口？",
+            "en": "In y = ax² + bx + c with a < 0, the parabola opens?"
+          },
+          "options": {
+            "zh-CN": [
+              "向下",
+              "向上",
+              "向左",
+              "向右"
+            ],
+            "zh-TW": [
+              "向下",
+              "向上",
+              "向左",
+              "向右"
+            ],
+            "en": [
+              "Downward",
+              "Upward",
+              "Left",
+              "Right"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "a<0 开口向下，有最高点，正确。",
+              "向上要求 a>0。",
+              "抛物线开口不会朝左右。",
+              "同上。"
+            ],
+            "zh-TW": [
+              "a<0 開口向下，有最高點，正確。",
+              "向上要求 a>0。",
+              "拋物線開口不會朝左右。",
+              "同上。"
+            ],
+            "en": [
+              "a < 0 opens down, giving a maximum, correct.",
+              "Upward needs a > 0.",
+              "A parabola never opens left or right.",
+              "Same as above."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "a<0 开口向下。",
+            "zh-TW": "a<0 開口向下。",
+            "en": "a < 0 makes it open downward."
+          }
+        }
+      ],
+      "duration": 67.733,
+      "sourceDuration": 67.733,
+      "videoPath": "/videos/M059.mp4",
+      "posterPath": "/videos/posters/M059.jpg",
+      "enSubtitlePath": "/videos/subtitles/M059.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "为什么生活里很多事总是过游不及",
+        "这其实是个二次寒树问题",
+        "就像摆摊卖泥蒙水",
+        "丁家太低没利润",
+        "标价太高有没人买",
+        "为什么会这样"
+      ]
+    },
+    {
+      "id": "course-M060",
+      "no": "M060",
+      "order": 60,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "059",
+      "rawTitle": "二次函数顶点式：如何一眼锁定最高点",
+      "title": {
+        "zh-CN": "二次函数顶点式：如何一眼锁定最高点",
+        "zh-TW": "二次函數頂點式：如何一眼鎖定最高點",
+        "en": "Vertex Form: Spotting the Peak at a Glance"
+      },
+      "summary": {
+        "zh-CN": "喷泉底座一挪，水柱最高点就整体平移。平方括号像找顶点的归零开关：写成 x−3，代入 3 才归零。左加右减、上加下减，位置全写在式子里。",
+        "zh-TW": "噴泉底座一挪，水柱最高點就整體平移。平方括號像找頂點的歸零開關：寫成 x−3，代入 3 才歸零。左加右減、上加下減，位置全寫在式子裡。",
+        "en": "Move the fountain's base and the jet's peak shifts with it. The squared bracket is a zeroing switch: written x − 3, it zeroes at 3. Left add, right subtract, up add, down subtract, and position is all in the formula."
+      },
+      "tags": [
+        {
+          "zh-CN": "顶点式",
+          "zh-TW": "頂點式",
+          "en": "Vertex form"
+        },
+        {
+          "zh-CN": "配方",
+          "zh-TW": "配方",
+          "en": "Completing the square"
+        },
+        {
+          "zh-CN": "平移规律",
+          "zh-TW": "平移規律",
+          "en": "Shift rule"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "顶点式 y=a(x−h)²+k 把抛物线的形状与位置分开表达。",
+          "zh-TW": "頂點式 y=a(x−h)²+k 把拋物線的形狀與位置分開表達。",
+          "en": "The vertex form y = a(x − h)² + k separates a parabola's shape from its position."
+        },
+        "rule": {
+          "zh-CN": "顶点在 (h,k)：向右平移 h、向上平移 k，a 决定开口与胖瘦。",
+          "zh-TW": "頂點在 (h,k)：向右平移 h、向上平移 k，a 決定開口與胖瘦。",
+          "en": "The vertex sits at (h, k): shift right by h, up by k, while a sets opening and width."
+        },
+        "insight": {
+          "zh-CN": "括号里的减号是为了让 x=h 时归零，这正是“左加右减”的来源。",
+          "zh-TW": "括號裡的減號是為了讓 x=h 時歸零，這正是「左加右減」的來源。",
+          "en": "The minus inside the bracket zeroes at x = h, which is exactly where “left add, right subtract” comes from."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "平移量 h、k 与开口宽度 a。",
+          "zh-TW": "平移量 h、k 與開口寬度 a。",
+          "en": "Shifts h, k and the width a."
+        },
+        "action": {
+          "zh-CN": "拖动 h 与 k，观察顶点随底座移动。",
+          "zh-TW": "拖動 h 與 k，觀察頂點隨底座移動。",
+          "en": "Drag h and k and watch the vertex follow the base."
+        },
+        "feedback": {
+          "zh-CN": "式子 x−h 实时更新，顶点坐标同步标出。",
+          "zh-TW": "式子 x−h 即時更新，頂點坐標同步標出。",
+          "en": "The x − h expression updates live with the vertex coordinates."
+        },
+        "epiphany": {
+          "zh-CN": "形状看 a，位置看 (h,k)，一眼就能定位最高点。",
+          "zh-TW": "形狀看 a，位置看 (h,k)，一眼就能定位最高點。",
+          "en": "Shape from a, position from (h, k): the peak is instantly located."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M060-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=(x−3)²+4 的顶点是？",
+            "zh-TW": "y=(x−3)²+4 的頂點是？",
+            "en": "The vertex of y = (x − 3)² + 4 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "(3,4)",
+              "(−3,4)",
+              "(3,−4)",
+              "(4,3)"
+            ],
+            "zh-TW": [
+              "(3,4)",
+              "(−3,4)",
+              "(3,−4)",
+              "(4,3)"
+            ],
+            "en": [
+              "(3, 4)",
+              "(−3, 4)",
+              "(3, −4)",
+              "(4, 3)"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "x−3 归零于 3，再加 4，正确。",
+              "括号里是减 3，顶点在 +3。",
+              "常数是 +4。",
+              "横纵坐标写反了。"
+            ],
+            "zh-TW": [
+              "x−3 歸零於 3，再加 4，正確。",
+              "括號裡是減 3，頂點在 +3。",
+              "常數是 +4。",
+              "橫縱坐標寫反了。"
+            ],
+            "en": [
+              "x − 3 zeroes at 3, plus 4, correct.",
+              "It is minus 3, so the vertex is at +3.",
+              "The constant is +4.",
+              "Coordinates are swapped."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "顶点 (h,k)=(3,4)。",
+            "zh-TW": "頂點 (h,k)=(3,4)。",
+            "en": "Vertex (h, k) = (3, 4)."
+          }
+        },
+        {
+          "id": "M060-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=(x+2)²−1 的顶点是？",
+            "zh-TW": "y=(x+2)²−1 的頂點是？",
+            "en": "The vertex of y = (x + 2)² − 1 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "(−2,−1)",
+              "(2,−1)",
+              "(−2,1)",
+              "(2,1)"
+            ],
+            "zh-TW": [
+              "(−2,−1)",
+              "(2,−1)",
+              "(−2,1)",
+              "(2,1)"
+            ],
+            "en": [
+              "(−2, −1)",
+              "(2, −1)",
+              "(−2, 1)",
+              "(2, 1)"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "x+2 归零于 −2，正确。",
+              "符号反了。",
+              "常数是 −1。",
+              "两处都反了。"
+            ],
+            "zh-TW": [
+              "x+2 歸零於 −2，正確。",
+              "符號反了。",
+              "常數是 −1。",
+              "兩處都反了。"
+            ],
+            "en": [
+              "x + 2 zeroes at −2, correct.",
+              "Sign flipped.",
+              "The constant is −1.",
+              "Both flipped."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "左加右减：x+2 即 h=−2。",
+            "zh-TW": "左加右減：x+2 即 h=−2。",
+            "en": "Left add, right subtract: x + 2 means h = −2."
+          }
+        },
+        {
+          "id": "M060-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "把 y=x² 向右平移 2、向上平移 3，得到？",
+            "zh-TW": "把 y=x² 向右平移 2、向上平移 3，得到？",
+            "en": "Shift y = x² right 2 and up 3: you get?"
+          },
+          "options": {
+            "zh-CN": [
+              "y=(x−2)²+3",
+              "y=(x+2)²+3",
+              "y=(x−2)²−3",
+              "y=(x+3)²+2"
+            ],
+            "zh-TW": [
+              "y=(x−2)²+3",
+              "y=(x+2)²+3",
+              "y=(x−2)²−3",
+              "y=(x+3)²+2"
+            ],
+            "en": [
+              "y = (x − 2)² + 3",
+              "y = (x + 2)² + 3",
+              "y = (x − 2)² − 3",
+              "y = (x + 3)² + 2"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "右移减、上移加，正确。",
+              "左移才写成加。",
+              "下移才写成减。",
+              "平移量与方向都错了。"
+            ],
+            "zh-TW": [
+              "右移減、上移加，正確。",
+              "左移才寫成加。",
+              "下移才寫成減。",
+              "平移量與方向都錯了。"
+            ],
+            "en": [
+              "Right subtract, up add, correct.",
+              "Only a left shift adds.",
+              "Only a down shift subtracts.",
+              "Both amounts and directions are wrong."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "右 2 上 3：y=(x−2)²+3。",
+            "zh-TW": "右 2 上 3：y=(x−2)²+3。",
+            "en": "Right 2, up 3: y = (x − 2)² + 3."
+          }
+        }
+      ],
+      "duration": 56.819,
+      "sourceDuration": 56.819,
+      "videoPath": "/videos/M060.mp4",
+      "posterPath": "/videos/posters/M060.jpg",
+      "enSubtitlePath": "/videos/subtitles/M060.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "水柱最高点就跟着整体平移",
+        "看方程根本找不出最高点",
+        "最高点到底藏在了哪里",
+        "其实所有炮雾线都是从原点基础模型平移来的",
+        "室子末尾直接加四",
+        "为什么扩号里偏偏要写成减三"
+      ]
+    },
+    {
+      "id": "course-M061",
+      "no": "M061",
+      "order": 61,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "060",
+      "rawTitle": "抛物线如何划定安全边界",
+      "title": {
+        "zh-CN": "抛物线如何划定安全边界",
+        "zh-TW": "拋物線如何劃定安全邊界",
+        "en": "How Parabolas Draw Safety Boundaries"
+      },
+      "summary": {
+        "zh-CN": "车流越密通行量先升后降，是一条抛物线。画一条畅通标准线，两个交点之间就是安全区间；线一旦抬过顶点，缓冲消失、公路堵成长龙。",
+        "zh-TW": "車流越密通行量先升後降，是一條拋物線。畫一條暢通標準線，兩個交點之間就是安全區間；線一旦抬過頂點，緩衝消失、公路堵成長龍。",
+        "en": "Throughput rises then falls with traffic density, a parabola. A “smooth flow” line cuts it at two points bracketing the safe interval; raise the line past the vertex and buffers vanish, jamming the road."
+      },
+      "tags": [
+        {
+          "zh-CN": "交点",
+          "zh-TW": "交點",
+          "en": "Intersections"
+        },
+        {
+          "zh-CN": "安全区间",
+          "zh-TW": "安全區間",
+          "en": "Safe interval"
+        },
+        {
+          "zh-CN": "临界点",
+          "zh-TW": "臨界點",
+          "en": "Threshold"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "一条水平目标线与抛物线的两个交点，划出了系统的安全区间。",
+          "zh-TW": "一條水平目標線與拋物線的兩個交點，劃出了系統的安全區間。",
+          "en": "A horizontal target line cutting a parabola at two points bounds a system's safe interval."
+        },
+        "rule": {
+          "zh-CN": "解 ax²+bx+c=m 得到交点；Δ>0 两交点、Δ=0 相切、Δ<0 无交点。",
+          "zh-TW": "解 ax²+bx+c=m 得到交點；Δ>0 兩交點、Δ=0 相切、Δ<0 無交點。",
+          "en": "Solve ax² + bx + c = m for intersections: Δ > 0 gives two, Δ = 0 a tangent, Δ < 0 none."
+        },
+        "insight": {
+          "zh-CN": "同一套逻辑横跨交通、生态与用药：守住临界线，就守住了缓冲。",
+          "zh-TW": "同一套邏輯橫跨交通、生態與用藥：守住臨界線，就守住了緩衝。",
+          "en": "The same logic spans traffic, ecology and medicine: hold the threshold line and you keep the buffer."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "抛物线高度与目标标准线。",
+          "zh-TW": "拋物線高度與目標標準線。",
+          "en": "The parabola's height and the target line."
+        },
+        "action": {
+          "zh-CN": "上下拖动标准线，观察两个交点的距离。",
+          "zh-TW": "上下拖動標準線，觀察兩個交點的距離。",
+          "en": "Drag the target line and watch the gap between intersections."
+        },
+        "feedback": {
+          "zh-CN": "安全区间实时着色，越过顶点时区间收缩为零。",
+          "zh-TW": "安全區間即時著色，越過頂點時區間收縮為零。",
+          "en": "The safe interval is shaded live, shrinking to zero past the vertex."
+        },
+        "epiphany": {
+          "zh-CN": "交点越近，缓冲越小，系统越接近临界。",
+          "zh-TW": "交點越近，緩衝越小，系統越接近臨界。",
+          "en": "Closer intersections mean less buffer and a system nearer its threshold."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M061-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "抛物线 y=−x²+4 与水平线 y=3 有几个交点？",
+            "zh-TW": "拋物線 y=−x²+4 與水平線 y=3 有幾個交點？",
+            "en": "How many intersections do y = −x² + 4 and y = 3 have?"
+          },
+          "options": {
+            "zh-CN": [
+              "2 个",
+              "1 个",
+              "0 个",
+              "3 个"
+            ],
+            "zh-TW": [
+              "2 個",
+              "1 個",
+              "0 個",
+              "3 個"
+            ],
+            "en": [
+              "2",
+              "1",
+              "0",
+              "3"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "−x²+4=3 ⇒ x²=1，两个解，正确。",
+              "相切才是一个。",
+              "无解才是零个。",
+              "二次方程最多两个。"
+            ],
+            "zh-TW": [
+              "−x²+4=3 ⇒ x²=1，兩個解，正確。",
+              "相切才是一個。",
+              "無解才是零個。",
+              "二次方程最多兩個。"
+            ],
+            "en": [
+              "−x² + 4 = 3 gives x² = 1, two solutions, correct.",
+              "Tangent gives one.",
+              "No solution gives zero.",
+              "A quadratic has at most two."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "x²=1 ⇒ x=±1，两个交点。",
+            "zh-TW": "x²=1 ⇒ x=±1，兩個交點。",
+            "en": "x² = 1 gives x = ±1, two intersections."
+          }
+        },
+        {
+          "id": "M061-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "当水平线抬高到 y=4（顶点），与 y=−x²+4 有几个交点？",
+            "zh-TW": "當水平線抬高到 y=4（頂點），與 y=−x²+4 有幾個交點？",
+            "en": "Raise the line to y = 4 (the vertex); how many intersections with y = −x² + 4?"
+          },
+          "options": {
+            "zh-CN": [
+              "1 个（相切）",
+              "2 个",
+              "0 个",
+              "无穷个"
+            ],
+            "zh-TW": [
+              "1 個（相切）",
+              "2 個",
+              "0 個",
+              "無窮個"
+            ],
+            "en": [
+              "1 (tangent)",
+              "2",
+              "0",
+              "Infinitely many"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "两点合一，恰相切，正确。",
+              "顶点处只有一个。",
+              "等于顶点仍有交点。",
+              "只有抛物线本身重合才无穷。"
+            ],
+            "zh-TW": [
+              "兩點合一，恰相切，正確。",
+              "頂點處只有一個。",
+              "等於頂點仍有交點。",
+              "只有拋物線本身重合才無窮。"
+            ],
+            "en": [
+              "The two points merge into a tangent, correct.",
+              "At the vertex there is only one.",
+              "At the vertex there is still one.",
+              "Only coincident curves give infinitely many."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "线过顶点时相切，仅一个交点。",
+            "zh-TW": "線過頂點時相切，僅一個交點。",
+            "en": "Through the vertex the line is tangent, one point."
+          }
+        },
+        {
+          "id": "M061-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "水平线超过顶点（y>4），与 y=−x²+4 有几个交点？",
+            "zh-TW": "水平線超過頂點（y>4），與 y=−x²+4 有幾個交點？",
+            "en": "Above the vertex (y > 4), how many intersections with y = −x² + 4?"
+          },
+          "options": {
+            "zh-CN": [
+              "0 个",
+              "1 个",
+              "2 个",
+              "4 个"
+            ],
+            "zh-TW": [
+              "0 個",
+              "1 個",
+              "2 個",
+              "4 個"
+            ],
+            "en": [
+              "0",
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "−x²+4=m>4 无解，正确。",
+              "顶点高度才是一个。",
+              "低于顶点才是两个。",
+              "不可能有四个。"
+            ],
+            "zh-TW": [
+              "−x²+4=m>4 無解，正確。",
+              "頂點高度才是一個。",
+              "低於頂點才是兩個。",
+              "不可能有四個。"
+            ],
+            "en": [
+              "−x² + 4 = m > 4 has no solution, correct.",
+              "Only at the vertex height is there one.",
+              "Below the vertex there are two.",
+              "Four is impossible."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "线高于顶点，无交点，系统失去缓冲。",
+            "zh-TW": "線高於頂點，無交點，系統失去緩衝。",
+            "en": "Above the vertex there are no intersections and no buffer."
+          }
+        }
+      ],
+      "duration": 70.333,
+      "sourceDuration": 70.333,
+      "videoPath": "/videos/M061.mp4",
+      "posterPath": "/videos/posters/M061.jpg",
+      "enSubtitlePath": "/videos/subtitles/M061.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "方程与目标线的焦点",
+        "很多系统附和增加时会先升后降",
+        "就是一道拋物线",
+        "设定一条畅通标准水平线",
+        "中间夹着的就是顺畅的安全区间",
+        "若为了追求极高通行量不断抬高标准线"
+      ]
+    },
+    {
+      "id": "course-M062",
+      "no": "M062",
+      "order": 62,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "061",
+      "rawTitle": "分段函数：真实世界为什么分段运行",
+      "title": {
+        "zh-CN": "分段函数：真实世界为什么分段运行",
+        "zh-TW": "分段函數：真實世界為什麼分段運行",
+        "en": "Piecewise Functions: Why Reality Runs in Stages"
+      },
+      "summary": {
+        "zh-CN": "冰块加热，碰到零度门槛温度计就卡住不动。把过程按门槛切成三段，每段用最对路的规则描述，再用实心点与空心圈交代边界归谁管。",
+        "zh-TW": "冰塊加熱，碰到零度門檻溫度計就卡住不動。把過程按門檻切成三段，每段用最對路的規則描述，再用實心點與空心圈交代邊界歸誰管。",
+        "en": "Heat ice and the thermometer stalls at the zero-degree threshold. Cut the process into three stages, describe each with the rule that fits, and settle the boundary with a solid dot and a hollow circle."
+      },
+      "tags": [
+        {
+          "zh-CN": "分段函数",
+          "zh-TW": "分段函數",
+          "en": "Piecewise function"
+        },
+        {
+          "zh-CN": "门槛",
+          "zh-TW": "門檻",
+          "en": "Threshold"
+        },
+        {
+          "zh-CN": "边界归属",
+          "zh-TW": "邊界歸屬",
+          "en": "Boundary ownership"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "当状态在门槛处突变，一条公式管不住，就用分段规则分别描述。",
+          "zh-TW": "當狀態在門檻處突變，一條公式管不住，就用分段規則分別描述。",
+          "en": "When state jumps at a threshold, one formula fails; piecewise rules describe each stage."
+        },
+        "rule": {
+          "zh-CN": "按区间定义不同的式子；拼接点用实心点表示取到、空心圈表示不取。",
+          "zh-TW": "按區間定義不同的式子；拼接點用實心點表示取到、空心圈表示不取。",
+          "en": "Define a different formula per interval; at joints a solid dot includes the value, a hollow circle excludes it."
+        },
+        "insight": {
+          "zh-CN": "高铁的加速、巡航、减速，阶梯电价的高低档，都是分段函数在现实里的样子。",
+          "zh-TW": "高鐵的加速、巡航、減速，階梯電價的高低檔，都是分段函數在現實裡的樣子。",
+          "en": "A train's accelerate-cruise-brake and tiered power prices are piecewise functions in the wild."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "温度与门槛值。",
+          "zh-TW": "溫度與門檻值。",
+          "en": "Temperature and the threshold."
+        },
+        "action": {
+          "zh-CN": "拖动温度，观察曲线在门槛处的跳变。",
+          "zh-TW": "拖動溫度，觀察曲線在門檻處的跳變。",
+          "en": "Drag the temperature and watch the curve jump at the threshold."
+        },
+        "feedback": {
+          "zh-CN": "拼接点的实心 / 空心标记实时切换，数值同步。",
+          "zh-TW": "拼接點的實心 / 空心標記即時切換，數值同步。",
+          "en": "The solid / hollow marker at the joint switches live with the value."
+        },
+        "epiphany": {
+          "zh-CN": "先切门槛，再定边界归属，分段就清清楚楚。",
+          "zh-TW": "先切門檻，再定邊界歸屬，分段就清清楚楚。",
+          "en": "Cut at thresholds, assign the boundary, and the pieces are clear."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M062-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "f(x)=x+1（x<0），f(x)=2x（x≥0），则 f(−2)=？",
+            "zh-TW": "f(x)=x+1（x<0），f(x)=2x（x≥0），則 f(−2)=？",
+            "en": "With f(x) = x + 1 for x < 0 and f(x) = 2x for x ≥ 0, f(−2) = ?"
+          },
+          "options": {
+            "zh-CN": [
+              "−1",
+              "−4",
+              "2",
+              "1"
+            ],
+            "zh-TW": [
+              "−1",
+              "−4",
+              "2",
+              "1"
+            ],
+            "en": [
+              "−1",
+              "−4",
+              "2",
+              "1"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "−2<0 用第一段：−2+1=−1，正确。",
+              "−4 用了第二段，段选错了。",
+              "2 也用了第二段。",
+              "1 是 x=0 的值。"
+            ],
+            "zh-TW": [
+              "−2<0 用第一段：−2+1=−1，正確。",
+              "−4 用了第二段，段選錯了。",
+              "2 也用了第二段。",
+              "1 是 x=0 的值。"
+            ],
+            "en": [
+              "−2 < 0 uses the first piece: −2 + 1 = −1, correct.",
+              "−4 uses the wrong piece.",
+              "2 also uses the wrong piece.",
+              "1 is the value at x = 0."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "先看 x 落在哪段，再代入。",
+            "zh-TW": "先看 x 落在哪段，再代入。",
+            "en": "First pick the piece x falls in, then substitute."
+          }
+        },
+        {
+          "id": "M062-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "同上分段函数，f(3)=？",
+            "zh-TW": "同上分段函數，f(3)=？",
+            "en": "For the same function, f(3) = ?"
+          },
+          "options": {
+            "zh-CN": [
+              "6",
+              "4",
+              "3",
+              "2"
+            ],
+            "zh-TW": [
+              "6",
+              "4",
+              "3",
+              "2"
+            ],
+            "en": [
+              "6",
+              "4",
+              "3",
+              "2"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "3≥0 用第二段：2×3=6，正确。",
+              "4 用了第一段。",
+              "3 是输入。",
+              "2 是系数。"
+            ],
+            "zh-TW": [
+              "3≥0 用第二段：2×3=6，正確。",
+              "4 用了第一段。",
+              "3 是輸入。",
+              "2 是係數。"
+            ],
+            "en": [
+              "3 ≥ 0 uses the second piece: 2×3 = 6, correct.",
+              "4 uses the first piece.",
+              "3 is the input.",
+              "2 is the coefficient."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "3≥0，用 2x。",
+            "zh-TW": "3≥0，用 2x。",
+            "en": "3 ≥ 0, so use 2x."
+          }
+        },
+        {
+          "id": "M062-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "拼接点上的实心点表示？",
+            "zh-TW": "拼接點上的實心點表示？",
+            "en": "A solid dot at a joint means?"
+          },
+          "options": {
+            "zh-CN": [
+              "该点取到边界值",
+              "该点不取",
+              "没有定义",
+              "一定连续"
+            ],
+            "zh-TW": [
+              "該點取到邊界值",
+              "該點不取",
+              "沒有定義",
+              "一定連續"
+            ],
+            "en": [
+              "That point includes the boundary value",
+              "That point is excluded",
+              "It is undefined",
+              "It is always continuous"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "实心=取到，正确。",
+              "空心才是不取。",
+              "实心表示已定义。",
+              "实心不代表连续。"
+            ],
+            "zh-TW": [
+              "實心=取到，正確。",
+              "空心才是不取。",
+              "實心表示已定義。",
+              "實心不代表連續。"
+            ],
+            "en": [
+              "Solid means included, correct.",
+              "Hollow is excluded.",
+              "Solid means defined.",
+              "Solid does not imply continuity."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "实心取到，空心不取。",
+            "zh-TW": "實心取到，空心不取。",
+            "en": "Solid includes, hollow excludes."
+          }
+        }
+      ],
+      "duration": 72.795,
+      "sourceDuration": 72.795,
+      "videoPath": "/videos/M062.mp4",
+      "posterPath": "/videos/posters/M062.jpg",
+      "enSubtitlePath": "/videos/subtitles/M062.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "世界跨過特定門檻就會變臉",
+        "我們就得靠分段寒暑",
+        "溫度計直接卡死",
+        "用兩道虛線紮門切斷橫軸",
+        "劃分出三段完全獨立的區間",
+        "每個區間只派最對路的線段去管"
+      ]
+    },
+    {
+      "id": "course-M063",
+      "no": "M063",
+      "order": 63,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "062",
+      "rawTitle": "函数平移与对称的本质",
+      "title": {
+        "zh-CN": "函数平移与对称的本质",
+        "zh-TW": "函數平移與對稱的本質",
+        "en": "Shifts and Symmetry of Functions"
+      },
+      "summary": {
+        "zh-CN": "投篮换个起点，抛物线整体平移，弧度分毫不差；北京与悉尼的气温曲线上下对称。位置与朝向变了，弯曲的规律没变——85 分的喜与悲，全在心里的基准线。",
+        "zh-TW": "投籃換個起點，拋物線整體平移，弧度分毫不差；北京與悉尼的氣溫曲線上下對稱。位置與朝向變了，彎曲的規律沒變——85 分的喜與悲，全在心裡的基準線。",
+        "en": "Shoot from a new spot and the parabola shifts whole, same arc exactly; Beijing and Sydney's temperature curves mirror across the axis. Position and orientation change, the pattern does not: an 85 thrills or breaks you by your inner baseline."
+      },
+      "tags": [
+        {
+          "zh-CN": "平移",
+          "zh-TW": "平移",
+          "en": "Translation"
+        },
+        {
+          "zh-CN": "对称",
+          "zh-TW": "對稱",
+          "en": "Symmetry"
+        },
+        {
+          "zh-CN": "不变量",
+          "zh-TW": "不變量",
+          "en": "Invariants"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "图像整体平移或翻折时，形状与曲率保持不变。",
+          "zh-TW": "圖像整體平移或翻折時，形狀與曲率保持不變。",
+          "en": "Translating or reflecting a graph leaves its shape and curvature unchanged."
+        },
+        "rule": {
+          "zh-CN": "f(x−h) 右移 h、f(x)+k 上移 k；−f(x) 上下翻折、f(−x) 左右翻折。",
+          "zh-TW": "f(x−h) 右移 h、f(x)+k 上移 k；−f(x) 上下翻折、f(−x) 左右翻折。",
+          "en": "f(x − h) shifts right by h, f(x) + k up by k; −f(x) flips vertically, f(−x) horizontally."
+        },
+        "insight": {
+          "zh-CN": "客观分数没动，动的是预期基准线，情绪因此截然相反。",
+          "zh-TW": "客觀分數沒動，動的是預期基準線，情緒因此截然相反。",
+          "en": "The score is fixed; the expected baseline moves, and that flips the emotion."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "平移量 h、k 与翻折方向。",
+          "zh-TW": "平移量 h、k 與翻折方向。",
+          "en": "Shifts h, k and the flip direction."
+        },
+        "action": {
+          "zh-CN": "拖动图像，观察形状是否改变。",
+          "zh-TW": "拖動圖像，觀察形狀是否改變。",
+          "en": "Drag the graph and check whether the shape changes."
+        },
+        "feedback": {
+          "zh-CN": "原曲线与变换后曲线叠加，曲率读数始终一致。",
+          "zh-TW": "原曲線與變換後曲線疊加，曲率讀數始終一致。",
+          "en": "Overlaying original and transformed curves keeps curvature readings identical."
+        },
+        "epiphany": {
+          "zh-CN": "变的是位置，不变的是规律。",
+          "zh-TW": "變的是位置，不變的是規律。",
+          "en": "Position changes; the pattern does not."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M063-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "把 y=x² 向右平移 3 得到的解析式是？",
+            "zh-TW": "把 y=x² 向右平移 3 得到的解析式是？",
+            "en": "Shifting y = x² right by 3 gives?"
+          },
+          "options": {
+            "zh-CN": [
+              "y=(x−3)²",
+              "y=(x+3)²",
+              "y=x²+3",
+              "y=x²−3"
+            ],
+            "zh-TW": [
+              "y=(x−3)²",
+              "y=(x+3)²",
+              "y=x²+3",
+              "y=x²−3"
+            ],
+            "en": [
+              "y = (x − 3)²",
+              "y = (x + 3)²",
+              "y = x² + 3",
+              "y = x² − 3"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "右移减，正确。",
+              "这是左移。",
+              "这是上移。",
+              "这是下移。"
+            ],
+            "zh-TW": [
+              "右移減，正確。",
+              "這是左移。",
+              "這是上移。",
+              "這是下移。"
+            ],
+            "en": [
+              "Right shift subtracts, correct.",
+              "That is a left shift.",
+              "That is an upward shift.",
+              "That is a downward shift."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "右移 3：f(x−3)。",
+            "zh-TW": "右移 3：f(x−3)。",
+            "en": "Right 3: f(x − 3)."
+          }
+        },
+        {
+          "id": "M063-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=f(x) 与 y=−f(x) 的图像关于？",
+            "zh-TW": "y=f(x) 與 y=−f(x) 的圖像關於？",
+            "en": "The graphs of y = f(x) and y = −f(x) are mirror images across?"
+          },
+          "options": {
+            "zh-CN": [
+              "x 轴",
+              "y 轴",
+              "原点",
+              "直线 y=x"
+            ],
+            "zh-TW": [
+              "x 軸",
+              "y 軸",
+              "原點",
+              "直線 y=x"
+            ],
+            "en": [
+              "The x-axis",
+              "The y-axis",
+              "The origin",
+              "The line y = x"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "y 取相反数，上下翻折，正确。",
+              "关于 y 轴是 f(−x)。",
+              "关于原点是 −f(−x)。",
+              "关于 y=x 是互换坐标。"
+            ],
+            "zh-TW": [
+              "y 取相反數，上下翻折，正確。",
+              "關於 y 軸是 f(−x)。",
+              "關於原點是 −f(−x)。",
+              "關於 y=x 是互換坐標。"
+            ],
+            "en": [
+              "y is negated, a vertical flip, correct.",
+              "Across the y-axis is f(−x).",
+              "Across the origin is −f(−x).",
+              "Across y = x swaps coordinates."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "−f(x) 关于 x 轴翻折。",
+            "zh-TW": "−f(x) 關於 x 軸翻折。",
+            "en": "−f(x) flips across the x-axis."
+          }
+        },
+        {
+          "id": "M063-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "平移与对称改变的是图像的？",
+            "zh-TW": "平移與對稱改變的是圖像的？",
+            "en": "Shifts and symmetries change a graph's?"
+          },
+          "options": {
+            "zh-CN": [
+              "位置与朝向",
+              "曲率",
+              "形状",
+              "所有性质"
+            ],
+            "zh-TW": [
+              "位置與朝向",
+              "曲率",
+              "形狀",
+              "所有性質"
+            ],
+            "en": [
+              "Position and orientation",
+              "Curvature",
+              "Shape",
+              "All properties"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "形状不变，位置朝向变，正确。",
+              "曲率保持不变。",
+              "形状正是保持的。",
+              "并非全部改变。"
+            ],
+            "zh-TW": [
+              "形狀不變，位置朝向變，正確。",
+              "曲率保持不變。",
+              "形狀正是保持的。",
+              "並非全部改變。"
+            ],
+            "en": [
+              "Shape is fixed; position and orientation change, correct.",
+              "Curvature stays the same.",
+              "Shape is exactly what is preserved.",
+              "Not everything changes."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "平移对称是刚性变换，形状不变。",
+            "zh-TW": "平移對稱是剛性變換，形狀不變。",
+            "en": "Shifts and reflections are rigid, preserving shape."
+          }
+        }
+      ],
+      "duration": 73.654,
+      "sourceDuration": 73.654,
+      "videoPath": "/videos/M063.mp4",
+      "posterPath": "/videos/posters/M063.jpg",
+      "enSubtitlePath": "/videos/subtitles/M063.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "韓術圖像變幻 到底能幫我們看透什麼現實真相",
+        "遇到新情況 與其推翻重算 不如附用比曾規律",
+        "比如在操場上 當你往前跨出一步起跳投籃",
+        "籃球的拋物線在坐標系裡 整體向右 向上挪了一頸",
+        "弧度分毫不差 緊緊改變的起點",
+        "這在數學上叫做平移"
+      ]
+    },
+    {
+      "id": "course-M064",
+      "no": "M064",
+      "order": 64,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "063",
+      "rawTitle": "函数与不等式帮你找准反超门槛",
+      "title": {
+        "zh-CN": "函数与不等式帮你找准反超门槛",
+        "zh-TW": "函數與不等式幫你找準反超門檻",
+        "en": "Functions and Inequalities: Finding the Crossover"
+      },
+      "summary": {
+        "zh-CN": "电动车造时碳排放高，开久了却更低。两条线一交叉，谁在下方谁更优；叉点定分界、高低选最优，跨过门槛后答案就反过来。",
+        "zh-TW": "電動車造時碳排放高，開久了卻更低。兩條線一交叉，誰在下方誰更優；叉點定分界、高低選最優，跨過門檻後答案就反過來。",
+        "en": "An electric car pollutes more to build but less to run. Where two lines cross, the lower one wins; the crossing sets the boundary and height picks the best, so past the threshold the answer flips."
+      },
+      "tags": [
+        {
+          "zh-CN": "不等式",
+          "zh-TW": "不等式",
+          "en": "Inequality"
+        },
+        {
+          "zh-CN": "交点分界",
+          "zh-TW": "交點分界",
+          "en": "Crossing as boundary"
+        },
+        {
+          "zh-CN": "最优选择",
+          "zh-TW": "最優選擇",
+          "en": "Optimal choice"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "比较两条线的高低，就是解一个不等式。",
+          "zh-TW": "比較兩條線的高低，就是解一個不等式。",
+          "en": "Comparing which of two lines is lower is solving an inequality."
+        },
+        "rule": {
+          "zh-CN": "f(x)>g(x) 的解集就是 f 在 g 上方的那一段 x。",
+          "zh-TW": "f(x)>g(x) 的解集就是 f 在 g 上方的那一段 x。",
+          "en": "The solution set of f(x) > g(x) is the x-range where f lies above g."
+        },
+        "insight": {
+          "zh-CN": "门槛之前看起点，门槛之后看斜率，最优解随位置切换。",
+          "zh-TW": "門檻之前看起點，門檻之後看斜率，最優解隨位置切換。",
+          "en": "Before the threshold look at the start, after it the slope; the optimum switches with position."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两条成本线的起点与斜率。",
+          "zh-TW": "兩條成本線的起點與斜率。",
+          "en": "Two cost lines' starts and slopes."
+        },
+        "action": {
+          "zh-CN": "拖动里程，观察哪条线更低。",
+          "zh-TW": "拖動里程，觀察哪條線更低。",
+          "en": "Drag the distance and see which line is lower."
+        },
+        "feedback": {
+          "zh-CN": "交点坐标高亮，下方区间实时着色。",
+          "zh-TW": "交點坐標高亮，下方區間即時著色。",
+          "en": "The crossing is highlighted and the lower interval shaded live."
+        },
+        "epiphany": {
+          "zh-CN": "叉点定分界、高低选最优，一图就够。",
+          "zh-TW": "叉點定分界、高低選最優，一圖就夠。",
+          "en": "Crossing for the boundary, height for the pick: one graph is enough."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M064-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "不等式 2x+1>x+4 的解是？",
+            "zh-TW": "不等式 2x+1>x+4 的解是？",
+            "en": "The solution of 2x + 1 > x + 4 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "x>3",
+              "x<3",
+              "x>1",
+              "x<1"
+            ],
+            "zh-TW": [
+              "x>3",
+              "x<3",
+              "x>1",
+              "x<1"
+            ],
+            "en": [
+              "x > 3",
+              "x < 3",
+              "x > 1",
+              "x < 1"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "移项得 x>3，正确。",
+              "方向反了。",
+              "1 是截距。",
+              "1 是截距。"
+            ],
+            "zh-TW": [
+              "移項得 x>3，正確。",
+              "方向反了。",
+              "1 是截距。",
+              "1 是截距。"
+            ],
+            "en": [
+              "Rearranging gives x > 3, correct.",
+              "The direction is reversed.",
+              "1 is an intercept.",
+              "1 is an intercept."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "2x−x>4−1 ⇒ x>3。",
+            "zh-TW": "2x−x>4−1 ⇒ x>3。",
+            "en": "2x − x > 4 − 1, so x > 3."
+          }
+        },
+        {
+          "id": "M064-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "两条线交点 x=10，跨过后电动车（更平缓）线更低，说明？",
+            "zh-TW": "兩條線交點 x=10，跨過後電動車（更平緩）線更低，說明？",
+            "en": "Lines cross at x = 10; past it the electric (flatter) line is lower. This means?"
+          },
+          "options": {
+            "zh-CN": [
+              "里程超过 10 后电动车更优",
+              "电动车永远更优",
+              "燃油车永远更优",
+              "两者相同"
+            ],
+            "zh-TW": [
+              "里程超過 10 後電動車更優",
+              "電動車永遠更優",
+              "燃油車永遠更優",
+              "兩者相同"
+            ],
+            "en": [
+              "Beyond 10, the electric car is better",
+              "The electric car is always better",
+              "The petrol car is always better",
+              "They are equal"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "交点定分界，之后下方者更优，正确。",
+              "之前并非如此。",
+              "之后燃油车更差。",
+              "只在交点相等。"
+            ],
+            "zh-TW": [
+              "交點定分界，之後下方者更優，正確。",
+              "之前並非如此。",
+              "之後燃油車更差。",
+              "只在交點相等。"
+            ],
+            "en": [
+              "The crossing sets the boundary; the lower line wins after, correct.",
+              "Not before it.",
+              "The petrol car is worse after.",
+              "They are equal only at the crossing."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "叉点定分界，高低选最优。",
+            "zh-TW": "叉點定分界，高低選最優。",
+            "en": "The crossing sets the boundary; height picks the best."
+          }
+        },
+        {
+          "id": "M064-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "f(x)>g(x) 的解集，在图像上是？",
+            "zh-TW": "f(x)>g(x) 的解集，在圖像上是？",
+            "en": "On a graph, the solution of f(x) > g(x) is?"
+          },
+          "options": {
+            "zh-CN": [
+              "f 在 g 上方的 x 区间",
+              "f 与 g 的交点",
+              "f 在 g 下方的区间",
+              "两线的平均"
+            ],
+            "zh-TW": [
+              "f 在 g 上方的 x 區間",
+              "f 與 g 的交點",
+              "f 在 g 下方的區間",
+              "兩線的平均"
+            ],
+            "en": [
+              "The x-range where f is above g",
+              "The intersection of f and g",
+              "The range where f is below g",
+              "The average of the lines"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "上方即 f 更大，正确。",
+              "交点只是分界。",
+              "下方是 g 更大。",
+              "平均无意义。"
+            ],
+            "zh-TW": [
+              "上方即 f 更大，正確。",
+              "交點只是分界。",
+              "下方是 g 更大。",
+              "平均無意義。"
+            ],
+            "en": [
+              "Above means f is larger, correct.",
+              "The crossing is just the boundary.",
+              "Below is where g is larger.",
+              "An average is meaningless here."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "f>g ⇔ f 的图像在 g 上方。",
+            "zh-TW": "f>g ⇔ f 的圖像在 g 上方。",
+            "en": "f > g exactly where f's graph is above g's."
+          }
+        }
+      ],
+      "duration": 74.327,
+      "sourceDuration": 74.327,
+      "videoPath": "/videos/M064.mp4",
+      "posterPath": "/videos/posters/M064.jpg",
+      "enSubtitlePath": "/videos/subtitles/M064.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "初始碳排放远高于燃油车",
+        "到底开哪种对环境更友好",
+        "变成直角坐标系列的两条线",
+        "但每公里爬坡极其抖窍",
+        "而电动车起点高",
+        "方程能保我们精准算出"
+      ]
+    },
+    {
+      "id": "course-M065",
+      "no": "M065",
+      "order": 65,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "064",
+      "rawTitle": "函数最值：如何精准锁定“最省与最大”",
+      "title": {
+        "zh-CN": "函数最值：如何精准锁定“最省与最大”",
+        "zh-TW": "函數最值：如何精準鎖定「最省與最大」",
+        "en": "Extremes: Pinning Down “Cheapest and Largest”"
+      },
+      "summary": {
+        "zh-CN": "货轮开快了烧油、开慢了耗时，成本是一条先降后升的 U 形曲线，谷底就是最省钱的航速。可若理想谷底超过机器极限，最优点只能退回最近的边界墙。",
+        "zh-TW": "貨輪開快了燒油、開慢了耗時，成本是一條先降後升的 U 形曲線，谷底就是最省錢的航速。可若理想谷底超過機器極限，最優點只能退回最近的邊界牆。",
+        "en": "A cargo ship burns fuel when fast and wastes time when slow: cost is a U-shaped curve whose bottom is the cheapest speed. But if the ideal bottom exceeds the engine's limit, the best point retreats to the nearest boundary."
+      },
+      "tags": [
+        {
+          "zh-CN": "最值",
+          "zh-TW": "最值",
+          "en": "Extremum"
+        },
+        {
+          "zh-CN": "极值点",
+          "zh-TW": "極值點",
+          "en": "Turning point"
+        },
+        {
+          "zh-CN": "边界约束",
+          "zh-TW": "邊界約束",
+          "en": "Boundary constraint"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "互相拉扯的成本叠加成一条 U 形曲线，谷底就是理论最优。",
+          "zh-TW": "互相拉扯的成本疊加成一條 U 形曲線，谷底就是理論最優。",
+          "en": "Opposing costs add into a U-shaped curve whose bottom is the theoretical optimum."
+        },
+        "rule": {
+          "zh-CN": "先求极值点，再与现实边界比较；越界则取最近的边界值。",
+          "zh-TW": "先求極值點，再與現實邊界比較；越界則取最近的邊界值。",
+          "en": "Find the turning point, compare with real bounds, and clamp to the nearest boundary if it lies outside."
+        },
+        "insight": {
+          "zh-CN": "没有约束的最优只是理想；真正落地的答案，永远在曲线与围墙之间。",
+          "zh-TW": "沒有約束的最優只是理想；真正落地的答案，永遠在曲線與圍牆之間。",
+          "en": "An unconstrained optimum is only ideal; the answer that lands always sits between the curve and the wall."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "航速与两股成本。",
+          "zh-TW": "航速與兩股成本。",
+          "en": "Speed and the two costs."
+        },
+        "action": {
+          "zh-CN": "拖动航速，观察总成本曲线的谷底。",
+          "zh-TW": "拖動航速，觀察總成本曲線的谷底。",
+          "en": "Drag the speed and watch the total cost's valley."
+        },
+        "feedback": {
+          "zh-CN": "谷底与边界墙同时显示，越界时最优点贴墙。",
+          "zh-TW": "谷底與邊界牆同時顯示，越界時最優點貼牆。",
+          "en": "The valley and the wall show together; out of range, the optimum hugs the wall."
+        },
+        "epiphany": {
+          "zh-CN": "先找谷底，再看围墙，答案才真正能落地。",
+          "zh-TW": "先找谷底，再看圍牆，答案才真正能落地。",
+          "en": "Find the valley, then the wall, and the answer actually lands."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M065-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=x²−2x+3 的最小值是？",
+            "zh-TW": "y=x²−2x+3 的最小值是？",
+            "en": "The minimum of y = x² − 2x + 3 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "2",
+              "3",
+              "1",
+              "−2"
+            ],
+            "zh-TW": [
+              "2",
+              "3",
+              "1",
+              "−2"
+            ],
+            "en": [
+              "2",
+              "3",
+              "1",
+              "−2"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "顶点 x=1，y=1−2+3=2，正确。",
+              "3 是常数项。",
+              "1 是顶点横坐标。",
+              "−2 是 b 的相反数。"
+            ],
+            "zh-TW": [
+              "頂點 x=1，y=1−2+3=2，正確。",
+              "3 是常數項。",
+              "1 是頂點橫坐標。",
+              "−2 是 b 的相反數。"
+            ],
+            "en": [
+              "Vertex x = 1, y = 1 − 2 + 3 = 2, correct.",
+              "3 is the constant.",
+              "1 is the vertex x.",
+              "−2 is −b."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "顶点 (1,2)，a>0 取最小 2。",
+            "zh-TW": "頂點 (1,2)，a>0 取最小 2。",
+            "en": "Vertex (1, 2); with a > 0 the minimum is 2."
+          }
+        },
+        {
+          "id": "M065-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "理想谷底 x=5，但 x 最大只能取 3，最优点在？",
+            "zh-TW": "理想谷底 x=5，但 x 最大只能取 3，最優點在？",
+            "en": "The ideal valley is at x = 5 but x ≤ 3; the best point is?"
+          },
+          "options": {
+            "zh-CN": [
+              "x=3",
+              "x=5",
+              "x=0",
+              "x=8"
+            ],
+            "zh-TW": [
+              "x=3",
+              "x=5",
+              "x=0",
+              "x=8"
+            ],
+            "en": [
+              "x = 3",
+              "x = 5",
+              "x = 0",
+              "x = 8"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "越界就贴最近边界，正确。",
+              "5 不可行。",
+              "0 离谷底更远。",
+              "8 也越界。"
+            ],
+            "zh-TW": [
+              "越界就貼最近邊界，正確。",
+              "5 不可行。",
+              "0 離谷底更遠。",
+              "8 也越界。"
+            ],
+            "en": [
+              "Out of range, clamp to the nearest boundary, correct.",
+              "5 is infeasible.",
+              "0 is farther from the valley.",
+              "8 is also out of range."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "理想越界，取最近可行边界。",
+            "zh-TW": "理想越界，取最近可行邊界。",
+            "en": "When the ideal is out of range, take the nearest feasible boundary."
+          }
+        },
+        {
+          "id": "M065-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "U 形成本曲线的谷底代表？",
+            "zh-TW": "U 形成本曲線的谷底代表？",
+            "en": "The bottom of a U-shaped cost curve is?"
+          },
+          "options": {
+            "zh-CN": [
+              "最低成本点",
+              "最高成本点",
+              "拐点",
+              "零点"
+            ],
+            "zh-TW": [
+              "最低成本點",
+              "最高成本點",
+              "拐點",
+              "零點"
+            ],
+            "en": [
+              "The lowest cost",
+              "The highest cost",
+              "An inflection",
+              "A zero"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "谷底即最小，正确。",
+              "最高在两端。",
+              "谷底是极小值点。",
+              "未必为零。"
+            ],
+            "zh-TW": [
+              "谷底即最小，正確。",
+              "最高在兩端。",
+              "谷底是極小值點。",
+              "未必為零。"
+            ],
+            "en": [
+              "The valley is the minimum, correct.",
+              "The maximum is at the ends.",
+              "The valley is a minimum point.",
+              "It need not be zero."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "先降后升的转折即最小值。",
+            "zh-TW": "先降後升的轉折即最小值。",
+            "en": "Falling then rising marks the minimum."
+          }
+        }
+      ],
+      "duration": 74.722,
+      "sourceDuration": 74.722,
+      "videoPath": "/videos/M065.mp4",
+      "posterPath": "/videos/posters/M065.jpg",
+      "enSubtitlePath": "/videos/subtitles/M065.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "现实的成本总在互相拉扯",
+        "想省时间往往得多费油",
+        "数学里的函数最值能把你精准定位最优解",
+        "想想一艘货轮",
+        "开太快烧油 开太慢耗时间",
+        "航速定多少最划算"
+      ]
+    },
+    {
+      "id": "course-M066",
+      "no": "M066",
+      "order": 66,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "065",
+      "rawTitle": "连乘与减半",
+      "title": {
+        "zh-CN": "连乘与减半：指数为何骗过直觉",
+        "zh-TW": "連乘與減半：指數為何騙過直覺",
+        "en": "Growth and Halving: Why Exponents Fool Us"
+      },
+      "summary": {
+        "zh-CN": "水草每天翻倍，十天铺满半个池塘，再铺满整个只需一天。大脑习惯加法，总低估连乘；把加法与连乘画在一起，金色曲线很快把直尺甩在脚下。",
+        "zh-TW": "水草每天翻倍，十天鋪滿半個池塘，再鋪滿整個只需一天。大腦習慣加法，總低估連乘；把加法與連乘畫在一起，金色曲線很快把直尺甩在腳下。",
+        "en": "Weeds double daily: ten days for half the pond, one more for all of it. The brain is used to adding and underestimates multiplication; plot both and the golden curve soon leaves the ruler behind."
+      },
+      "tags": [
+        {
+          "zh-CN": "指数增长",
+          "zh-TW": "指數增長",
+          "en": "Exponential growth"
+        },
+        {
+          "zh-CN": "翻倍周期",
+          "zh-TW": "翻倍週期",
+          "en": "Doubling period"
+        },
+        {
+          "zh-CN": "减半衰减",
+          "zh-TW": "減半衰減",
+          "en": "Half-life decay"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "每次乘以同一个底数，增长会越来越快，衰减则越来越慢。",
+          "zh-TW": "每次乘以同一個底數，增長會越來越快，衰減則越來越慢。",
+          "en": "Multiplying by a fixed base each step accelerates growth and slows decay."
+        },
+        "rule": {
+          "zh-CN": "y=a·bˣ：b>1 增长、0<b<1 衰减，永远不越过零。",
+          "zh-TW": "y=a·bˣ：b>1 增長、0<b<1 衰減，永遠不越過零。",
+          "en": "y = a·bˣ: growth when b > 1, decay when 0 < b < 1, never crossing zero."
+        },
+        "insight": {
+          "zh-CN": "盯住翻倍周期、在早期出手，比等到曲线陡起才反应省十倍力气。",
+          "zh-TW": "盯住翻倍週期、在早期出手，比等到曲線陡起才反應省十倍力氣。",
+          "en": "Watch the doubling period and act early: tenfold less effort than reacting once the curve is steep."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "底数 b 与步数 x。",
+          "zh-TW": "底數 b 與步數 x。",
+          "en": "The base b and the steps x."
+        },
+        "action": {
+          "zh-CN": "拖动底数，比较连乘曲线与直线。",
+          "zh-TW": "拖動底數，比較連乘曲線與直線。",
+          "en": "Drag the base and compare the curve with a line."
+        },
+        "feedback": {
+          "zh-CN": "两条曲线同时绘制，交叉点实时标出。",
+          "zh-TW": "兩條曲線同時繪製，交叉點即時標出。",
+          "en": "Both curves are drawn and their crossing marked live."
+        },
+        "epiphany": {
+          "zh-CN": "加法看长度，连乘看底数，早一步省十倍。",
+          "zh-TW": "加法看長度，連乘看底數，早一步省十倍。",
+          "en": "Addition sees length, multiplication sees the base: one step early saves tenfold."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M066-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "水草每天翻倍，长满半个池塘用 10 天，长满整个池塘还要？",
+            "zh-TW": "水草每天翻倍，長滿半個池塘用 10 天，長滿整個池塘還要？",
+            "en": "Weeds double daily; half the pond takes 10 days. To fill it all takes?"
+          },
+          "options": {
+            "zh-CN": [
+              "再 1 天",
+              "再 10 天",
+              "再 5 天",
+              "再 20 天"
+            ],
+            "zh-TW": [
+              "再 1 天",
+              "再 10 天",
+              "再 5 天",
+              "再 20 天"
+            ],
+            "en": [
+              "1 more day",
+              "10 more days",
+              "5 more days",
+              "20 more days"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "半池再翻倍即满池，正确。",
+              "翻倍不需再 10 天。",
+              "5 天是线性错觉。",
+              "20 天更是线性错觉。"
+            ],
+            "zh-TW": [
+              "半池再翻倍即滿池，正確。",
+              "翻倍不需再 10 天。",
+              "5 天是線性錯覺。",
+              "20 天更是線性錯覺。"
+            ],
+            "en": [
+              "Half doubles to full, correct.",
+              "Doubling does not take 10 more.",
+              "5 days is a linear illusion.",
+              "20 days is even more so."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "每天翻倍，半池到满池只需一天。",
+            "zh-TW": "每天翻倍，半池到滿池只需一天。",
+            "en": "Doubling daily, half to full is one day."
+          }
+        },
+        {
+          "id": "M066-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=2ˣ 在 x=4 时等于？",
+            "zh-TW": "y=2ˣ 在 x=4 時等於？",
+            "en": "y = 2ˣ at x = 4 equals?"
+          },
+          "options": {
+            "zh-CN": [
+              "16",
+              "8",
+              "32",
+              "4"
+            ],
+            "zh-TW": [
+              "16",
+              "8",
+              "32",
+              "4"
+            ],
+            "en": [
+              "16",
+              "8",
+              "32",
+              "4"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "2⁴=16，正确。",
+              "8 是 2³。",
+              "32 是 2⁵。",
+              "4 是 x。"
+            ],
+            "zh-TW": [
+              "2⁴=16，正確。",
+              "8 是 2³。",
+              "32 是 2⁵。",
+              "4 是 x。"
+            ],
+            "en": [
+              "2⁴ = 16, correct.",
+              "8 is 2³.",
+              "32 is 2⁵.",
+              "4 is x."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "2⁴=2×2×2×2=16。",
+            "zh-TW": "2⁴=2×2×2×2=16。",
+            "en": "2⁴ = 2×2×2×2 = 16."
+          }
+        },
+        {
+          "id": "M066-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "y=(1/2)ˣ 随 x 增大？",
+            "zh-TW": "y=(1/2)ˣ 隨 x 增大？",
+            "en": "As x grows, y = (1/2)ˣ?"
+          },
+          "options": {
+            "zh-CN": [
+              "递减但不为零",
+              "递增",
+              "变为负数",
+              "等于零"
+            ],
+            "zh-TW": [
+              "遞減但不為零",
+              "遞增",
+              "變為負數",
+              "等於零"
+            ],
+            "en": [
+              "Decreases but never reaches zero",
+              "Increases",
+              "Turns negative",
+              "Equals zero"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "底数在 0 与 1 之间，递减趋零，正确。",
+              "底数小于 1。",
+              "恒为正。",
+              "只在极限为零。"
+            ],
+            "zh-TW": [
+              "底數在 0 與 1 之間，遞減趨零，正確。",
+              "底數小於 1。",
+              "恆為正。",
+              "只在極限為零。"
+            ],
+            "en": [
+              "Base between 0 and 1, decaying toward zero, correct.",
+              "The base is below 1.",
+              "It stays positive.",
+              "Only in the limit."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "0<底数<1 时递减且恒正。",
+            "zh-TW": "0<底數<1 時遞減且恆正。",
+            "en": "With 0 < base < 1 it decays and stays positive."
+          }
+        }
+      ],
+      "duration": 68.986,
+      "sourceDuration": 68.986,
+      "videoPath": "/videos/M066.mp4",
+      "posterPath": "/videos/posters/M066.jpg",
+      "enSubtitlePath": "/videos/subtitles/M066.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "池塘里的水草每天面积翻一倍",
+        "长满半个池塘要十天",
+        "彻底铺满还要懂多久",
+        "只需多等一天",
+        "第十一天水面就会被彻底吞没",
+        "人的大脑习惯了每次多一点的加法"
+      ]
+    },
+    {
+      "id": "course-M067",
+      "no": "M067",
+      "order": 67,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "066",
+      "rawTitle": "乘方压缩尺：如何将万倍差异画进一张图",
+      "title": {
+        "zh-CN": "乘方压缩尺：如何将万倍差异画进一张图",
+        "zh-TW": "乘方壓縮尺：如何將萬倍差異畫進一張圖",
+        "en": "The Log Ruler: Fitting Million-fold Gaps on One Chart"
+      },
+      "summary": {
+        "zh-CN": "蚂蚁与大象差五百万倍，画在同一张纸上大象冲出屏幕、蚂蚁压成细缝。改用对数尺，只数连乘的次数，冲天曲线瞬间被压成等距直线。",
+        "zh-TW": "螞蟻與大象差五百萬倍，畫在同一張紙上大象衝出螢幕、螞蟻壓成細縫。改用對數尺，只數連乘的次數，沖天曲線瞬間被壓成等距直線。",
+        "en": "An ant and an elephant differ five-million-fold: on one grid the elephant shoots off-screen and the ant flattens to a sliver. A log ruler counts only the multiplications, compressing the soaring curve into an evenly spaced line."
+      },
+      "tags": [
+        {
+          "zh-CN": "对数刻度",
+          "zh-TW": "對數刻度",
+          "en": "Logarithmic scale"
+        },
+        {
+          "zh-CN": "压缩尺",
+          "zh-TW": "壓縮尺",
+          "en": "Compressed ruler"
+        },
+        {
+          "zh-CN": "数量级",
+          "zh-TW": "數量級",
+          "en": "Orders of magnitude"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "跨越多数量级的数据，用对数刻度只记录连乘的次数。",
+          "zh-TW": "跨越多數量級的數據，用對數刻度只記錄連乘的次數。",
+          "en": "For data spanning many orders of magnitude, a log scale records only the multiplications."
+        },
+        "rule": {
+          "zh-CN": "log₁₀10=1、log₁₀100=2：每进一位只加一格。",
+          "zh-TW": "log₁₀10=1、log₁₀100=2：每進一位只加一格。",
+          "en": "log₁₀10 = 1, log₁₀100 = 2: each decade adds one step."
+        },
+        "insight": {
+          "zh-CN": "地震五级到七级看着只差两格，能量却暴增上千倍：刻度会隐藏真实的量级。",
+          "zh-TW": "地震五級到七級看著只差兩格，能量卻暴增上千倍：刻度會隱藏真實的量級。",
+          "en": "Magnitude five to seven looks like two steps, yet the energy jumps a thousandfold: scales hide real magnitude."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "原始数值与对数刻度。",
+          "zh-TW": "原始數值與對數刻度。",
+          "en": "Raw values and the log scale."
+        },
+        "action": {
+          "zh-CN": "切换线性 / 对数，观察图形如何展开。",
+          "zh-TW": "切換線性 / 對數，觀察圖形如何展開。",
+          "en": "Toggle linear / log and watch the shape unfold."
+        },
+        "feedback": {
+          "zh-CN": "每格代表的倍数实时标注，数值同步。",
+          "zh-TW": "每格代表的倍數即時標註，數值同步。",
+          "en": "The multiplier per step is labelled live with the value."
+        },
+        "epiphany": {
+          "zh-CN": "跨数量级的比较，用对数尺才看得见结构。",
+          "zh-TW": "跨數量級的比較，用對數尺才看得見結構。",
+          "en": "Only a log ruler shows structure across orders of magnitude."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M067-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "log₁₀1000 等于？",
+            "zh-TW": "log₁₀1000 等於？",
+            "en": "log₁₀1000 equals?"
+          },
+          "options": {
+            "zh-CN": [
+              "3",
+              "100",
+              "10",
+              "30"
+            ],
+            "zh-TW": [
+              "3",
+              "100",
+              "10",
+              "30"
+            ],
+            "en": [
+              "3",
+              "100",
+              "10",
+              "30"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "10³=1000，正确。",
+              "100 不是指数。",
+              "10 是底数。",
+              "30 无依据。"
+            ],
+            "zh-TW": [
+              "10³=1000，正確。",
+              "100 不是指數。",
+              "10 是底數。",
+              "30 無依據。"
+            ],
+            "en": [
+              "10³ = 1000, correct.",
+              "100 is not the exponent.",
+              "10 is the base.",
+              "30 has no basis."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "1000=10³ ⇒ log=3。",
+            "zh-TW": "1000=10³ ⇒ log=3。",
+            "en": "1000 = 10³, so log = 3."
+          }
+        },
+        {
+          "id": "M067-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "对数刻度上每增加 1 格，真实数值？",
+            "zh-TW": "對數刻度上每增加 1 格，真實數值？",
+            "en": "On a log scale, one more step multiplies the value by?"
+          },
+          "options": {
+            "zh-CN": [
+              "乘以 10（以 10 为底）",
+              "增加 1",
+              "增加 10",
+              "乘以 1"
+            ],
+            "zh-TW": [
+              "乘以 10（以 10 為底）",
+              "增加 1",
+              "增加 10",
+              "乘以 1"
+            ],
+            "en": [
+              "×10 for base 10",
+              "+1",
+              "+10",
+              "×1"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "每格代表一个数量级，正确。",
+              "是乘法不是加法。",
+              "是十倍不是加上十。",
+              "乘以 1 不变，错。"
+            ],
+            "zh-TW": [
+              "每格代表一個數量級，正確。",
+              "是乘法不是加法。",
+              "是十倍不是加上十。",
+              "乘以 1 不變，錯。"
+            ],
+            "en": [
+              "Each step is one order of magnitude, correct.",
+              "It is multiplicative.",
+              "Ten times, not plus ten.",
+              "×1 would change nothing."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "对数刻度每格 ×10。",
+            "zh-TW": "對數刻度每格 ×10。",
+            "en": "Each log step multiplies by 10."
+          }
+        },
+        {
+          "id": "M067-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "地震 5 级到 7 级，能量大约？",
+            "zh-TW": "地震 5 級到 7 級，能量大約？",
+            "en": "From magnitude 5 to 7, the energy roughly?"
+          },
+          "options": {
+            "zh-CN": [
+              "暴增上千倍",
+              "只增 2 倍",
+              "不变",
+              "减半"
+            ],
+            "zh-TW": [
+              "暴增上千倍",
+              "只增 2 倍",
+              "不變",
+              "減半"
+            ],
+            "en": [
+              "Jumped over a thousandfold",
+              "Only doubled",
+              "Unchanged",
+              "Halved"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "每级能量差约 32 倍，两级上千倍，正确。",
+              "2 只是刻度差。",
+              "能量确实变化。",
+              "是增加不是减半。"
+            ],
+            "zh-TW": [
+              "每級能量差約 32 倍，兩級上千倍，正確。",
+              "2 只是刻度差。",
+              "能量確實變化。",
+              "是增加不是減半。"
+            ],
+            "en": [
+              "Each magnitude is about 32×, so two is over a thousand, correct.",
+              "2 is only the scale difference.",
+              "Energy does change.",
+              "It increases, not halves."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "刻度差 2，能量差约 32²≈1000。",
+            "zh-TW": "刻度差 2，能量差約 32²≈1000。",
+            "en": "Two steps is about 32² ≈ 1000×."
+          }
+        }
+      ],
+      "duration": 77.694,
+      "sourceDuration": 77.694,
+      "videoPath": "/videos/M067.mp4",
+      "posterPath": "/videos/posters/M067.jpg",
+      "enSubtitlePath": "/videos/subtitles/M067.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "怎么把相差几百万倍的巨大变化",
+        "会瞬间摧毁普通的做标志",
+        "把一颗的蚂蚁和五百万颗的大象",
+        "大象的注重图会高高冲出屏幕",
+        "蚂蚁则被死死压在最底部",
+        "基于成方的压缩尺"
+      ]
+    },
+    {
+      "id": "course-M068",
+      "no": "M068",
+      "order": 68,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "067",
+      "rawTitle": "动点函数：用曲线还原世界的隐藏真相",
+      "title": {
+        "zh-CN": "动点函数：用曲线还原世界的隐藏真相",
+        "zh-TW": "動點函數：用曲線還原世界的隱藏真相",
+        "en": "Moving-Point Functions: Curves That Reveal Shape"
+      },
+      "summary": {
+        "zh-CN": "让动点沿长方形边缘匀速走动，下方记录面积：走竖边时面积直线上升，越过顶点转横向时高度锁死、图像立刻走平。曲线拐几个弯，物体就有几条边。",
+        "zh-TW": "讓動點沿長方形邊緣勻速走動，下方記錄面積：走豎邊時面積直線上升，越過頂點轉橫向時高度鎖死、圖像立刻走平。曲線拐幾個彎，物體就有幾條邊。",
+        "en": "Let a point walk a rectangle's edge at constant speed, recording area below: area climbs straight along a vertical edge, then locks flat once it turns sideways. Count the bends and you know the edges."
+      },
+      "tags": [
+        {
+          "zh-CN": "动点",
+          "zh-TW": "動點",
+          "en": "Moving point"
+        },
+        {
+          "zh-CN": "面积函数",
+          "zh-TW": "面積函數",
+          "en": "Area function"
+        },
+        {
+          "zh-CN": "拐点",
+          "zh-TW": "拐點",
+          "en": "Corner"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "动点位置与某个量（如面积）之间的对应，本身就是一条函数曲线。",
+          "zh-TW": "動點位置與某個量（如面積）之間的對應，本身就是一條函數曲線。",
+          "en": "The link between a moving point and a quantity like area is itself a function curve."
+        },
+        "rule": {
+          "zh-CN": "沿直线边匀速移动，面积按一次函数变；同时改变两个方向，则变成抛物线。",
+          "zh-TW": "沿直線邊勻速移動，面積按一次函數變；同時改變兩個方向，則變成拋物線。",
+          "en": "Along a straight edge area is linear; when two directions change at once it becomes a parabola."
+        },
+        "insight": {
+          "zh-CN": "曲线上的每个拐点，都对应物体的一处真实边界；天文学家正是靠亮度曲线拐点算出不可见行星。",
+          "zh-TW": "曲線上的每個拐點，都對應物體的一處真實邊界；天文學家正是靠亮度曲線拐點算出不可見行星。",
+          "en": "Each bend matches a real edge; astronomers size up invisible planets exactly this way, from kinks in a brightness curve."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形的形状与动点速度。",
+          "zh-TW": "圖形的形狀與動點速度。",
+          "en": "The shape and the point's speed."
+        },
+        "action": {
+          "zh-CN": "切换长方形 / 斜边形，观察面积曲线。",
+          "zh-TW": "切換長方形 / 斜邊形，觀察面積曲線。",
+          "en": "Switch rectangle / slanted shape and watch the area curve."
+        },
+        "feedback": {
+          "zh-CN": "动点与曲线同步移动，拐点高亮。",
+          "zh-TW": "動點與曲線同步移動，拐點高亮。",
+          "en": "The point and curve move together, corners highlighted."
+        },
+        "epiphany": {
+          "zh-CN": "数拐点、看直弯，就能反推形状。",
+          "zh-TW": "數拐點、看直彎，就能反推形狀。",
+          "en": "Count bends and read straight or curved to recover the shape."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M068-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "动点沿长方形竖边匀速上移，面积图像是？",
+            "zh-TW": "動點沿長方形豎邊勻速上移，面積圖像是？",
+            "en": "A point climbs a rectangle's vertical edge; the area graph is?"
+          },
+          "options": {
+            "zh-CN": [
+              "一条上升直线",
+              "一条水平线",
+              "抛物线",
+              "下降曲线"
+            ],
+            "zh-TW": [
+              "一條上升直線",
+              "一條水平線",
+              "拋物線",
+              "下降曲線"
+            ],
+            "en": [
+              "A rising straight line",
+              "A horizontal line",
+              "A parabola",
+              "A falling curve"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "底不变高匀速增，面积线性上升，正确。",
+              "水平是高度不变。",
+              "只有一个方向变，不是二次。",
+              "面积在增加。"
+            ],
+            "zh-TW": [
+              "底不變高勻速增，面積線性上升，正確。",
+              "水平是高度不變。",
+              "只有一個方向變，不是二次。",
+              "面積在增加。"
+            ],
+            "en": [
+              "Width fixed, height growing evenly, so area rises linearly, correct.",
+              "Horizontal means height fixed.",
+              "Only one direction changes, so not quadratic.",
+              "Area is increasing."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "面积=底×高，高匀速增则线性。",
+            "zh-TW": "面積=底×高，高勻速增則線性。",
+            "en": "Area = base × height; with height rising evenly, it is linear."
+          }
+        },
+        {
+          "id": "M068-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "动点越过长方形顶点开始横向移动，面积图像？",
+            "zh-TW": "動點越過長方形頂點開始橫向移動，面積圖像？",
+            "en": "Once the point rounds the corner and moves sideways, the area graph?"
+          },
+          "options": {
+            "zh-CN": [
+              "立刻走平",
+              "继续上升变陡",
+              "变成下降",
+              "消失"
+            ],
+            "zh-TW": [
+              "立刻走平",
+              "繼續上升變陡",
+              "變成下降",
+              "消失"
+            ],
+            "en": [
+              "Flattens at once",
+              "Keeps rising steeper",
+              "Turns downward",
+              "Disappears"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "高度锁死，面积不变，正确。",
+              "高度不变，不会更陡。",
+              "面积不变不会降。",
+              "图像仍存在。"
+            ],
+            "zh-TW": [
+              "高度鎖死，面積不變，正確。",
+              "高度不變，不會更陡。",
+              "面積不變不會降。",
+              "圖像仍存在。"
+            ],
+            "en": [
+              "Height is locked, so area holds, correct.",
+              "Height fixed, so no steeper rise.",
+              "It does not fall.",
+              "The graph still exists."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "只有底在变、高不变，面积不变。",
+            "zh-TW": "只有底在變、高不變，面積不變。",
+            "en": "Only the base changes while height is fixed, so area holds."
+          }
+        },
+        {
+          "id": "M068-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "面积曲线上的拐点对应？",
+            "zh-TW": "面積曲線上的拐點對應？",
+            "en": "A corner in the area curve corresponds to?"
+          },
+          "options": {
+            "zh-CN": [
+              "物体的真实边界 / 顶点",
+              "零点",
+              "最大值",
+              "无关点"
+            ],
+            "zh-TW": [
+              "物體的真實邊界 / 頂點",
+              "零點",
+              "最大值",
+              "無關點"
+            ],
+            "en": [
+              "A real edge or vertex of the object",
+              "A zero",
+              "A maximum",
+              "An irrelevant point"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "方向切换处即物理边界，正确。",
+              "未必为零。",
+              "未必是最大。",
+              "恰恰相关。"
+            ],
+            "zh-TW": [
+              "方向切換處即物理邊界，正確。",
+              "未必為零。",
+              "未必是最大。",
+              "恰恰相關。"
+            ],
+            "en": [
+              "The point where direction switches is a physical edge, correct.",
+              "Not necessarily zero.",
+              "Not necessarily the max.",
+              "It is exactly relevant."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "拐点 = 运动方向改变 = 真实边界。",
+            "zh-TW": "拐點 = 運動方向改變 = 真實邊界。",
+            "en": "A corner means the motion changed direction, a real edge."
+          }
+        }
+      ],
+      "duration": 74.931,
+      "sourceDuration": 74.931,
+      "videoPath": "/videos/M068.mp4",
+      "posterPath": "/videos/posters/M068.jpg",
+      "enSubtitlePath": "/videos/subtitles/M068.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "坐在公园场上看着陌生人走近又走远",
+        "两人之间的距离恰好画出一条微自行轍线",
+        "这些起伏的数学曲线究竟是怎么泄露事物隐藏的真实形状呢?",
+        "我们把复杂的现实变成极简的长方形",
+        "让动点沿着边缘匀速走动",
+        "在下方记录面积"
+      ]
+    },
+    {
+      "id": "course-M069",
+      "no": "M069",
+      "order": 69,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "068",
+      "rawTitle": "散点图与趋势线：别被生活中的随机波动骗了",
+      "title": {
+        "zh-CN": "散点图与趋势线：别被随机波动骗了",
+        "zh-TW": "散點圖與趨勢線：別被隨機波動騙了",
+        "en": "Scatter Plots and Trend Lines: Don't Be Fooled"
+      },
+      "summary": {
+        "zh-CN": "超高分之后往往回落，人们误以为是“被表扬后骄傲了”。散点加一条趋势线，让总距离最短，看清那只是运气回归真实水平，而非骄傲。",
+        "zh-TW": "超高分之後往往回落，人們誤以為是「被表揚後驕傲了」。散點加一條趨勢線，讓總距離最短，看清那只是運氣回歸真實水平，而非驕傲。",
+        "en": "After an outlier high the next score drops, and people blame pride. A trend line through the scatter, keeping total distance shortest, shows it is luck regressing to your true level."
+      },
+      "tags": [
+        {
+          "zh-CN": "散点图",
+          "zh-TW": "散點圖",
+          "en": "Scatter plot"
+        },
+        {
+          "zh-CN": "趋势线",
+          "zh-TW": "趨勢線",
+          "en": "Trend line"
+        },
+        {
+          "zh-CN": "回归",
+          "zh-TW": "回歸",
+          "en": "Regression"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "数据散成点云时，用一条趋势线概括整体走向。",
+          "zh-TW": "數據散成點雲時，用一條趨勢線概括整體走向。",
+          "en": "When data scatter into a cloud, a trend line summarises the overall direction."
+        },
+        "rule": {
+          "zh-CN": "趋势线让所有点到线的距离平方和最小（最小二乘）。",
+          "zh-TW": "趨勢線讓所有點到線的距離平方和最小（最小二乘）。",
+          "en": "The trend line minimises the sum of squared distances (least squares)."
+        },
+        "insight": {
+          "zh-CN": "极端点会骗人，回落常是向真实水平的自然回归，而非因果。",
+          "zh-TW": "極端點會騙人，回落常是向真實水平的自然回歸，而非因果。",
+          "en": "Outliers mislead; a drop is often natural regression to the true level, not a cause."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "一组散点与趋势线。",
+          "zh-TW": "一組散點與趨勢線。",
+          "en": "A cloud of points and a trend line."
+        },
+        "action": {
+          "zh-CN": "拖动趋势线，观察总距离如何变化。",
+          "zh-TW": "拖動趨勢線，觀察總距離如何變化。",
+          "en": "Drag the trend line and watch the total distance change."
+        },
+        "feedback": {
+          "zh-CN": "距离平方和实时显示，最小时线变蓝。",
+          "zh-TW": "距離平方和即時顯示，最小時線變藍。",
+          "en": "The squared-distance sum shows live, turning blue at its minimum."
+        },
+        "epiphany": {
+          "zh-CN": "趋势线讲整体，单点只讲运气。",
+          "zh-TW": "趨勢線講整體，單點只講運氣。",
+          "en": "The trend line tells the whole; a single point tells luck."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M069-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "趋势线的常用画法使什么最小？",
+            "zh-TW": "趨勢線的常用畫法使什麼最小？",
+            "en": "The usual trend line minimises what?"
+          },
+          "options": {
+            "zh-CN": [
+              "各点到线的距离平方和",
+              "点的个数",
+              "最大点",
+              "横坐标之和"
+            ],
+            "zh-TW": [
+              "各點到線的距離平方和",
+              "點的個數",
+              "最大點",
+              "橫坐標之和"
+            ],
+            "en": [
+              "The sum of squared distances",
+              "The number of points",
+              "The largest point",
+              "The sum of x-coordinates"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "最小二乘，正确。",
+              "点数固定。",
+              "不是看最大点。",
+              "与横坐标和无直接关系。"
+            ],
+            "zh-TW": [
+              "最小二乘，正確。",
+              "點數固定。",
+              "不是看最大點。",
+              "與橫坐標和無直接關係。"
+            ],
+            "en": [
+              "Least squares, correct.",
+              "The count is fixed.",
+              "It does not chase the largest.",
+              "Unrelated to the sum of x."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "最小二乘：距离平方和最小。",
+            "zh-TW": "最小二乘：距離平方和最小。",
+            "en": "Least squares: the smallest sum of squared distances."
+          }
+        },
+        {
+          "id": "M069-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "超高分后回落，最可能的原因？",
+            "zh-TW": "超高分後回落，最可能的原因？",
+            "en": "After an outlier high, the drop is most likely?"
+          },
+          "options": {
+            "zh-CN": [
+              "运气回归真实水平",
+              "被表扬后骄傲",
+              "训练减少",
+              "数据造假"
+            ],
+            "zh-TW": [
+              "運氣回歸真實水平",
+              "被表揚後驕傲",
+              "訓練減少",
+              "數據造假"
+            ],
+            "en": [
+              "Luck regressing to the true level",
+              "Pride after praise",
+              "Less training",
+              "Data faked"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "极端值自然回落，正确。",
+              "常是错觉。",
+              "未必。",
+              "无证据不臆断。"
+            ],
+            "zh-TW": [
+              "極端值自然回落，正確。",
+              "常是錯覺。",
+              "未必。",
+              "無證據不臆斷。"
+            ],
+            "en": [
+              "Extremes naturally regress, correct.",
+              "That is often the illusion.",
+              "Not necessarily.",
+              "No evidence for that."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "极端值回落多为统计回归。",
+            "zh-TW": "極端值回落多為統計回歸。",
+            "en": "An extreme's drop is usually regression."
+          }
+        },
+        {
+          "id": "M069-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "数据散成点云，趋势线大致水平，说明？",
+            "zh-TW": "數據散成點雲，趨勢線大致水平，說明？",
+            "en": "The points scatter and the trend line is nearly flat, meaning?"
+          },
+          "options": {
+            "zh-CN": [
+              "两量几乎无关联",
+              "强正相关",
+              "强负相关",
+              "完全相等"
+            ],
+            "zh-TW": [
+              "兩量幾乎無關聯",
+              "強正相關",
+              "強負相關",
+              "完全相等"
+            ],
+            "en": [
+              "Little relation between them",
+              "Strong positive correlation",
+              "Strong negative correlation",
+              "Exactly equal"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "斜率近零，无趋势，正确。",
+              "正相关需上升。",
+              "负相关需下降。",
+              "点是分散的。"
+            ],
+            "zh-TW": [
+              "斜率近零，無趨勢，正確。",
+              "正相關需上升。",
+              "負相關需下降。",
+              "點是分散的。"
+            ],
+            "en": [
+              "Near-zero slope, no trend, correct.",
+              "Positive needs a rise.",
+              "Negative needs a fall.",
+              "The points are scattered."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "斜率近零 = 无明显关联。",
+            "zh-TW": "斜率近零 = 無明顯關聯。",
+            "en": "A near-zero slope means no clear relation."
+          }
+        }
+      ],
+      "duration": 75.349,
+      "sourceDuration": 75.349,
+      "videoPath": "/videos/M069.mp4",
+      "posterPath": "/videos/posters/M069.jpg",
+      "enSubtitlePath": "/videos/subtitles/M069.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "偶然投出超长的高分后,下一次往往会自然退步。",
+        "人们常把这种起伏,错当成被表扬后骄傲了。",
+        "别被直觉骗了,三点图和趋势线能帮你看清真相。",
+        "真实数据,绝不会像刻本那样排成完美的直线。",
+        "每次投篮都会受手感干扰,散落成乱跳的点云。",
+        "想找回规律,不需要把每个点都硬连起来,"
+      ]
+    },
+    {
+      "id": "course-M070",
+      "no": "M070",
+      "order": 70,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "069",
+      "rawTitle": "识破假因果：找出背后的隐藏变量",
+      "title": {
+        "zh-CN": "识破假因果：找出背后的隐藏变量",
+        "zh-TW": "識破假因果：找出背後的隱藏變量",
+        "en": "Spotting False Cause: The Hidden Variable"
+      },
+      "summary": {
+        "zh-CN": "冰激凌卖得多，晒伤也多——难道冰激凌害人？两者头顶躲着同一个推手：气温。把气温钉死在 25 度再推销量，晒伤纹丝不动，假因果线当场断裂。",
+        "zh-TW": "冰激凌賣得多，曬傷也多——難道冰激凌害人？兩者頭頂躲著同一個推手：氣溫。把氣溫釘死在 25 度再推銷量，曬傷紋絲不動，假因果線當場斷裂。",
+        "en": "More ice cream, more sunburn: is ice cream the villain? Both share one driver, temperature. Pin it at 25 degrees and push sales up, and sunburn stays put, snapping the false causal link."
+      },
+      "tags": [
+        {
+          "zh-CN": "相关",
+          "zh-TW": "相關",
+          "en": "Correlation"
+        },
+        {
+          "zh-CN": "因果",
+          "zh-TW": "因果",
+          "en": "Causation"
+        },
+        {
+          "zh-CN": "控制变量",
+          "zh-TW": "控制變量",
+          "en": "Control variable"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "两个量同步变化，只说明相关，未必有因果。",
+          "zh-TW": "兩個量同步變化，只說明相關，未必有因果。",
+          "en": "Two quantities moving together show correlation, not necessarily cause."
+        },
+        "rule": {
+          "zh-CN": "控制变量法：固定第三个量，再看两者是否仍有联系。",
+          "zh-TW": "控制變量法：固定第三個量，再看兩者是否仍有聯繫。",
+          "en": "Control the third variable, then check whether the link survives."
+        },
+        "insight": {
+          "zh-CN": "面对同步的数据，先找共同推手，再谈因果。",
+          "zh-TW": "面對同步的數據，先找共同推手，再談因果。",
+          "en": "Facing data in step, look for the common driver before claiming cause."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两个观察量与一个隐藏变量。",
+          "zh-TW": "兩個觀察量與一個隱藏變量。",
+          "en": "Two observed quantities and a hidden variable."
+        },
+        "action": {
+          "zh-CN": "拖动温度，观察销量与晒伤的同步变化。",
+          "zh-TW": "拖動溫度，觀察銷量與曬傷的同步變化。",
+          "en": "Drag temperature and watch sales and sunburn move together."
+        },
+        "feedback": {
+          "zh-CN": "固定温度后再推销量，晒伤曲线保持不动。",
+          "zh-TW": "固定溫度後再推銷量，曬傷曲線保持不動。",
+          "en": "Fix temperature, push sales, and sunburn stays flat."
+        },
+        "epiphany": {
+          "zh-CN": "相关只是结伴，控制变量才辨因果。",
+          "zh-TW": "相關只是結伴，控制變量才辨因果。",
+          "en": "Correlation is company; control is what tells cause."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M070-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "冰激凌销量与晒伤人数同步上升，最可能的隐藏推手？",
+            "zh-TW": "冰激凌銷量與曬傷人數同步上升，最可能的隱藏推手？",
+            "en": "Ice cream sales and sunburn rise together; the likeliest hidden driver?"
+          },
+          "options": {
+            "zh-CN": [
+              "气温",
+              "冰激凌",
+              "晒伤",
+              "价格"
+            ],
+            "zh-TW": [
+              "氣溫",
+              "冰激凌",
+              "曬傷",
+              "價格"
+            ],
+            "en": [
+              "Temperature",
+              "Ice cream",
+              "Sunburn",
+              "Price"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "高温同时拉动二者，正确。",
+              "冰激凌不直接致晒伤。",
+              "晒伤不拉高冰激凌。",
+              "价格不是主因。"
+            ],
+            "zh-TW": [
+              "高溫同時拉動二者，正確。",
+              "冰激凌不直接致曬傷。",
+              "曬傷不拉高冰激凌。",
+              "價格不是主因。"
+            ],
+            "en": [
+              "Heat drives both, correct.",
+              "Ice cream does not cause sunburn.",
+              "Sunburn does not raise sales.",
+              "Price is not the main driver."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "共同推手是气温。",
+            "zh-TW": "共同推手是氣溫。",
+            "en": "The common driver is temperature."
+          }
+        },
+        {
+          "id": "M070-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "控制变量法的核心是？",
+            "zh-TW": "控制變量法的核心是？",
+            "en": "The heart of the controlled-variable method?"
+          },
+          "options": {
+            "zh-CN": [
+              "固定其他因素，只变一个",
+              "同时变所有因素",
+              "只看最大值",
+              "随机猜测"
+            ],
+            "zh-TW": [
+              "固定其他因素，只變一個",
+              "同時變所有因素",
+              "只看最大值",
+              "隨機猜測"
+            ],
+            "en": [
+              "Hold others fixed, change one",
+              "Change everything at once",
+              "Look only at the maximum",
+              "Guess randomly"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "隔离单一因素才能辨因果，正确。",
+              "那样无法归因。",
+              "最大值不代表机制。",
+              "无依据。"
+            ],
+            "zh-TW": [
+              "隔離單一因素才能辨因果，正確。",
+              "那樣無法歸因。",
+              "最大值不代表機制。",
+              "無依據。"
+            ],
+            "en": [
+              "Isolating one factor is how you tell cause, correct.",
+              "Then you cannot attribute it.",
+              "A maximum does not reveal mechanism.",
+              "No basis."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "固定其余，只变一个。",
+            "zh-TW": "固定其餘，只變一個。",
+            "en": "Fix the rest, vary only one."
+          }
+        },
+        {
+          "id": "M070-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "固定气温 25°C 后再推高冰激凌销量，晒伤几乎不变，说明？",
+            "zh-TW": "固定氣溫 25°C 後再推高冰激凌銷量，曬傷幾乎不變，說明？",
+            "en": "Pin temperature at 25 °C, raise sales, and sunburn barely moves: this shows?"
+          },
+          "options": {
+            "zh-CN": [
+              "冰激凌并非晒伤的因",
+              "冰激凌是主因",
+              "气温无关",
+              "数据无效"
+            ],
+            "zh-TW": [
+              "冰激凌並非曬傷的因",
+              "冰激凌是主因",
+              "氣溫無關",
+              "數據無效"
+            ],
+            "en": [
+              "Ice cream is not the cause of sunburn",
+              "Ice cream is the main cause",
+              "Temperature is irrelevant",
+              "The data is invalid"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "控制后关联消失，假因果被排除，正确。",
+              "与控制结果矛盾。",
+              "恰恰说明气温关键。",
+              "数据正好有效。"
+            ],
+            "zh-TW": [
+              "控制後關聯消失，假因果被排除，正確。",
+              "與控制結果矛盾。",
+              "恰恰說明氣溫關鍵。",
+              "數據正好有效。"
+            ],
+            "en": [
+              "The association vanishes under control, ruling out the false cause, correct.",
+              "Contradicts the result.",
+              "It shows temperature is key.",
+              "The data is exactly valid."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "控制后关联消失，说明不是因果。",
+            "zh-TW": "控制後關聯消失，說明不是因果。",
+            "en": "The link disappearing under control means it was not causal."
+          }
+        }
+      ],
+      "duration": 71.517,
+      "sourceDuration": 71.517,
+      "videoPath": "/videos/M070.mp4",
+      "posterPath": "/videos/posters/M070.jpg",
+      "enSubtitlePath": "/videos/subtitles/M070.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "海遍晒伤的人竟然也越多",
+        "大脑总爱偷懒",
+        "看到数据同步就急着脑部因果",
+        "甚至跑去拦住冰激凌头",
+        "这种同生同降的现象",
+        "凭什么他们的变化步调这么一致"
+      ]
+    },
+    {
+      "id": "course-M071",
+      "no": "M071",
+      "order": 71,
+      "band": "middle",
+      "subject": "math",
+      "bandAge": "10–14",
+      "sourceNo": "070",
+      "rawTitle": "平均数的陷阱与真实世界",
+      "title": {
+        "zh-CN": "平均数的陷阱与真实世界",
+        "zh-TW": "平均數的陷阱與真實世界",
+        "en": "The Average Trap in the Real World"
+      },
+      "summary": {
+        "zh-CN": "平均水深一米，一米五的人照样呛水；一个拿一万的混进队伍，人均零花钱瞬间翻倍。平均数像推土机抹平差距，中位数和极差才能还原真实分布。",
+        "zh-TW": "平均水深一米，一米五的人照樣嗆水；一個拿一萬的混進隊伍，人均零花錢瞬間翻倍。平均數像推土機抹平差距，中位數和極差才能還原真實分布。",
+        "en": "Average depth one metre and a 1.5-metre person still chokes; one rich kid doubles average pocket money. The mean bulldozes differences flat, while median and range restore the real spread."
+      },
+      "tags": [
+        {
+          "zh-CN": "平均数",
+          "zh-TW": "平均數",
+          "en": "Mean"
+        },
+        {
+          "zh-CN": "中位数",
+          "zh-TW": "中位數",
+          "en": "Median"
+        },
+        {
+          "zh-CN": "极差",
+          "zh-TW": "極差",
+          "en": "Range"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "平均数抹平差距，中位数看中间，极差看落差。",
+          "zh-TW": "平均數抹平差距，中位數看中間，極差看落差。",
+          "en": "The mean flattens, the median reads the middle, the range reads the spread."
+        },
+        "rule": {
+          "zh-CN": "平均数=总和÷个数；中位数=排序后正中；极差=最大−最小。",
+          "zh-TW": "平均數=總和÷個數；中位數=排序後正中；極差=最大−最小。",
+          "en": "Mean = sum ÷ count; median = middle after sorting; range = max − min."
+        },
+        "insight": {
+          "zh-CN": "只看平均数会被极端值骗，三者结合才能看透真实处境。",
+          "zh-TW": "只看平均數會被極端值騙，三者結合才能看透真實處境。",
+          "en": "A lone mean is fooled by extremes; only all three together show the real situation."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "一组数据的高低分布。",
+          "zh-TW": "一組數據的高低分布。",
+          "en": "The spread of a dataset."
+        },
+        "action": {
+          "zh-CN": "拖动一个极端值，观察平均数与中位数如何变化。",
+          "zh-TW": "拖動一個極端值，觀察平均數與中位數如何變化。",
+          "en": "Drag one extreme value and watch the mean and median respond."
+        },
+        "feedback": {
+          "zh-CN": "平均数线大幅移动，中位数几乎不动，极差同步。",
+          "zh-TW": "平均數線大幅移動，中位數幾乎不動，極差同步。",
+          "en": "The mean line moves a lot, the median barely, the range in step."
+        },
+        "epiphany": {
+          "zh-CN": "平均数讲总体，中位数讲多数，极差讲落差。",
+          "zh-TW": "平均數講總體，中位數講多數，極差講落差。",
+          "en": "The mean speaks of the whole, the median of the many, the range of the gap."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "M071-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "数据 3、4、5、6、7 的平均数是？",
+            "zh-TW": "數據 3、4、5、6、7 的平均數是？",
+            "en": "The mean of 3, 4, 5, 6, 7 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "5",
+              "6",
+              "4",
+              "25"
+            ],
+            "zh-TW": [
+              "5",
+              "6",
+              "4",
+              "25"
+            ],
+            "en": [
+              "5",
+              "6",
+              "4",
+              "25"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "(3+4+5+6+7)/5=5，正确。",
+              "6 不是均值。",
+              "4 不是均值。",
+              "25 是总和。"
+            ],
+            "zh-TW": [
+              "(3+4+5+6+7)/5=5，正確。",
+              "6 不是均值。",
+              "4 不是均值。",
+              "25 是總和。"
+            ],
+            "en": [
+              "(3+4+5+6+7)/5 = 5, correct.",
+              "6 is not the mean.",
+              "4 is not the mean.",
+              "25 is the total."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "总和 25 除以 5 得 5。",
+            "zh-TW": "總和 25 除以 5 得 5。",
+            "en": "Total 25 over 5 gives 5."
+          }
+        },
+        {
+          "id": "M071-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "数据 1、2、3、4、100 的平均数是？",
+            "zh-TW": "數據 1、2、3、4、100 的平均數是？",
+            "en": "The mean of 1, 2, 3, 4, 100 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "22",
+              "3",
+              "100",
+              "110"
+            ],
+            "zh-TW": [
+              "22",
+              "3",
+              "100",
+              "110"
+            ],
+            "en": [
+              "22",
+              "3",
+              "100",
+              "110"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "110/5=22，正确。",
+              "3 是中位数。",
+              "100 是最大值。",
+              "110 是总和。"
+            ],
+            "zh-TW": [
+              "110/5=22，正確。",
+              "3 是中位數。",
+              "100 是最大值。",
+              "110 是總和。"
+            ],
+            "en": [
+              "110/5 = 22, correct.",
+              "3 is the median.",
+              "100 is the maximum.",
+              "110 is the total."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "一个极端值就把均值拉高。",
+            "zh-TW": "一個極端值就把均值拉高。",
+            "en": "One extreme drags the mean up."
+          }
+        },
+        {
+          "id": "M071-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "数据 1、2、3、4、100 的中位数是？",
+            "zh-TW": "數據 1、2、3、4、100 的中位數是？",
+            "en": "The median of 1, 2, 3, 4, 100 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "3",
+              "22",
+              "100",
+              "2"
+            ],
+            "zh-TW": [
+              "3",
+              "22",
+              "100",
+              "2"
+            ],
+            "en": [
+              "3",
+              "22",
+              "100",
+              "2"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "排序后正中是 3，正确。",
+              "22 是均值。",
+              "100 是最大值。",
+              "2 偏左。"
+            ],
+            "zh-TW": [
+              "排序後正中是 3，正確。",
+              "22 是均值。",
+              "100 是最大值。",
+              "2 偏左。"
+            ],
+            "en": [
+              "Sorted, the middle is 3, correct.",
+              "22 is the mean.",
+              "100 is the maximum.",
+              "2 is off-centre."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "中位数不受极端值影响。",
+            "zh-TW": "中位數不受極端值影響。",
+            "en": "The median ignores extremes."
+          }
+        }
+      ],
+      "duration": 78.414,
+      "sourceDuration": 78.414,
+      "videoPath": "/videos/M071.mp4",
+      "posterPath": "/videos/posters/M071.jpg",
+      "enSubtitlePath": "/videos/subtitles/M071.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "统计里的平均数物为什么经常让人觉得不准",
+        "平均水神一米,一米五的人下河怎么还会呛水",
+        "队伍混进一个拿一万的,人均零花钱瞬间变以前",
+        "平均数物向台推土机,消掉最高那根数据柱子",
+        "多出部分钱给矮柱子,强行抹平所有的差距",
+        "陷阱在于几乎没人真正采在这条平均线上"
       ]
     }
   ]

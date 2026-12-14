@@ -63,8 +63,67 @@ const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..");
 
-/** 片尾水印裁掉的秒数。 */
-const TRIM_TAIL_SECONDS = 3.0;
+/**
+ * ⛔ **只裁底部、绝不左右裁切**。
+ *
+ * NotebookLM 的水印贴在下边缘，所以只从底部裁掉 ``CROP_H`` 像素，
+ * 宽度 ``iw`` 原样保留。``CROP_H`` 由 :mod:`detect-watermark` 逐片分析
+ * 得到（不同画面构图的底边高度不一样），并夹在画幅高度 6% 以内，
+ * 防止把字幕框一起裁掉。
+ *
+ * 旧做法「裁掉片尾 3 秒」已废止：它既没去掉水印，又丢失了结尾的口播。
+ */
+
+/** 兜底裁剪高度（像素）——检测失败时使用。 */
+const BOTTOM_CROP_H = (() => {
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith("--crop=")) {
+      const value = Number.parseInt(arg.slice("--crop=".length), 10);
+      if (Number.isFinite(value) && value >= 0) return value;
+    }
+  }
+  return 8;
+})();
+
+/**
+ * 读某个源视频的推荐裁剪高度。
+ *
+ * 调用 :mod:`detect-watermark` 的多帧分析；结果夹在
+ * ``[0, 画幅高度的 6%]`` 之间并按偶数取整，防止把字幕框裁掉。
+ */
+function detectCropHeight(sourcePath) {
+  const script = path.join(HERE, "detect-watermark.mjs");
+  try {
+    const out = execFileSync(process.execPath, [script, sourcePath], {
+      encoding: "utf8",
+    });
+    const match = out.match(/推荐 CROP_H = (\d+)px/);
+    if (!match) return BOTTOM_CROP_H;
+    const height = probeHeight(sourcePath);
+    const raw = Number(match[1]);
+    const cap = Math.floor((height * 0.06) / 2) * 2;
+    const bounded = Math.max(0, Math.min(raw, cap));
+    return bounded - (bounded % 2);
+  } catch {
+    return BOTTOM_CROP_H;
+  }
+}
+
+/** 读视频高度。 */
+function probeHeight(file) {
+  const out = execFileSync(FFPROBE, [
+    "-v",
+    "error",
+    "-select_streams",
+    "v:0",
+    "-show_entries",
+    "stream=height",
+    "-of",
+    "csv=p=0",
+    file,
+  ]).toString();
+  return Number.parseInt(out.trim(), 10);
+}
 
 /**
  * 学段定义。
@@ -545,13 +604,20 @@ function probeDuration(file) {
 }
 
 /**
- * 裁掉片尾 N 秒。
+ * 裁掉底部 ``cropH`` 像素的水印条。
+ *
+ * ⛔ ``crop=iw:ih-cropH:0:0`` —— 宽度 ``iw`` 原样保留，
+ *    只从底边往上收，绝不左右裁切、绝不等比拉伸。
  *
  * ``-c:v libx264 -crf 23 -preset fast`` —— 画质够看、体积可控；
  * ``-movflags +faststart`` —— 把 moov 原子挪到文件头，网页秒播；
  * ``-c:a aac`` —— 各浏览器通吃的音频编码。
  */
-function trimVideo(source, target, seconds) {
+function cropBottomVideo(source, target, cropH) {
+  const height = probeHeight(source);
+  const outHeight = height - cropH;
+  const evenHeight = outHeight - (outHeight % 2);
+  const filter = cropH > 0 ? `crop=iw:${evenHeight}:0:0` : "crop=iw:ih:0:0";
   execFileSync(
     FFMPEG,
     [
@@ -560,8 +626,8 @@ function trimVideo(source, target, seconds) {
       "error",
       "-i",
       source,
-      "-t",
-      seconds.toFixed(3),
+      "-vf",
+      filter,
       "-c:v",
       "libx264",
       "-crf",
@@ -708,7 +774,8 @@ async function transcribe(video, trimmedPath, cachePath) {
   const payload = {
     sourceSize: stat.size,
     sourceMtime: Math.floor(stat.mtimeMs),
-    trimSeconds: TRIM_TAIL_SECONDS,
+    /* 缓存键记录底部裁剪高度——换裁剪参数即重做听写。 */
+    trimSeconds: video.cropH ?? BOTTOM_CROP_H,
     model: raw.model,
     segments: raw.segments,
     zh_only: raw.zh_only,
@@ -832,24 +899,29 @@ async function main() {
       const cachePath = path.join(CACHE_DIR, `${video.siteNo}.json`);
 
       const sourceDuration = probeDuration(video.sourcePath);
-      const targetDuration = Math.max(1, sourceDuration - TRIM_TAIL_SECONDS);
+      /* ⛔ 只裁底部水印，不裁时长——整段口播完整保留。 */
+      const targetDuration = sourceDuration;
+      const cropH = detectCropHeight(video.sourcePath);
+      video.cropH = cropH;
+      const sourceHeight = probeHeight(video.sourcePath);
 
       console.log(`\n── ${video.siteNo}  ${video.sourceName}`);
       console.log(
-        `   原时长 ${sourceDuration.toFixed(2)}s → 裁剪后 ${targetDuration.toFixed(2)}s`,
+        `   时长 ${sourceDuration.toFixed(2)}s · 底部裁剪 ${cropH}px` +
+          `（720×${sourceHeight} → 720×${sourceHeight - cropH}）`,
       );
 
-      // ① 裁剪。
+      // ① 底部去水印裁剪。
       /* ⛔ 补做模式绝不重新裁剪——已有视频一字不动。 */
       let needTrim = (FORCE && !video.repairOnly) || !fs.existsSync(trimmedPath);
       if (REPAIR || STAGE === "repair") needTrim = !fs.existsSync(trimmedPath);
       if (!needTrim) {
-        const existing = probeDuration(trimmedPath);
-        needTrim = Math.abs(existing - targetDuration) > 0.35;
+        const existingHeight = probeHeight(trimmedPath);
+        needTrim = existingHeight !== sourceHeight - cropH;
       }
       if (needTrim) {
-        trimVideo(video.sourcePath, trimmedPath, targetDuration);
-        console.log("   ✓ 已裁剪片尾 3 秒");
+        cropBottomVideo(video.sourcePath, trimmedPath, cropH);
+        console.log("   ✓ 已裁掉底部水印");
       } else {
         console.log("   · 裁剪结果已是最新");
       }
@@ -875,7 +947,7 @@ async function main() {
         const cachedOk =
           REPAIR || STAGE === "repair"
             ? cacheHasSegments(cachePath)
-            : cacheValid(cachePath, video.sourcePath, TRIM_TAIL_SECONDS);
+            : cacheValid(cachePath, video.sourcePath, cropH);
         if (cachedOk) {
           transcript = JSON.parse(fs.readFileSync(cachePath, "utf8"));
           /*
@@ -1059,7 +1131,9 @@ function mergeManifest(freshCourses) {
 
   return {
     generatedAt: new Date().toISOString(),
-    trimTailSeconds: TRIM_TAIL_SECONDS,
+    /* ⛔ 只裁底部水印，不裁片尾。 */
+    trimTailSeconds: 0,
+    bottomCrop: true,
     totalCourses: courses.length,
     courses,
   };

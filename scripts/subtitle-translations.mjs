@@ -42,6 +42,10 @@ const INCREMENTAL_OVERRIDES =
 const INCREMENTAL_OVERRIDES_021_040 =
   require("./subtitle-translations-021-040.mjs").ENGLISH_OVERRIDES_021_040;
 
+/** 增量分卷 · ``041``–``070``（初中函数专题 M055–M071）。 */
+const INCREMENTAL_OVERRIDES_041_070 =
+  require("./subtitle-translations-041-070.mjs").ENGLISH_OVERRIDES_041_070;
+
 /** 增量分卷 · 大学（``U001``–``U004``）。 */
 const INCREMENTAL_OVERRIDES_UNIVERSITY =
   require("./subtitle-translations-university.mjs").ENGLISH_OVERRIDES_UNIVERSITY;
@@ -477,6 +481,10 @@ export function lookupEnglish(zh) {
   if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES_021_040, key)) {
     return INCREMENTAL_OVERRIDES_021_040[key];
   }
+  // 增量分卷 —— ``041``–``070`` 的校订条目。
+  if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES_041_070, key)) {
+    return INCREMENTAL_OVERRIDES_041_070[key];
+  }
   // 增量分卷 —— 大学的校订条目。
   if (Object.prototype.hasOwnProperty.call(INCREMENTAL_OVERRIDES_UNIVERSITY, key)) {
     return INCREMENTAL_OVERRIDES_UNIVERSITY[key];
@@ -489,4 +497,5 @@ export const OVERRIDE_COUNT =
   Object.keys(ENGLISH_OVERRIDES).length +
   Object.keys(INCREMENTAL_OVERRIDES).length +
   Object.keys(INCREMENTAL_OVERRIDES_021_040).length +
+  Object.keys(INCREMENTAL_OVERRIDES_041_070).length +
   Object.keys(INCREMENTAL_OVERRIDES_UNIVERSITY).length;

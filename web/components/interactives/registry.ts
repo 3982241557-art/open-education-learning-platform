@@ -78,6 +78,25 @@ import {
   DecimalShiftLab,
   FractionUnitLab,
 } from "@/components/interactives/labs-g";
+import {
+  VietaLab,
+  FunctionMachineLab,
+  LinearCrossLab,
+  InverseWorkloadLab,
+  ProfitVertexLab,
+  VertexFormLab,
+  SafetyBandLab,
+  PiecewiseHeatLab,
+  ShiftSymmetryLab,
+  InequalityCrossLab,
+  ExtremumWallLab,
+  ExponentialStepLab,
+  LogRulerLab,
+  MovingPointLab,
+  TrendLineLab,
+  ConfounderLab,
+  MeanMedianLab,
+} from "@/components/interactives/labs-h";
 
 /**
  * 互动实验注册表
@@ -157,6 +176,23 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-M051": FractionDomainLab,
   "course-M052": ExtraneousRootLab,
   "course-M053": RadicalEstimateLab,
+  "course-M055": VietaLab,
+  "course-M056": FunctionMachineLab,
+  "course-M057": LinearCrossLab,
+  "course-M058": InverseWorkloadLab,
+  "course-M059": ProfitVertexLab,
+  "course-M060": VertexFormLab,
+  "course-M061": SafetyBandLab,
+  "course-M062": PiecewiseHeatLab,
+  "course-M063": ShiftSymmetryLab,
+  "course-M064": InequalityCrossLab,
+  "course-M065": ExtremumWallLab,
+  "course-M066": ExponentialStepLab,
+  "course-M067": LogRulerLab,
+  "course-M068": MovingPointLab,
+  "course-M069": TrendLineLab,
+  "course-M070": ConfounderLab,
+  "course-M071": MeanMedianLab,
 };
 
 /** 拿到某一课的实验组件。 */

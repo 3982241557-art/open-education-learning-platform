@@ -71,9 +71,33 @@ def _load(source: str):
         )
 
 
+def decode_audio(path: str) -> "object":
+    """用 ffmpeg 把任意视频解码成 16 kHz 单声道浮点波形。
+
+    faster-whisper 自带的 PyAV 解码在部分 Python / PyAV 组合上会
+    因接口变更直接报错（``metadata_errors`` 不是旧版参数）。ffmpeg
+    是整条流水线本来就依赖的工具，用它解码最稳。
+    """
+    import subprocess
+
+    import numpy as np
+
+    ffmpeg = os.environ.get("FFMPEG", "ffmpeg")
+    proc = subprocess.run(
+        [
+            ffmpeg, "-nostdin", "-threads", "0", "-i", path,
+            "-f", "s16le", "-ac", "1", "-acodec", "pcm_s16le", "-ar", "16000", "-",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    return np.frombuffer(proc.stdout, np.int16).astype(np.float32) / 32768.0
+
+
 def run(model, path: str, task: str, language: str):
     segments, _info = model.transcribe(
-        path,
+        decode_audio(path),
         task=task,
         language=language,
         beam_size=1,
@@ -110,14 +134,17 @@ def main() -> int:
     zh = run(model, video, "transcribe", "zh")
     en = run(model, video, "translate", "en")
 
-    # 中文与英文字幕段数不一定一致——按时间轴把中文挂到英文上。
+    # 中文与英文字幕段数不一定一致——按**时间重叠度**把中文挂到英文上。
+    # 只比 start 点会整句错位，重叠度取最大才稳定。
     merged = []
     for i, seg in enumerate(en):
         zh_text = ""
+        best = 0.0
         for zs in zh:
-            if zs["start"] <= seg["start"] < zs["end"] + 0.35:
+            overlap = min(seg["end"], zs["end"]) - max(seg["start"], zs["start"])
+            if overlap > best:
+                best = overlap
                 zh_text = zs["text"]
-                break
         if not zh_text and zh:
             zh_text = zh[min(i, len(zh) - 1)]["text"]
         merged.append(

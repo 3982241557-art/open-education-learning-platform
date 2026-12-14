@@ -21,6 +21,8 @@
  * ⛔ 文案里**不出现**「不是……而是……」「并非……而是……」句式。
  */
 
+import { EDITORIAL_041_070 } from "./course-editorial-041-070.mjs";
+
 /** 三语文本。 */
 function t(zhCN, zhTW, en) {
   return { "zh-CN": zhCN, "zh-TW": zhTW, en };
@@ -944,5 +946,7 @@ for (const [no] of Object.entries(FALLBACK_TOPICS)) {
 // 大学卷与小学卷随主表一起导出。
 Object.assign(EDITORIAL_BAND, EDITORIAL_UNIVERSITY);
 Object.assign(EDITORIAL_BAND, EDITORIAL_PRIMARY);
+// 初中函数专题卷（M055–M071）。
+Object.assign(EDITORIAL_BAND, EDITORIAL_041_070);
 
 export default EDITORIAL_BAND;

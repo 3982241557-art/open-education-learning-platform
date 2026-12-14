@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.800
+The world changes face once it crosses a threshold,
+
+2
+00:00:02.800 --> 00:00:04.600
+and one single formula just cannot handle it.
+
+3
+00:00:04.600 --> 00:00:06.080
+For such sudden shifts in state
+
+4
+00:00:06.080 --> 00:00:08.340
+we turn to piecewise functions.
+
+5
+00:00:08.340 --> 00:00:09.460
+Heat a block of ice:
+
+6
+00:00:09.460 --> 00:00:10.540
+at the zero-degree threshold
+
+7
+00:00:10.540 --> 00:00:12.260
+the thermometer just stalls.
+
+8
+00:00:12.260 --> 00:00:13.820
+Put it on a coordinate plane
+
+9
+00:00:13.820 --> 00:00:16.900
+and cut the x-axis at the thresholds with two dashed lines:
+
+10
+00:00:16.900 --> 00:00:17.980
+by those thresholds
+
+11
+00:00:17.980 --> 00:00:20.580
+three independent intervals appear.
+
+12
+00:00:20.580 --> 00:00:23.460
+Each interval gets the segment that fits it:
+
+13
+00:00:23.460 --> 00:00:24.420
+cold ice,
+
+14
+00:00:24.420 --> 00:00:25.900
+the flat ice-water mix,
+
+15
+00:00:25.900 --> 00:00:27.580
+water warming again.
+
+16
+00:00:27.580 --> 00:00:29.860
+Finally one big brace
+
+17
+00:00:29.860 --> 00:00:31.140
+packs the three rules together.
+
+18
+00:00:31.680 --> 00:00:34.680
+Zoomed in, the joints are the most error-prone:
+
+19
+00:00:34.880 --> 00:00:36.720
+when a value sits right on the boundary,
+
+20
+00:00:36.720 --> 00:00:38.720
+does the system stop on the left or the right?
+
+21
+00:00:39.080 --> 00:00:40.640
+One side shows a solid dot,
+
+22
+00:00:40.640 --> 00:00:42.280
+claiming the boundary value,
+
+23
+00:00:42.520 --> 00:00:44.960
+the other yields with a hollow circle.
+
+24
+00:00:45.160 --> 00:00:46.760
+So the boundary is neither doubled nor missed.
+
+25
+00:00:47.200 --> 00:00:48.440
+Shift to engineering:
+
+26
+00:00:48.440 --> 00:00:51.120
+With one-to-one construction, high-speed rail, speed, travel, and reduction,
+
+27
+00:00:51.120 --> 00:00:53.520
+on a three-stage control chart,
+
+28
+00:00:53.520 --> 00:00:54.880
+running steady and saving power.
+
+29
+00:00:55.200 --> 00:00:56.440
+Tiered electricity pricing too:
+
+30
+00:00:56.440 --> 00:00:58.200
+cross a threshold and the rate rises,
+
+31
+00:00:58.200 --> 00:00:59.400
+precisely curbing the peaks.
+
+32
+00:00:59.400 --> 00:01:01.400
+The real world is rarely uniform.
+
+33
+00:01:01.400 --> 00:01:03.400
+Cut a complex process at its thresholds,
+
+34
+00:01:03.400 --> 00:01:06.400
+describe each with the rule that fits,
+
+35
+00:01:06.400 --> 00:01:09.400
+and you have the piecewise way to read the underlying logic.

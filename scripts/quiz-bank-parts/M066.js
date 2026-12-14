@@ -1,0 +1,186 @@
+/* M066 · 连乘与减半：指数为何骗过直觉 */
+const t = (a, b, c) => ({ "zh-CN": a, "zh-TW": b, en: c });
+const o = t;
+
+module.exports = [
+  {
+    id: "M066-q1",
+    type: "single",
+    stem: t(
+      "水草每天翻倍，长满半个池塘用 10 天，长满整个池塘还要？",
+      "水草每天翻倍，長滿半個池塘用 10 天，長滿整個池塘還要？",
+      "Weeds double daily; half the pond takes 10 days. To fill it all takes?",
+    ),
+    options: o(["再 1 天", "再 10 天", "再 5 天", "再 20 天"], ["再 1 天", "再 10 天", "再 5 天", "再 20 天"], ["1 more day", "10 more days", "5 more days", "20 more days"]),
+    optionExplains: o(
+      ["半池再翻倍即满池，正确。", "翻倍不需再 10 天。", "5 天是线性错觉。", "20 天更是线性错觉。"],
+      ["半池再翻倍即滿池，正確。", "翻倍不需再 10 天。", "5 天是線性錯覺。", "20 天更是線性錯覺。"],
+      ["Half doubles to full, correct.", "Doubling does not take 10 more.", "5 days is a linear illusion.", "20 days is even more so."],
+    ),
+    answer: 0,
+    explain: t("每天翻倍，半池到满池只需一天。", "每天翻倍，半池到滿池只需一天。", "Doubling daily, half to full is one day."),
+  },
+  {
+    id: "M066-q2",
+    type: "single",
+    stem: t(
+      "y=2ˣ 在 x=4 时等于？",
+      "y=2ˣ 在 x=4 時等於？",
+      "y = 2ˣ at x = 4 equals?",
+    ),
+    options: o(["16", "8", "32", "4"], ["16", "8", "32", "4"], ["16", "8", "32", "4"]),
+    optionExplains: o(
+      ["2⁴=16，正确。", "8 是 2³。", "32 是 2⁵。", "4 是 x。"],
+      ["2⁴=16，正確。", "8 是 2³。", "32 是 2⁵。", "4 是 x。"],
+      ["2⁴ = 16, correct.", "8 is 2³.", "32 is 2⁵.", "4 is x."],
+    ),
+    answer: 0,
+    explain: t("2⁴=2×2×2×2=16。", "2⁴=2×2×2×2=16。", "2⁴ = 2×2×2×2 = 16."),
+  },
+  {
+    id: "M066-q3",
+    type: "single",
+    stem: t(
+      "y=(1/2)ˣ 随 x 增大？",
+      "y=(1/2)ˣ 隨 x 增大？",
+      "As x grows, y = (1/2)ˣ?",
+    ),
+    options: o(["递减但不为零", "递增", "变为负数", "等于零"],
+      ["遞減但不為零", "遞增", "變為負數", "等於零"],
+      ["Decreases but never reaches zero", "Increases", "Turns negative", "Equals zero"]),
+    optionExplains: o(
+      ["底数在 0 与 1 之间，递减趋零，正确。", "底数小于 1。", "恒为正。", "只在极限为零。"],
+      ["底數在 0 與 1 之間，遞減趨零，正確。", "底數小於 1。", "恆為正。", "只在極限為零。"],
+      ["Base between 0 and 1, decaying toward zero, correct.", "The base is below 1.", "It stays positive.", "Only in the limit."],
+    ),
+    answer: 0,
+    explain: t("0<底数<1 时递减且恒正。", "0<底數<1 時遞減且恆正。", "With 0 < base < 1 it decays and stays positive."),
+  },
+  {
+    id: "M066-q4",
+    type: "single",
+    stem: t(
+      "为何大脑容易低估指数增长？",
+      "為何大腦容易低估指數增長？",
+      "Why does the brain underestimate exponential growth?",
+    ),
+    options: o(["习惯了加法与线性外推", "指数太小", "数据错误", "没有图像"],
+      ["習慣了加法與線性外推", "指數太小", "數據錯誤", "沒有圖像"],
+      ["It is used to addition and linear extrapolation", "Exponents are too small", "The data is wrong", "There is no graph"]),
+    optionExplains: o(
+      ["线性直觉与连乘不符，正确。", "恰相反，增长极快。", "并非数据问题。", "有图也易误判。"],
+      ["線性直覺與連乘不符，正確。", "恰相反，增長極快。", "並非數據問題。", "有圖也易誤判。"],
+      ["Linear intuition clashes with repeated multiplication, correct.", "It is the opposite: growth is huge.", "It is not the data.", "Even a graph can mislead."],
+    ),
+    answer: 0,
+    explain: t("线性直觉跟不上连乘。", "線性直覺跟不上連乘。", "Linear intuition cannot keep up with multiplication."),
+  },
+  {
+    id: "M066-q5",
+    type: "single",
+    stem: t(
+      "y=3ˣ 与 y=3x 在 x 很大时？",
+      "y=3ˣ 與 y=3x 在 x 很大時？",
+      "For large x, y = 3ˣ versus y = 3x?",
+    ),
+    options: o(["指数远大于直线", "直线更大", "相等", "都为零"],
+      ["指數遠大於直線", "直線更大", "相等", "都為零"],
+      ["The exponential far exceeds the line", "The line is larger", "They are equal", "Both are zero"]),
+    optionExplains: o(
+      ["指数最终碾压直线，正确。", "只在很小 x 时。", "只有交点处相等。", "都不为零。"],
+      ["指數最終碾壓直線，正確。", "只在很小 x 時。", "只有交點處相等。", "都不為零。"],
+      ["The exponential eventually dominates, correct.", "Only for small x.", "They are equal only at crossings.", "Neither is zero."],
+    ),
+    answer: 0,
+    explain: t("指数增长最终超过任何直线。", "指數增長最終超過任何直線。", "Exponential growth eventually beats any line."),
+  },
+  {
+    id: "M066-q6",
+    type: "single",
+    stem: t(
+      "碳十四测年依赖的是？",
+      "碳十四測年依賴的是？",
+      "Carbon-14 dating relies on?",
+    ),
+    options: o(["指数衰减", "线性增长", "抛物线", "反比例不衰减"],
+      ["指數衰減", "線性增長", "拋物線", "反比例不衰減"],
+      ["Exponential decay", "Linear growth", "A parabola", "Inverse proportion that never decays"]),
+    optionExplains: o(
+      ["放射性按指数衰减，正确。", "不是增长。", "与抛物线无关。", "确实在衰减。"],
+      ["放射性按指數衰減，正確。", "不是增長。", "與拋物線無關。", "確實在衰減。"],
+      ["Radioactivity decays exponentially, correct.", "It is not growth.", "Unrelated to parabolas.", "It does decay."],
+    ),
+    answer: 0,
+    explain: t("半衰期即指数衰减。", "半衰期即指數衰減。", "Half-life is exponential decay."),
+  },
+  {
+    id: "M066-q7",
+    type: "single",
+    stem: t(
+      "“早一步出手省十倍力气”，关键看？",
+      "「早一步出手省十倍力氣」，關鍵看？",
+      "“One step early saves tenfold” hinges on?",
+    ),
+    options: o(["翻倍周期", "总和", "平均数", "斜率"],
+      ["翻倍週期", "總和", "平均數", "斜率"],
+      ["The doubling period", "The total", "The mean", "The slope"]),
+    optionExplains: o(
+      ["知道多久翻倍就能提前行动，正确。", "总和看不出节奏。", "平均数与增长无关。", "斜率对指数不够。"],
+      ["知道多久翻倍就能提前行動，正確。", "總和看不出節奏。", "平均數與增長無關。", "斜率對指數不夠。"],
+      ["Knowing the doubling time lets you act early, correct.", "A total hides the rhythm.", "The mean is irrelevant to growth.", "A slope fails for exponentials."],
+    ),
+    answer: 0,
+    explain: t("盯住翻倍周期，才能提前。", "盯住翻倍週期，才能提前。", "Watch the doubling period to act early."),
+  },
+  {
+    id: "M066-q8",
+    type: "single",
+    stem: t(
+      "y=2ˣ 的图像恒在？",
+      "y=2ˣ 的圖像恆在？",
+      "The graph of y = 2ˣ always lies?",
+    ),
+    options: o(["x 轴上方", "x 轴下方", "过原点", "y 轴左侧"],
+      ["x 軸上方", "x 軸下方", "過原點", "y 軸左側"],
+      ["Above the x-axis", "Below the x-axis", "Through the origin", "Left of the y-axis"]),
+    optionExplains: o(
+      ["指数恒正，正确。", "从不取负。", "x=0 时 y=1，不过原点。", "x 可取负。"],
+      ["指數恆正，正確。", "從不取負。", "x=0 時 y=1，不過原點。", "x 可取負。"],
+      ["Exponentials are always positive, correct.", "Never negative.", "At x = 0, y = 1, so not the origin.", "x can be negative."],
+    ),
+    answer: 0,
+    explain: t("bˣ 恒正，图像在 x 轴上方。", "bˣ 恆正，圖像在 x 軸上方。", "bˣ is always positive, above the x-axis."),
+  },
+  {
+    id: "M066-q9",
+    type: "multiple",
+    stem: t(
+      "关于 y=a·bˣ，正确的是？",
+      "關於 y=a·bˣ，正確的是？",
+      "For y = a·bˣ, which are correct?",
+    ),
+    options: o(
+      ["b>1 时递增", "0<b<1 时递减", "恒正（a>0）", "可以取到 0"],
+      ["b>1 時遞增", "0<b<1 時遞減", "恆正（a>0）", "可以取到 0"],
+      ["Increasing when b > 1", "Decreasing when 0 < b < 1", "Always positive (a > 0)", "It can reach 0"],
+    ),
+    optionExplains: o(
+      ["底数大于 1 递增，正确。", "底数在 0、1 之间递减，正确。", "指数恒正，正确。", "只在极限为零。"],
+      ["底數大於 1 遞增，正確。", "底數在 0、1 之間遞減，正確。", "指數恆正，正確。", "只在極限為零。"],
+      ["Base above 1 grows, correct.", "Base between 0 and 1 decays, correct.", "Exponentials are positive, correct.", "Only in the limit."],
+    ),
+    answer: [0, 1, 2],
+    explain: t("底数定增减，值恒正不归零。", "底數定增減，值恆正不歸零。", "The base sets growth or decay; the value stays positive."),
+  },
+  {
+    id: "M066-q10",
+    type: "fill",
+    stem: t(
+      "2ˣ=32，则 x=____。",
+      "2ˣ=32，則 x=____。",
+      "If 2ˣ = 32, then x = ____.",
+    ),
+    fillAnswer: "5",
+    explain: t("32=2⁵，故 x=5。", "32=2⁵，故 x=5。", "32 = 2⁵, so x = 5."),
+  },
+];
