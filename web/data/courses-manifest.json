@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-14T03:54:42.182Z",
+  "generatedAt": "2026-12-15T00:48:47.611Z",
   "trimTailSeconds": 0,
   "bottomCrop": true,
-  "totalCourses": 86,
+  "totalCourses": 96,
   "courses": [
     {
       "id": "course-001",
@@ -5178,6 +5178,268 @@
       "bandAge": "初中"
     },
     {
+      "id": "course-P011",
+      "no": "P011",
+      "order": 11,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "011",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "十进制：位置一变，大小十倍",
+        "zh-TW": "十進位：位置一變，大小十倍",
+        "en": "Place Value: Move One Place, Grow Ten Times"
+      },
+      "summary": {
+        "zh-CN": "只有 10 个符号，怎么能写出无限多的数？把 10 颗蓝莓装进一个盒子，数字 2 从个位挪到十位，管的就从 2 颗变成 2 盒、也就是 20 颗。",
+        "zh-TW": "只有 10 個符號，怎麼能寫出無限多的數？把 10 顆藍莓裝進一個盒子，數字 2 從個位挪到十位，管的就從 2 顆變成 2 盒、也就是 20 顆。",
+        "en": "Ten symbols can write endless numbers. Pack ten berries into a box, and the digit 2 moving from ones to tens now means two boxes, that is twenty."
+      },
+      "tags": [
+        {
+          "zh-CN": "十进制",
+          "zh-TW": "十進位",
+          "en": "Base ten"
+        },
+        {
+          "zh-CN": "位置制",
+          "zh-TW": "位置制",
+          "en": "Place value"
+        },
+        {
+          "zh-CN": "满十进一",
+          "zh-TW": "滿十進一",
+          "en": "Carry at ten"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "同一个数字写在不同位置，代表的数量完全不同。",
+          "zh-TW": "同一個數字寫在不同位置，代表的數量完全不同。",
+          "en": "The same digit written in a different place stands for a different amount."
+        },
+        "rule": {
+          "zh-CN": "满十进一：个位满 10 就打包成 1 个十位，每向左一位放大 10 倍。",
+          "zh-TW": "滿十進一：個位滿 10 就打包成 1 個十位，每向左一位放大 10 倍。",
+          "en": "Carry at ten: ten ones pack into one ten, and each place to the left is ten times bigger."
+        },
+        "insight": {
+          "zh-CN": "数字没变，位置变了，数量就放大十倍。",
+          "zh-TW": "數字沒變，位置變了，數量就放大十倍。",
+          "en": "The digit is the same; the place changed, so the amount grew tenfold."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "数字与它所在的位（个、十、百）。",
+          "zh-TW": "數字與它所在的位（個、十、百）。",
+          "en": "A digit and its place (ones, tens, hundreds)."
+        },
+        "action": {
+          "zh-CN": "拖动数字 2 在个位、十位、百位之间移动。",
+          "zh-TW": "拖動數字 2 在個位、十位、百位之間移動。",
+          "en": "Drag the digit 2 between ones, tens and hundreds."
+        },
+        "feedback": {
+          "zh-CN": "画面把 2 颗、2 盒、2 箱蓝莓同时画出来，数量同步。",
+          "zh-TW": "畫面把 2 顆、2 盒、2 箱藍莓同時畫出來，數量同步。",
+          "en": "The canvas shows 2 berries, 2 boxes or 2 crates, with the count in step."
+        },
+        "epiphany": {
+          "zh-CN": "只要 10 个符号，就能装下再大的数量。",
+          "zh-TW": "只要 10 個符號，就能裝下再大的數量。",
+          "en": "Ten symbols alone can hold any amount."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P011-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "十进制的核心魔法是什么？",
+            "zh-TW": "十進位的核心魔法是什麼？",
+            "en": "What is the core magic of base ten?"
+          },
+          "options": {
+            "zh-CN": [
+              "位置制：数字写在哪一位决定它的大小",
+              "每个数都要新造一个符号",
+              "只能用 0 和 1",
+              "数越大符号越多"
+            ],
+            "zh-TW": [
+              "位置制：數字寫在哪一位決定它的大小",
+              "每個數都要新造一個符號",
+              "只能用 0 和 1",
+              "數越大符號越多"
+            ],
+            "en": [
+              "Place value: where a digit sits decides its size",
+              "Each number needs a brand-new symbol",
+              "Only 0 and 1 are used",
+              "Bigger numbers need more symbols"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "同一个数字换个位置，代表的数量就变了，正确。",
+              "若每个数都要新符号，大数根本记不住。",
+              "只用 0 和 1 是二进制，并非十进制。",
+              "十进制恰恰靠 10 个符号表示再大的数。"
+            ],
+            "zh-TW": [
+              "同一個數字換個位置，代表的數量就變了，正確。",
+              "若每個數都要新符號，大數根本記不住。",
+              "只用 0 和 1 是二進位，並非十進位。",
+              "十進位恰恰靠 10 個符號表示再大的數。"
+            ],
+            "en": [
+              "The same digit means a different amount in a new place, correct.",
+              "A new symbol per number would be impossible to remember.",
+              "Using only 0 and 1 is binary, not base ten.",
+              "Base ten uses just 10 symbols for any size."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "位置制让 10 个符号就能写出无限多的数。",
+            "zh-TW": "位置制讓 10 個符號就能寫出無限多的數。",
+            "en": "Place value lets 10 symbols write endless numbers."
+          }
+        },
+        {
+          "id": "P011-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "个位上有 10 颗蓝莓，怎么办？",
+            "zh-TW": "個位上有 10 顆藍莓，怎麼辦？",
+            "en": "Ten berries in the ones place: what now?"
+          },
+          "options": {
+            "zh-CN": [
+              "打包成 1 盒，放进十位",
+              "留在个位写 10",
+              "丢掉一颗",
+              "换成别的颜色"
+            ],
+            "zh-TW": [
+              "打包成 1 盒，放進十位",
+              "留在個位寫 10",
+              "丟掉一顆",
+              "換成別的顏色"
+            ],
+            "en": [
+              "Pack them into 1 box and carry to tens",
+              "Leave them as 10 in ones",
+              "Throw one away",
+              "Change the colour"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "满十进一，10 颗 = 1 盒，正确。",
+              "个位只放 0 到 9，不能写 10。",
+              "丢掉一颗数量就错了。",
+              "颜色与数量无关。"
+            ],
+            "zh-TW": [
+              "滿十進一，10 顆 = 1 盒，正確。",
+              "個位只放 0 到 9，不能寫 10。",
+              "丟掉一顆數量就錯了。",
+              "顏色與數量無關。"
+            ],
+            "en": [
+              "Carry at ten: 10 berries make 1 box, correct.",
+              "The ones place holds only 0–9, never 10.",
+              "Throwing one away changes the count.",
+              "Colour has nothing to do with it."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "满十进一：10 个一打包成 1 个十。",
+            "zh-TW": "滿十進一：10 個一打包成 1 個十。",
+            "en": "Carry at ten: 10 ones pack into 1 ten."
+          }
+        },
+        {
+          "id": "P011-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "数字 2 放在十位，代表多少颗蓝莓？",
+            "zh-TW": "數字 2 放在十位，代表多少顆藍莓？",
+            "en": "The digit 2 in the tens place means how many berries?"
+          },
+          "options": {
+            "zh-CN": [
+              "20",
+              "2",
+              "200",
+              "12"
+            ],
+            "zh-TW": [
+              "20",
+              "2",
+              "200",
+              "12"
+            ],
+            "en": [
+              "20",
+              "2",
+              "200",
+              "12"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "十位是 2 盒，每盒 10 颗，共 20 颗，正确。",
+              "2 是它留在个位时的数量。",
+              "200 是放到百位时。",
+              "12 把个位的 0 也算进去了，没有依据。"
+            ],
+            "zh-TW": [
+              "十位是 2 盒，每盒 10 顆，共 20 顆，正確。",
+              "2 是它留在個位時的數量。",
+              "200 是放到百位時。",
+              "12 把個位的 0 也算進去了，沒有依據。"
+            ],
+            "en": [
+              "Two boxes of ten is 20, correct.",
+              "2 is the value back in the ones place.",
+              "200 is when it sits in hundreds.",
+              "12 has no basis; it mixes in the ones digit."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "十位是 10 倍：2 × 10 = 20。",
+            "zh-TW": "十位是 10 倍：2 × 10 = 20。",
+            "en": "Tens are ten times: 2 × 10 = 20."
+          }
+        }
+      ],
+      "duration": 68.731,
+      "sourceDuration": 68.731,
+      "videoPath": "/videos/P011.mp4",
+      "posterPath": "/videos/posters/P011.jpg",
+      "enSubtitlePath": "/videos/subtitles/P011.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "面对一桌子颜色形状各异的杂乱扣子",
+        "光靠大脑鼠很容易抱错或遗漏",
+        "画技统计法能瞬间理清它",
+        "第一步就是建立明确的分类标准",
+        "你得先决定按颜色还是按形状分",
+        "以此在纸上画出不同的规律区打好框架"
+      ]
+    },
+    {
       "id": "course-012",
       "no": "012",
       "order": 12,
@@ -5370,6 +5632,268 @@
       "subject": "math",
       "band": "middle",
       "bandAge": "初中"
+    },
+    {
+      "id": "course-P012",
+      "no": "P012",
+      "order": 12,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "012",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "找零：把大钱拆小的公平交换",
+        "zh-TW": "找零：把大錢拆小的公平交換",
+        "en": "Making Change: Splitting Big Money Fairly"
+      },
+      "summary": {
+        "zh-CN": "买 6 元 5 角的玩具，递上一张 10 元，老板得把整张钱拆成 9 元和 10 角，再一一对齐减去，才算清该退你多少。",
+        "zh-TW": "買 6 元 5 角的玩具，遞上一張 10 元，老闆得把整張錢拆成 9 元和 10 角，再一一對齊減去，才算清該退你多少。",
+        "en": "A 6.5 yuan toy paid with a 10 yuan note: the shopkeeper splits it into 9 yuan and 10 jiao, then subtracts unit by unit to work out your change."
+      },
+      "tags": [
+        {
+          "zh-CN": "找零",
+          "zh-TW": "找零",
+          "en": "Making change"
+        },
+        {
+          "zh-CN": "等价交换",
+          "zh-TW": "等價交換",
+          "en": "Fair exchange"
+        },
+        {
+          "zh-CN": "单位换算",
+          "zh-TW": "單位換算",
+          "en": "Unit conversion"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "找零就是把大钱拆成小单位，再让相同单位对齐相减。",
+          "zh-TW": "找零就是把大錢拆成小單位，再讓相同單位對齊相減。",
+          "en": "Making change means splitting big money into small units, then subtracting like units."
+        },
+        "rule": {
+          "zh-CN": "1 元 = 10 角：10 元可拆成 9 元 10 角，再减去 6 元 5 角，剩 3 元 5 角。",
+          "zh-TW": "1 元 = 10 角：10 元可拆成 9 元 10 角，再減去 6 元 5 角，剩 3 元 5 角。",
+          "en": "1 yuan = 10 jiao: 10 yuan becomes 9 yuan 10 jiao, minus 6 yuan 5 jiao leaves 3 yuan 5 jiao."
+        },
+        "insight": {
+          "zh-CN": "只有相同单位的数才能相减，单位对齐了账才不糊涂。",
+          "zh-TW": "只有相同單位的數才能相減，單位對齊了賬才不糊塗。",
+          "en": "Only like units can be subtracted; line them up and the sum is clear."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "付出的钱与商品价格。",
+          "zh-TW": "付出的錢與商品價格。",
+          "en": "The money paid and the price."
+        },
+        "action": {
+          "zh-CN": "拖动价格，观察 10 元如何被拆成元和角。",
+          "zh-TW": "拖動價格，觀察 10 元如何被拆成元和角。",
+          "en": "Drag the price and watch 10 yuan split into yuan and jiao."
+        },
+        "feedback": {
+          "zh-CN": "元减元、角减角，找零实时显示。",
+          "zh-TW": "元減元、角減角，找零實時顯示。",
+          "en": "Yuan from yuan, jiao from jiao: the change updates live."
+        },
+        "epiphany": {
+          "zh-CN": "拆钱、对齐、相减，天平才重新平衡。",
+          "zh-TW": "拆錢、對齊、相減，天平才重新平衡。",
+          "en": "Split, align, subtract: then the balance evens out."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P012-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "找零背后的公平原则叫什么？",
+            "zh-TW": "找零背後的公平原則叫什麼？",
+            "en": "What fair principle sits behind making change?"
+          },
+          "options": {
+            "zh-CN": [
+              "等价交换",
+              "多多益善",
+              "先到先得",
+              "抽签决定"
+            ],
+            "zh-TW": [
+              "等價交換",
+              "多多益善",
+              "先到先得",
+              "抽籤決定"
+            ],
+            "en": [
+              "Fair exchange",
+              "More is better",
+              "First come, first served",
+              "Draw lots"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "付出与得到价值相等，天平才平衡，正确。",
+              "多拿少给就不公平了。",
+              "与时间先后无关。",
+              "买卖要算清，不能靠运气。"
+            ],
+            "zh-TW": [
+              "付出與得到價值相等，天平才平衡，正確。",
+              "多拿少給就不公平了。",
+              "與時間先後無關。",
+              "買賣要算清，不能靠運氣。"
+            ],
+            "en": [
+              "Equal value given and received balances it, correct.",
+              "Taking more than you give is unfair.",
+              "Order in time is irrelevant.",
+              "Trade is settled by arithmetic, not luck."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "找零就是用加减法捍卫双方的等价交换。",
+            "zh-TW": "找零就是用加減法捍衛雙方的等價交換。",
+            "en": "Change uses addition and subtraction to keep the exchange fair."
+          }
+        },
+        {
+          "id": "P012-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "1 元等于多少角？",
+            "zh-TW": "1 元等於多少角？",
+            "en": "1 yuan equals how many jiao?"
+          },
+          "options": {
+            "zh-CN": [
+              "10 角",
+              "100 角",
+              "1 角",
+              "5 角"
+            ],
+            "zh-TW": [
+              "10 角",
+              "100 角",
+              "1 角",
+              "5 角"
+            ],
+            "en": [
+              "10 jiao",
+              "100 jiao",
+              "1 jiao",
+              "5 jiao"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "元与角是十进关系，正确。",
+              "100 是分，元化成分才是 100。",
+              "1 角只是十分之一元。",
+              "5 角只是半元。"
+            ],
+            "zh-TW": [
+              "元與角是十進關係，正確。",
+              "100 是分，元化成分才是 100。",
+              "1 角只是十分之一元。",
+              "5 角只是半元。"
+            ],
+            "en": [
+              "Yuan and jiao are in tens, correct.",
+              "100 is fen; yuan to fen is 100.",
+              "1 jiao is a tenth of a yuan.",
+              "5 jiao is half a yuan."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "1 元 = 10 角，1 角 = 10 分。",
+            "zh-TW": "1 元 = 10 角，1 角 = 10 分。",
+            "en": "1 yuan = 10 jiao, and 1 jiao = 10 fen."
+          }
+        },
+        {
+          "id": "P012-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "老板把 10 元拆成 9 元和 10 角，为什么？",
+            "zh-TW": "老闆把 10 元拆成 9 元和 10 角，為什麼？",
+            "en": "Why split 10 yuan into 9 yuan and 10 jiao?"
+          },
+          "options": {
+            "zh-CN": [
+              "角位不够减，借 1 元当 10 角",
+              "想让钱变多",
+              "因为 9 是幸运数",
+              "为了少找你"
+            ],
+            "zh-TW": [
+              "角位不夠減，借 1 元當 10 角",
+              "想讓錢變多",
+              "因為 9 是幸運數",
+              "為了少找你"
+            ],
+            "en": [
+              "Jiao is too small to subtract, so borrow 1 yuan as 10 jiao",
+              "To make more money",
+              "Because 9 is lucky",
+              "To give you less change"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "总价值不变，只是换了单位，正确。",
+              "拆开后总价值仍是 10 元。",
+              "与幸运无关。",
+              "恰好是为了算清该找的钱。"
+            ],
+            "zh-TW": [
+              "總價值不變，只是換了單位，正確。",
+              "拆開後總價值仍是 10 元。",
+              "與幸運無關。",
+              "恰好是為了算清該找的錢。"
+            ],
+            "en": [
+              "The total is unchanged, only the units, correct.",
+              "It still totals 10 yuan.",
+              "Nothing to do with luck.",
+              "It is exactly to compute the change."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "借位不改变总值：9 元 10 角 = 10 元。",
+            "zh-TW": "借位不改變總值：9 元 10 角 = 10 元。",
+            "en": "Borrowing keeps the total: 9 yuan 10 jiao = 10 yuan."
+          }
+        }
+      ],
+      "duration": 70.496,
+      "sourceDuration": 70.496,
+      "videoPath": "/videos/P012.mp4",
+      "posterPath": "/videos/posters/P012.jpg",
+      "enSubtitlePath": "/videos/subtitles/P012.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "更是把我们掌握面积手衡的最佳教具",
+        "这些千变万化的造型背后藏着什么秘密",
+        "让我们将这块填满网格的正方形",
+        "这些板子只能做三种运动",
+        "沿着直线滑动的平移",
+        "绕着顶点转圈的旋转"
+      ]
     },
     {
       "id": "course-013",
@@ -5566,6 +6090,268 @@
       "bandAge": "初中"
     },
     {
+      "id": "course-P013",
+      "no": "P013",
+      "order": 13,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "013",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "割补平移：把怪图形变成长方形",
+        "zh-TW": "割補平移：把怪圖形變成長方形",
+        "en": "Cut and Slide: Turning Odd Shapes into Rectangles"
+      },
+      "summary": {
+        "zh-CN": "两边都是曲线的怪图形，怎么算面积？沿网格把左边突出的圆弧切下来，笔直平移到右边的缺口里，弯曲边界消失，就变成长 6 宽 4 的长方形。",
+        "zh-TW": "兩邊都是曲線的怪圖形，怎麼算面積？沿網格把左邊突出的圓弧切下來，筆直平移到右邊的缺口裡，彎曲邊界消失，就變成長 6 寬 4 的長方形。",
+        "en": "An odd shape with curved sides: cut the bulge on the left along the grid, slide it straight into the dent on the right, and it becomes a 6-by-4 rectangle."
+      },
+      "tags": [
+        {
+          "zh-CN": "割补平移",
+          "zh-TW": "割補平移",
+          "en": "Cut and slide"
+        },
+        {
+          "zh-CN": "面积守恒",
+          "zh-TW": "面積守恆",
+          "en": "Area preserved"
+        },
+        {
+          "zh-CN": "转化思想",
+          "zh-TW": "轉化思想",
+          "en": "Transformation"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "图形平移时，大小和形状绝对不变，只有位置在变。",
+          "zh-TW": "圖形平移時，大小和形狀絕對不變，只有位置在變。",
+          "en": "When a shape slides, its size and shape stay identical; only its position moves."
+        },
+        "rule": {
+          "zh-CN": "切下的部分平移补进缺口，面积不增不减；长方形面积 = 长 × 宽。",
+          "zh-TW": "切下的部分平移補進缺口，面積不增不減；長方形面積 = 長 × 寬。",
+          "en": "The cut piece fills the gap with area unchanged; rectangle area = length × width."
+        },
+        "insight": {
+          "zh-CN": "变幻形状而不改面积，难题就能转化成熟悉的简单题。",
+          "zh-TW": "變換形狀而不改面積，難題就能轉化成熟悉的簡單題。",
+          "en": "Reshape without changing area, and a hard problem becomes an easy one you know."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "图形的形状与切下的位置。",
+          "zh-TW": "圖形的形狀與切下的位置。",
+          "en": "The shape and where you cut."
+        },
+        "action": {
+          "zh-CN": "拖动切下的圆弧，观察它能否正好补进缺口。",
+          "zh-TW": "拖動切下的圓弧，觀察它能否正好補進缺口。",
+          "en": "Drag the cut piece and see whether it exactly fills the gap."
+        },
+        "feedback": {
+          "zh-CN": "拼合后变成标准长方形，面积读数实时显示。",
+          "zh-TW": "拼合後變成標準長方形，面積讀數即時顯示。",
+          "en": "Once joined it becomes a rectangle, with the area shown live."
+        },
+        "epiphany": {
+          "zh-CN": "边缘弯曲与否，并不影响它的真实面积。",
+          "zh-TW": "邊緣彎曲與否，並不影響它的真實面積。",
+          "en": "Whether the edge is curved does not change the real area."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P013-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "图形平移时，什么绝对不变？",
+            "zh-TW": "圖形平移時，什麼絕對不變？",
+            "en": "When a shape slides, what never changes?"
+          },
+          "options": {
+            "zh-CN": [
+              "大小和形状",
+              "位置",
+              "颜色",
+              "坐标"
+            ],
+            "zh-TW": [
+              "大小和形狀",
+              "位置",
+              "顏色",
+              "坐標"
+            ],
+            "en": [
+              "Size and shape",
+              "Position",
+              "Colour",
+              "Coordinates"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "平移的铁律：只搬家、不变形，正确。",
+              "位置恰恰是唯一改变的东西。",
+              "颜色与平移无关。",
+              "坐标会随位置改变。"
+            ],
+            "zh-TW": [
+              "平移的鐵律：只搬家、不變形，正確。",
+              "位置恰恰是唯一改變的東西。",
+              "顏色與平移無關。",
+              "坐標會隨位置改變。"
+            ],
+            "en": [
+              "The rule: it moves but keeps its form, correct.",
+              "Position is exactly what changes.",
+              "Colour is irrelevant.",
+              "Coordinates shift with position."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "平移只改变位置，大小与形状不变。",
+            "zh-TW": "平移只改變位置，大小與形狀不變。",
+            "en": "Sliding changes only position, not size or shape."
+          }
+        },
+        {
+          "id": "P013-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "为什么数格子算曲线图形很费劲？",
+            "zh-TW": "為什麼數格子算曲線圖形很費勁？",
+            "en": "Why is counting squares hard for curved shapes?"
+          },
+          "options": {
+            "zh-CN": [
+              "边缘残缺的半格不好算",
+              "格子太少",
+              "图形太小",
+              "颜色太浅"
+            ],
+            "zh-TW": [
+              "邊緣殘缺的半格不好算",
+              "格子太少",
+              "圖形太小",
+              "顏色太淺"
+            ],
+            "en": [
+              "Half-filled squares at the edge are hard to judge",
+              "There are too few squares",
+              "The shape is too small",
+              "The colour is too light"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "边缘处的半格既不算整格，又难以拼凑，正确。",
+              "格子再多，边缘问题仍在。",
+              "大小不是关键。",
+              "与颜色无关。"
+            ],
+            "zh-TW": [
+              "邊緣處的半格既不算整格，又難以拼湊，正確。",
+              "格子再多，邊緣問題仍在。",
+              "大小不是關鍵。",
+              "與顏色無關。"
+            ],
+            "en": [
+              "Half squares are neither whole nor easy to combine, correct.",
+              "More squares do not fix the edge.",
+              "Size is not the issue.",
+              "Colour does not matter."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "曲线边缘切出许多不完整的格子，数不准。",
+            "zh-TW": "曲線邊緣切出許多不完整的格子，數不準。",
+            "en": "Curved edges leave many partial squares, hard to count."
+          }
+        },
+        {
+          "id": "P013-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "割补平移的核心操作是？",
+            "zh-TW": "割補平移的核心操作是？",
+            "en": "The core move of cut-and-slide?"
+          },
+          "options": {
+            "zh-CN": [
+              "切下凸出部分，平移补进缺口",
+              "把图形放大",
+              "把图形涂色",
+              "重新画一个"
+            ],
+            "zh-TW": [
+              "切下凸出部分，平移補進缺口",
+              "把圖形放大",
+              "把圖形塗色",
+              "重新畫一個"
+            ],
+            "en": [
+              "Cut the bulge and slide it into the gap",
+              "Enlarge the shape",
+              "Colour the shape",
+              "Draw a new one"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "不增不减地重排，正确。",
+              "放大会改变面积。",
+              "涂色不改变面积。",
+              "重画会引入误差。"
+            ],
+            "zh-TW": [
+              "不增不減地重排，正確。",
+              "放大會改變面積。",
+              "塗色不改變面積。",
+              "重畫會引入誤差。"
+            ],
+            "en": [
+              "Rearranging without change, correct.",
+              "Enlarging changes the area.",
+              "Colouring does not change area.",
+              "Redrawing introduces error."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "割下、平移、补齐，面积始终不变。",
+            "zh-TW": "割下、平移、補齊，面積始終不變。",
+            "en": "Cut, slide, fill: the area stays the same."
+          }
+        }
+      ],
+      "duration": 68.731,
+      "sourceDuration": 68.731,
+      "videoPath": "/videos/P013.mp4",
+      "posterPath": "/videos/posters/P013.jpg",
+      "enSubtitlePath": "/videos/subtitles/P013.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "面对一桌子颜色形状各异的杂乱扣子",
+        "光靠大脑鼠很容易抱错或遗漏",
+        "画技统计法能瞬间理清它",
+        "第一步就是建立明确的分类标准",
+        "你得先决定按颜色还是按形状分",
+        "以此在纸上画出不同的规律区打好框架"
+      ]
+    },
+    {
       "id": "course-014",
       "no": "014",
       "order": 14,
@@ -5758,6 +6544,268 @@
       "subject": "math",
       "band": "middle",
       "bandAge": "初中"
+    },
+    {
+      "id": "course-P014",
+      "no": "P014",
+      "order": 14,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "014",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "小数点：往右跳一位，放大十倍",
+        "zh-TW": "小數點：往右跳一位，放大十倍",
+        "en": "The Decimal Point: One Jump Right, Ten Times Bigger"
+      },
+      "summary": {
+        "zh-CN": "0.009 米细得像绣花针，小数点向右跳一位变 0.09 米，跳三位变 9 米，一口气放大一千倍，成了能搅动东海的神兵。",
+        "zh-TW": "0.009 米細得像繡花針，小數點向右跳一位變 0.09 米，跳三位變 9 米，一口氣放大一千倍，成了能攪動東海的神兵。",
+        "en": "0.009 m is needle-thin. Jump the point right once and it is 0.09 m; three jumps make 9 m, a thousand times bigger."
+      },
+      "tags": [
+        {
+          "zh-CN": "小数点",
+          "zh-TW": "小數點",
+          "en": "Decimal point"
+        },
+        {
+          "zh-CN": "十倍关系",
+          "zh-TW": "十倍關係",
+          "en": "Powers of ten"
+        },
+        {
+          "zh-CN": "单位换算",
+          "zh-TW": "單位換算",
+          "en": "Unit conversion"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "小数点每向右移动一位，数值就放大 10 倍。",
+          "zh-TW": "小數點每向右移動一位，數值就放大 10 倍。",
+          "en": "Each move of the decimal point one place right multiplies the value by ten."
+        },
+        "rule": {
+          "zh-CN": "右移 n 位 = 乘以 10 的 n 次方；左移 n 位 = 除以 10 的 n 次方。0.009 → 0.09 → 0.9 → 9。",
+          "zh-TW": "右移 n 位 = 乘以 10 的 n 次方；左移 n 位 = 除以 10 的 n 次方。0.009 → 0.09 → 0.9 → 9。",
+          "en": "Right n places multiplies by 10ⁿ; left divides by 10ⁿ. 0.009 → 0.09 → 0.9 → 9."
+        },
+        "insight": {
+          "zh-CN": "表面上只是少了个 0，实际是整个数放大了一个数量级。",
+          "zh-TW": "表面上只是少了個 0，實際是整個數放大了一個數量級。",
+          "en": "It looks like dropping a zero, but the whole number grew by an order of magnitude."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "小数点所在的位置。",
+          "zh-TW": "小數點所在的位置。",
+          "en": "Where the decimal point sits."
+        },
+        "action": {
+          "zh-CN": "拖动小数点向左或向右跳。",
+          "zh-TW": "拖動小數點向左或向右跳。",
+          "en": "Drag the decimal point left or right."
+        },
+        "feedback": {
+          "zh-CN": "尺子刻度与数值同步，显示毫米和米。",
+          "zh-TW": "尺子刻度與數值同步，顯示毫米和米。",
+          "en": "A ruler shows millimetres and metres as the value changes."
+        },
+        "epiphany": {
+          "zh-CN": "跳一位就十倍，跳三位就一千倍。",
+          "zh-TW": "跳一位就十倍，跳三位就一千倍。",
+          "en": "One jump is tenfold; three jumps is a thousandfold."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P014-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "小数点每向右移一位，数值？",
+            "zh-TW": "小數點每向右移一位，數值？",
+            "en": "Each move of the point one place right makes the value?"
+          },
+          "options": {
+            "zh-CN": [
+              "放大 10 倍",
+              "缩小 10 倍",
+              "不变",
+              "放大 2 倍"
+            ],
+            "zh-TW": [
+              "放大 10 倍",
+              "縮小 10 倍",
+              "不變",
+              "放大 2 倍"
+            ],
+            "en": [
+              "Ten times bigger",
+              "Ten times smaller",
+              "Unchanged",
+              "Twice as big"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "右移即乘以 10，正确。",
+              "缩小是向左移。",
+              "移了位置数值必变。",
+              "进制是十，并非二。"
+            ],
+            "zh-TW": [
+              "右移即乘以 10，正確。",
+              "縮小是向左移。",
+              "移了位置數值必變。",
+              "進位是十，並非二。"
+            ],
+            "en": [
+              "Right means ×10, correct.",
+              "Shrinking is moving left.",
+              "A move always changes it.",
+              "It is base ten, not two."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "一个小数位就是 10 倍。",
+            "zh-TW": "一個小數位就是 10 倍。",
+            "en": "One decimal place is a factor of ten."
+          }
+        },
+        {
+          "id": "P014-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "0.009 米右移一位是？",
+            "zh-TW": "0.009 米右移一位是？",
+            "en": "0.009 m moved one place right?"
+          },
+          "options": {
+            "zh-CN": [
+              "0.09 米",
+              "0.9 米",
+              "9 米",
+              "0.0009 米"
+            ],
+            "zh-TW": [
+              "0.09 米",
+              "0.9 米",
+              "9 米",
+              "0.0009 米"
+            ],
+            "en": [
+              "0.09 m",
+              "0.9 m",
+              "9 m",
+              "0.0009 m"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "放大 10 倍，正确。",
+              "那是右移两位。",
+              "那是右移三位。",
+              "那是左移一位。"
+            ],
+            "zh-TW": [
+              "放大 10 倍，正確。",
+              "那是右移兩位。",
+              "那是右移三位。",
+              "那是左移一位。"
+            ],
+            "en": [
+              "Tenfold, correct.",
+              "That is two places.",
+              "That is three places.",
+              "That is one place left."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "0.009 × 10 = 0.09。",
+            "zh-TW": "0.009 × 10 = 0.09。",
+            "en": "0.009 × 10 = 0.09."
+          }
+        },
+        {
+          "id": "P014-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "0.009 米右移三位是？",
+            "zh-TW": "0.009 米右移三位是？",
+            "en": "0.009 m moved three places right?"
+          },
+          "options": {
+            "zh-CN": [
+              "9 米",
+              "0.9 米",
+              "90 米",
+              "0.09 米"
+            ],
+            "zh-TW": [
+              "9 米",
+              "0.9 米",
+              "90 米",
+              "0.09 米"
+            ],
+            "en": [
+              "9 m",
+              "0.9 m",
+              "90 m",
+              "0.09 m"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "0.009 × 1000 = 9，正确。",
+              "那是右移两位。",
+              "那是右移四位。",
+              "那是右移一位。"
+            ],
+            "zh-TW": [
+              "0.009 × 1000 = 9，正確。",
+              "那是右移兩位。",
+              "那是右移四位。",
+              "那是右移一位。"
+            ],
+            "en": [
+              "0.009 × 1000 = 9, correct.",
+              "That is two places.",
+              "That is four places.",
+              "That is one place."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "三位就是 1000 倍。",
+            "zh-TW": "三位就是 1000 倍。",
+            "en": "Three places is a thousandfold."
+          }
+        }
+      ],
+      "duration": 72.353,
+      "sourceDuration": 72.353,
+      "videoPath": "/videos/P014.mp4",
+      "posterPath": "/videos/posters/P014.jpg",
+      "enSubtitlePath": "/videos/subtitles/P014.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "成法能让计算瞬间提速",
+        "数东西只能用加法挨个死算",
+        "他梦见了数不清的轮子、毛线球",
+        "他只能痛苦地把十二连加十二次",
+        "关键在于学会圈分组",
+        "每个插了三枝花"
+      ]
     },
     {
       "id": "course-015",
@@ -5954,6 +7002,268 @@
       "bandAge": "初中"
     },
     {
+      "id": "course-P015",
+      "no": "P015",
+      "order": 15,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "015",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "分数：先看清楚「一」是谁",
+        "zh-TW": "分數：先看清楚「一」是誰",
+        "en": "Fractions: First See What “One” Is"
+      },
+      "summary": {
+        "zh-CN": "大象切走了整个大蛋糕的一半，河马切走剩下的一半，两人都拿一半，可大象的那块大得多。分数只讲局部与整体的比例，整体是谁最关键。",
+        "zh-TW": "大象切走了整個大蛋糕的一半，河馬切走剩下的一半，兩人都拿一半，可大象的那塊大得多。分數只講局部與整體的比例，整體是誰最關鍵。",
+        "en": "The elephant takes half the cake; the hippo takes half of what is left. Both take half, yet the elephant's piece is far bigger. A fraction is a ratio to a whole, so the whole matters."
+      },
+      "tags": [
+        {
+          "zh-CN": "分数",
+          "zh-TW": "分數",
+          "en": "Fractions"
+        },
+        {
+          "zh-CN": "单位一",
+          "zh-TW": "單位一",
+          "en": "The whole"
+        },
+        {
+          "zh-CN": "整体与部分",
+          "zh-TW": "整體與部分",
+          "en": "Part and whole"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "分数表示局部与整体的比例，整体变了，同一个分数代表的大小也变。",
+          "zh-TW": "分數表示局部與整體的比例，整體變了，同一個分數代表的大小也變。",
+          "en": "A fraction is a part-to-whole ratio; when the whole changes, the same fraction means a different size."
+        },
+        "rule": {
+          "zh-CN": "分母是把整体分成几份，分子是取了几份；先找对整体，再算分数。",
+          "zh-TW": "分母是把整體分成幾份，分子是取了幾份；先找對整體，再算分數。",
+          "en": "The denominator splits the whole; the numerator counts the parts. Find the whole first."
+        },
+        "insight": {
+          "zh-CN": "1/2 不等于固定的重量，它永远取决于「一」有多大。",
+          "zh-TW": "1/2 不等於固定的重量，它永遠取決於「一」有多大。",
+          "en": "1/2 is no fixed weight; it always depends on how big “one” is."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "整体的大小与分成几份。",
+          "zh-TW": "整體的大小與分成幾份。",
+          "en": "The whole and how many parts."
+        },
+        "action": {
+          "zh-CN": "拖动整体的大小，观察同一个 1/2 如何变化。",
+          "zh-TW": "拖動整體的大小，觀察同一個 1/2 如何變化。",
+          "en": "Drag the whole and watch the same 1/2 change."
+        },
+        "feedback": {
+          "zh-CN": "披萨、蛋糕被切分，阴影部分实时显示。",
+          "zh-TW": "披薩、蛋糕被切分，陰影部分即時顯示。",
+          "en": "Pizza and cake split, with the shaded part shown live."
+        },
+        "epiphany": {
+          "zh-CN": "先问「一是谁」，再谈几分之几。",
+          "zh-TW": "先問「一是誰」，再談幾分之幾。",
+          "en": "Ask “what is one” before “how many parts”."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P015-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "分数表示的是什么关系？",
+            "zh-TW": "分數表示的是什麼關係？",
+            "en": "What relation does a fraction express?"
+          },
+          "options": {
+            "zh-CN": [
+              "局部与整体的比例",
+              "两个整数的和",
+              "绝对重量",
+              "颜色的深浅"
+            ],
+            "zh-TW": [
+              "局部與整體的比例",
+              "兩個整數的和",
+              "絕對重量",
+              "顏色的深淺"
+            ],
+            "en": [
+              "A part-to-whole ratio",
+              "The sum of two integers",
+              "An absolute weight",
+              "Colour depth"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "分数永远是相对整体的比例，正确。",
+              "分子分母并非相加。",
+              "它并不表示固定重量。",
+              "与颜色无关。"
+            ],
+            "zh-TW": [
+              "分數永遠是相對整體的比例，正確。",
+              "分子分母並非相加。",
+              "它並不表示固定重量。",
+              "與顏色無關。"
+            ],
+            "en": [
+              "A fraction is always relative to a whole, correct.",
+              "Numerator and denominator are not added.",
+              "It is no fixed weight.",
+              "Nothing to do with colour."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "分数描述局部占整体多少。",
+            "zh-TW": "分數描述局部佔整體多少。",
+            "en": "A fraction says how much of the whole a part is."
+          }
+        },
+        {
+          "id": "P015-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "分母表示什么？",
+            "zh-TW": "分母表示什麼？",
+            "en": "What does the denominator mean?"
+          },
+          "options": {
+            "zh-CN": [
+              "整体被分成几份",
+              "取了几份",
+              "整体的重量",
+              "分子的多少"
+            ],
+            "zh-TW": [
+              "整體被分成幾份",
+              "取了幾份",
+              "整體的重量",
+              "分子的多少"
+            ],
+            "en": [
+              "How many parts the whole splits into",
+              "How many parts are taken",
+              "The whole's weight",
+              "The numerator's size"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "分母是分成的份数，正确。",
+              "那是分子。",
+              "分母与重量无关。",
+              "分母不是描述分子的。"
+            ],
+            "zh-TW": [
+              "分母是分成的份數，正確。",
+              "那是分子。",
+              "分母與重量無關。",
+              "分母不是描述分子的。"
+            ],
+            "en": [
+              "The denominator splits the whole, correct.",
+              "That is the numerator.",
+              "It says nothing about weight.",
+              "It does not describe the numerator."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "分母分成几份，分子取了几份。",
+            "zh-TW": "分母分成幾份，分子取了幾份。",
+            "en": "The denominator splits; the numerator counts."
+          }
+        },
+        {
+          "id": "P015-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "大象和河马各拿一半，为什么大象的多？",
+            "zh-TW": "大象和河馬各拿一半，為什麼大象的多？",
+            "en": "Both take half, so why is the elephant's bigger?"
+          },
+          "options": {
+            "zh-CN": [
+              "大象的整体是整个蛋糕，河马的整体是剩下半块",
+              "大象力气大",
+              "河马拿错了",
+              "一半总是一样大"
+            ],
+            "zh-TW": [
+              "大象的整體是整個蛋糕，河馬的整體是剩下半塊",
+              "大象力氣大",
+              "河馬拿錯了",
+              "一半總是一樣大"
+            ],
+            "en": [
+              "The elephant's whole was the full cake; the hippo's was the half left",
+              "The elephant is stronger",
+              "The hippo made a mistake",
+              "Half is always equal"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "整体不同，同样的 1/2 大小就不同，正确。",
+              "力气与分数无关。",
+              "河马没拿错，只是整体变了。",
+              "整体不同时，一半并不一样大。"
+            ],
+            "zh-TW": [
+              "整體不同，同樣的 1/2 大小就不同，正確。",
+              "力氣與分數無關。",
+              "河馬沒拿錯，只是整體變了。",
+              "整體不同時，一半並不一樣大。"
+            ],
+            "en": [
+              "Different wholes make the same 1/2 differ, correct.",
+              "Strength is irrelevant.",
+              "The hippo did nothing wrong; the whole changed.",
+              "With different wholes, halves differ."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "1/2 取决于「一」有多大。",
+            "zh-TW": "1/2 取決於「一」有多大。",
+            "en": "1/2 depends on how big “one” is."
+          }
+        }
+      ],
+      "duration": 74.025,
+      "sourceDuration": 74.025,
+      "videoPath": "/videos/P015.mp4",
+      "posterPath": "/videos/posters/P015.jpg",
+      "enSubtitlePath": "/videos/subtitles/P015.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "除法真的只是用来把数字变小吗?",
+        "为什么围堵零永远不能做储蓄?",
+        "我们常把除法当成背诵惩法口诀的反向测验",
+        "就忽略了它的真实意义",
+        "你一半我一半里的场景",
+        "我们要把眼前的鲜花绝对公平地分出去"
+      ]
+    },
+    {
       "id": "course-016",
       "no": "016",
       "order": 16,
@@ -6146,6 +7456,268 @@
       "subject": "math",
       "band": "middle",
       "bandAge": "初中"
+    },
+    {
+      "id": "course-P016",
+      "no": "P016",
+      "order": 16,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "016",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "面积守恒：形状怎么变，大小都不变",
+        "zh-TW": "面積守恆：形狀怎麼變，大小都不變",
+        "en": "Area Is Conserved: Reshape Without Changing Size"
+      },
+      "summary": {
+        "zh-CN": "外圈椅子来回变、周长一直在变，可八张桌子的桌面始终不变。把左侧突出的弯曲部分割下来平移补进缺口，怪图形就变成长方形，面积永远守恒。",
+        "zh-TW": "外圈椅子來回變、周長一直在變，可八張桌子的桌面始終不變。把左側突出的彎曲部分割下來平移補進缺口，怪圖形就變成長方形，面積永遠守恆。",
+        "en": "Chairs around the edge change and the perimeter shifts, yet the eight tables' surface stays the same. Cut the left bulge, slide it into the gap, and the odd shape becomes a rectangle: area is conserved."
+      },
+      "tags": [
+        {
+          "zh-CN": "面积守恒",
+          "zh-TW": "面積守恆",
+          "en": "Area conserved"
+        },
+        {
+          "zh-CN": "周长与面积",
+          "zh-TW": "周長與面積",
+          "en": "Perimeter and area"
+        },
+        {
+          "zh-CN": "等级变形",
+          "zh-TW": "等級變形",
+          "en": "Equal-area reshape"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "周长和面积是两回事：轮廓可以变，占据的真实空间可以不变。",
+          "zh-TW": "周長和面積是兩回事：輪廓可以變，佔據的真實空間可以不變。",
+          "en": "Perimeter and area differ: the outline can change while the space inside stays the same."
+        },
+        "rule": {
+          "zh-CN": "只要不增不减地重排图形，面积守恒；割补平移后按长方形算。",
+          "zh-TW": "只要不增不減地重排圖形，面積守恆；割補平移後按長方形算。",
+          "en": "Rearrange without adding or removing, and area is conserved; after cut-and-slide, use the rectangle."
+        },
+        "insight": {
+          "zh-CN": "外圈椅子（周长）骗人，里面能用的桌面（面积）才是真的。",
+          "zh-TW": "外圈椅子（周長）騙人，裡面能用的桌面（面積）才是真的。",
+          "en": "The chairs (perimeter) mislead; the usable surface (area) is the truth."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "外圈轮廓与内部面积。",
+          "zh-TW": "外圈輪廓與內部面積。",
+          "en": "The outline and the inside area."
+        },
+        "action": {
+          "zh-CN": "拖动椅子改变轮廓，观察内部桌面是否变化。",
+          "zh-TW": "拖動椅子改變輪廓，觀察內部桌面是否變化。",
+          "en": "Drag the chairs to change the outline and watch the surface inside."
+        },
+        "feedback": {
+          "zh-CN": "周长读数上下跳动，面积读数保持不动。",
+          "zh-TW": "周長讀數上下跳動，面積讀數保持不動。",
+          "en": "The perimeter jumps while the area holds."
+        },
+        "epiphany": {
+          "zh-CN": "轮廓只是伪装，面积才守恒。",
+          "zh-TW": "輪廓只是偽裝，面積才守恆。",
+          "en": "The outline is a costume; the area is conserved."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P016-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "外圈椅子数量变化，改变的是？",
+            "zh-TW": "外圈椅子數量變化，改變的是？",
+            "en": "Changing the chairs around the edge changes?"
+          },
+          "options": {
+            "zh-CN": [
+              "周长",
+              "面积",
+              "桌子总数",
+              "桌子的颜色"
+            ],
+            "zh-TW": [
+              "周長",
+              "面積",
+              "桌子總數",
+              "桌子的顏色"
+            ],
+            "en": [
+              "The perimeter",
+              "The area",
+              "The number of tables",
+              "The table colour"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "椅子沿边缘排，改变的是轮廓长度，正确。",
+              "八张桌子总面积不变。",
+              "桌子一直是八张。",
+              "与颜色无关。"
+            ],
+            "zh-TW": [
+              "椅子沿邊緣排，改變的是輪廓長度，正確。",
+              "八張桌子總面積不變。",
+              "桌子一直是八張。",
+              "與顏色無關。"
+            ],
+            "en": [
+              "Chairs line the edge, so length changes, correct.",
+              "The eight tables keep their area.",
+              "Still eight tables.",
+              "Colour is irrelevant."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "外圈是边界，改变的是周长。",
+            "zh-TW": "外圈是邊界，改變的是周長。",
+            "en": "The edge is the boundary: perimeter."
+          }
+        },
+        {
+          "id": "P016-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "什么代表真正的面积？",
+            "zh-TW": "什麼代表真正的面積？",
+            "en": "What stands for the real area?"
+          },
+          "options": {
+            "zh-CN": [
+              "填满的内部区域",
+              "外圈轮廓",
+              "椅子个数",
+              "图形的颜色"
+            ],
+            "zh-TW": [
+              "填滿的內部區域",
+              "外圈輪廓",
+              "椅子個數",
+              "圖形的顏色"
+            ],
+            "en": [
+              "The filled region inside",
+              "The outline",
+              "The number of chairs",
+              "The colour"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "硬币铺满的内部才是面积，正确。",
+              "轮廓只是边界。",
+              "椅子只是周长。",
+              "颜色不表示面积。"
+            ],
+            "zh-TW": [
+              "硬幣鋪滿的內部才是面積，正確。",
+              "輪廓只是邊界。",
+              "椅子只是周長。",
+              "顏色不表示面積。"
+            ],
+            "en": [
+              "The filled inside is the area, correct.",
+              "The outline is just the boundary.",
+              "Chairs are the perimeter.",
+              "Colour does not measure area."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "边界围住的内部区域才是面积。",
+            "zh-TW": "邊界圍住的內部區域才是面積。",
+            "en": "The region enclosed by the boundary is the area."
+          }
+        },
+        {
+          "id": "P016-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "割补平移后，图形的面积？",
+            "zh-TW": "割補平移後，圖形的面積？",
+            "en": "After cut-and-slide, the shape's area?"
+          },
+          "options": {
+            "zh-CN": [
+              "保持不变",
+              "变大",
+              "变小",
+              "变成 0"
+            ],
+            "zh-TW": [
+              "保持不變",
+              "變大",
+              "變小",
+              "變成 0"
+            ],
+            "en": [
+              "Stays the same",
+              "Grows",
+              "Shrinks",
+              "Becomes 0"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "不增不减地重排，正确。",
+              "没有增加部分。",
+              "没有减少部分。",
+              "图形仍然存在。"
+            ],
+            "zh-TW": [
+              "不增不減地重排，正確。",
+              "沒有增加部分。",
+              "沒有減少部分。",
+              "圖形仍然存在。"
+            ],
+            "en": [
+              "Rearranged with no change, correct.",
+              "Nothing was added.",
+              "Nothing was removed.",
+              "The shape still exists."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "面积守恒：只是换了个样子。",
+            "zh-TW": "面積守恆：只是換了個樣子。",
+            "en": "Area is conserved: only the look changed."
+          }
+        }
+      ],
+      "duration": 57.818,
+      "sourceDuration": 57.818,
+      "videoPath": "/videos/P016.mp4",
+      "posterPath": "/videos/posters/P016.jpg",
+      "enSubtitlePath": "/videos/subtitles/P016.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "遇到奇怪的湾区图形不会算面积",
+        "形状怎么变大小都不变",
+        "外圈的椅子数量来回变",
+        "但客人们能用的总桌面",
+        "想象用硬币铺满桌面",
+        "填满的内部区域才是真正的面积"
+      ]
     },
     {
       "id": "course-017",
@@ -6342,6 +7914,268 @@
       "bandAge": "初中"
     },
     {
+      "id": "course-P017",
+      "no": "P017",
+      "order": 17,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "017",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "角的大小：只看张开，与边长无关",
+        "zh-TW": "角的大小：只看張開，與邊長無關",
+        "en": "Angles: Only the Opening Counts, Not the Sides"
+      },
+      "summary": {
+        "zh-CN": "纸扇的扇骨锯掉一半，张开的幅度一点没变。角只看两条边旋转张开的程度：窄是锐角、方正是直角、平展是 180°、绕一圈回到 360°。",
+        "zh-TW": "紙扇的扇骨鋸掉一半，張開的幅度一點沒變。角只看兩條邊旋轉張開的程度：窄是銳角、方正是直角、平展是 180°、繞一圈回到 360°。",
+        "en": "Saw half the fan's ribs away and the opening is unchanged. An angle measures only how far two sides turn apart: narrow acute, square right, flat 180°, full turn 360°."
+      },
+      "tags": [
+        {
+          "zh-CN": "角",
+          "zh-TW": "角",
+          "en": "Angle"
+        },
+        {
+          "zh-CN": "锐角直角钝角",
+          "zh-TW": "銳角直角鈍角",
+          "en": "Acute, right, obtuse"
+        },
+        {
+          "zh-CN": "360°",
+          "zh-TW": "360°",
+          "en": "360°"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "角是两条边从同一点旋转张开的程度，和边画得多长无关。",
+          "zh-TW": "角是兩條邊從同一點旋轉張開的程度，和邊畫得多長無關。",
+          "en": "An angle is how far two sides turn apart from a shared point, independent of side length."
+        },
+        "rule": {
+          "zh-CN": "小于 90° 为锐角、等于 90° 为直角、90° 到 180° 为钝角、一圈为 360°。",
+          "zh-TW": "小於 90° 為銳角、等於 90° 為直角、90° 到 180° 為鈍角、一圈為 360°。",
+          "en": "Under 90° is acute, 90° is right, 90°–180° is obtuse, and a full turn is 360°."
+        },
+        "insight": {
+          "zh-CN": "眼睛会被长边骗，真正决定角大小的是张开的幅度。",
+          "zh-TW": "眼睛會被長邊騙，真正決定角大小的是張開的幅度。",
+          "en": "Long sides fool the eye; the opening decides the angle."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两条边张开的幅度。",
+          "zh-TW": "兩條邊張開的幅度。",
+          "en": "How far the two sides open."
+        },
+        "action": {
+          "zh-CN": "拖动扇子张开，观察角度读数。",
+          "zh-TW": "拖動扇子張開，觀察角度讀數。",
+          "en": "Drag the fan open and watch the degree reading."
+        },
+        "feedback": {
+          "zh-CN": "同时拉长边，角度读数保持不变。",
+          "zh-TW": "同時拉長邊，角度讀數保持不變。",
+          "en": "Lengthen the sides at once: the angle reading stays put."
+        },
+        "epiphany": {
+          "zh-CN": "边再长，角也不变；只看张开的幅度。",
+          "zh-TW": "邊再長，角也不變；只看張開的幅度。",
+          "en": "However long the sides, the angle depends only on the opening."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P017-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "角的大小由什么决定？",
+            "zh-TW": "角的大小由什麼決定？",
+            "en": "What decides an angle's size?"
+          },
+          "options": {
+            "zh-CN": [
+              "两条边张开的幅度",
+              "边画得多长",
+              "顶点多大",
+              "颜色深浅"
+            ],
+            "zh-TW": [
+              "兩條邊張開的幅度",
+              "邊畫得多長",
+              "頂點多大",
+              "顏色深淺"
+            ],
+            "en": [
+              "How far the two sides open",
+              "How long the sides are drawn",
+              "The vertex size",
+              "The colour"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "旋转张开的角度才是角，正确。",
+              "边长不影响角。",
+              "顶点只是一个点。",
+              "与颜色无关。"
+            ],
+            "zh-TW": [
+              "旋轉張開的角度才是角，正確。",
+              "邊長不影響角。",
+              "頂點只是一個點。",
+              "與顏色無關。"
+            ],
+            "en": [
+              "The opening is the angle, correct.",
+              "Side length does not matter.",
+              "The vertex is just a point.",
+              "Colour is irrelevant."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "角是两条边旋转张开的程度。",
+            "zh-TW": "角是兩條邊旋轉張開的程度。",
+            "en": "An angle is how far two sides turn apart."
+          }
+        },
+        {
+          "id": "P017-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "把扇骨锯掉一半，扇面张开的幅度？",
+            "zh-TW": "把扇骨鋸掉一半，扇面張開的幅度？",
+            "en": "Saw half the ribs: the fan's opening?"
+          },
+          "options": {
+            "zh-CN": [
+              "完全不变",
+              "减半",
+              "加倍",
+              "变成直角"
+            ],
+            "zh-TW": [
+              "完全不變",
+              "減半",
+              "加倍",
+              "變成直角"
+            ],
+            "en": [
+              "Entirely unchanged",
+              "Halved",
+              "Doubled",
+              "Becomes a right angle"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "角只看张开，与边长无关，正确。",
+              "锯短的是边，不是角度。",
+              "不会变大。",
+              "与是否直角无关。"
+            ],
+            "zh-TW": [
+              "角只看張開，與邊長無關，正確。",
+              "鋸短的是邊，不是角度。",
+              "不會變大。",
+              "與是否直角無關。"
+            ],
+            "en": [
+              "The angle ignores side length, correct.",
+              "You shortened the sides, not the angle.",
+              "It does not grow.",
+              "Nothing to do with being right."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "扇骨是边，幅度才是角。",
+            "zh-TW": "扇骨是邊，幅度才是角。",
+            "en": "Ribs are sides; the opening is the angle."
+          }
+        },
+        {
+          "id": "P017-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "小于 90° 的角叫什么？",
+            "zh-TW": "小於 90° 的角叫什麼？",
+            "en": "An angle under 90° is called?"
+          },
+          "options": {
+            "zh-CN": [
+              "锐角",
+              "直角",
+              "钝角",
+              "平角"
+            ],
+            "zh-TW": [
+              "銳角",
+              "直角",
+              "鈍角",
+              "平角"
+            ],
+            "en": [
+              "Acute",
+              "Right",
+              "Obtuse",
+              "Straight"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "尖窄的就是锐角，正确。",
+              "直角恰好 90°。",
+              "钝角大于 90°。",
+              "平角是 180°。"
+            ],
+            "zh-TW": [
+              "尖窄的就是銳角，正確。",
+              "直角恰好 90°。",
+              "鈍角大於 90°。",
+              "平角是 180°。"
+            ],
+            "en": [
+              "Narrow is acute, correct.",
+              "Right is exactly 90°.",
+              "Obtuse is over 90°.",
+              "Straight is 180°."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "0° 到 90° 之间是锐角。",
+            "zh-TW": "0° 到 90° 之間是銳角。",
+            "en": "Between 0° and 90° is acute."
+          }
+        }
+      ],
+      "duration": 74.35,
+      "sourceDuration": 74.35,
+      "videoPath": "/videos/P017.mp4",
+      "posterPath": "/videos/posters/P017.jpg",
+      "enSubtitlePath": "/videos/subtitles/P017.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "学好角的度量与分类是几何的基础",
+        "但很多人会被眼睛欺骗",
+        "以为边画的越长,角就越大",
+        "想象你正缓缓撑它一把纸扇",
+        "或者看着游乐园的滑梯",
+        "就算把纸扇的扇骨剧掉一半"
+      ]
+    },
+    {
       "id": "course-018",
       "no": "018",
       "order": 18,
@@ -6534,6 +8368,268 @@
       "subject": "math",
       "band": "middle",
       "bandAge": "初中"
+    },
+    {
+      "id": "course-P018",
+      "no": "P018",
+      "order": 18,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "018",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "三角形：为什么怎么拉都不变形",
+        "zh-TW": "三角形：為什麼怎麼拉都不變形",
+        "en": "Triangles: Why They Never Bend"
+      },
+      "summary": {
+        "zh-CN": "四根木棒拼成四边形，轻轻一拉就塌成斜的平行四边形；中间加第五根、劈成两个三角形，整个结构瞬间定型。三条边一定，三个角就锁死了。",
+        "zh-TW": "四根木棒拼成四邊形，輕輕一拉就塌成斜的平行四邊形；中間加第五根、劈成兩個三角形，整個結構瞬間定型。三條邊一定，三個角就鎖死了。",
+        "en": "Four sticks make a quadrilateral that collapses at a tug; add a fifth and split it into two triangles and the structure locks. Fix three sides and the three angles are fixed."
+      },
+      "tags": [
+        {
+          "zh-CN": "三角形",
+          "zh-TW": "三角形",
+          "en": "Triangle"
+        },
+        {
+          "zh-CN": "稳定性",
+          "zh-TW": "穩定性",
+          "en": "Stability"
+        },
+        {
+          "zh-CN": "边长决定形状",
+          "zh-TW": "邊長決定形狀",
+          "en": "Sides determine shape"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "三角形是唯一由三条边长就完全确定形状的多边形。",
+          "zh-TW": "三角形是唯一由三條邊長就完全確定形狀的多邊形。",
+          "en": "A triangle is the only polygon fully determined by its three side lengths."
+        },
+        "rule": {
+          "zh-CN": "三条边固定，三个夹角就锁死；四边形边长固定仍能变形。",
+          "zh-TW": "三條邊固定，三個夾角就鎖死；四邊形邊長固定仍能變形。",
+          "en": "Three fixed sides lock the three angles; a quadrilateral can still bend with fixed sides."
+        },
+        "insight": {
+          "zh-CN": "大桥钢架密密麻麻的三角，就是用边长锁住角度。",
+          "zh-TW": "大橋鋼架密密麻麻的三角，就是用邊長鎖住角度。",
+          "en": "The dense triangles in bridge girders lock angles with side lengths."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "多边形的边数与各边长。",
+          "zh-TW": "多邊形的邊數與各邊長。",
+          "en": "The number of sides and their lengths."
+        },
+        "action": {
+          "zh-CN": "拖动顶点拉扯图形，比较四边形与三角形。",
+          "zh-TW": "拖動頂點拉扯圖形，比較四邊形與三角形。",
+          "en": "Drag a vertex and compare a quadrilateral with a triangle."
+        },
+        "feedback": {
+          "zh-CN": "四边形塌陷，三角形纹丝不动。",
+          "zh-TW": "四邊形塌陷，三角形紋絲不動。",
+          "en": "The quadrilateral collapses; the triangle holds."
+        },
+        "epiphany": {
+          "zh-CN": "边数越多越灵活，三角形最稳固。",
+          "zh-TW": "邊數越多越靈活，三角形最穩固。",
+          "en": "More sides means more flex; the triangle is the sturdiest."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P018-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "为什么四边形一拉就变形？",
+            "zh-TW": "為什麼四邊形一拉就變形？",
+            "en": "Why does a quadrilateral bend when pulled?"
+          },
+          "options": {
+            "zh-CN": [
+              "边长固定，角仍能改变",
+              "边太长",
+              "没有角",
+              "颜色不对"
+            ],
+            "zh-TW": [
+              "邊長固定，角仍能改變",
+              "邊太長",
+              "沒有角",
+              "顏色不對"
+            ],
+            "en": [
+              "Sides are fixed but angles can change",
+              "The sides are too long",
+              "It has no angles",
+              "Wrong colour"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "形状不唯一，正确。",
+              "长度不影响这一性质。",
+              "四边形有四个角。",
+              "与颜色无关。"
+            ],
+            "zh-TW": [
+              "形狀不唯一，正確。",
+              "長度不影響這一性質。",
+              "四邊形有四個角。",
+              "與顏色無關。"
+            ],
+            "en": [
+              "Its shape is not unique, correct.",
+              "Length does not affect this.",
+              "A quadrilateral has four angles.",
+              "Colour is irrelevant."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "四条边定住，角还能转，形状就不定。",
+            "zh-TW": "四條邊定住，角還能轉，形狀就不定。",
+            "en": "Fixed sides still allow the angles to turn."
+          }
+        },
+        {
+          "id": "P018-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "三角形三条边固定后，三个角？",
+            "zh-TW": "三角形三條邊固定後，三個角？",
+            "en": "With three sides fixed, a triangle's angles?"
+          },
+          "options": {
+            "zh-CN": [
+              "也被锁死",
+              "仍能自由变化",
+              "一定是直角",
+              "可以任意增大"
+            ],
+            "zh-TW": [
+              "也被鎖死",
+              "仍能自由變化",
+              "一定是直角",
+              "可以任意增大"
+            ],
+            "en": [
+              "Are locked too",
+              "Still vary freely",
+              "Must be right angles",
+              "Can grow freely"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "三角形唯一边长决定形状，正确。",
+              "三角形没有这种自由。",
+              "只有特定三角形才有直角。",
+              "三个角之和固定为 180°。"
+            ],
+            "zh-TW": [
+              "三角形唯一邊長決定形狀，正確。",
+              "三角形沒有這種自由。",
+              "只有特定三角形才有直角。",
+              "三個角之和固定為 180°。"
+            ],
+            "en": [
+              "A triangle's sides fix its shape, correct.",
+              "A triangle has no such freedom.",
+              "Only some triangles are right.",
+              "Angles sum to 180°."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "三边定，三个角就唯一确定。",
+            "zh-TW": "三邊定，三個角就唯一確定。",
+            "en": "Three sides determine the three angles."
+          }
+        },
+        {
+          "id": "P018-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "四边形中间加一根木棒，为什么就稳了？",
+            "zh-TW": "四邊形中間加一根木棒，為什麼就穩了？",
+            "en": "Why does adding one stick stabilize a quadrilateral?"
+          },
+          "options": {
+            "zh-CN": [
+              "它把四边形劈成两个三角形",
+              "木棒更重",
+              "木棒更短",
+              "颜色更亮"
+            ],
+            "zh-TW": [
+              "它把四邊形劈成兩個三角形",
+              "木棒更重",
+              "木棒更短",
+              "顏色更亮"
+            ],
+            "en": [
+              "It splits it into two triangles",
+              "The stick is heavier",
+              "The stick is shorter",
+              "The colour is brighter"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "三角形锁定了结构，正确。",
+              "重量不是关键。",
+              "长度不是关键。",
+              "与颜色无关。"
+            ],
+            "zh-TW": [
+              "三角形鎖定了結構，正確。",
+              "重量不是關鍵。",
+              "長度不是關鍵。",
+              "與顏色無關。"
+            ],
+            "en": [
+              "Triangles lock the frame, correct.",
+              "Weight is not the point.",
+              "Length is not the point.",
+              "Colour is irrelevant."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "斜杆把四边形分成两个三角形。",
+            "zh-TW": "斜桿把四邊形分成兩個三角形。",
+            "en": "The diagonal splits it into two triangles."
+          }
+        }
+      ],
+      "duration": 60.349,
+      "sourceDuration": 60.349,
+      "videoPath": "/videos/P018.mp4",
+      "posterPath": "/videos/posters/P018.jpg",
+      "enSubtitlePath": "/videos/subtitles/P018.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "从古埃及金字塔到现代跨海大桥",
+        "工程师们都离不开一种结构",
+        "但为什么只有它",
+        "怎么拉都拉不动",
+        "想象用四根小木棒",
+        "手尾相连拼成一个四边形"
+      ]
     },
     {
       "id": "course-019",
@@ -6730,6 +8826,268 @@
       "bandAge": "初中"
     },
     {
+      "id": "course-P019",
+      "no": "P019",
+      "order": 19,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "019",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "乘法分配律：先算总长还是分开算",
+        "zh-TW": "乘法分配律：先算總長還是分開算",
+        "en": "Distributive Law: Together or Apart, Same Result"
+      },
+      "summary": {
+        "zh-CN": "两块紧挨着的菜地，分开算面积再相加，和先算总长再乘宽，在几何上是同一个长方形。算 12×12 时，竖式底下也正把大方阵切成 10×12 和 2×12。",
+        "zh-TW": "兩塊緊挨著的菜地，分開算面積再相加，和先算總長再乘寬，在幾何上是同一個長方形。算 12×12 時，豎式底下也正把大方陣切成 10×12 和 2×12。",
+        "en": "Two adjoining plots: area each then add, or total length times width, is the same rectangle. Under 12×12 the column method slices the grid into 10×12 and 2×12."
+      },
+      "tags": [
+        {
+          "zh-CN": "乘法分配律",
+          "zh-TW": "乘法分配律",
+          "en": "Distributive law"
+        },
+        {
+          "zh-CN": "数形结合",
+          "zh-TW": "數形結合",
+          "en": "Numbers and shapes"
+        },
+        {
+          "zh-CN": "面积模型",
+          "zh-TW": "面積模型",
+          "en": "Area model"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "一个数乘以两数之和，等于分别相乘再相加。",
+          "zh-TW": "一個數乘以兩數之和，等於分別相乘再相加。",
+          "en": "A number times a sum equals the separate products added."
+        },
+        "rule": {
+          "zh-CN": "a×(b+c) = a×b + a×c，几何上就是同一个长方形的两种算法。",
+          "zh-TW": "a×(b+c) = a×b + a×c，幾何上就是同一個長方形的兩種算法。",
+          "en": "a×(b+c) = a×b + a×c, which is one rectangle counted two ways."
+        },
+        "insight": {
+          "zh-CN": "公式不只是口诀，它是你能随手把玩的几何拼图。",
+          "zh-TW": "公式不只是口訣，它是你能隨手把玩的幾何拼圖。",
+          "en": "The formula is no mere chant; it is a geometric puzzle you can play with."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "长方形的长与宽如何被拆分。",
+          "zh-TW": "長方形的長與寬如何被拆分。",
+          "en": "How the rectangle's sides are split."
+        },
+        "action": {
+          "zh-CN": "拖动拆分点，把大长方形切成两块。",
+          "zh-TW": "拖動拆分點，把大長方形切成兩塊。",
+          "en": "Drag the split point to cut the rectangle in two."
+        },
+        "feedback": {
+          "zh-CN": "两块面积之和与整体面积实时对照。",
+          "zh-TW": "兩塊面積之和與整體面積實時對照。",
+          "en": "The two areas are compared live with the whole."
+        },
+        "epiphany": {
+          "zh-CN": "先合后分，结果永远一样。",
+          "zh-TW": "先合後分，結果永遠一樣。",
+          "en": "Together or apart, the result never changes."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P019-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "乘法分配律写成式子是什么？",
+            "zh-TW": "乘法分配律寫成式子是什麼？",
+            "en": "What is the distributive law?"
+          },
+          "options": {
+            "zh-CN": [
+              "a×(b+c) = a×b + a×c",
+              "a×(b+c) = a×b×c",
+              "a+(b×c) = a×b+a×c",
+              "a×b = b×a"
+            ],
+            "zh-TW": [
+              "a×(b+c) = a×b + a×c",
+              "a×(b+c) = a×b×c",
+              "a+(b×c) = a×b+a×c",
+              "a×b = b×a"
+            ],
+            "en": [
+              "a×(b+c) = a×b + a×c",
+              "a×(b+c) = a×b×c",
+              "a+(b×c) = a×b+a×c",
+              "a×b = b×a"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "乘进括号里每一项，正确。",
+              "应是相加而非相乘。",
+              "左边是加，写错了。",
+              "那是交换律。"
+            ],
+            "zh-TW": [
+              "乘進括號裡每一項，正確。",
+              "應是相加而非相乘。",
+              "左邊是加，寫錯了。",
+              "那是交換律。"
+            ],
+            "en": [
+              "Multiply each term inside, correct.",
+              "It should be a sum, not a product.",
+              "The left side is a sum, so this is wrong.",
+              "That is commutativity."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "一个数乘以和，等于分别相乘再相加。",
+            "zh-TW": "一個數乘以和，等於分別相乘再相加。",
+            "en": "A number times a sum is the sum of products."
+          }
+        },
+        {
+          "id": "P019-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "两块紧挨的菜地，分开算再相加与合并算，结果？",
+            "zh-TW": "兩塊緊挨的菜地，分開算再相加與合併算，結果？",
+            "en": "Two adjoining plots: separate then add, versus combined?"
+          },
+          "options": {
+            "zh-CN": [
+              "完全相同",
+              "分开算更大",
+              "合并算更大",
+              "无法比较"
+            ],
+            "zh-TW": [
+              "完全相同",
+              "分開算更大",
+              "合併算更大",
+              "無法比較"
+            ],
+            "en": [
+              "Exactly the same",
+              "Separate is bigger",
+              "Combined is bigger",
+              "Cannot compare"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "它们是同一个长方形，正确。",
+              "面积不会凭空变大。",
+              "也不会变小。",
+              "完全可以比较。"
+            ],
+            "zh-TW": [
+              "它們是同一個長方形，正確。",
+              "面積不會憑空變大。",
+              "也不會變小。",
+              "完全可以比較。"
+            ],
+            "en": [
+              "They are the same rectangle, correct.",
+              "Area cannot grow from nothing.",
+              "Nor shrink.",
+              "They are comparable."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "两种算法数的是同一块面积。",
+            "zh-TW": "兩種算法數的是同一塊面積。",
+            "en": "Both count the same area."
+          }
+        },
+        {
+          "id": "P019-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "12×12 的竖式，底下被切成哪两块？",
+            "zh-TW": "12×12 的豎式，底下被切成哪兩塊？",
+            "en": "Under 12×12, the grid splits into?"
+          },
+          "options": {
+            "zh-CN": [
+              "10×12 和 2×12",
+              "6×12 和 6×12",
+              "12×1 和 12×12",
+              "10×10 和 2×2"
+            ],
+            "zh-TW": [
+              "10×12 和 2×12",
+              "6×12 和 6×12",
+              "12×1 和 12×12",
+              "10×10 和 2×2"
+            ],
+            "en": [
+              "10×12 and 2×12",
+              "6×12 and 6×12",
+              "12×1 and 12×12",
+              "10×10 and 2×2"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "12 拆成 10 和 2，正确。",
+              "那是另一种拆法，竖式并非如此。",
+              "面积之和对不上。",
+              "会漏掉中间部分。"
+            ],
+            "zh-TW": [
+              "12 拆成 10 和 2，正確。",
+              "那是另一種拆法，豎式並非如此。",
+              "面積之和對不上。",
+              "會漏掉中間部分。"
+            ],
+            "en": [
+              "12 splits into 10 and 2, correct.",
+              "A different split; the column method does not do this.",
+              "The areas do not add up.",
+              "It misses the middle."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "10×12 + 2×12 = 120 + 24 = 144。",
+            "zh-TW": "10×12 + 2×12 = 120 + 24 = 144。",
+            "en": "10×12 + 2×12 = 120 + 24 = 144."
+          }
+        }
+      ],
+      "duration": 74.629,
+      "sourceDuration": 74.629,
+      "videoPath": "/videos/P019.mp4",
+      "posterPath": "/videos/posters/P019.jpg",
+      "enSubtitlePath": "/videos/subtitles/P019.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "成法分配率",
+        "为什么和起成跟分开成在相家",
+        "死计自母公式不仅容易混淆",
+        "还掩盖了数学的乐趣",
+        "李大爷家有两块紧挨着的长方形菜地",
+        "把他们无妄拼成一个大长方形"
+      ]
+    },
+    {
       "id": "course-020",
       "no": "020",
       "order": 20,
@@ -6922,6 +9280,268 @@
       "subject": "math",
       "band": "middle",
       "bandAge": "初中"
+    },
+    {
+      "id": "course-P020",
+      "no": "P020",
+      "order": 20,
+      "band": "primary",
+      "subject": "math",
+      "bandAge": "6–10",
+      "sourceNo": "020",
+      "rawTitle": "",
+      "title": {
+        "zh-CN": "小数加减：为什么必须对齐小数点",
+        "zh-TW": "小數加減：為什麼必須對齊小數點",
+        "en": "Adding Decimals: Why the Point Must Line Up"
+      },
+      "summary": {
+        "zh-CN": "6.4 元的漫画加 4.29 元的贴纸，若按整数把末尾对齐，4 角钱就跟 9 分钱混在一起。只有相同单位的数才能相加，小数点像磁铁一样上下对齐。",
+        "zh-TW": "6.4 元的漫畫加 4.29 元的貼紙，若按整數把末尾對齊，4 角錢就跟 9 分錢混在一起。只有相同單位的數才能相加，小數點像磁鐵一樣上下對齊。",
+        "en": "A 6.4 yuan comic plus 4.29 yuan stickers: aligning by the last digit mixes 4 jiao with 9 fen. Only like units add, so the decimal points snap together like magnets."
+      },
+      "tags": [
+        {
+          "zh-CN": "小数加减",
+          "zh-TW": "小數加減",
+          "en": "Adding decimals"
+        },
+        {
+          "zh-CN": "小数点对齐",
+          "zh-TW": "小數點對齊",
+          "en": "Align the point"
+        },
+        {
+          "zh-CN": "相同单位",
+          "zh-TW": "相同單位",
+          "en": "Like units"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "加法只发生在相同单位之间：元加元、角加角、分加分。",
+          "zh-TW": "加法只發生在相同單位之間：元加元、角加角、分加分。",
+          "en": "Addition only combines like units: yuan with yuan, jiao with jiao, fen with fen."
+        },
+        "rule": {
+          "zh-CN": "小数加减先对齐小数点，位数不够就在末尾补 0：6.40 + 4.29 = 10.69。",
+          "zh-TW": "小數加減先對齊小數點，位數不夠就在末尾補 0：6.40 + 4.29 = 10.69。",
+          "en": "Align the points first, pad with zeros if needed: 6.40 + 4.29 = 10.69."
+        },
+        "insight": {
+          "zh-CN": "对齐了小数点，整数的交换律、结合律也能无缝搬过来。",
+          "zh-TW": "對齊了小數點，整數的交換律、結合律也能無縫搬過來。",
+          "en": "Once the points align, the integer rules carry over without a seam."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两个小数的位数与小数点。",
+          "zh-TW": "兩個小數的位數與小數點。",
+          "en": "The decimals and their points."
+        },
+        "action": {
+          "zh-CN": "拖动小数点上下对齐，观察末尾补 0。",
+          "zh-TW": "拖動小數點上下對齊，觀察末尾補 0。",
+          "en": "Drag the points to align and watch zeros pad the end."
+        },
+        "feedback": {
+          "zh-CN": "元、角、分分栏显示，逐位相加。",
+          "zh-TW": "元、角、分分欄顯示，逐位相加。",
+          "en": "Yuan, jiao and fen columns add digit by digit."
+        },
+        "epiphany": {
+          "zh-CN": "单位对齐，账才算得清。",
+          "zh-TW": "單位對齊，賬才算得清。",
+          "en": "Align the units and the sum is clear."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "id": "P020-q1",
+          "type": "single",
+          "stem": {
+            "zh-CN": "小数加减时，最先要对齐什么？",
+            "zh-TW": "小數加減時，最先要對齊什麼？",
+            "en": "Before adding decimals, align what first?"
+          },
+          "options": {
+            "zh-CN": [
+              "小数点",
+              "最右边的数字",
+              "最左边的数字",
+              "数字的个数"
+            ],
+            "zh-TW": [
+              "小數點",
+              "最右邊的數字",
+              "最左邊的數字",
+              "數字的個數"
+            ],
+            "en": [
+              "The decimal points",
+              "The last digits",
+              "The first digits",
+              "The count of digits"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "对齐小数点就对齐了单位，正确。",
+              "那是整数习惯，会错位。",
+              "也不一定对齐。",
+              "位数可以补 0 解决。"
+            ],
+            "zh-TW": [
+              "對齊小數點就對齊了單位，正確。",
+              "那是整數習慣，會錯位。",
+              "也不一定對齊。",
+              "位數可以補 0 解決。"
+            ],
+            "en": [
+              "Points aligned means units aligned, correct.",
+              "That is the integer habit; it misplaces.",
+              "That does not align either.",
+              "Pad with zeros instead."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "小数点对齐，元、角、分才各就各位。",
+            "zh-TW": "小數點對齊，元、角、分才各就各位。",
+            "en": "Align the points, and each unit lines up."
+          }
+        },
+        {
+          "id": "P020-q2",
+          "type": "single",
+          "stem": {
+            "zh-CN": "6.4 + 4.29，先把 6.4 写成？",
+            "zh-TW": "6.4 + 4.29，先把 6.4 寫成？",
+            "en": "For 6.4 + 4.29, write 6.4 as?"
+          },
+          "options": {
+            "zh-CN": [
+              "6.40",
+              "6.04",
+              "64",
+              "0.64"
+            ],
+            "zh-TW": [
+              "6.40",
+              "6.04",
+              "64",
+              "0.64"
+            ],
+            "en": [
+              "6.40",
+              "6.04",
+              "64",
+              "0.64"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "末尾补 0 不改变大小，还能对齐，正确。",
+              "写成 6.04 就变小了。",
+              "64 放大了十倍。",
+              "0.64 缩小了十倍。"
+            ],
+            "zh-TW": [
+              "末尾補 0 不改變大小，還能對齊，正確。",
+              "寫成 6.04 就變小了。",
+              "64 放大了十倍。",
+              "0.64 縮小了十倍。"
+            ],
+            "en": [
+              "A trailing zero keeps the value, correct.",
+              "6.04 is smaller.",
+              "64 is ten times bigger.",
+              "0.64 is ten times smaller."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "小数末尾添 0，大小不变。",
+            "zh-TW": "小數末尾添 0，大小不變。",
+            "en": "A trailing zero keeps the value."
+          }
+        },
+        {
+          "id": "P020-q3",
+          "type": "single",
+          "stem": {
+            "zh-CN": "6.40 + 4.29 等于？",
+            "zh-TW": "6.40 + 4.29 等於？",
+            "en": "6.40 + 4.29 equals?"
+          },
+          "options": {
+            "zh-CN": [
+              "10.69",
+              "10.33",
+              "46.9",
+              "10.9"
+            ],
+            "zh-TW": [
+              "10.69",
+              "10.33",
+              "46.9",
+              "10.9"
+            ],
+            "en": [
+              "10.69",
+              "10.33",
+              "46.9",
+              "10.9"
+            ]
+          },
+          "optionExplains": {
+            "zh-CN": [
+              "逐位相加，正确。",
+              "角位算错了。",
+              "把小数点丢了。",
+              "漏掉了分位。"
+            ],
+            "zh-TW": [
+              "逐位相加，正確。",
+              "角位算錯了。",
+              "把小數點丟了。",
+              "漏掉了分位。"
+            ],
+            "en": [
+              "Place by place, correct.",
+              "The jiao digit is wrong.",
+              "The point was lost.",
+              "The fen digit was dropped."
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "分 0+9=9、角 4+2=6、元 6+4=10，得 10.69。",
+            "zh-TW": "分 0+9=9、角 4+2=6、元 6+4=10，得 10.69。",
+            "en": "Fen 9, jiao 6, yuan 10: 10.69."
+          }
+        }
+      ],
+      "duration": 69.288,
+      "sourceDuration": 69.288,
+      "videoPath": "/videos/P020.mp4",
+      "posterPath": "/videos/posters/P020.jpg",
+      "enSubtitlePath": "/videos/subtitles/P020.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "以前算整数加减法",
+        "但到了小数如果还按老套路",
+        "绝对会算出一笔糊涂帐",
+        "为什么小数非得对齐小数点",
+        "和一本4.29的贴纸出",
+        "如果习惯性把墨尾对齐"
+      ]
     },
     {
       "id": "course-M021",

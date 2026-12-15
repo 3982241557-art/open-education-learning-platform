@@ -416,6 +416,22 @@
     }
   },
   {
+    "id": "course-P011",
+    "no": "P011",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "十进制：位置一变，大小十倍",
+      "zh-TW": "十進位：位置一變，大小十倍",
+      "en": "Place Value: Move One Place, Grow Ten Times"
+    },
+    "topic": {
+      "zh-CN": "十进制",
+      "zh-TW": "十進位",
+      "en": "Base ten"
+    }
+  },
+  {
     "id": "course-012",
     "no": "012",
     "band": "middle",
@@ -429,6 +445,22 @@
       "zh-CN": "配方法",
       "zh-TW": "配方法",
       "en": "Completing the Square"
+    }
+  },
+  {
+    "id": "course-P012",
+    "no": "P012",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "找零：把大钱拆小的公平交换",
+      "zh-TW": "找零：把大錢拆小的公平交換",
+      "en": "Making Change: Splitting Big Money Fairly"
+    },
+    "topic": {
+      "zh-CN": "找零",
+      "zh-TW": "找零",
+      "en": "Making change"
     }
   },
   {
@@ -448,6 +480,22 @@
     }
   },
   {
+    "id": "course-P013",
+    "no": "P013",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "割补平移：把怪图形变成长方形",
+      "zh-TW": "割補平移：把怪圖形變成長方形",
+      "en": "Cut and Slide: Turning Odd Shapes into Rectangles"
+    },
+    "topic": {
+      "zh-CN": "割补平移",
+      "zh-TW": "割補平移",
+      "en": "Cut and slide"
+    }
+  },
+  {
     "id": "course-014",
     "no": "014",
     "band": "middle",
@@ -461,6 +509,22 @@
       "zh-CN": "移项变号",
       "zh-TW": "移項變號",
       "en": "Transposition"
+    }
+  },
+  {
+    "id": "course-P014",
+    "no": "P014",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "小数点：往右跳一位，放大十倍",
+      "zh-TW": "小數點：往右跳一位，放大十倍",
+      "en": "The Decimal Point: One Jump Right, Ten Times Bigger"
+    },
+    "topic": {
+      "zh-CN": "小数点",
+      "zh-TW": "小數點",
+      "en": "Decimal point"
     }
   },
   {
@@ -480,6 +544,22 @@
     }
   },
   {
+    "id": "course-P015",
+    "no": "P015",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "分数：先看清楚「一」是谁",
+      "zh-TW": "分數：先看清楚「一」是誰",
+      "en": "Fractions: First See What “One” Is"
+    },
+    "topic": {
+      "zh-CN": "分数",
+      "zh-TW": "分數",
+      "en": "Fractions"
+    }
+  },
+  {
     "id": "course-016",
     "no": "016",
     "band": "middle",
@@ -493,6 +573,22 @@
       "zh-CN": "消元法",
       "zh-TW": "消元法",
       "en": "Elimination"
+    }
+  },
+  {
+    "id": "course-P016",
+    "no": "P016",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "面积守恒：形状怎么变，大小都不变",
+      "zh-TW": "面積守恆：形狀怎麼變，大小都不變",
+      "en": "Area Is Conserved: Reshape Without Changing Size"
+    },
+    "topic": {
+      "zh-CN": "面积守恒",
+      "zh-TW": "面積守恆",
+      "en": "Area conserved"
     }
   },
   {
@@ -512,6 +608,22 @@
     }
   },
   {
+    "id": "course-P017",
+    "no": "P017",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "角的大小：只看张开，与边长无关",
+      "zh-TW": "角的大小：只看張開，與邊長無關",
+      "en": "Angles: Only the Opening Counts, Not the Sides"
+    },
+    "topic": {
+      "zh-CN": "角",
+      "zh-TW": "角",
+      "en": "Angle"
+    }
+  },
+  {
     "id": "course-018",
     "no": "018",
     "band": "middle",
@@ -525,6 +637,22 @@
       "zh-CN": "对顶角",
       "zh-TW": "對頂角",
       "en": "Vertical Angles"
+    }
+  },
+  {
+    "id": "course-P018",
+    "no": "P018",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "三角形：为什么怎么拉都不变形",
+      "zh-TW": "三角形：為什麼怎麼拉都不變形",
+      "en": "Triangles: Why They Never Bend"
+    },
+    "topic": {
+      "zh-CN": "三角形",
+      "zh-TW": "三角形",
+      "en": "Triangle"
     }
   },
   {
@@ -544,6 +672,22 @@
     }
   },
   {
+    "id": "course-P019",
+    "no": "P019",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "乘法分配律：先算总长还是分开算",
+      "zh-TW": "乘法分配律：先算總長還是分開算",
+      "en": "Distributive Law: Together or Apart, Same Result"
+    },
+    "topic": {
+      "zh-CN": "乘法分配律",
+      "zh-TW": "乘法分配律",
+      "en": "Distributive law"
+    }
+  },
+  {
     "id": "course-020",
     "no": "020",
     "band": "middle",
@@ -557,6 +701,22 @@
       "zh-CN": "三角形内角和",
       "zh-TW": "三角形內角和",
       "en": "Triangle Angle Sum"
+    }
+  },
+  {
+    "id": "course-P020",
+    "no": "P020",
+    "band": "primary",
+    "subject": "math",
+    "title": {
+      "zh-CN": "小数加减：为什么必须对齐小数点",
+      "zh-TW": "小數加減：為什麼必須對齊小數點",
+      "en": "Adding Decimals: Why the Point Must Line Up"
+    },
+    "topic": {
+      "zh-CN": "小数加减",
+      "zh-TW": "小數加減",
+      "en": "Adding decimals"
     }
   },
   {

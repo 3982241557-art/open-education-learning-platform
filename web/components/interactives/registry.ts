@@ -97,6 +97,18 @@ import {
   ConfounderLab,
   MeanMedianLab,
 } from "@/components/interactives/labs-h";
+import {
+  PlaceValueScaleLab,
+  ChangeBackLab,
+  CutSlideLab,
+  DecimalJumpLab,
+  FractionWholeLab,
+  AreaPerimeterLab,
+  AngleFanLab,
+  TriangleRigidityLab,
+  DistributeLab,
+  DecimalAlignLab,
+} from "@/components/interactives/labs-i";
 
 /**
  * 互动实验注册表
@@ -164,6 +176,16 @@ export const INTERACTIVE_LABS: Record<string, ComponentType> = {
   "course-P008": CutFillAreaLab,
   "course-P009": DecimalShiftLab,
   "course-P010": FractionUnitLab,
+  "course-P011": PlaceValueScaleLab,
+  "course-P012": ChangeBackLab,
+  "course-P013": CutSlideLab,
+  "course-P014": DecimalJumpLab,
+  "course-P015": FractionWholeLab,
+  "course-P016": AreaPerimeterLab,
+  "course-P017": AngleFanLab,
+  "course-P018": TriangleRigidityLab,
+  "course-P019": DistributeLab,
+  "course-P020": DecimalAlignLab,
   "course-M042": InscribedAngleLab,
   "course-M043": RightAngleCentreLab,
   "course-M044": TangentDistanceLab,

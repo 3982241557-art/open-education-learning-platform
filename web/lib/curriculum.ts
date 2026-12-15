@@ -108,7 +108,7 @@ export const AGE_BANDS: AgeBand[] = [
     ageZh: "6–10岁",
     ageTw: "6–10歲",
     ageEn: "Ages 6–10",
-    courseCount: 10,
+    courseCount: 20,
   },
   {
     id: "middle",
