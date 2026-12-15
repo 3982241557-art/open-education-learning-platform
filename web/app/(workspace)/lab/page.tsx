@@ -448,7 +448,9 @@ function LabStage() {
           : last.title["zh-CN"]
       : "";
     const continueHref = last
-      ? `/lab?course=${encodeURIComponent(last.courseId)}&subject=${last.subject}&band=${last.band}`
+      ? courses.some((c) => c.id === last.courseId)
+        ? `/lab?course=${encodeURIComponent(last.courseId)}&subject=${last.subject}&band=${last.band}`
+        : curriculumHref
       : curriculumHref;
 
     return (

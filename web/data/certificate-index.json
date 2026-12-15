@@ -53,14 +53,14 @@
     "band": "university",
     "subject": "math",
     "title": {
-      "zh-CN": "链式法则：把嵌套结构拆成齿轮传动",
-      "zh-TW": "鏈式法則：把嵌套結構拆成齒輪傳動",
-      "en": "The Chain Rule: Unwinding Nested Structure Like a Gear Train"
+      "zh-CN": "皮亚诺公理：把无穷焦虑拆成下一步",
+      "zh-TW": "皮亞諾公理：把無窮焦慮拆成下一步",
+      "en": "Peano's Axioms: Turning Infinite Anxiety into the Next Step"
     },
     "topic": {
-      "zh-CN": "链式法则",
-      "zh-TW": "鏈式法則",
-      "en": "Chain rule"
+      "zh-CN": "皮亚诺公理",
+      "zh-TW": "皮亞諾公理",
+      "en": "Peano axioms"
     }
   },
   {
@@ -117,9 +117,9 @@
     "band": "university",
     "subject": "math",
     "title": {
-      "zh-CN": "洛必达法则：0/0 的速度淘汰赛",
-      "zh-TW": "洛必達法則：0/0 的速度淘汰賽",
-      "en": "L'Hôpital's Rule: A Race of Speeds at 0/0"
+      "zh-CN": "洛必达法则：当一切都归零，比速度",
+      "zh-TW": "洛必達法則：當一切都歸零，比速度",
+      "en": "L'Hôpital's Rule: When Everything Is Zero, Compare Speeds"
     },
     "topic": {
       "zh-CN": "洛必达法则",
@@ -165,14 +165,14 @@
     "band": "university",
     "subject": "math",
     "title": {
-      "zh-CN": "负数与时间：跨期消费是一张时间契约",
-      "zh-TW": "負數與時間：跨期消費是一張時間契約",
-      "en": "Negative Numbers and Time: Intertemporal Spending as a Time Contract"
+      "zh-CN": "分期付款：把未来时间折成今天",
+      "zh-TW": "分期付款：把未來時間折成今天",
+      "en": "Instalments: Discounting Future Time into Today"
     },
     "topic": {
-      "zh-CN": "负数",
-      "zh-TW": "負數",
-      "en": "Negative numbers"
+      "zh-CN": "现值与终值",
+      "zh-TW": "現值與終值",
+      "en": "PV and FV"
     }
   },
   {
@@ -213,9 +213,9 @@
     "band": "university",
     "subject": "math",
     "title": {
-      "zh-CN": "等价无穷小：人生也是一个分数",
-      "zh-TW": "等價無窮小：人生也是一個分數",
-      "en": "Equivalent Infinitesimals: Life Is a Fraction Too"
+      "zh-CN": "等价无穷小：微小之物也有对等价值",
+      "zh-TW": "等價無窮小：微小之物也有對等價值",
+      "en": "Equivalent Infinitesimals: Small Things Have Equal Worth"
     },
     "topic": {
       "zh-CN": "等价无穷小",
@@ -256,6 +256,22 @@
     }
   },
   {
+    "id": "course-U005",
+    "no": "U005",
+    "band": "university",
+    "subject": "math",
+    "title": {
+      "zh-CN": "无理数：补全那条千疮百孔的数轴",
+      "zh-TW": "無理數：補全那條千瘡百孔的數軸",
+      "en": "Irrationals: Filling a Punctured Number Line"
+    },
+    "topic": {
+      "zh-CN": "无理数",
+      "zh-TW": "無理數",
+      "en": "Irrationals"
+    }
+  },
+  {
     "id": "course-006",
     "no": "006",
     "band": "middle",
@@ -285,6 +301,22 @@
       "zh-CN": "十进制",
       "zh-TW": "十進制",
       "en": "Base ten"
+    }
+  },
+  {
+    "id": "course-U006",
+    "no": "U006",
+    "band": "university",
+    "subject": "math",
+    "title": {
+      "zh-CN": "圆周率：直线永远追不上那条曲线",
+      "zh-TW": "圓周率：直線永遠追不上那條曲線",
+      "en": "π: Why Lines Never Catch the Curve"
+    },
+    "topic": {
+      "zh-CN": "线性逼近",
+      "zh-TW": "線性逼近",
+      "en": "Linear approximation"
     }
   },
   {
@@ -320,6 +352,22 @@
     }
   },
   {
+    "id": "course-U007",
+    "no": "U007",
+    "band": "university",
+    "subject": "math",
+    "title": {
+      "zh-CN": "收敛：让摇摆最终归位的那条通道",
+      "zh-TW": "收斂：讓搖擺最終歸位的那條通道",
+      "en": "Convergence: The Channel That Settles the Swing"
+    },
+    "topic": {
+      "zh-CN": "收敛",
+      "zh-TW": "收斂",
+      "en": "Convergence"
+    }
+  },
+  {
     "id": "course-P008",
     "no": "P008",
     "band": "primary",
@@ -333,6 +381,22 @@
       "zh-CN": "割补",
       "zh-TW": "割補",
       "en": "Cut & fill"
+    }
+  },
+  {
+    "id": "course-U008",
+    "no": "U008",
+    "band": "university",
+    "subject": "math",
+    "title": {
+      "zh-CN": "RSA：公开锁，私藏钥匙",
+      "zh-TW": "RSA：公開鎖，私藏鑰匙",
+      "en": "RSA: A Public Lock, a Private Key"
+    },
+    "topic": {
+      "zh-CN": "质数",
+      "zh-TW": "質數",
+      "en": "Primes"
     }
   },
   {
@@ -368,6 +432,22 @@
     }
   },
   {
+    "id": "course-U009",
+    "no": "U009",
+    "band": "university",
+    "subject": "math",
+    "title": {
+      "zh-CN": "虚数 i：在一维死胡同里垂直转身",
+      "zh-TW": "虛數 i：在一維死胡同裡垂直轉身",
+      "en": "The Imaginary Unit: Turning 90° in a One-Dimensional Dead End"
+    },
+    "topic": {
+      "zh-CN": "虚数单位",
+      "zh-TW": "虛數單位",
+      "en": "Imaginary unit"
+    }
+  },
+  {
     "id": "course-010",
     "no": "010",
     "band": "middle",
@@ -397,6 +477,22 @@
       "zh-CN": "分数",
       "zh-TW": "分數",
       "en": "Fractions"
+    }
+  },
+  {
+    "id": "course-U010",
+    "no": "U010",
+    "band": "university",
+    "subject": "math",
+    "title": {
+      "zh-CN": "布尔逻辑：把选择困难压成 0 与 1",
+      "zh-TW": "布爾邏輯：把選擇困難壓成 0 與 1",
+      "en": "Boolean Logic: Squeezing Indecision into 0 and 1"
+    },
+    "topic": {
+      "zh-CN": "与或非",
+      "zh-TW": "與或非",
+      "en": "AND, OR, NOT"
     }
   },
   {

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15T00:48:47.611Z",
+  "generatedAt": "2026-12-15T01:10:07.240Z",
   "trimTailSeconds": 0,
   "bottomCrop": true,
-  "totalCourses": 96,
+  "totalCourses": 102,
   "courses": [
     {
       "id": "course-001",
@@ -657,73 +657,74 @@
       "no": "U001",
       "order": 1,
       "band": "university",
-      "bandAge": "大学",
+      "subject": "math",
+      "bandAge": "18+",
       "sourceNo": "001",
-      "rawTitle": "计数与自然数",
+      "rawTitle": "面对99+未读消息和海量任务，怎么才能不焦虑？——计数法则与皮亚诺公理",
       "title": {
-        "zh-CN": "链式法则：把嵌套结构拆成齿轮传动",
-        "zh-TW": "鏈式法則：把嵌套結構拆成齒輪傳動",
-        "en": "The Chain Rule: Unwinding Nested Structure Like a Gear Train"
+        "zh-CN": "皮亚诺公理：把无穷焦虑拆成下一步",
+        "zh-TW": "皮亞諾公理：把無窮焦慮拆成下一步",
+        "en": "Peano's Axioms: Turning Infinite Anxiety into the Next Step"
       },
       "summary": {
-        "zh-CN": "复合函数的导数看着像一团混沌，其实只要拆成外层框架与内层核心，把各自的导数相乘，就能一行写出答案。",
-        "zh-TW": "複合函數的導數看著像一團混沌，其實只要拆成外層框架與內層核心，把各自的導數相乘，就能一行寫出答案。",
-        "en": "The derivative of a composite function looks like chaos, but split it into outer frame and inner core, multiply their derivatives, and the answer fits on one line."
+        "zh-CN": "99+ 未读消息和几十页论文压过来时，大脑把它们当成一个连绵的无穷大，于是过载。数学的智慧是降维：锚定唯一的起点 1，再定一条「找下一个」的法则。",
+        "zh-TW": "99+ 未讀訊息和幾十頁論文壓過來時，大腦把它們當成一個連綿的無窮大，於是過載。數學的智慧是降維：錨定唯一的起點 1，再定一條「找下一個」的法則。",
+        "en": "99+ unread messages and dozens of paper pages feel like one continuous infinity, so the brain overloads. Maths reduces the dimension: anchor the single starting point 1, then fix a rule for the next one."
       },
       "tags": [
         {
-          "zh-CN": "链式法则",
-          "zh-TW": "鏈式法則",
-          "en": "Chain rule"
+          "zh-CN": "皮亚诺公理",
+          "zh-TW": "皮亞諾公理",
+          "en": "Peano axioms"
         },
         {
-          "zh-CN": "复合函数",
-          "zh-TW": "複合函數",
-          "en": "Composite functions"
+          "zh-CN": "后继函数",
+          "zh-TW": "後繼函數",
+          "en": "Successor"
         },
         {
-          "zh-CN": "降维拆解",
-          "zh-TW": "降維拆解",
-          "en": "Layered decomposition"
+          "zh-CN": "归纳构造",
+          "zh-TW": "歸納構造",
+          "en": "Inductive construction"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "链式法则——复合函数的导数等于外层函数对中间变量的导数，乘以内层函数的导数。",
-          "zh-TW": "鏈式法則——複合函數的導數等於外層函數對中間變量的導數，乘以內層函數的導數。",
-          "en": "The chain rule: the derivative of a composite function is the outer derivative times the inner derivative."
+          "zh-CN": "自然数由唯一的起点 1 和一条后继法则一步步构造出来。",
+          "zh-TW": "自然數由唯一的起點 1 和一條後繼法則一步步構造出來。",
+          "en": "The natural numbers are built step by step from the single starting point 1 and a successor rule."
         },
         "rule": {
-          "zh-CN": "先对外层套用求导公式，再乘以内层核心的导数；齿轮的传动比就是这样一层层乘起来的。",
-          "zh-TW": "先對外層套用求導公式，再乘以內層核心的導數；齒輪的傳動比就是這樣一層層乘起來的。",
-          "en": "Apply the derivative formula to the outer layer, then multiply by the inner core's derivative; gear ratios compound exactly this way."
+          "zh-CN": "先锚定起点，再定义「从当前节点跨向下一个节点」的动作；无需凝视终点。",
+          "zh-TW": "先錨定起點，再定義「從當前節點跨向下一個節點」的動作；無需凝視終點。",
+          "en": "Anchor the start, then define the move from one node to the next; the endpoint need not be in view."
         },
         "insight": {
-          "zh-CN": "数学是一场洞察事物嵌套结构的认知艺术，而非毫无反馈的体力活——看透传动链条，就能找到最省力的路径。",
-          "zh-TW": "數學是一場洞察事物嵌套結構的認知藝術，而非毫無反饋的體力活——看透傳動鏈條，就能找到最省力的路徑。",
-          "en": "Mathematics is never blind labour; it is the art of seeing nested structure, and once you see the transmission chain the least-effort path appears."
+          "zh-CN": "无穷可以拆成一串离散、可控、可执行的具体步骤，不必一次吞下整体。",
+          "zh-TW": "無窮可以拆成一串離散、可控、可執行的具體步驟，不必一次吞下整體。",
+          "en": "Infinity is not one swallowed whole; it is a string of discrete, controllable, executable steps."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "复合函数的层数、每层的参数，以及外层与内层各自的瞬时变化率。",
-          "zh-TW": "複合函數的層數、每層的參數，以及外層與內層各自的瞬時變化率。",
-          "en": "The number of layers, each layer's parameter, and the instantaneous rate of the outer and inner functions."
+          "zh-CN": "起点与后继步数。",
+          "zh-TW": "起點與後繼步數。",
+          "en": "The starting point and the number of successor steps."
         },
         "action": {
-          "zh-CN": "拖动输入的微小增量 Δx，观察内层输出先变、外层再跟着变的先后顺序。",
-          "zh-TW": "拖動輸入的微小增量 Δx，觀察內層輸出先變、外層再跟著變的先後順序。",
-          "en": "Drag a small input increment and watch the inner output change first, then the outer."
+          "zh-CN": "拖动步数 n，看从 1 一步接一步构造出 n 的后继链。",
+          "zh-TW": "拖動步數 n，看從 1 一步接一步構造出 n 的後繼鏈。",
+          "en": "Drag n and watch the successor chain build from 1 to n, one step at a time."
         },
         "feedback": {
-          "zh-CN": "外层的放大倍数与内层的放大倍数实时相乘，显示为总的变化率。",
-          "zh-TW": "外層的放大倍數與內層的放大倍數實時相乘，顯示為總的變化率。",
-          "en": "The outer and inner magnification factors multiply in real time into the total rate."
+          "zh-CN": "链条逐节点点亮，当前节点与已走步数同步显示。",
+          "zh-TW": "鏈條逐節點點亮，當前節點與已走步數同步顯示。",
+          "en": "The chain lights node by node, showing the current node and steps taken."
         },
         "epiphany": {
-          "zh-CN": "整体变化率等于各层变化率的乘积——链条上的每一环都只负责自己那一小段。",
-          "zh-TW": "整體變化率等於各層變化率的乘積——鏈條上的每一環都只負責自己那一小段。",
-          "en": "The total rate is the product of each layer's rate; every link in the chain handles only its own small stretch."
+          "zh-CN": "只要盯着下一步，再大的 n 也只是有限次重复。",
+          "zh-TW": "只要盯著下一步，再大的 n 也只是有限次重複。",
+          "en": "Watch only the next step, and even a huge n is a finite repetition."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -733,123 +734,119 @@
       },
       "quiz": [
         {
-          "id": "U001-q1",
           "stem": {
-            "zh-CN": "面对指数复合函数，莱布尼茨法则（链式法则）的第一步是什么？",
-            "zh-TW": "面對指數複合函數，萊布尼茨法則（鏈式法則）的第一步是什麼？",
-            "en": "For an exponential composite, what is the first step of the chain rule?"
+            "zh-CN": "皮亚诺公理中，构造自然数的绝对起点是？",
+            "zh-TW": "皮亞諾公理中，構造自然數的絕對起點是？",
+            "en": "In Peano's axioms, the absolute starting point is?"
           },
           "options": {
             "zh-CN": [
-              "画函数图像",
-              "降维拆解：把复合函数拆成外层与内层",
-              "先展开所有括号",
-              "直接求极限"
+              "0 或 1",
+              "无穷大",
+              "负数",
+              "π"
             ],
             "zh-TW": [
-              "畫函數圖像",
-              "降維拆解：把複合函數拆成外層與內層",
-              "先展開所有括號",
-              "直接求極限"
+              "0 或 1",
+              "無窮大",
+              "負數",
+              "π"
             ],
             "en": [
-              "Plot the graph",
-              "Decompose: split the composite into an outer and inner function",
-              "Expand every bracket",
-              "Take a limit directly"
+              "0 or 1",
+              "Infinity",
+              "A negative number",
+              "π"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "视频说第一步是把一团混池的方程剥离成外部框架和内部核心，而不是蛮力展开。",
-            "zh-TW": "影片說第一步是把一團混池的方程剝離成外部框架和內部核心，而不是蠻力展開。",
-            "en": "The first move is peeling the mess into an outer frame and an inner core rather than brute-force expanding."
+            "zh-CN": "先锚定唯一的起点，再谈后继。",
+            "zh-TW": "先錨定唯一的起點，再談後繼。",
+            "en": "Anchor the single start before anything else."
           }
         },
         {
-          "id": "U001-q2",
           "stem": {
-            "zh-CN": "链式法则的公式是什么？",
-            "zh-TW": "鏈式法則的公式是什麼？",
-            "en": "What is the chain rule formula?"
+            "zh-CN": "「后继函数」的作用是？",
+            "zh-TW": "「後繼函數」的作用是？",
+            "en": "What does the successor function do?"
           },
           "options": {
             "zh-CN": [
-              "(f∘g)′ = f′ + g′",
-              "(f∘g)′ = f′·g",
-              "(f∘g)′ = f(g′(x))",
-              "(f∘g)′(x) = f′(g(x))·g′(x)"
+              "给出从当前节点走向下一个的法则",
+              "把数变成无穷",
+              "求最大数",
+              "计算面积"
             ],
             "zh-TW": [
-              "(f∘g)′ = f′ + g′",
-              "(f∘g)′ = f′·g",
-              "(f∘g)′ = f(g′(x))",
-              "(f∘g)′(x) = f′(g(x))·g′(x)"
+              "給出從當前節點走向下一個的法則",
+              "把數變成無窮",
+              "求最大數",
+              "計算面積"
             ],
             "en": [
-              "(f∘g)′ = f′ + g′",
-              "(f∘g)′ = f′·g",
-              "(f∘g)′ = f(g′(x))",
-              "(f∘g)′(x) = f′(g(x))·g′(x)"
+              "It gives the rule from one node to the next",
+              "It turns numbers infinite",
+              "It finds a maximum",
+              "It computes area"
             ]
           },
-          "answer": 3,
+          "answer": 0,
           "explain": {
-            "zh-CN": "外层导数在内层取值，再乘内层导数，即「外部变化率乘以内部变化率」。",
-            "zh-TW": "外層導數在內層取值，再乘內層導數，即「外部變化率乘以內部變化率」。",
-            "en": "The outer derivative evaluated at the inner, times the inner derivative: outer rate times inner rate."
+            "zh-CN": "后继就是「下一步」的明确法则。",
+            "zh-TW": "後繼就是「下一步」的明確法則。",
+            "en": "Successor is the explicit rule for the next step."
           }
         },
         {
-          "id": "U001-q3",
           "stem": {
-            "zh-CN": "视频用「齿轮传动」作比喻，想说明什么？",
-            "zh-TW": "影片用「齒輪傳動」作比喻，想說明什麼？",
-            "en": "What does the 'gear train' analogy illustrate?"
+            "zh-CN": "为什么把任务拆成离散步骤能缓解焦虑？",
+            "zh-TW": "為什麼把任務拆成離散步驟能緩解焦慮？",
+            "en": "Why does splitting tasks into discrete steps ease anxiety?"
           },
           "options": {
             "zh-CN": [
-              "齿轮是圆的",
-              "齿轮会生热",
-              "整体变化率是各级齿轮变化率的乘积",
-              "所有齿轮转速相同"
+              "无穷的整体被换成有限、可控的具体行动",
+              "因为任务变少了",
+              "因为注意力转移了",
+              "因为数字变小了"
             ],
             "zh-TW": [
-              "齒輪是圓的",
-              "齒輪會生熱",
-              "整體變化率是各級齒輪變化率的乘積",
-              "所有齒輪轉速相同"
+              "無窮的整體被換成有限、可控的具體行動",
+              "因為任務變少了",
+              "因為注意力轉移了",
+              "因為數字變小了"
             ],
             "en": [
-              "Gears are round",
-              "Gears heat up",
-              "The overall rate is the product of each gear's rate",
-              "All gears spin equally"
+              "The infinite whole becomes finite, controllable actions",
+              "Because there are fewer tasks",
+              "Because attention shifts",
+              "Because the numbers get smaller"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "就像精密齿轮传动，不必死磕整体，只要外部变化率乘内部变化率，就是整体的变化率。",
-            "zh-TW": "就像精密齒輪傳動，不必死磕整體，只要外部變化率乘內部變化率，就是整體的變化率。",
-            "en": "You need not tackle the whole: outer rate times inner rate gives the overall rate, like meshing gears."
+            "zh-CN": "降维之后，只剩当下这一步。",
+            "zh-TW": "降維之後，只剩當下這一步。",
+            "en": "After reducing dimension, only this step remains."
           }
         }
       ],
-      "duration": 75.182,
-      "sourceDuration": 78.182,
+      "duration": 67.918,
+      "sourceDuration": 67.918,
       "videoPath": "/videos/U001.mp4",
       "posterPath": "/videos/posters/U001.jpg",
       "enSubtitlePath": "/videos/subtitles/U001.en.vtt",
       "hasEnglishSubtitle": true,
       "transcriptExcerpt": [
-        "当你在期末考场上遇到这种指数爆炸的附和函数",
-        "算到收卷你也解不开",
-        "很多人卡死在这里是因为把它当成了肩部可催的整体",
-        "企图用蛮力硬钢",
-        "但练试法则要做的第一步是降为拆解",
-        "它把一团混沌的方程剥离成外部框架和内部核心"
-      ],
-      "subject": "math"
+        "听说过皮亚诺宫里吗",
+        "这个构建数学大厦的底层逻辑",
+        "正是治疗极度焦虑的绝佳解药",
+        "当看着微信99家的微读红点",
+        "大脑是不是瞬间荡极",
+        "但数学的智慧在于降维"
+      ]
     },
     {
       "id": "course-002",
@@ -1441,18 +1438,19 @@
       "no": "U002",
       "order": 2,
       "band": "university",
-      "bandAge": "大学",
+      "subject": "math",
+      "bandAge": "18+",
       "sourceNo": "002",
-      "rawTitle": "零的发现",
+      "rawTitle": "简历没经验、行业大洗牌，如何克服“从零开始”的恐惧？——零的发现与洛必达法则",
       "title": {
-        "zh-CN": "洛必达法则：0/0 的速度淘汰赛",
-        "zh-TW": "洛必達法則：0/0 的速度淘汰賽",
-        "en": "L'Hôpital's Rule: A Race of Speeds at 0/0"
+        "zh-CN": "洛必达法则：当一切都归零，比速度",
+        "zh-TW": "洛必達法則：當一切都歸零，比速度",
+        "en": "L'Hôpital's Rule: When Everything Is Zero, Compare Speeds"
       },
       "summary": {
-        "zh-CN": "0 除以 0 在普通算术里被禁止，但在极限里，它比较的是两辆车归零前谁消失得更快——谁的导数更陡，谁就先出局。",
-        "zh-TW": "0 除以 0 在普通算術裡被禁止，但在極限裡，它比較的是兩輛車歸零前誰消失得更快——誰的導數更陡，誰就先出局。",
-        "en": "Zero over zero is banned in arithmetic, but in a limit it compares who vanishes faster before hitting zero: the steeper derivative wins."
+        "zh-CN": "两辆赛车冲向悬崖同时急刹，距离都趋于零，普通算术里 0/0 无意义。既然存量都是零，就去比导数：谁的速度更大，谁就更晚坠落。",
+        "zh-TW": "兩輛賽車衝向懸崖同時急剎，距離都趨於零，普通算術裡 0/0 無意義。既然存量都是零，就去比導數：誰的速度更大，誰就更晚墜落。",
+        "en": "Two cars brake toward a cliff, both distances heading to zero; ordinary arithmetic calls 0/0 meaningless. With both stocks at zero, compare derivatives: the greater speed falls later."
       },
       "tags": [
         {
@@ -1461,53 +1459,53 @@
           "en": "L'Hôpital's rule"
         },
         {
-          "zh-CN": "极限",
-          "zh-TW": "極限",
-          "en": "Limits"
+          "zh-CN": "不定式",
+          "zh-TW": "不定式",
+          "en": "Indeterminate form"
         },
         {
-          "zh-CN": "导数",
-          "zh-TW": "導數",
-          "en": "Derivatives"
+          "zh-CN": "导数比较",
+          "zh-TW": "導數比較",
+          "en": "Comparing derivatives"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "洛必达法则——当分子分母同时趋于 0 或无穷时，极限等于它们导数的比值的极限。",
-          "zh-TW": "洛必達法則——當分子分母同時趨於 0 或無窮時，極限等於它們導數的比值的極限。",
-          "en": "L'Hôpital's rule: when numerator and denominator both tend to zero or infinity, the limit equals the limit of the ratio of their derivatives."
+          "zh-CN": "0/0 型极限无法直接相除，但可以比较分子分母各自趋近于零的速度。",
+          "zh-TW": "0/0 型極限無法直接相除，但可以比較分子分母各自趨近於零的速度。",
+          "en": "A 0/0 limit cannot be divided directly, but the speeds at which numerator and denominator approach zero can be compared."
         },
         "rule": {
-          "zh-CN": "放弃比较最终位置，把镜头放大，去比较在逼近零的最后一刻，各自的瞬时变化率（导数）。",
-          "zh-TW": "放棄比較最終位置，把鏡頭放大，去比較在逼近零的最後一刻，各自的瞬時變化率（導數）。",
-          "en": "Stop comparing final positions; zoom in and compare each instantaneous rate, the derivative, at the last moment before zero."
+          "zh-CN": "分子分母都趋于 0 且可导时，原极限等于导数之商（右式存在时）：lim f/g = lim f′/g′。",
+          "zh-TW": "分子分母都趨於 0 且可導時，原極限等於導數之商（右式存在時）：lim f/g = lim f′/g′。",
+          "en": "If f and g both tend to 0 and are differentiable, lim f/g = lim f′/g′ when the right side exists."
         },
         "insight": {
-          "zh-CN": "静态的 0/0 死局，被转化为一场动态的速度淘汰赛——答案取决于谁在归零前一秒衰退得更慢。",
-          "zh-TW": "靜態的 0/0 死局，被轉化為一場動態的速度淘汰賽——答案取決於誰在歸零前一秒衰退得更慢。",
-          "en": "The static 0/0 deadlock becomes a dynamic race; the answer depends on who fades more slowly in the last second."
+          "zh-CN": "存量都归零时，决定结局的是变化速度；外部资源枯竭时，重启进化的速度才是胜负手。",
+          "zh-TW": "存量都歸零時，決定結局的是變化速度；外部資源枯竭時，重啟進化的速度才是勝負手。",
+          "en": "When stocks hit zero, speed decides; when resources dry up, how fast you restart is the difference."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "两条曲线各自逼近零时的值与斜率（剩余距离与瞬时速度）。",
-          "zh-TW": "兩條曲線各自逼近零時的值與斜率（剩餘距離與瞬時速度）。",
-          "en": "Each curve's value and slope as it approaches zero: remaining distance and instantaneous speed."
+          "zh-CN": "两车的初速度与加速度（即距离函数的导数）。",
+          "zh-TW": "兩車的初速度與加速度（即距離函數的導數）。",
+          "en": "Each car's speed and acceleration, the derivatives of distance."
         },
         "action": {
-          "zh-CN": "拖动时间滑块接近归零点，同时观察红车与蓝车的剩余距离和刹车斜率。",
-          "zh-TW": "拖動時間滑塊接近歸零點，同時觀察紅車與藍車的剩餘距離和剎車斜率。",
-          "en": "Drag the time slider toward zero and watch both cars' remaining distance and braking slope."
+          "zh-CN": "拖动两车速度，看距离函数同时趋于零时谁更晚归零。",
+          "zh-TW": "拖動兩車速度，看距離函數同時趨於零時誰更晚歸零。",
+          "en": "Drag the speeds and watch which distance reaches zero later."
         },
         "feedback": {
-          "zh-CN": "剩余距离之比实时收敛到斜率之比，不再停在 0/0。",
-          "zh-TW": "剩餘距離之比實時收斂到斜率之比，不再停在 0/0。",
-          "en": "The ratio of distances converges live to the ratio of slopes instead of stalling at 0/0."
+          "zh-CN": "实时显示 f/g 的比值与 f′/g′ 的比值，二者同步收敛。",
+          "zh-TW": "即時顯示 f/g 的比值與 f′/g′ 的比值，二者同步收斂。",
+          "en": "The ratios f/g and f′/g′ are shown converging together."
         },
         "epiphany": {
-          "zh-CN": "当两个量同时归零，比较它们的导数而非它们本身，极限就有了确定的值。",
-          "zh-TW": "當兩個量同時歸零，比較它們的導數而非它們本身，極限就有了確定的值。",
-          "en": "When two quantities vanish together, compare their derivatives rather than themselves, and the limit becomes well defined."
+          "zh-CN": "比原值无路可走时，比变化率就有答案。",
+          "zh-TW": "比原值無路可走時，比變化率就有答案。",
+          "en": "When comparing values fails, compare rates of change."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -1517,123 +1515,119 @@
       },
       "quiz": [
         {
-          "id": "U002-q1",
           "stem": {
-            "zh-CN": "在普通算术里，0/0 是什么？",
-            "zh-TW": "在普通算術裡，0/0 是什麼？",
-            "en": "In ordinary arithmetic, what is 0/0?"
+            "zh-CN": "0/0 在普通算术里？",
+            "zh-TW": "0/0 在普通算術裡？",
+            "en": "0/0 in ordinary arithmetic is?"
           },
           "options": {
             "zh-CN": [
-              "无定义（未定式）",
+              "无意义（不定式）",
               "等于 0",
               "等于 1",
-              "等于无穷大"
+              "等于无穷"
             ],
             "zh-TW": [
-              "無定義（未定式）",
+              "無意義（不定式）",
               "等於 0",
               "等於 1",
-              "等於無窮大"
+              "等於無窮"
             ],
             "en": [
-              "Undefined (an indeterminate form)",
-              "0",
-              "1",
+              "Meaningless (indeterminate)",
+              "Zero",
+              "One",
               "Infinity"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "0/0 没有确定意义，既可以凑近任何值，所以称为未定式，需要另找办法。",
-            "zh-TW": "0/0 沒有確定意義，既可以湊近任何值，所以稱為未定式，需要另找辦法。",
-            "en": "0/0 has no fixed value and can approach anything, so it is indeterminate and needs another tool."
+            "zh-CN": "分母为零，无法直接相除。",
+            "zh-TW": "分母為零，無法直接相除。",
+            "en": "The denominator is zero, so direct division fails."
           }
         },
         {
-          "id": "U002-q2",
           "stem": {
-            "zh-CN": "洛必达法则适用的典型条件是什么？",
-            "zh-TW": "洛必達法則適用的典型條件是什麼？",
-            "en": "What is the typical condition for L'Hôpital's rule?"
+            "zh-CN": "洛必达法则比较的是什么？",
+            "zh-TW": "洛必達法則比較的是什麼？",
+            "en": "What does L'Hôpital's rule compare?"
           },
           "options": {
             "zh-CN": [
-              "分母不为零",
-              "极限呈 0/0 或 ∞/∞ 型且函数可导",
-              "函数连续即可",
-              "任何极限"
+              "导数，即变化速度",
+              "原值的绝对值",
+              "常数项",
+              "定义域大小"
             ],
             "zh-TW": [
-              "分母不為零",
-              "極限呈 0/0 或 ∞/∞ 型且函數可導",
-              "函數連續即可",
-              "任何極限"
+              "導數，即變化速度",
+              "原值的絕對值",
+              "常數項",
+              "定義域大小"
             ],
             "en": [
-              "Denominator nonzero",
-              "A 0/0 or ∞/∞ limit with differentiable functions",
-              "Merely continuous",
-              "Any limit"
-            ]
-          },
-          "answer": 1,
-          "explain": {
-            "zh-CN": "洛必达法则专治 0/0 和 ∞/∞ 这两类未定式，且要求在邻域内可导。",
-            "zh-TW": "洛必達法則專治 0/0 和 ∞/∞ 這兩類未定式，且要求在鄰域內可導。",
-            "en": "It targets the 0/0 and ∞/∞ forms, needing differentiability near the point."
-          }
-        },
-        {
-          "id": "U002-q3",
-          "stem": {
-            "zh-CN": "洛必达法则的操作是什么？",
-            "zh-TW": "洛必達法則的操作是什麼？",
-            "en": "What does L'Hôpital's rule do?"
-          },
-          "options": {
-            "zh-CN": [
-              "对分子分母分别求导，再取极限",
-              "把分母乘上去",
-              "对整体求导",
-              "令 x 等于 0"
-            ],
-            "zh-TW": [
-              "對分子分母分別求導，再取極限",
-              "把分母乘上去",
-              "對整體求導",
-              "令 x 等於 0"
-            ],
-            "en": [
-              "Differentiate numerator and denominator separately, then take the limit",
-              "Multiply by the denominator",
-              "Differentiate the whole",
-              "Set x = 0"
+              "Derivatives, that is rates of change",
+              "Absolute values",
+              "Constant terms",
+              "Domain size"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "前提是 0/0 或 ∞/∞，此时商的极限等于导数之商，分子分母各自求导。",
-            "zh-TW": "前提是 0/0 或 ∞/∞，此時商的極限等於導數之商，分子分母各自求導。",
-            "en": "Under 0/0 or ∞/∞, lim f/g = lim f′/g′, differentiating each separately."
+            "zh-CN": "存量相同，就比增量速度。",
+            "zh-TW": "存量相同，就比增量速度。",
+            "en": "Same stock, so compare the rate."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "用洛必达法则的前提是？",
+            "zh-TW": "用洛必達法則的前提是？",
+            "en": "A precondition for applying it?"
+          },
+          "options": {
+            "zh-CN": [
+              "分子分母同时趋于 0（或无穷）且可导",
+              "分母恒为正",
+              "函数必须是一次函数",
+              "极限必须等于 1"
+            ],
+            "zh-TW": [
+              "分子分母同時趨於 0（或無窮）且可導",
+              "分母恆為正",
+              "函數必須是一次函數",
+              "極限必須等於 1"
+            ],
+            "en": [
+              "Both tend to 0 (or infinity) and are differentiable",
+              "The denominator is positive",
+              "The function is linear",
+              "The limit must equal 1"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "先确认是不定型，再求导比较。",
+            "zh-TW": "先確認是不定型，再求導比較。",
+            "en": "Confirm the indeterminate form, then differentiate."
           }
         }
       ],
-      "duration": 65.963,
-      "sourceDuration": 68.963,
+      "duration": 70.264,
+      "sourceDuration": 70.264,
       "videoPath": "/videos/U002.mp4",
       "posterPath": "/videos/posters/U002.jpg",
       "enSubtitlePath": "/videos/subtitles/U002.en.vtt",
       "hasEnglishSubtitle": true,
       "transcriptExcerpt": [
-        "在普通算数里",
-        "0除以0是个抱错的四局",
-        "这其实是个假象",
-        "同时踩死傻车",
-        "双双变成了0",
-        "胜于距离的比值就是0比0"
-      ],
-      "subject": "math"
+        "行业洗牌 经验资源瞬间清零",
+        "危机分离的落壁打法则",
+        "正式破解从零开始的顶级心法",
+        "想象两辆赛车同时冲销悬崖并紧急刹车",
+        "他们距离边缘的剩余空间都在疯狂躯进于零",
+        "在普通算数中零出一零毫无意义会直接抱错"
+      ]
     },
     {
       "id": "course-003",
@@ -2033,73 +2027,74 @@
       "no": "U003",
       "order": 3,
       "band": "university",
-      "bandAge": "大学",
+      "subject": "math",
+      "bandAge": "18+",
       "sourceNo": "003",
-      "rawTitle": "时间透支",
+      "rawTitle": "为什么分期付款和刷信用卡，总让人越来越穷、越来越累？——负数与跨期消费折现",
       "title": {
-        "zh-CN": "负数与时间：跨期消费是一张时间契约",
-        "zh-TW": "負數與時間：跨期消費是一張時間契約",
-        "en": "Negative Numbers and Time: Intertemporal Spending as a Time Contract"
+        "zh-CN": "分期付款：把未来时间折成今天",
+        "zh-TW": "分期付款：把未來時間折成今天",
+        "en": "Instalments: Discounting Future Time into Today"
       },
       "summary": {
-        "zh-CN": "账单上带负号的金额，衡量的从来不是钱。空间里不能比无更少，于是负数指向了全新的维度——时间：花呗透支，是把未来的自己提前卖掉。",
-        "zh-TW": "帳單上帶負號的金額，衡量的從來不是錢。空間裡不能比無更少，於是負數指向了全新的維度——時間：提前透支，是把未來的自己提前賣掉。",
-        "en": "The negative amount on a bill measures no money at all. Space can hold no less than nothing, so negative numbers point to a new dimension, time: overdrawing sells your future self in advance."
+        "zh-CN": "今天拿到手的手机是现值 PV，未来几个月要还的钱是终值 FV，两者由 PV = FV / (1+r)^t 相连。陷阱在 t 站在指数上：时间一长，代价指数级爆炸。",
+        "zh-TW": "今天拿到手的手机是現值 PV，未來幾個月要還的錢是終值 FV，兩者由 PV = FV / (1+r)^t 相連。陷阱在 t 站在指數上：時間一長，代價指數級爆炸。",
+        "en": "Today's phone is the present value PV; the repayments are the future value FV, linked by PV = FV / (1+r)^t. The trap is t in the exponent: cost explodes exponentially."
       },
       "tags": [
         {
-          "zh-CN": "负数",
-          "zh-TW": "負數",
-          "en": "Negative numbers"
+          "zh-CN": "现值与终值",
+          "zh-TW": "現值與終值",
+          "en": "PV and FV"
         },
         {
-          "zh-CN": "时间维度",
-          "zh-TW": "時間維度",
-          "en": "Time dimension"
+          "zh-CN": "折现",
+          "zh-TW": "折現",
+          "en": "Discounting"
         },
         {
-          "zh-CN": "跨期消费",
-          "zh-TW": "跨期消費",
-          "en": "Intertemporal consumption"
+          "zh-CN": "指数增长",
+          "zh-TW": "指數增長",
+          "en": "Exponential growth"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "负数在逻辑上要成立，必须脱离空间，指向一个新维度：时间——它赋予数字方向性，把未来的资源平移到现在。",
-          "zh-TW": "負數在邏輯上要成立，必須脫離空間，指向一個新維度：時間——它賦予數字方向性，把未來的資源平移到現在。",
-          "en": "For negatives to be logically sound they must leave space and point to a new dimension, time, which gives numbers direction and drags future resources into the present."
+          "zh-CN": "同样一笔钱，今天拿到与未来拿到并不等价，需要用利率把未来折回今天。",
+          "zh-TW": "同樣一筆錢，今天拿到與未來拿到並不等價，需要用利率把未來折回今天。",
+          "en": "Money today and money later are not equivalent; the rate discounts the future back to today."
         },
         "rule": {
-          "zh-CN": "红黑算筹：红是收入，黑是亏欠；按能量守恒，此刻透支的每一件商品，都在未来时间线上挖出一个要用劳动填平的空洞。",
-          "zh-TW": "紅黑算籌：紅是收入，黑是虧欠；按能量守恆，此刻透支的每一件商品，都在未來時間線上挖出一個要用勞動填平的空洞。",
-          "en": "Red and black rods: red for income, black for debt; by conservation of energy, every item overdrawn now digs a hole in your future timeline that labour must fill."
+          "zh-CN": "PV = FV / (1+r)^t：期数 t 在指数上，t 越大折现越狠。",
+          "zh-TW": "PV = FV / (1+r)^t：期數 t 在指數上，t 越大折現越狠。",
+          "en": "PV = FV / (1+r)^t: t sits in the exponent, so longer terms discount harder."
         },
         "insight": {
-          "zh-CN": "那张负 1000 元的账单，不只是金钱的转移，更是把未来的自己提前折价卖掉的时间契约。",
-          "zh-TW": "那張負 1000 元的帳單，不只是金錢的轉移，更是把未來的自己提前折價賣掉的時間契約。",
-          "en": "That minus-1,000 bill is not merely a transfer of money; it is a time contract that sells your future self at a discount."
+          "zh-CN": "存款时时间是印钞机，负债时复利是吞噬你的黑洞，方向相反，机制相同。",
+          "zh-TW": "存款時時間是印鈔機，負債時複利是吞噬你的黑洞，方向相反，機制相同。",
+          "en": "Saving makes time a printing press; debt makes compounding a black hole: opposite directions, same mechanism."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "透支金额、未来需要偿还的时间，以及红黑两色的收支算筹。",
-          "zh-TW": "透支金額、未來需要償還的時間，以及紅黑兩色的收支算籌。",
-          "en": "The overdrawn amount, the future time needed to repay it, and the red-black income rods."
+          "zh-CN": "分期期数 t、月利率 r 与每期还款额。",
+          "zh-TW": "分期期數 t、月利率 r 與每期還款額。",
+          "en": "Instalments t, monthly rate r and each payment."
         },
         "action": {
-          "zh-CN": "拖动透支滑块，看时间轴上的「负号」如何把未来的一段劳动拖回现在。",
-          "zh-TW": "拖動透支滑塊，看時間軸上的「負號」如何把未來的一段勞動拖回現在。",
-          "en": "Drag the overdraft slider and watch the minus sign pull a stretch of future labour into the present."
+          "zh-CN": "拖动期数与利率，看 PV 与 FV 的差距如何被指数拉开。",
+          "zh-TW": "拖動期數與利率，看 PV 與 FV 的差距如何被指數拉開。",
+          "en": "Drag term and rate to see PV and FV pulled apart exponentially."
         },
         "feedback": {
-          "zh-CN": "透支越多，未来时间线上被挖出的空洞越深，需要填平的时间越长。",
-          "zh-TW": "透支越多，未來時間線上被挖出的空洞越深，需要填平的時間越長。",
-          "en": "The more you overdraw, the deeper the hole in your future timeline and the longer it takes to fill."
+          "zh-CN": "曲线同步显示 (1+r)^t 与折现后的等值现金。",
+          "zh-TW": "曲線同步顯示 (1+r)^t 與折現後的等值現金。",
+          "en": "The curve shows (1+r)^t and the discounted equivalent cash."
         },
         "epiphany": {
-          "zh-CN": "负数意味着「向未来借」，而非「比没有还少」——时间让亏欠可以被看见、被计量、被偿还。",
-          "zh-TW": "負數意味著「向未來借」，而非「比沒有還少」——時間讓虧欠可以被看見、被計量、被償還。",
-          "en": "A negative is not less than nothing; it is borrowing from the future, and time makes the debt visible, measurable and repayable."
+          "zh-CN": "时间站在指数上，多一个月就是多一次乘法。",
+          "zh-TW": "時間站在指數上，多一個月就是多一次乘法。",
+          "en": "Time sits in the exponent: one more month is one more multiplication."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -2109,123 +2104,119 @@
       },
       "quiz": [
         {
-          "id": "U003-q1",
           "stem": {
-            "zh-CN": "为什么跨期消费总让人陷入焦虑？",
-            "zh-TW": "為什麼跨期消費總讓人陷入焦慮？",
-            "en": "Why does spending across time breed anxiety?"
+            "zh-CN": "今天拿到手的手机在经济学中叫？",
+            "zh-TW": "今天拿到手的手機在經濟學中叫？",
+            "en": "Today's phone is called?"
           },
           "options": {
             "zh-CN": [
-              "因为钱太少",
-              "因为商品太多",
-              "今天的享受与明天的代价不同期，人容易高估当下",
-              "因为不会算数"
+              "现值 PV",
+              "终值 FV",
+              "年金",
+              "利率"
             ],
             "zh-TW": [
-              "因為錢太少",
-              "因為商品太多",
-              "今天的享受與明天的代價不同期，人容易高估當下",
-              "因為不會算數"
+              "現值 PV",
+              "終值 FV",
+              "年金",
+              "利率"
             ],
             "en": [
-              "Too little money",
-              "Too many goods",
-              "Today's pleasure and tomorrow's cost fall in different periods, so people overvalue now",
-              "Bad at maths"
+              "Present value PV",
+              "Future value FV",
+              "Annuity",
+              "Rate"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "视频说享受在今天、代价在明天，这种错位让人本能地偏向当下，于是产生透支与焦虑。",
-            "zh-TW": "影片說享受在今天、代價在明天，這種錯位讓人本能地偏向當下，於是產生透支與焦慮。",
-            "en": "Pleasure now, cost later: the mismatch biases us toward the present, producing overspending and anxiety."
+            "zh-CN": "现在手中的价值就是现值。",
+            "zh-TW": "現在手中的價值就是現值。",
+            "en": "The value in hand now is the present value."
           }
         },
         {
-          "id": "U003-q2",
           "stem": {
-            "zh-CN": "「负数」在这节课里用来描述什么？",
-            "zh-TW": "「負數」在這節課裡用來描述什麼？",
-            "en": "What does a negative number describe here?"
+            "zh-CN": "PV = FV / (1+r)^t 中，t 位于？",
+            "zh-TW": "PV = FV / (1+r)^t 中，t 位於？",
+            "en": "In PV = FV / (1+r)^t, where is t?"
           },
           "options": {
             "zh-CN": [
-              "温度",
-              "误差",
-              "透支：明天的账被提前到今天花掉",
-              "债务永远无法偿还"
+              "指数上",
+              "分子上",
+              "分母的常数项",
+              "根号内"
             ],
             "zh-TW": [
-              "溫度",
-              "誤差",
-              "透支：明天的賬被提前到今天花掉",
-              "債務永遠無法償還"
+              "指數上",
+              "分子上",
+              "分母的常數項",
+              "根號內"
             ],
             "en": [
-              "Temperature",
-              "Error",
-              "Overdrawing: tomorrow's account spent today in advance",
-              "Unrepayable debt"
+              "In the exponent",
+              "In the numerator",
+              "As a constant in the denominator",
+              "Inside a root"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "视频用负数形象地表示把未来的钱挪到现在花，账面出现「负」的差额。",
-            "zh-TW": "影片用負數形象地表示把未來的錢挪到現在花，賬面出現「負」的差額。",
-            "en": "A negative models moving future money to the present, leaving a deficit on the books."
+            "zh-CN": "正因为 t 在指数上，代价才会指数级爆炸。",
+            "zh-TW": "正因為 t 在指數上，代價才會指數級爆炸。",
+            "en": "Because t is in the exponent, the cost explodes exponentially."
           }
         },
         {
-          "id": "U003-q3",
           "stem": {
-            "zh-CN": "「时间透支」的实质是什么？",
-            "zh-TW": "「時間透支」的實質是什麼？",
-            "en": "What is 'time overdraft' really?"
+            "zh-CN": "同样利率下，期数从 3 增到 12，折现力度？",
+            "zh-TW": "同樣利率下，期數從 3 增到 12，折現力度？",
+            "en": "Same rate, term from 3 to 12: the discounting?"
           },
           "options": {
             "zh-CN": [
-              "时间变长",
-              "没有代价",
-              "用未来的时间或资源换取当下的满足，未来要偿还",
-              "时钟变慢"
+              "显著增强，代价指数增长",
+              "不变",
+              "减弱",
+              "变成负数"
             ],
             "zh-TW": [
-              "時間變長",
-              "沒有代價",
-              "用未來的時間或資源換取當下的滿足，未來要償還",
-              "時鐘變慢"
+              "顯著增強，代價指數增長",
+              "不變",
+              "減弱",
+              "變成負數"
             ],
             "en": [
-              "Time lengthens",
-              "No cost",
-              "Trading future time or resources for present satisfaction, repaid later",
-              "Clocks slow"
+              "Grows sharply, cost rises exponentially",
+              "Unchanged",
+              "Weakens",
+              "Turns negative"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "就像信用卡透支，今天的超额享受要靠未来加班、还款或后悔来偿还。",
-            "zh-TW": "就像信用卡透支，今天的超額享受要靠未來加班、還款或後悔來償還。",
-            "en": "Like a credit card, today's excess is repaid by future work, payments or regret."
+            "zh-CN": "(1+r)^t 随 t 指数增长。",
+            "zh-TW": "(1+r)^t 隨 t 指數增長。",
+            "en": "(1+r)^t grows exponentially in t."
           }
         }
       ],
-      "duration": 67.426,
-      "sourceDuration": 70.426,
+      "duration": 69.219,
+      "sourceDuration": 69.219,
       "videoPath": "/videos/U003.mp4",
       "posterPath": "/videos/posters/U003.jpg",
       "enSubtitlePath": "/videos/subtitles/U003.en.vtt",
       "hasEnglishSubtitle": true,
       "transcriptExcerpt": [
-        "为什么跨期消费总让人陷入焦虑",
-        "衡量的根本不是钱",
-        "想象你深夜点开手机",
-        "看到信物卡弹出了付1000元的数字",
-        "可现实中明明不存在付半个苹果",
-        "既然空间里不能比无更少"
-      ],
-      "subject": "math"
+        "接下来的几个月总觉得越过越穷",
+        "想象一下 今晚为了拿下最新款手机",
+        "你毫不犹豫地按下了分期付款",
+        "这部你今天立刻拿到手的手机",
+        "在经济学中叫做限值 也就是PV",
+        "而你未来几个月必须连本代曆长环的血汗钱"
+      ]
     },
     {
       "id": "course-004",
@@ -2625,18 +2616,19 @@
       "no": "U004",
       "order": 4,
       "band": "university",
-      "bandAge": "大学",
+      "subject": "math",
+      "bandAge": "18+",
       "sourceNo": "004",
-      "rawTitle": "分数与比例",
+      "rawTitle": "看到同龄人年薪百万，怎么消除内心的自我贬低与同辈压力？——分数比例与等价无穷小",
       "title": {
-        "zh-CN": "等价无穷小：人生也是一个分数",
-        "zh-TW": "等價無窮小：人生也是一個分數",
-        "en": "Equivalent Infinitesimals: Life Is a Fraction Too"
+        "zh-CN": "等价无穷小：微小之物也有对等价值",
+        "zh-TW": "等價無窮小：微小之物也有對等價值",
+        "en": "Equivalent Infinitesimals: Small Things Have Equal Worth"
       },
       "summary": {
-        "zh-CN": "刷到同龄人年薪百万就自我怀疑？高数里的等价无穷小告诉我们：衡量价值从不看绝对数量，而看内部比例。人生的分子是能力，分母是欲望。",
-        "zh-TW": "刷到同齡人年薪百萬就自我懷疑？高數裡的等價無窮小告訴我們：衡量價值從不看絕對數量，而看內部比例。人生的分子是能力，分母是慾望。",
-        "en": "Self-doubt at a peer's huge salary? Equivalent infinitesimals say value is measured by internal ratio, never absolute size. In life the numerator is ability, the denominator desire."
+        "zh-CN": "两个量都趋近于零时，数学家比较的是比值的极限。正弦与自变量单独看都微不足道，比值极限却稳稳等于 1。",
+        "zh-TW": "兩個量都趨近於零時，數學家比較的是比值的極限。正弦與自變量單獨看都微不足道，比值極限卻穩穩等於 1。",
+        "en": "When two quantities approach zero, mathematicians compare their ratio's limit rather than absolute difference. sin x and x each look negligible, yet the ratio's limit is exactly 1."
       },
       "tags": [
         {
@@ -2645,53 +2637,53 @@
           "en": "Equivalent infinitesimals"
         },
         {
-          "zh-CN": "极限",
-          "zh-TW": "極限",
-          "en": "Limits"
+          "zh-CN": "极限比值",
+          "zh-TW": "極限比值",
+          "en": "Limit of a ratio"
         },
         {
-          "zh-CN": "比例与和谐",
-          "zh-TW": "比例與和諧",
-          "en": "Ratio and harmony"
+          "zh-CN": "同阶比较",
+          "zh-TW": "同階比較",
+          "en": "Same-order comparison"
         }
       ],
       "concept": {
         "topic": {
-          "zh-CN": "等价无穷小——当两个变量以相同比例衰减并同时趋于零时，它们的比值在极限下等于 1。",
-          "zh-TW": "等價無窮小——當兩個變量以相同比例衰減並同時趨於零時，它們的比值在極限下等於 1。",
-          "en": "Equivalent infinitesimals: when two variables decay in the same proportion toward zero, their ratio tends to one in the limit."
+          "zh-CN": "两个无穷小量趋于零的节奏若同频，它们的比值极限就是有限常数。",
+          "zh-TW": "兩個無窮小量趨於零的節奏若同頻，它們的比值極限就是有限常數。",
+          "en": "If two infinitesimals vanish at the same rhythm, their ratio has a finite limit."
         },
         "rule": {
-          "zh-CN": "把两个趋于零的量放进分母式里求极限；只要衰减比例保持一致，微小的量并不会失去价值。",
-          "zh-TW": "把兩個趨於零的量放進分母式裡求極限；只要衰減比例保持一致，微小的量並不會失去價值。",
-          "en": "Put two vanishing quantities into a fraction and take the limit; as long as they decay in the same proportion, small need not mean worthless."
+          "zh-CN": "等价的两个无穷小在乘积与商中可以互相替换，例如自变量趋于 0 时 lim(sin x / x) = 1。",
+          "zh-TW": "等價的兩個無窮小在乘積與商中可以互相替換，例如自變量趨於 0 時 lim(sin x / x) = 1。",
+          "en": "sin x ~ x as x→0, that is lim sin x / x = 1; equivalents can replace each other in products and quotients."
         },
         "insight": {
-          "zh-CN": "数学和乐理都在证明：和谐只关乎比例。把人生的内部比例调到最简，你就是一首名曲。",
-          "zh-TW": "數學和樂理都在證明：和諧只關乎比例。把人生的內部比例調到最簡，你就是一首名曲。",
-          "en": "Mathematics and music both prove harmony is only about proportion; simplify your inner ratio and your life becomes a melody."
+          "zh-CN": "绝对值微小并不等于价值微小：在比例的视野里，同频生长的小事物同样对等。",
+          "zh-TW": "絕對值微小並不等於價值微小：在比例的視野裡，同頻生長的小事物同樣對等。",
+          "en": "Small absolute size does not mean small worth: in ratio terms, things growing in step are equal."
         }
       },
       "blueprint": {
         "variable": {
-          "zh-CN": "两个趋于零的变量的衰减速度，以及它们构成的分数（分子、分母）。",
-          "zh-TW": "兩個趨於零的變量的衰減速度，以及它們構成的分數（分子、分母）。",
-          "en": "The decay rates of two vanishing variables and the fraction they form (numerator, denominator)."
+          "zh-CN": "x 趋近于零的程度。",
+          "zh-TW": "x 趨近於零的程度。",
+          "en": "How close x gets to zero."
         },
         "action": {
-          "zh-CN": "拖动衰减比例，让两个量同时缩小，观察它们的比值是否保持在 1 附近。",
-          "zh-TW": "拖動衰減比例，讓兩個量同時縮小，觀察它們的比值是否保持在 1 附近。",
-          "en": "Drag the decay ratio, shrink both quantities together, and watch whether their ratio stays near one."
+          "zh-CN": "拖动参数，同时观察正弦曲线、直线与它们的比值。",
+          "zh-TW": "拖動參數，同時觀察正弦曲線、直線與它們的比值。",
+          "en": "Drag x and watch sin x, x and their ratio together."
         },
         "feedback": {
-          "zh-CN": "比例一致时比值稳定趋向 1；比例一旦错开，极限立刻偏离。",
-          "zh-TW": "比例一致時比值穩定趨向 1；比例一旦錯開，極限立刻偏離。",
-          "en": "Matching proportions drive the ratio steadily to one; mismatched ones pull the limit away at once."
+          "zh-CN": "两条曲线几乎重合，比值读数稳定趋近 1。",
+          "zh-TW": "兩條曲線幾乎重合，比值讀數穩定趨近 1。",
+          "en": "The curves nearly coincide and the ratio settles to 1."
         },
         "epiphany": {
-          "zh-CN": "微小的量不会失去价值，只要它与同伴以同样的方式缩小——这就是等价无穷小的温柔。",
-          "zh-TW": "微小的量不會失去價值，只要它與同伴以同樣的方式縮小——這就是等價無窮小的溫柔。",
-          "en": "A tiny quantity keeps its value as long as it shrinks the same way as its partner; that is the quiet kindness of equivalent infinitesimals."
+          "zh-CN": "单个量可以微不足道，比例却可以毫不含糊。",
+          "zh-TW": "單個量可以微不足道，比例卻可以毫不含糊。",
+          "en": "A quantity can be tiny while the ratio stays sharp."
         },
         "status": {
           "zh-CN": "交互蓝图 · 已开发",
@@ -2701,123 +2693,119 @@
       },
       "quiz": [
         {
-          "id": "U004-q1",
           "stem": {
-            "zh-CN": "「刷到同龄人年薪百万」时，最容易出现什么认知偏差？",
-            "zh-TW": "「刷到同齡人年薪百萬」時，最容易出現什麼認知偏差？",
-            "en": "Seeing a peer earn a million, what bias hits hardest?"
+            "zh-CN": "lim(sin x / x)（x→0）等于？",
+            "zh-TW": "lim(sin x / x)（x→0）等於？",
+            "en": "lim(sin x / x) as x→0 equals?"
           },
           "options": {
             "zh-CN": [
-              "幸存者偏差：只看到成功的少数，忽略了沉默的大多数",
-              "锚定偏差",
-              "没有偏差",
-              "确认偏差"
+              "1",
+              "0",
+              "无穷",
+              "不存在"
             ],
             "zh-TW": [
-              "倖存者偏差：只看到成功的少數，忽略了沉默的大多數",
-              "錨定偏差",
-              "沒有偏差",
-              "確認偏差"
+              "1",
+              "0",
+              "無窮",
+              "不存在"
             ],
             "en": [
-              "Survivor bias: you see the few who made it, not the silent majority",
-              "Anchoring",
-              "No bias",
-              "Confirmation bias"
+              "1",
+              "0",
+              "Infinity",
+              "Does not exist"
             ]
           },
           "answer": 0,
           "explain": {
-            "zh-CN": "能被刷到的往往是成功的极少数，失败或普通的大多数不会出现在信息流里，于是误判了平均水平。",
-            "zh-TW": "能被刷到的往往是成功的極少數，失敗或普通的大多數不會出現在信息流裡，於是誤判了平均水平。",
-            "en": "The feed shows the rare winners, never the average majority, so you misjudge what normal looks like."
+            "zh-CN": "sin x 与 x 是等价无穷小。",
+            "zh-TW": "sin x 與 x 是等價無窮小。",
+            "en": "sin x and x are equivalent infinitesimals."
           }
         },
         {
-          "id": "U004-q2",
           "stem": {
-            "zh-CN": "「年薪百万」这类网络数字为���么不可轻信？",
-            "zh-TW": "「年薪百萬」這類網路數字為什麼不可輕信？",
-            "en": "Why distrust a headline like 'a million a year'?"
+            "zh-CN": "比较两个无穷小时，数学家看的是？",
+            "zh-TW": "比較兩個無窮小時，數學家看的是？",
+            "en": "Comparing two infinitesimals, mathematicians look at?"
           },
           "options": {
             "zh-CN": [
-              "因为一定造假",
-              "因为太常见",
-              "样本经过筛选，且可能存在夸大、税前口径等差异",
-              "因为有具体数字"
+              "比值的极限",
+              "绝对的差值",
+              "各自的符号",
+              "它们的和"
             ],
             "zh-TW": [
-              "因為一定造假",
-              "因為太常見",
-              "樣本經過篩選，且可能存在誇大、稅前口徑等差異",
-              "因為有具體數字"
+              "比值的極限",
+              "絕對的差值",
+              "各自的符號",
+              "它們的和"
             ],
             "en": [
-              "It is surely fake",
-              "It is too common",
-              "The sample is filtered and may be inflated or pre-tax",
-              "It has a specific number"
+              "The limit of their ratio",
+              "Their absolute difference",
+              "Their signs",
+              "Their sum"
             ]
           },
-          "answer": 2,
+          "answer": 0,
           "explain": {
-            "zh-CN": "个别案例被放大展示，还可能有口径（税前/含期权）与夸大，不能当作整体分布。",
-            "zh-TW": "個別案例被放大展示，還可能有口徑（稅前/含期權）與誇大，不能當作整體分布。",
-            "en": "Individual cases are amplified, with differing definitions (pre-tax, equity) and exaggeration, so they are not the distribution."
+            "zh-CN": "差值趋零毫无信息，比值才有结构。",
+            "zh-TW": "差值趨零毫無信息，比值才有結構。",
+            "en": "The difference gives no information; the ratio does."
           }
         },
         {
-          "id": "U004-q3",
           "stem": {
-            "zh-CN": "用分数与比例看「年薪百万」，它其实是？",
-            "zh-TW": "用分數與比例看「年薪百萬」，它其實是？",
-            "en": "In fraction terms, 'a million a year' is really?"
+            "zh-CN": "「等价」在乘除运算中可以？",
+            "zh-TW": "「等價」在乘除運算中可以？",
+            "en": "In products and quotients, equivalent means you may?"
           },
           "options": {
             "zh-CN": [
-              "中位数",
-              "整体中的一个很小的比例，并不是普遍水平",
-              "最小值",
-              "所有人的平均水平"
+              "互相替换而不改变极限",
+              "直接相加",
+              "任意取反",
+              "忽略正负号"
             ],
             "zh-TW": [
-              "中位數",
-              "整體中一個很小的比例，並不是普遍水平",
-              "最小值",
-              "所有人的平均水平"
+              "互相替換而不改變極限",
+              "直接相加",
+              "任意取反",
+              "忽略正負號"
             ],
             "en": [
-              "The median",
-              "A tiny fraction of the whole, not the norm",
-              "The minimum",
-              "The average"
+              "Replace one with the other without changing the limit",
+              "Add them directly",
+              "Flip them freely",
+              "Ignore signs"
             ]
           },
-          "answer": 1,
+          "answer": 0,
           "explain": {
-            "zh-CN": "把百万收入放到整体人群中是一小撮，比例极低，看到它并不代表自己该对标它。",
-            "zh-TW": "把百萬收入放到整體人群中是一小撮，比例極低，看到它並不代表自己該對標它。",
-            "en": "As a share of the whole it is a sliver; seeing it does not mean it is the benchmark."
+            "zh-CN": "等价替换只保证乘除结构下的极限不变。",
+            "zh-TW": "等價替換只保證乘除結構下的極限不變。",
+            "en": "Replacement preserves the limit in multiplicative structure."
           }
         }
       ],
-      "duration": 70.514,
-      "sourceDuration": 73.514,
+      "duration": 85.449,
+      "sourceDuration": 85.449,
       "videoPath": "/videos/U004.mp4",
       "posterPath": "/videos/posters/U004.jpg",
       "enSubtitlePath": "/videos/subtitles/U004.en.vtt",
       "hasEnglishSubtitle": true,
       "transcriptExcerpt": [
-        "刷到同龄人年薪百万时",
-        "是不是立刻陷入了自我怀疑",
-        "但高数理的等价无穷小却告诉我们",
-        "衡量价值从不看绝对数量",
-        "而是内部的比例",
-        "两千多年前古人发明了三分损一法"
-      ],
-      "subject": "math"
+        "怎么破解当代年轻人的同被压力",
+        "当你刚起步存款辽量",
+        "拿自己微薄的存量去死刻别人",
+        "数学家从不比较他们绝对值得差",
+        "而是将他们上下相迭放进一个分数里求极限",
+        "比如无限躯进于零的正弦曲线与直线"
+      ]
     },
     {
       "id": "course-005",
@@ -3210,6 +3198,202 @@
         "长814千米",
         "长1142千米",
         "拼成一条长铁路"
+      ]
+    },
+    {
+      "id": "course-U005",
+      "no": "U005",
+      "order": 5,
+      "band": "university",
+      "subject": "math",
+      "bandAge": "18+",
+      "sourceNo": "005",
+      "rawTitle": "准备好的完美计划突然搞砸了，怎样快速走出崩溃的情绪？——无理数与实数的连续性",
+      "title": {
+        "zh-CN": "无理数：补全那条千疮百孔的数轴",
+        "zh-TW": "無理數：補全那條千瘡百孔的數軸",
+        "en": "Irrationals: Filling a Punctured Number Line"
+      },
+      "summary": {
+        "zh-CN": "完美的计划被意外打乱就想全盘放弃，因为把人生想成了严丝合缝的整数与分数。可光靠有理数，数轴放大看处处是洞。",
+        "zh-TW": "完美的計劃被意外打亂就想全盤放棄，因為把人生想成了嚴絲合縫的整數與分數。可光靠有理數，數軸放大看處處是洞。",
+        "en": "One disruption makes you want to abandon the plan, as if life had to be seamless. But with rationals alone the number line is full of holes when magnified."
+      },
+      "tags": [
+        {
+          "zh-CN": "无理数",
+          "zh-TW": "無理數",
+          "en": "Irrationals"
+        },
+        {
+          "zh-CN": "稠密与完备",
+          "zh-TW": "稠密與完備",
+          "en": "Dense and complete"
+        },
+        {
+          "zh-CN": "连续性",
+          "zh-TW": "連續性",
+          "en": "Continuity"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "有理数在数轴上是稠密的，却有缝隙；无理数补全这些缝隙，使实数完备。",
+          "zh-TW": "有理數在數軸上是稠密的，卻有縫隙；無理數補全這些縫隙，使實數完備。",
+          "en": "Rationals are dense on the line yet leave gaps; irrationals fill them, making the reals complete."
+        },
+        "rule": {
+          "zh-CN": "√2 不是有理数，但它有确定的位置；实数是「有理数 + 无理数」的无缝整体。",
+          "zh-TW": "√2 不是有理數，但它有確定的位置；實數是「有理數 + 無理數」的無縫整體。",
+          "en": "√2 is irrational yet has a definite position; the reals are rationals plus irrationals, seamless."
+        },
+        "insight": {
+          "zh-CN": "看似失控的变数，恰好嵌进原本的裂缝：完美反而是脆弱的幻觉。",
+          "zh-TW": "看似失控的變數，恰好嵌進原本的裂縫：完美反而是脆弱的幻覺。",
+          "en": "The seemingly uncontrollable variable fits the crack: perfection is the fragile illusion."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "数轴放大倍数与所取的有理数点。",
+          "zh-TW": "數軸放大倍數與所取的有理數點。",
+          "en": "Magnification and the rationals shown."
+        },
+        "action": {
+          "zh-CN": "不断放大数轴，观察 √2 附近的空洞始终存在。",
+          "zh-TW": "不斷放大數軸，觀察 √2 附近的空洞始終存在。",
+          "en": "Keep zooming and watch the gap near √2 persist."
+        },
+        "feedback": {
+          "zh-CN": "空洞位置稳定在 √2 ≈ 1.4142，有理点越来越密却填不满。",
+          "zh-TW": "空洞位置穩定在 √2 ≈ 1.4142，有理點越來越密卻填不滿。",
+          "en": "The gap stays at √2 ≈ 1.4142 while rationals crowd but never fill it."
+        },
+        "epiphany": {
+          "zh-CN": "补上一个无理数，断裂的线才连成一条。",
+          "zh-TW": "補上一個無理數，斷裂的線才連成一條。",
+          "en": "Add one irrational and the broken line joins into one."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "stem": {
+            "zh-CN": "√2 属于？",
+            "zh-TW": "√2 屬於？",
+            "en": "√2 is?"
+          },
+          "options": {
+            "zh-CN": [
+              "无理数",
+              "整数",
+              "有限小数",
+              "分数"
+            ],
+            "zh-TW": [
+              "無理數",
+              "整數",
+              "有限小數",
+              "分數"
+            ],
+            "en": [
+              "Irrational",
+              "An integer",
+              "A finite decimal",
+              "A fraction"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "它不能写成两个整数之比。",
+            "zh-TW": "它不能寫成兩個整數之比。",
+            "en": "It cannot be written as a ratio of integers."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "仅凭有理数，数轴的问题是什么？",
+            "zh-TW": "僅憑有理數，數軸的問題是什麼？",
+            "en": "With rationals alone, what is wrong with the line?"
+          },
+          "options": {
+            "zh-CN": [
+              "处处有缝隙，并不完备",
+              "点数太少",
+              "无法排序",
+              "没有零点"
+            ],
+            "zh-TW": [
+              "處處有縫隙，並不完備",
+              "點數太少",
+              "無法排序",
+              "沒有零點"
+            ],
+            "en": [
+              "It has gaps and is not complete",
+              "Too few points",
+              "Cannot be ordered",
+              "No zero"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "稠密不等于完备。",
+            "zh-TW": "稠密不等於完備。",
+            "en": "Dense does not mean complete."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "补入无理数之后，实数集？",
+            "zh-TW": "補入無理數之後，實數集？",
+            "en": "After adding irrationals, the reals are?"
+          },
+          "options": {
+            "zh-CN": [
+              "完备，数轴无缝",
+              "仍然有洞",
+              "只剩有理数",
+              "变成平面"
+            ],
+            "zh-TW": [
+              "完備，數軸無縫",
+              "仍然有洞",
+              "只剩有理數",
+              "變成平面"
+            ],
+            "en": [
+              "Complete, with no gaps",
+              "Still holed",
+              "Just rationals",
+              "A plane"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "实数的完备性让极限都有落点。",
+            "zh-TW": "實數的完備性讓極限都有落點。",
+            "en": "Completeness gives every limit a place to land."
+          }
+        }
+      ],
+      "duration": 71.169,
+      "sourceDuration": 71.169,
+      "videoPath": "/videos/U005.mp4",
+      "posterPath": "/videos/posters/U005.jpg",
+      "enSubtitlePath": "/videos/subtitles/U005.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "熬夜做好的完美考验计划",
+        "甚至想干脆全盘放弃",
+        "人生必须像整树和分树那样",
+        "不能有任何偏差",
+        "但危机分的底层法则表明",
+        "只由看似完美的有理数构成"
       ]
     },
     {
@@ -3606,6 +3790,202 @@
       ]
     },
     {
+      "id": "course-U006",
+      "no": "U006",
+      "order": 6,
+      "band": "university",
+      "subject": "math",
+      "bandAge": "18+",
+      "sourceNo": "006",
+      "rawTitle": "越想按部就班地掌控一切，为什么生活反而越容易失控？——圆周率与曲线的逼近极限",
+      "title": {
+        "zh-CN": "圆周率：直线永远追不上那条曲线",
+        "zh-TW": "圓周率：直線永遠追不上那條曲線",
+        "en": "π: Why Lines Never Catch the Curve"
+      },
+      "summary": {
+        "zh-CN": "用直尺和小方块去拼一个完美的圆：方块切得再细，也只是线性逼近。边缘处永远留着微小的缝隙，这就是误差项。",
+        "zh-TW": "用直尺和小方塊去拼一個完美的圓：方塊切得再細，也只是線性逼近。邊緣處永遠留著微小的縫隙，這就是誤差項。",
+        "en": "Building a perfect circle from a ruler and tiny squares: however fine, it is only linear approximation. A tiny gap always remains at the edge: the error term."
+      },
+      "tags": [
+        {
+          "zh-CN": "线性逼近",
+          "zh-TW": "線性逼近",
+          "en": "Linear approximation"
+        },
+        {
+          "zh-CN": "误差项",
+          "zh-TW": "誤差項",
+          "en": "Error term"
+        },
+        {
+          "zh-CN": "极限",
+          "zh-TW": "極限",
+          "en": "Limits"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "用折线逼近曲线，误差随细分变小但不会凭空消失，其消失方式由极限刻画。",
+          "zh-TW": "用折線逼近曲線，誤差隨細分變小但不會憑空消失，其消失方式由極限刻畫。",
+          "en": "Approximating a curve with straight segments shrinks the error under refinement, but only limits describe how it vanishes."
+        },
+        "rule": {
+          "zh-CN": "多边形边数 n 增加时，周长趋近 2πr，误差按 1/n² 量级缩小。",
+          "zh-TW": "多邊形邊數 n 增加時，周長趨近 2πr，誤差按 1/n² 量級縮小。",
+          "en": "As the polygon's side count n grows, the perimeter approaches 2πr with error on the order of 1/n²."
+        },
+        "insight": {
+          "zh-CN": "计划出现偏差并不代表失败，那是直线逼近曲线的数学宿命；留出缓冲，误差才可控。",
+          "zh-TW": "計劃出現偏差並不代表失敗，那是直線逼近曲線的數學宿命；留出緩衝，誤差才可控。",
+          "en": "A plan drifting is not failure but the fate of lines approximating curves; leave a buffer and the error stays controlled."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "正多边形的边数 n。",
+          "zh-TW": "正多邊形的邊數 n。",
+          "en": "The polygon's side count n."
+        },
+        "action": {
+          "zh-CN": "拖动 n，看多边形逐边贴合圆周，同时读出误差。",
+          "zh-TW": "拖動 n，看多邊形逐邊貼合圓周，同時讀出誤差。",
+          "en": "Drag n and watch the polygon hug the circle while the error is read out."
+        },
+        "feedback": {
+          "zh-CN": "周长读数逼近 2πr，误差条按 1/n² 收窄。",
+          "zh-TW": "周長讀數逼近 2πr，誤差條按 1/n² 收窄。",
+          "en": "The perimeter nears 2πr and the error bar narrows like 1/n²."
+        },
+        "epiphany": {
+          "zh-CN": "无限细分只是趋近，极限才是终点。",
+          "zh-TW": "無限細分只是趨近，極限才是終點。",
+          "en": "Endless refinement only approaches; the limit is the destination."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "stem": {
+            "zh-CN": "正 n 边形边数增加，周长趋近？",
+            "zh-TW": "正 n 邊形邊數增加，周長趨近？",
+            "en": "As n grows, the polygon's perimeter approaches?"
+          },
+          "options": {
+            "zh-CN": [
+              "2πr",
+              "πr²",
+              "4r",
+              "πr"
+            ],
+            "zh-TW": [
+              "2πr",
+              "πr²",
+              "4r",
+              "πr"
+            ],
+            "en": [
+              "2πr",
+              "πr²",
+              "4r",
+              "πr"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "圆的周长就是 2πr。",
+            "zh-TW": "圓的周長就是 2πr。",
+            "en": "A circle's circumference is 2πr."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "用直线逼近曲线，误差会？",
+            "zh-TW": "用直線逼近曲線，誤差會？",
+            "en": "Approximating a curve with lines, the error?"
+          },
+          "options": {
+            "zh-CN": [
+              "随细分变小但始终存在，由极限刻画",
+              "完全消失",
+              "越来越大",
+              "与细分无关"
+            ],
+            "zh-TW": [
+              "隨細分變小但始終存在，由極限刻畫",
+              "完全消失",
+              "越來越大",
+              "與細分無關"
+            ],
+            "en": [
+              "Shrinks with refinement yet persists, described by a limit",
+              "Vanishes entirely",
+              "Grows",
+              "Ignores refinement"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "有限步永远差一点，极限才补齐。",
+            "zh-TW": "有限步永遠差一點，極限才補齊。",
+            "en": "Finite steps always fall short; the limit completes it."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "规划日程时，误差项的存在说明？",
+            "zh-TW": "規劃日程時，誤差項的存在說明？",
+            "en": "For scheduling, the error term means?"
+          },
+          "options": {
+            "zh-CN": [
+              "应主动留出缓冲空白",
+              "计划必须分秒不差",
+              "不需要计划",
+              "误差可以删除"
+            ],
+            "zh-TW": [
+              "應主動留出緩衝空白",
+              "計劃必須分秒不差",
+              "不需要計劃",
+              "誤差可以刪除"
+            ],
+            "en": [
+              "You should leave buffer",
+              "Plans must be exact to the minute",
+              "No plan is needed",
+              "Error can be deleted"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "接纳误差，才是真正的掌控。",
+            "zh-TW": "接納誤差，才是真正的掌控。",
+            "en": "Accepting error is real control."
+          }
+        }
+      ],
+      "duration": 64.969,
+      "sourceDuration": 64.969,
+      "videoPath": "/videos/U006.mp4",
+      "posterPath": "/videos/posters/U006.jpg",
+      "enSubtitlePath": "/videos/subtitles/U006.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "你是不是也习惯把日程表精确到分钟",
+        "却因为一个突发变数全盘崩溃?",
+        "这种焦虑,危机分能制。",
+        "想象啊,你正试图用直尺和无数个小方块",
+        "去拼凑一个完美的圆。",
+        "真实生活就像这个圆,是一条充满变数的复杂曲线。"
+      ]
+    },
+    {
       "id": "course-007",
       "no": "007",
       "order": 7,
@@ -3999,6 +4379,202 @@
       ]
     },
     {
+      "id": "course-U007",
+      "no": "U007",
+      "order": 7,
+      "band": "university",
+      "subject": "math",
+      "bandAge": "18+",
+      "sourceNo": "007",
+      "rawTitle": "每天花半小时精修自拍，怎样摆脱网红滤镜带来的容貌焦虑？——黄金分割与数列极限",
+      "title": {
+        "zh-CN": "收敛：让摇摆最终归位的那条通道",
+        "zh-TW": "收斂：讓搖擺最終歸位的那條通道",
+        "en": "Convergence: The Channel That Settles the Swing"
+      },
+      "summary": {
+        "zh-CN": "自然生长的曲线一开始剧烈摇摆，没有生命出生即完美。加上一对微小的误差通道后，波动随步数迅速缩小，最终钻进极窄的通道内不再跑偏。",
+        "zh-TW": "自然生長的曲線一開始劇烈搖擺，沒有生命出生即完美。加上一對微小的誤差通道後，波動隨步數迅速縮小，最終鑽進極窄的通道內不再跑偏。",
+        "en": "A growing curve swings wildly at first: nothing is born perfect. Add a pair of tiny error channels and the swing shrinks fast, settling inside a narrow band."
+      },
+      "tags": [
+        {
+          "zh-CN": "收敛",
+          "zh-TW": "收斂",
+          "en": "Convergence"
+        },
+        {
+          "zh-CN": "黄金分割",
+          "zh-TW": "黃金分割",
+          "en": "Golden ratio"
+        },
+        {
+          "zh-CN": "误差通道",
+          "zh-TW": "誤差通道",
+          "en": "Error channel"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "数列允许前期乱晃，只要误差最终被压进任意窄的通道，就叫收敛。",
+          "zh-TW": "數列允許前期亂晃，只要誤差最終被壓進任意窄的通道，就叫收斂。",
+          "en": "A sequence may swing wildly at first; if the error is eventually squeezed into any narrow band, it converges."
+        },
+        "rule": {
+          "zh-CN": "对任意 ε>0，总存在 N，使 n>N 后 |aₙ − L| < ε；斐波那契相邻两项之比收敛到 φ ≈ 1.618。",
+          "zh-TW": "對任意 ε>0，總存在 N，使 n>N 後 |aₙ − L| < ε；斐波那契相鄰兩項之比收斂到 φ ≈ 1.618。",
+          "en": "For any ε>0 there is N with |aₙ − L| < ε beyond it; consecutive Fibonacci ratios converge to φ ≈ 1.618."
+        },
+        "insight": {
+          "zh-CN": "极致的和谐来自无限逼近的动态结果，静态模板反而僵硬。",
+          "zh-TW": "極致的和諧來自無限逼近的動態結果，靜態模板反而僵硬。",
+          "en": "Supreme harmony is a dynamic approach, while a static template stays rigid."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "误差通道宽度 ε 与项数 n。",
+          "zh-TW": "誤差通道寬度 ε 與項數 n。",
+          "en": "The channel width ε and the term count n."
+        },
+        "action": {
+          "zh-CN": "拖动 ε 与 n，看斐波那契比值如何钻进通道。",
+          "zh-TW": "拖動 ε 與 n，看斐波那契比值如何鑽進通道。",
+          "en": "Drag ε and n and watch the Fibonacci ratio enter the channel."
+        },
+        "feedback": {
+          "zh-CN": "比值读数逼近 1.618，越界次数实时统计。",
+          "zh-TW": "比值讀數逼近 1.618，越界次數即時統計。",
+          "en": "The ratio nears 1.618 with excursions counted live."
+        },
+        "epiphany": {
+          "zh-CN": "收敛的关键是最终稳定，而非一路平稳。",
+          "zh-TW": "收斂的關鍵是最終穩定，而非一路平穩。",
+          "en": "Convergence is about settling in the end, not staying smooth throughout."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "stem": {
+            "zh-CN": "数列收敛的定义关键是什么？",
+            "zh-TW": "數列收斂的定義關鍵是什麼？",
+            "en": "What is the key to convergence?"
+          },
+          "options": {
+            "zh-CN": [
+              "误差最终可以被压进任意窄的通道",
+              "每项都必须相等",
+              "必须单调递增",
+              "第一项必须最大"
+            ],
+            "zh-TW": [
+              "誤差最終可以被壓進任意窄的通道",
+              "每項都必須相等",
+              "必須單調遞增",
+              "第一項必須最大"
+            ],
+            "en": [
+              "The error eventually fits any narrow band",
+              "All terms are equal",
+              "It must be increasing",
+              "The first term is largest"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "ε 任意小，总能找到足够的 N。",
+            "zh-TW": "ε 任意小，總能找到足夠的 N。",
+            "en": "For any tiny ε there is a sufficient N."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "斐波那契相邻两项之比的极限是？",
+            "zh-TW": "斐波那契相鄰兩項之比的極限是？",
+            "en": "The limit of consecutive Fibonacci ratios is?"
+          },
+          "options": {
+            "zh-CN": [
+              "黄金分割 φ ≈ 1.618",
+              "1",
+              "2",
+              "π"
+            ],
+            "zh-TW": [
+              "黃金分割 φ ≈ 1.618",
+              "1",
+              "2",
+              "π"
+            ],
+            "en": [
+              "The golden ratio φ ≈ 1.618",
+              "1",
+              "2",
+              "π"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "比值在 φ 附近收敛。",
+            "zh-TW": "比值在 φ 附近收斂。",
+            "en": "The ratio converges to φ."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "前期剧烈摇摆的数列可以收敛吗？",
+            "zh-TW": "前期劇烈搖擺的數列可以收斂嗎？",
+            "en": "Can a wildly swinging sequence converge?"
+          },
+          "options": {
+            "zh-CN": [
+              "可以，只要最终被压进通道",
+              "不可以，必须一开始就平稳",
+              "只有常数数列可以",
+              "只有单调数列可以"
+            ],
+            "zh-TW": [
+              "可以，只要最終被壓進通道",
+              "不可以，必須一開始就平穩",
+              "只有常數數列可以",
+              "只有單調數列可以"
+            ],
+            "en": [
+              "Yes, as long as it is eventually squeezed in",
+              "No, it must be smooth from the start",
+              "Only constant sequences",
+              "Only monotone ones"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "收敛只约束尾部行为。",
+            "zh-TW": "收斂只約束尾部行為。",
+            "en": "Convergence constrains only the tail."
+          }
+        }
+      ],
+      "duration": 76.301,
+      "sourceDuration": 76.301,
+      "videoPath": "/videos/U007.mp4",
+      "posterPath": "/videos/posters/U007.jpg",
+      "enSubtitlePath": "/videos/subtitles/U007.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "每天精修自拍,非要湊齊網紅綠精力的標準比例,是不是讓你越修越新淚?",
+        "真正的高級美絕不是死板的模板,高樹裡的樹裂極限能治癒你的神美內耗。",
+        "小香一條代表自然生長的生命曲線,一開始它上下劇烈搖擺,顯得雜亂誤髒。",
+        "沒有任何生命出生極完美,這代表著你要接納生長中必然存在的小瑕疵。",
+        "但这种摇摆会一直失控吗?",
+        "我们在上下加一对微小的误差通道"
+      ]
+    },
+    {
       "id": "course-P008",
       "no": "P008",
       "order": 8,
@@ -4195,6 +4771,202 @@
         "大小和形状绝对不变",
         "看看方格纸上这个两边都是曲线的怪家伙",
         "显然没有功势能直接计算"
+      ]
+    },
+    {
+      "id": "course-U008",
+      "no": "U008",
+      "order": 8,
+      "band": "university",
+      "subject": "math",
+      "bandAge": "18+",
+      "sourceNo": "008",
+      "rawTitle": "在毫无隐私的互联网时代，如何保护自己的秘密和底线？——质数壁垒与非对称加密_(RSA)",
+      "title": {
+        "zh-CN": "RSA：公开锁，私藏钥匙",
+        "zh-TW": "RSA：公開鎖，私藏鑰匙",
+        "en": "RSA: A Public Lock, a Private Key"
+      },
+      "summary": {
+        "zh-CN": "两个巨大质数 p 与 q 相乘得 n，n 可以全网公开用于加密；想反向拆回 p 与 q 却要撞上算力的高墙。质因数分解是一扇单向门。",
+        "zh-TW": "兩個巨大質數 p 與 q 相乘得 n，n 可以全網公開用於加密；想反向拆回 p 與 q 卻要撞上算力的高牆。質因數分解是一扇單向門。",
+        "en": "Two huge primes p and q multiply into n, which can be published for anyone to lock a message; splitting n back into p and q hits a wall of computation. Factoring is a one-way door."
+      },
+      "tags": [
+        {
+          "zh-CN": "质数",
+          "zh-TW": "質數",
+          "en": "Primes"
+        },
+        {
+          "zh-CN": "RSA 加密",
+          "zh-TW": "RSA 加密",
+          "en": "RSA encryption"
+        },
+        {
+          "zh-CN": "单向门",
+          "zh-TW": "單向門",
+          "en": "One-way function"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "非对称加密的安全性建立在「相乘容易、分解极难」之上。",
+          "zh-TW": "非對稱加密的安全性建立在「相乘容易、分解極難」之上。",
+          "en": "Asymmetric encryption rests on multiplication being easy and factoring being hard."
+        },
+        "rule": {
+          "zh-CN": "n = p·q 公开作为公钥；p、q 保留为私钥，正向一瞬，反向难如登天。",
+          "zh-TW": "n = p·q 公開作為公鑰；p、q 保留為私鑰，正向一瞬，反向難如登天。",
+          "en": "n = p·q is the public key; p and q stay private: instant forward, intractable backward."
+        },
+        "insight": {
+          "zh-CN": "公开的 n 是你的友善与合作意愿，核心隐私必须像不可分解的质数一样锁在手里。",
+          "zh-TW": "公開的 n 是你的友善與合作意願，核心隱私必須像不可分解的質數一樣鎖在手裡。",
+          "en": "Public n is your openness to cooperate; core privacy must be locked like an unfactorable prime."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "两个质数 p、q 的位数。",
+          "zh-TW": "兩個質數 p、q 的位數。",
+          "en": "The bit length of p and q."
+        },
+        "action": {
+          "zh-CN": "拖动位数，看乘法瞬间完成、试除的步骤数却指数增长。",
+          "zh-TW": "拖動位數，看乘法瞬間完成、試除的步驟數卻指數增長。",
+          "en": "Drag the bit length: multiplication is instant while trial division explodes."
+        },
+        "feedback": {
+          "zh-CN": "n 的大小与估算的分解难度同时显示。",
+          "zh-TW": "n 的大小與估算的分解難度同時顯示。",
+          "en": "n's size and the estimated factoring difficulty are shown together."
+        },
+        "epiphany": {
+          "zh-CN": "单向门的意义：能锁的人很多，能开的人只有一个。",
+          "zh-TW": "單向門的意義：能鎖的人很多，能開的人只有一個。",
+          "en": "A one-way door: many can lock, one can open."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "stem": {
+            "zh-CN": "RSA 的公钥是？",
+            "zh-TW": "RSA 的公鑰是？",
+            "en": "RSA's public key is?"
+          },
+          "options": {
+            "zh-CN": [
+              "n = p·q",
+              "p 与 q",
+              "φ(n)",
+              "只有 p"
+            ],
+            "zh-TW": [
+              "n = p·q",
+              "p 與 q",
+              "φ(n)",
+              "只有 p"
+            ],
+            "en": [
+              "n = p·q",
+              "p and q",
+              "φ(n)",
+              "Just p"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "n 可公开，p、q 必须保密。",
+            "zh-TW": "n 可公開，p、q 必須保密。",
+            "en": "n may be public; p and q stay secret."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "为什么分解 n 很难？",
+            "zh-TW": "為什麼分解 n 很難？",
+            "en": "Why is factoring n hard?"
+          },
+          "options": {
+            "zh-CN": [
+              "质因数分解是单向门，反向算力需求巨大",
+              "因为 n 太小",
+              "因为没有算法",
+              "因为乘法很难"
+            ],
+            "zh-TW": [
+              "質因數分解是單向門，反向算力需求巨大",
+              "因為 n 太小",
+              "因為沒有算法",
+              "因為乘法很難"
+            ],
+            "en": [
+              "Factoring is one-way with enormous cost",
+              "Because n is small",
+              "Because no algorithm exists",
+              "Because multiplication is hard"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "正向一瞬，反向难如登天。",
+            "zh-TW": "正向一瞬，反向難如登天。",
+            "en": "Instant forward, intractable backward."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "质数的定义是？",
+            "zh-TW": "質數的定義是？",
+            "en": "A prime is?"
+          },
+          "options": {
+            "zh-CN": [
+              "只能被 1 和自身整除的大于 1 的整数",
+              "任何奇数",
+              "可以被 2 整除",
+              "最小的整数"
+            ],
+            "zh-TW": [
+              "只能被 1 和自身整除的大於 1 的整數",
+              "任何奇數",
+              "可以被 2 整除",
+              "最小的整數"
+            ],
+            "en": [
+              "An integer above 1 divisible only by 1 and itself",
+              "Any odd number",
+              "Divisible by 2",
+              "The smallest integer"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "1 和自身是仅有的因数。",
+            "zh-TW": "1 和自身是僅有的因數。",
+            "en": "1 and itself are its only divisors."
+          }
+        }
+      ],
+      "duration": 79.923,
+      "sourceDuration": 79.923,
+      "videoPath": "/videos/U008.mp4",
+      "posterPath": "/videos/posters/U008.jpg",
+      "enSubtitlePath": "/videos/subtitles/U008.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "在公共網絡發隱私信息",
+        "全靠RSA非對稱加密",
+        "它提供了一種哪怕加密規則全網公開",
+        "別人也無法破解的完美防禦",
+        "就是只能被一和自身整除的置數",
+        "系統將兩個巨大的置數"
       ]
     },
     {
@@ -4591,6 +5363,202 @@
       ]
     },
     {
+      "id": "course-U009",
+      "no": "U009",
+      "order": 9,
+      "band": "university",
+      "subject": "math",
+      "bandAge": "18+",
+      "sourceNo": "009",
+      "rawTitle": "努力到了天花板，怎么在“卷不动”的死胡同里凭空找出新路？——虚数与复平面升维",
+      "title": {
+        "zh-CN": "虚数 i：在一维死胡同里垂直转身",
+        "zh-TW": "虛數 i：在一維死胡同裡垂直轉身",
+        "en": "The Imaginary Unit: Turning 90° in a One-Dimensional Dead End"
+      },
+      "summary": {
+        "zh-CN": "x² + 1 = 0 在只有左右方向的实轴上无解。数学家没有硬撞，而是定义 i² = −1，硬生生垂直长出一条虚轴，一维的线撑成了二维复平面。",
+        "zh-TW": "x² + 1 = 0 在只有左右方向的實軸上無解。數學家沒有硬撞，而是定義 i² = −1，硬生生垂直長出一條虛軸，一維的線撐成了二維複平面。",
+        "en": "x² + 1 = 0 has no solution on the one-dimensional real line. Rather than ramming the wall, mathematicians defined i² = −1, growing a perpendicular imaginary axis and opening a 2-D plane."
+      },
+      "tags": [
+        {
+          "zh-CN": "虚数单位",
+          "zh-TW": "虛數單位",
+          "en": "Imaginary unit"
+        },
+        {
+          "zh-CN": "复平面",
+          "zh-TW": "複平面",
+          "en": "Complex plane"
+        },
+        {
+          "zh-CN": "旋转 90°",
+          "zh-TW": "旋轉 90°",
+          "en": "Rotation by 90°"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "实数不够用时，扩展数的结构就能让无解方程获得解。",
+          "zh-TW": "實數不夠用時，擴展數的結構就能讓無解方程獲得解。",
+          "en": "When reals fall short, extending the number structure gives unsolvable equations a solution."
+        },
+        "rule": {
+          "zh-CN": "i² = −1；乘以 i 在复平面上就是逆时针旋转 90°。",
+          "zh-TW": "i² = −1；乘以 i 在複平面上就是逆時針旋轉 90°。",
+          "en": "i² = −1; multiplying by i is a 90° counter-clockwise rotation in the complex plane."
+        },
+        "insight": {
+          "zh-CN": "在一条轴上死磕，不如升维：换个维度，天花板就成了路标。",
+          "zh-TW": "在一條軸上死磕，不如升維：換個維度，天花板就成了路標。",
+          "en": "Rather than hammering one axis, add a dimension: the ceiling becomes a signpost."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "复数的实部与虚部，以及乘 i 的次数。",
+          "zh-TW": "複數的實部與虛部，以及乘 i 的次數。",
+          "en": "The real and imaginary parts and the number of times i is applied."
+        },
+        "action": {
+          "zh-CN": "拖动实部虚部，点击乘 i，观察向量逆时针旋转 90°。",
+          "zh-TW": "拖動實部虛部，點擊乘 i，觀察向量逆時針旋轉 90°。",
+          "en": "Drag the parts and apply ×i to watch the vector rotate 90°."
+        },
+        "feedback": {
+          "zh-CN": "坐标与模长同步显示，四次乘 i 回到原点。",
+          "zh-TW": "坐標與模長同步顯示，四次乘 i 回到原點。",
+          "en": "Coordinates and modulus update; four applications return to start."
+        },
+        "epiphany": {
+          "zh-CN": "同一个数，换个维度就有新解法。",
+          "zh-TW": "同一個數，換個維度就有新解法。",
+          "en": "Same number, new dimension, new solution."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "stem": {
+            "zh-CN": "i 的定义是？",
+            "zh-TW": "i 的定義是？",
+            "en": "i is defined by?"
+          },
+          "options": {
+            "zh-CN": [
+              "i² = −1",
+              "i = −1",
+              "i² = 1",
+              "i = 0"
+            ],
+            "zh-TW": [
+              "i² = −1",
+              "i = −1",
+              "i² = 1",
+              "i = 0"
+            ],
+            "en": [
+              "i² = −1",
+              "i = −1",
+              "i² = 1",
+              "i = 0"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "这条定义让 x² + 1 = 0 有解。",
+            "zh-TW": "這條定義讓 x² + 1 = 0 有解。",
+            "en": "This definition gives x² + 1 = 0 a solution."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "在复平面上乘以 i 相当于？",
+            "zh-TW": "在複平面上乘以 i 相當於？",
+            "en": "In the complex plane, multiplying by i is?"
+          },
+          "options": {
+            "zh-CN": [
+              "逆时针旋转 90°",
+              "平移一格",
+              "放大两倍",
+              "沿实轴翻折"
+            ],
+            "zh-TW": [
+              "逆時針旋轉 90°",
+              "平移一格",
+              "放大兩倍",
+              "沿實軸翻折"
+            ],
+            "en": [
+              "A 90° counter-clockwise rotation",
+              "A shift by one",
+              "Doubling",
+              "Flipping over the real axis"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "四次乘 i 正好转一圈回到原位。",
+            "zh-TW": "四次乘 i 正好轉一圈回到原位。",
+            "en": "Four applications complete a full turn."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "x² + 1 = 0 在实数范围内？",
+            "zh-TW": "x² + 1 = 0 在實數範圍內？",
+            "en": "x² + 1 = 0 over the reals?"
+          },
+          "options": {
+            "zh-CN": [
+              "无解",
+              "有两个解",
+              "只有一个解",
+              "解为无穷"
+            ],
+            "zh-TW": [
+              "無解",
+              "有兩個解",
+              "只有一個解",
+              "解為無窮"
+            ],
+            "en": [
+              "Has no solution",
+              "Has two solutions",
+              "Has one solution",
+              "Is infinite"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "平方非负，加 1 不可能为 0。",
+            "zh-TW": "平方非負，加 1 不可能為 0。",
+            "en": "A square is non-negative, so adding 1 cannot be 0."
+          }
+        }
+      ],
+      "duration": 72.168,
+      "sourceDuration": 72.168,
+      "videoPath": "/videos/U009.mp4",
+      "posterPath": "/videos/posters/U009.jpg",
+      "enSubtitlePath": "/videos/subtitles/U009.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "当你在单一赛道上卷到了此互痛",
+        "怎么用数学里的虚数i 凭空杀出一条新路",
+        "想象你正挤在围剂点论的独木桥上",
+        "前方的满分难强已经把你彻底堵死 退无可退",
+        "这就像方程x平方加1等于0",
+        "在只有左右方向的一围实入轴上"
+      ]
+    },
+    {
       "id": "course-010",
       "no": "010",
       "order": 10,
@@ -4981,6 +5949,202 @@
         "把它評分給兩個人,每人拿到1.2",
         "如果評分給四個人,每人分到的披薩明顯變小了",
         "分數橫線下面的數字就代表把整體分成了幾分"
+      ]
+    },
+    {
+      "id": "course-U010",
+      "no": "U010",
+      "order": 10,
+      "band": "university",
+      "subject": "math",
+      "bandAge": "18+",
+      "sourceNo": "010",
+      "rawTitle": "世界太复杂、选择太多，如何在混乱中抓住事物的本质？——二进制与布尔逻辑",
+      "title": {
+        "zh-CN": "布尔逻辑：把选择困难压成 0 与 1",
+        "zh-TW": "布爾邏輯：把選擇困難壓成 0 與 1",
+        "en": "Boolean Logic: Squeezing Indecision into 0 and 1"
+      },
+      "summary": {
+        "zh-CN": "面对岔路大脑总想两者都要，可计算机底层只有 0 与 1。先用「且」锁死底线，再用「非」删掉伪需求，最后用「或」留保底通道。",
+        "zh-TW": "面對岔路大腦總想兩者都要，可計算機底層只有 0 與 1。先用「且」鎖死底線，再用「非」刪掉偽需求，最後用「或」留保底通道。",
+        "en": "Faced with a fork, the brain wants both; a computer has only 0 and 1. Use AND to pin the floor, NOT to remove fake wants, OR to keep a fallback."
+      },
+      "tags": [
+        {
+          "zh-CN": "与或非",
+          "zh-TW": "與或非",
+          "en": "AND, OR, NOT"
+        },
+        {
+          "zh-CN": "布尔代数",
+          "zh-TW": "布爾代數",
+          "en": "Boolean algebra"
+        },
+        {
+          "zh-CN": "决策过滤",
+          "zh-TW": "決策過濾",
+          "en": "Decision filtering"
+        }
+      ],
+      "concept": {
+        "topic": {
+          "zh-CN": "任何复杂判断都可以分解为「且」「或」「非」三个基本运算。",
+          "zh-TW": "任何複雜判斷都可以分解為「且」「或」「非」三個基本運算。",
+          "en": "Any complex judgement decomposes into the three basics: AND, OR, NOT."
+        },
+        "rule": {
+          "zh-CN": "A 且 B 为真当且仅当两者都真；A 或 B 只要一真即真；非 A 取反。",
+          "zh-TW": "A 且 B 為真若且唯若兩者都真；A 或 B 只要一真即真；非 A 取反。",
+          "en": "A AND B is true only if both are; A OR B if either is; NOT A flips it."
+        },
+        "insight": {
+          "zh-CN": "把选项变成 0/1，精神内耗就消失了：留下的是唯一清晰的行动路径。",
+          "zh-TW": "把選項變成 0/1，精神內耗就消失了：留下的是唯一清晰的行動路徑。",
+          "en": "Turning options into 0/1 ends the churn: one clear path remains."
+        }
+      },
+      "blueprint": {
+        "variable": {
+          "zh-CN": "三个选项在两个条件上的真假。",
+          "zh-TW": "三個選項在兩個條件上的真假。",
+          "en": "Three options against two conditions."
+        },
+        "action": {
+          "zh-CN": "切换每个条件的 0/1，观察且、非、或依次筛掉选项。",
+          "zh-TW": "切換每個條件的 0/1，觀察且、非、或依次篩掉選項。",
+          "en": "Toggle each condition and watch AND, NOT, OR filter the options."
+        },
+        "feedback": {
+          "zh-CN": "最终结果为 1 的选项高亮，其余全部归零。",
+          "zh-TW": "最終結果為 1 的選項高亮，其餘全部歸零。",
+          "en": "Options resolving to 1 light up; the rest go to zero."
+        },
+        "epiphany": {
+          "zh-CN": "过滤之后，眼前只剩一条路径。",
+          "zh-TW": "過濾之後，眼前只剩一條路徑。",
+          "en": "After filtering, one path remains."
+        },
+        "status": {
+          "zh-CN": "交互蓝图 · 已开发",
+          "zh-TW": "互動藍圖 · 已開發",
+          "en": "Interaction blueprint · ready"
+        }
+      },
+      "quiz": [
+        {
+          "stem": {
+            "zh-CN": "A 且 B 为真，当且仅当？",
+            "zh-TW": "A 且 B 為真，若且唯若？",
+            "en": "A AND B is true exactly when?"
+          },
+          "options": {
+            "zh-CN": [
+              "两者都真",
+              "至少一真",
+              "两者都假",
+              "只有 A 真"
+            ],
+            "zh-TW": [
+              "兩者都真",
+              "至少一真",
+              "兩者都假",
+              "只有 A 真"
+            ],
+            "en": [
+              "Both are true",
+              "At least one is true",
+              "Both are false",
+              "Only A is true"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "且运算要求同时满足，缺一即归零。",
+            "zh-TW": "且運算要求同時滿足，缺一即歸零。",
+            "en": "AND requires both; one failure zeroes it."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "「非」运算的作用是？",
+            "zh-TW": "「非」運算的作用是？",
+            "en": "What does NOT do?"
+          },
+          "options": {
+            "zh-CN": [
+              "取反：真变假，假变真",
+              "相加",
+              "保持不变",
+              "只留第一个"
+            ],
+            "zh-TW": [
+              "取反：真變假，假變真",
+              "相加",
+              "保持不變",
+              "只留第一個"
+            ],
+            "en": [
+              "Flip: true to false and back",
+              "Add",
+              "Keep unchanged",
+              "Keep the first only"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "非就是 0/1 互换。",
+            "zh-TW": "非就是 0/1 互換。",
+            "en": "NOT swaps 0 and 1."
+          }
+        },
+        {
+          "stem": {
+            "zh-CN": "A 或 B 为真，当？",
+            "zh-TW": "A 或 B 為真，當？",
+            "en": "A OR B is true when?"
+          },
+          "options": {
+            "zh-CN": [
+              "至少一个为真",
+              "两者都真才可",
+              "两者都假",
+              "与 A 无关"
+            ],
+            "zh-TW": [
+              "至少一個為真",
+              "兩者都真才可",
+              "兩者都假",
+              "與 A 無關"
+            ],
+            "en": [
+              "At least one is true",
+              "Both must be true",
+              "Both are false",
+              "Independent of A"
+            ]
+          },
+          "answer": 0,
+          "explain": {
+            "zh-CN": "或运算留保底通道。",
+            "zh-TW": "或運算留保底通道。",
+            "en": "OR keeps a fallback path."
+          }
+        }
+      ],
+      "duration": 69.613,
+      "sourceDuration": 69.613,
+      "videoPath": "/videos/U010.mp4",
+      "posterPath": "/videos/posters/U010.jpg",
+      "enSubtitlePath": "/videos/subtitles/U010.en.vtt",
+      "hasEnglishSubtitle": true,
+      "transcriptExcerpt": [
+        "面被岔路大脑总想既咬又咬",
+        "但最顶级的计算机底层只有零合一",
+        "专制选择困难的二元过滤器",
+        "假设你开着十几个网页",
+        "考研 考功 大厂实习",
+        "纠结到半夜也做不出决定"
       ]
     },
     {

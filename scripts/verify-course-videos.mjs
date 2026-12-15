@@ -113,6 +113,7 @@ const ALLOWED_IN_MIXED = [
   "Web Audio",
   "HTML5",
   "Canvas 2D",
+  "RSA",
 ];
 
 /**

@@ -582,8 +582,8 @@ export default function LearnerCentre() {
               {L.recentTitle}
             </h3>
 
-            {/* 一键继续：来自 lastWatchedCourse */}
-            {lastWatched ? (
+            {/* 一键继续：来自 lastWatchedCourse；旧课已下架时自动隐藏 */}
+            {lastWatched && coursesById.has(lastWatched.courseId) ? (
               <LastWatchedCard
                 last={lastWatched}
                 locale={pageLocale}

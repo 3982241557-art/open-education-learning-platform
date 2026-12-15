@@ -41,6 +41,7 @@ function l(zhCN, zhTW, en) {
  *    保证 ``EDITORIAL_BAND[siteNo]`` 仍是一个统一的查表入口。
  */
 import { EDITORIAL_UNIVERSITY } from "./course-editorial-university.mjs";
+import { EDITORIAL_UNIVERSITY_U001_010 } from "./course-editorial-university-u001-010.mjs";
 import { EDITORIAL_PRIMARY } from "./course-editorial-primary.mjs";
 import { EDITORIAL_PRIMARY_CONT } from "./course-editorial-primary-011-020.mjs";
 
@@ -946,6 +947,7 @@ for (const [no] of Object.entries(FALLBACK_TOPICS)) {
 
 // 大学卷与小学卷随主表一起导出。
 Object.assign(EDITORIAL_BAND, EDITORIAL_UNIVERSITY);
+Object.assign(EDITORIAL_BAND, EDITORIAL_UNIVERSITY_U001_010);
 Object.assign(EDITORIAL_BAND, EDITORIAL_PRIMARY);
 Object.assign(EDITORIAL_BAND, EDITORIAL_PRIMARY_CONT);
 // 初中函数专题卷（M055–M071）。
